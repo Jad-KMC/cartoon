@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
 """
-Baby Duck v3.0 — Explorer Bandana (#3) & Canvas Satchel (#10) Production Rive Soft-Mesh Rig.
-Upgrades from v2.2:
-  1. +10% wider soulful eyes (`assets/eyes_*.png`), lower beak (`y=-1`), and +16px higher head/neck
-     (`TORSO_LEN=140`) showing nearly double the fluffy yellow neck!
-  2. Bare fluffy pear-shaped duckling torso (`torso_naked_34.png`) with ZERO hip/leg obstruction:
-     full articulated 2-bone orange legs, bending knees, and wagging yellow tail move 100% freely!
-  3. Toggleable 3D Front/Back Split Outfits (`outfitId` in `DuckRigVM`):
-     - 0: #3 + #10 Combined (Rust-Red Knit Bandana + Tan Canvas Explorer Satchel)
-     - 1: #3 Only (Rust-Red Knit Bandana Only — cozy minimalist look)
-     - 2: #10 Only (Tan Canvas Explorer Satchel Only — woodland explorer look)
-  4. Anatomically accurate Walk wings (`WingRIK` & `WingLIK` both `invertDirection=true`),
-     Bouncy Hop, Feathered Wing-Mitten Blue Block Grab, and Spread-Wing Flap/Fly!
+Pip's production rig. Run this script to regenerate scene.rml beside it.
+The artboard is transparent. Frames are at 24 fps. Locomotion state 3
+reaches empty and claims the triangle at f10. Hide the matching external
+prop at contact. The last pose holds until another action. Enter state 5
+from that held pose and restore the external prop at f14. Stage props at
+the wing contact height. State 4 flutters with planted feet. States 6–9
+are dabble, wave, point and giggle. Pair giggle with emotion 1 and beak 4.
+Emotion 4 plays a short blink with existing eye sprites. Return to 0 to
+re-arm. All previous indices and RML IDs are preserved.
 """
 import math
 
-OUT_RML = "/home/antigravity/koala-duck-studio/rive-projects/duck/scene.rml"
+from pathlib import Path
+OUT_RML = Path(__file__).with_name("scene.rml")
 TRI_BYTES = "AAEQABAPAQIDAQMQDxARDxEOEAMEEAQRDhESDhINEQQFEQUSDRITDRMMEgUGEgYTDBMUDBQLEwYHEwcUCxQJCwkKFAcIFAgJ"
 
 
@@ -223,7 +221,9 @@ def build_rml():
         keyed_obj("0:363", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
         keyed_obj("0:309", [("296", [kf_id(0, "0:310")])]),
         keyed_obj("0:389", [("296", [kf_id(0, "0:390")])]),
-        keyed_obj("0:301", [("18", [kf_double(0, 0.0, cubic=False)])]),
+        keyed_obj("0:315", [("296",[kf_id(0,"0:316")])]),
+        keyed_obj("0:394", [("15",[kf_double(0,0)])]),
+        keyed_obj("0:396", [("15",[kf_double(0,0)])]),
         keyed_obj("0:399", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)]), ("18", [kf_double(0, 1.0)])]),
         '        </LinearAnimation>',
     ])
@@ -264,7 +264,9 @@ def build_rml():
         ]),
         keyed_obj("0:309", [("296", [kf_id(0, "0:310")])]),
         keyed_obj("0:389", [("296", [kf_id(0, "0:390")])]),
-        keyed_obj("0:301", [("18", [kf_double(0, 0.0, cubic=False)])]),
+        keyed_obj("0:315", [("296",[kf_id(0,"0:316")])]),
+        keyed_obj("0:394", [("15",[kf_double(0,0)])]),
+        keyed_obj("0:396", [("15",[kf_double(0,0)])]),
         keyed_obj("0:399", [
             ("16", [kf_double(0, 1.05), kf_double(6, 0.94), kf_double(12, 1.05), kf_double(18, 0.94), kf_double(24, 1.05)]),
             ("17", [kf_double(0, 1.0), kf_double(24, 1.0)]),
@@ -331,7 +333,9 @@ def build_rml():
         ]),
         keyed_obj("0:309", [("296", [kf_id(0, "0:310")])]),
         keyed_obj("0:389", [("296", [kf_id(0, "0:390")])]),
-        keyed_obj("0:301", [("18", [kf_double(0, 0.0, cubic=False)])]),
+        keyed_obj("0:315", [("296",[kf_id(0,"0:316")])]),
+        keyed_obj("0:394", [("15",[kf_double(0,0)])]),
+        keyed_obj("0:396", [("15",[kf_double(0,0)])]),
         keyed_obj("0:399", [
             ("16", [kf_double(0, 1.0), kf_double(6, 1.18), kf_double(8, 1.18), kf_double(11, 0.90), kf_double(15, 0.56), kf_double(17, 0.56), kf_double(21, 0.94), kf_double(23, 1.28), kf_double(25, 1.20), kf_double(32, 1.0)]),
             ("17", [kf_double(0, 1.0), kf_double(6, 1.10), kf_double(8, 1.10), kf_double(11, 0.90), kf_double(15, 0.56), kf_double(17, 0.56), kf_double(21, 0.94), kf_double(23, 1.18), kf_double(25, 1.12), kf_double(32, 1.0)]),
@@ -340,82 +344,69 @@ def build_rml():
         '        </LinearAnimation>',
     ])
 
-    anim_grab = "\n".join([
-        '        <LinearAnimation fps="24" duration="48" loopValue="loop" name="grab_block" id="0:503">',
-        keyed_obj("0:230", [
-            ("90", [kf_double(0, 356), kf_double(10, 350), kf_double(24, 356), kf_double(36, 354), kf_double(48, 356)]),
-            ("91", [kf_double(0, 506), kf_double(10, 522), kf_double(24, 504), kf_double(36, 505), kf_double(48, 506)]),
-            ("15", [kf_double(0, -1.5708), kf_double(10, -1.64), kf_double(24, -1.54), kf_double(36, -1.5708), kf_double(48, -1.5708)]),
-        ]),
-        keyed_obj("0:231", [("15", [kf_double(0, 0.0), kf_double(10, -0.07), kf_double(24, 0.03), kf_double(36, 0.0), kf_double(48, 0.0)])]),
-        keyed_obj("0:232", [("15", [kf_double(0, 0.0), kf_double(10, 0.10), kf_double(24, -0.05), kf_double(36, 0.03), kf_double(48, 0.0)])]),
-        keyed_obj("0:235", [("15", [kf_double(0, TAIL_LROT), kf_double(12, TAIL_LROT + 0.18), kf_double(20, TAIL_LROT - 0.16), kf_double(28, TAIL_LROT + 0.24), kf_double(36, TAIL_LROT - 0.12), kf_double(48, TAIL_LROT)])]),
-        keyed_obj("0:265", [
-            ("15", [kf_double(0, GRAB_LROT - 0.12), kf_double(10, GRAB_LROT - 0.28), kf_double(24, GRAB_LROT + 0.20), kf_double(36, GRAB_LROT + 0.12), kf_double(48, GRAB_LROT - 0.12)]),
-        ]),
-        keyed_obj("0:220", [("13", [kf_double(0, LEG_L_X)]), ("14", [kf_double(0, ANKLE_L_Y)])]),
-        keyed_obj("0:221", [("13", [kf_double(0, LEG_R_X)]), ("14", [kf_double(0, ANKLE_R_Y)])]),
-        keyed_obj("0:222", [
-            ("13", [kf_double(0, 250), kf_double(10, 244), kf_double(24, 232), kf_double(36, 236), kf_double(48, 250)]),
-            ("14", [kf_double(0, 480), kf_double(10, 502), kf_double(24, 428), kf_double(36, 438), kf_double(48, 480)]),
-        ]),
-        keyed_obj("0:223", [("13", [kf_double(0, 418)]), ("14", [kf_double(0, 514)])]),
-        keyed_obj("0:376", [("296", [kf_id(0, "0:377")])]),
-        keyed_obj("0:366", [("296", [kf_id(0, "0:367")])]),
-        keyed_obj("0:374", [("172", [kf_double(0, 0.0)])]),
-        keyed_obj("0:364", [("172", [kf_double(0, 0.0)])]),
-        keyed_obj("0:373", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
-        keyed_obj("0:363", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
-        keyed_obj("0:309", [("296", [kf_id(0, "0:314")])]),
-        keyed_obj("0:389", [("296", [kf_id(0, "0:390")])]),
-        keyed_obj("0:301", [("18", [kf_double(0, 1.0, cubic=False)])]),
-        keyed_obj("0:399", [("16", [kf_double(0, 1.04)]), ("17", [kf_double(0, 1.0)]), ("18", [kf_double(0, 1.0)])]),
-        '        </LinearAnimation>',
-    ])
+    # All actions share the idle skeleton tracks. A single Solo selects either
+    # the normal wing or the grip, preventing opacity crossfades between them.
+    def action(index, name, frames, poses, near=310, far=390, block=((0,316),), loop=False):
+        mode = "loop" if loop else "oneShot"
+        tracks = [
+            f'        <LinearAnimation fps="24" duration="{frames}" loopValue="{mode}" name="{name}" id="0:{500+index}">'
+        ]
+        for target, defaults in [
+            (230, {90:356, 91:504, 15:-1.5708}), (231,{15:0}), (232,{15:0}),
+            (235,{15:TAIL_LROT}), (265,{15:GRAB_LROT}),
+            (220,{13:LEG_L_X, 14:ANKLE_L_Y}), (221,{13:LEG_R_X,14:ANKLE_R_Y}),
+            (222,{13:274,14:512}), (223,{13:418,14:514}),
+            (374,{172:0}), (364,{172:0}), (373,{16:1,17:1}), (363,{16:1,17:1}),
+            (399,{16:1,17:1,18:1}), (394,{15:0}), (396,{15:0})
+        ]:
+            tracks.append(keyed_obj(f"0:{target}", [
+                (str(prop), [kf_double(t,v) for t,v in poses.get((target,prop), [(0,value)])])
+                for prop,value in defaults.items()
+            ]))
+        for target, keys in [(376,[(0,377)]),(366,[(0,367)]),(309,[(0,near)]),
+                             (389,[(0,far)]),(315,block)]:
+            tracks.append(keyed_obj(f"0:{target}",[("296",[kf_id(t,f"0:{v}") for t,v in keys])]))
+        return "\n".join(tracks+['        </LinearAnimation>'])
 
-    anim_fly = "\n".join([
-        '        <LinearAnimation fps="24" duration="16" loopValue="loop" name="flap_fly" id="0:504">',
-        keyed_obj("0:230", [
-            ("90", [kf_double(0, 356), kf_double(8, 352), kf_double(16, 356)]),
-            ("91", [kf_double(0, 456), kf_double(8, 434), kf_double(16, 456)]),
-            ("15", [kf_double(0, -1.64), kf_double(8, -1.58), kf_double(16, -1.64)]),
-        ]),
-        keyed_obj("0:231", [("15", [kf_double(0, -0.05), kf_double(8, 0.03), kf_double(16, -0.05)])]),
-        keyed_obj("0:232", [("15", [kf_double(0, 0.06), kf_double(8, -0.04), kf_double(16, 0.06)])]),
-        keyed_obj("0:235", [("15", [kf_double(0, TAIL_LROT + 0.30), kf_double(8, TAIL_LROT + 0.05), kf_double(16, TAIL_LROT + 0.30)])]),
-        keyed_obj("0:265", [("15", [kf_double(0, GRAB_LROT)])]),
-        keyed_obj("0:220", [
-            ("13", [kf_double(0, 314), kf_double(8, 310), kf_double(16, 314)]),
-            ("14", [kf_double(0, 558), kf_double(8, 536), kf_double(16, 558)]),
-        ]),
-        keyed_obj("0:221", [
-            ("13", [kf_double(0, 408), kf_double(8, 404), kf_double(16, 408)]),
-            ("14", [kf_double(0, 564), kf_double(8, 542), kf_double(16, 564)]),
-        ]),
-        keyed_obj("0:376", [("296", [kf_id(0, "0:378")])]),
-        keyed_obj("0:366", [("296", [kf_id(0, "0:368")])]),
-        keyed_obj("0:374", [("172", [kf_double(0, 0.65)])]),
-        keyed_obj("0:364", [("172", [kf_double(0, 0.65)])]),
-        keyed_obj("0:373", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
-        keyed_obj("0:363", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
-        keyed_obj("0:309", [("296", [kf_id(0, "0:312")])]),
-        keyed_obj("0:389", [("296", [kf_id(0, "0:392")])]),
-        keyed_obj("0:301", [("18", [kf_double(0, 0.0, cubic=False)])]),
-        keyed_obj("0:222", [
-            ("13", [kf_double(0, 210), kf_double(8, 224), kf_double(16, 210)]),
-            ("14", [kf_double(0, 330), kf_double(8, 430), kf_double(16, 330)]),
-        ]),
-        keyed_obj("0:223", [
-            ("13", [kf_double(0, 500), kf_double(8, 486), kf_double(16, 500)]),
-            ("14", [kf_double(0, 330), kf_double(8, 430), kf_double(16, 330)]),
-        ]),
-        keyed_obj("0:399", [
-            ("16", [kf_double(0, 0.64), kf_double(8, 0.56), kf_double(16, 0.64)]),
-            ("17", [kf_double(0, 0.64), kf_double(8, 0.56), kf_double(16, 0.64)]),
-            ("18", [kf_double(0, 0.42), kf_double(8, 0.34), kf_double(16, 0.42)]),
-        ]),
-        '        </LinearAnimation>',
-    ])
+    # Low presentation pickup. Stage the external block at the contact frame.
+    grab = {
+        (230,90):[(0,356),(10,340),(24,356)],
+        (230,91):[(0,504),(10,550),(24,504)],
+        (230,15):[(0,-1.5708),(10,-1.69),(24,-1.54)],
+        (231,15):[(0,0),(10,-0.12),(24,0.03)],
+        (232,15):[(0,0),(10,-0.08),(24,-0.05)],
+        (235,15):[(0,TAIL_LROT),(10,TAIL_LROT+0.25),(24,TAIL_LROT)],
+        (265,15):[(0,GRAB_LROT-0.12),(10,GRAB_LROT-0.75),(24,GRAB_LROT+0.20)],
+        (222,13):[(0,274),(10,244),(24,232)],
+        (222,14):[(0,512),(10,490),(24,428)]
+    }
+    anim_grab = action(3,"grab_block",24,grab,near=314,block=[(0,316),(10,306)])
+    reverse = {k:[(24-t,v) for t,v in reversed(keys)] for k,keys in grab.items()}
+    release = action(5,"release_block",24,reverse,near=314,block=[(0,306),(14,316)])
+
+    # Leave both flat feet and the full shadow planted throughout the flutter.
+    anim_fly = action(4,"flap_fly",16,{
+        (230,91):[(0,516),(8,503),(16,516)],
+        (231,15):[(0,-0.05),(8,0.03),(16,-0.05)],
+        (232,15):[(0,0.06),(8,-0.04),(16,0.06)],
+        (235,15):[(0,TAIL_LROT+0.30),(8,TAIL_LROT),(16,TAIL_LROT+0.30)],
+        (222,13):[(0,210),(8,224),(16,210)], (222,14):[(0,350),(8,466),(16,350)],
+        (223,13):[(0,500),(8,486),(16,500)], (223,14):[(0,350),(8,466),(16,350)]
+    },near=312,far=392,loop=True)
+    dabble = action(6,"dabble",36,{
+        (230,91):[(0,504),(12,556),(25,554),(36,504)],
+        (230,15):[(0,-1.57),(12,-1.88),(25,-1.88),(36,-1.57)],
+        (231,15):[(0,0),(12,-0.43),(25,-0.43),(36,0)],
+        (232,15):[(0,0),(12,-0.26),(18,-0.15),(25,-0.28),(36,0)],
+        (235,15):[(0,TAIL_LROT),(12,TAIL_LROT-0.30),(25,TAIL_LROT-0.18),(36,TAIL_LROT)]
+    })
+    wave = action(7,"wave",24,{(394,15):[(0,-0.36),(6,0.31),(12,-0.36),(18,0.31),(24,-0.36)]},far=394,loop=True)
+    point = action(8,"point",12,{(396,15):[(0,-0.4),(8,0.09),(12,0)]},far=396)
+    giggle = action(9,"giggle",12,{
+        (230,91):[(0,504),(6,512),(12,504)],
+        (232,15):[(0,0),(6,0.08),(12,0)],
+        (235,15):[(0,TAIL_LROT),(6,TAIL_LROT+0.16),(12,TAIL_LROT)]
+    },loop=True)
 
     def solo_anim(anim_id, name, solo_id, target_id):
         return "\n".join([
@@ -425,6 +416,9 @@ def build_rml():
         ])
 
     anims_emo = "\n".join([
+        '        <LinearAnimation fps="24" duration="6" loopValue="oneShot" name="blink" id="0:514">',
+        keyed_obj("0:330",[("296",[kf_id(t,f"0:{v}") for t,v in [(0,331),(1,334),(2,332),(4,334),(5,331)]])]),
+        '        </LinearAnimation>', 
         solo_anim("0:510", "emo_open", "0:330", "0:331"),
         solo_anim("0:511", "emo_giggle", "0:330", "0:332"),
         solo_anim("0:512", "emo_worried", "0:330", "0:333"),
@@ -486,13 +480,14 @@ def build_rml():
         (1, "0:711", "0:501"),
         (2, "0:712", "0:502"),
         (3, "0:713", "0:503"),
-        (4, "0:714", "0:504"),
+        *[(n, f"0:{710+n}", f"0:{500+n}") for n in range(4,10)],
     ], trans_dur=100)
     sm_emo = make_sm_layer("EmotionLayer", "0:43", [
         (0, "0:720", "0:510"),
         (1, "0:721", "0:511"),
         (2, "0:722", "0:512"),
         (3, "0:723", "0:513"),
+        (4, "0:724", "0:514"),
     ])
     sm_beak = make_sm_layer("BeakLipSyncLayer", "0:44", [
         (0, "0:730", "0:520"),
@@ -517,6 +512,8 @@ def build_rml():
     <ImageAsset file="assets/satchel_front.png" name="satchel_front" id="0:162"/>
     <ImageAsset file="assets/satchel_back.png" name="satchel_back" id="0:163"/>
     <ImageAsset file="assets/duck_tail.png" name="duck_tail" id="0:101"/>
+    <ImageAsset file="assets/wing_wave.png" name="wing_wave" id="0:154"/>
+    <ImageAsset file="assets/wing_point.png" name="wing_point" id="0:155"/>
     <ImageAsset file="assets/wing_left.png" name="wing_left" id="0:102"/>
     <ImageAsset file="assets/wing_right.png" name="wing_right" id="0:103"/>
     <ImageAsset file="assets/wing_arm_grip.png" name="wing_arm_grip" id="0:151"/>
@@ -561,10 +558,6 @@ def build_rml():
 
     <Artboard defaultStateMachineId="0:700" viewModelId="0:40" viewModelInstanceId="0:41" styleId="0:5" width="720" height="720" name="DuckRig" id="0:2">
         <LayoutComponentStyle name="Artboard Style" id="0:5"/>
-        <Fill name="StudioBg">
-            <SolidColor colorValue="FFF4EFE4" name="StudioBgColor"/>
-        </Fill>
-
         <!-- 1. SKELETON -->
         <Node x="0" y="0" name="RigRoot" id="0:210">
             <Node x="{LEG_L_X:.1f}" y="{ANKLE_L_Y:.1f}" name="FootTargetL" id="0:220"/>
@@ -614,20 +607,25 @@ def build_rml():
         <!-- 2. VISUAL LAYERS — FRONT (TOP) TO BACK (BOTTOM) -->
 
         <!-- [LAYER 1] FEATHERED WING-MITTEN BLOCK GRAB ASSEMBLY (SLIMMED TO MATCH NORMAL WING WIDTH!) -->
-        <Node x="0" y="0" opacity="0" name="GrabAssembly" id="0:301">
-            <TranslationConstraint targetId="0:265" strength="1" name="GrabPos"/>
-            <RotationConstraint targetId="0:265" strength="1" copyFactor="1" offset="true" name="GrabRot"/>
-            <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:152" name="WingThumbFrontImg" id="0:302"/>
-            <Image x="-92.0" y="27.5" scaleX="0.60" scaleY="0.60" rotation="-0.06" assetId="0:153" name="BlueTriangleBlockImg" id="0:306"/>
-            <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:151" name="WingGripBodyImg" id="0:307"/>
-        </Node>
+
 
         <!-- [LAYER 2] NEAR / RIGHT SOFT-MESH WING (IN FRONT OF SATCHEL STRAP & BANDANA!) -->
         <Solo activeComponentId="0:310" name="WingNearModeSolo" id="0:309">
             <Image x="422" y="458" assetId="0:103" name="WingNearSoft" id="0:310">
                 {wing_r_mesh}
             </Image>
-            <Node name="WingNearHiddenForGrab" id="0:314"/>
+            <Node name="GripMode" id="0:314">
+                <Node x="0" y="0" name="GrabAssembly" id="0:301">
+                    <TranslationConstraint targetId="0:265" strength="1" name="GrabPos"/>
+                    <RotationConstraint targetId="0:265" strength="1" copyFactor="1" offset="true" name="GrabRot"/>
+                    <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:152" name="WingThumbFrontImg" id="0:302"/>
+                    <Solo name="BlockOwnership" id="0:315" activeComponentId="0:316">
+                        <Node name="Empty" id="0:316"/>
+                        <Image x="-92.0" y="27.5" scaleX="0.60" scaleY="0.60" rotation="-0.06" assetId="0:153" name="BlueTriangleBlockImg" id="0:306"/>
+                    </Solo>
+                    <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:151" name="WingGripBodyImg" id="0:307"/>
+                </Node>
+            </Node>
             <Node x="0" y="0" rotation="-1.29" name="FlyWingNearAnchor" id="0:312">
                 <TranslationConstraint targetId="0:260" strength="1" name="FlyWingRPos"/>
                 <RotationConstraint targetId="0:260" strength="0.72" copyFactor="1" offset="true" name="FlyWingRRot"/>
@@ -729,6 +727,14 @@ def build_rml():
             <Image x="278" y="458" assetId="0:102" name="WingFarSoft" id="0:390">
                 {wing_l_mesh}
             </Image>
+            <Node name="WaveAnchor" id="0:394">
+                <TranslationConstraint targetId="0:270" strength="1" name="WaveShoulder"/>
+                <Image x="-40" y="-35" scaleX="0.90" scaleY="0.90" assetId="0:154" name="Wave" id="0:395"/>
+            </Node>
+            <Node name="PointAnchor" id="0:396">
+                <TranslationConstraint targetId="0:270" strength="1" name="PointShoulder"/>
+                <Image x="-44" y="-10" scaleX="0.95" scaleY="0.95" assetId="0:155" name="Point" id="0:397"/>
+            </Node>
             <Node x="0" y="0" rotation="-1.86" name="FlyWingFarAnchor" id="0:392">
                 <TranslationConstraint targetId="0:270" strength="1" name="FlyWingLPos"/>
                 <RotationConstraint targetId="0:270" strength="0.72" copyFactor="1" offset="true" name="FlyWingLRot"/>
@@ -750,6 +756,11 @@ def build_rml():
 {anim_hop}
 {anim_grab}
 {anim_fly}
+{release}
+{dabble}
+{wave}
+{point}
+{giggle}
 {anims_emo}
 {anims_beak}
 {anims_outfit}
@@ -766,8 +777,9 @@ def build_rml():
 '''
     with open(OUT_RML, "w", encoding="utf-8") as f:
         f.write(rml)
-    print(f"Wrote v3.0 {OUT_RML} ({len(rml)} bytes)")
+    print(f"Wrote {OUT_RML} ({len(rml.encode())} bytes)")
 
 
 if __name__ == "__main__":
     build_rml()
+
