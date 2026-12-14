@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const {bind,captures,tick} = require('../.rig/lib/rig');
 const {getPhonemeAtTime:lip} = require('../.rig/lib/rhubarb');
 const {commands,preflight} = require('./capture.cjs');
-const keys = [{sec:0,locomotion:'walk_calm'},{sec:3.2,locomotion:'idle_stand'},{sec:8,locomotion:'reach_grab'}];
+const keys = [{sec:0,locomotion:'walk_calm'},{sec:3.2,locomotion:'idle_stand'},{sec:8,locomotion:'reach_grab'}].map(k=>({...k,x:360,y:700}));
 const scene = {id:'test',durationSec:12,characters:{koala:keys,duck:keys.slice(0,1)}};
 assert.equal(bind('duck',keys[0],1).locomotionState,1);
 assert.throws(()=>bind('duck',keys[2],1),/Unsupported/);
@@ -24,7 +24,6 @@ for(const [id,rest,oh] of [['koala',0,2],['duck',1,3]]){
  assert.equal(lip(lines,id,2.5).phoneme,rest);
  assert.equal(lip(lines,id,3).activeLine,null);
 }
-console.log('Rig contract, dialogue, timeline and seek tests passed');
 const {ownsProp} = require('../.rig/lib/rig');
 assert.equal(ownsProp(scene,'koala',254,30,12),false);
 assert.equal(ownsProp(scene,'koala',255,30,12),true);
@@ -32,3 +31,54 @@ const duck = [{sec:0,locomotion:'grab_block'},{sec:1,locomotion:'release_block'}
 for (const [f,value] of [[12,false],[13,true],[47,true],[48,false]]) {
   assert.equal(ownsProp({characters:{duck}},'duck',f,30,12),value);
 }
+
+const {render,validateFrame} = require('./capture.cjs');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {PNG} = require('pngjs');
+const original = process.cwd();
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(),'capture-contract-'));
+try {
+  process.chdir(tmp);
+  fs.mkdirSync('public/assets',{recursive:true});
+  const png = new PNG({width:720,height:720});
+  const writeFrame = () => fs.writeFileSync('public/assets/test.png',PNG.sync.write(png));
+  const verify = () => validateFrame('public/assets/test.png');
+  png.data.fill(0);
+  png.data[4*361+3]=255;
+  writeFrame();
+  assert.throws(verify,/transparent populated/);
+  png.data.fill(255,720*300*4,720*400*4);
+  writeFrame();
+  verify();
+  png.data.fill(255);
+  writeFrame();
+  assert.throws(verify,/transparent populated/);
+  const testScene = {...scene,backgroundPath:'test.png'};
+  preflight(testScene);
+  assert.throws(()=>preflight({...testScene,backgroundPath:'missing.png'}),/Missing or empty/);
+  assert.throws(()=>preflight({...testScene,backgroundPath:'../other.png'}),/Unsafe asset/);
+  assert.throws(()=>render({fps:30,scenes:[testScene,testScene]}),/duplicate/);
+  const line = {id:'line',speaker:'duck',startSec:0,endSec:1,audioFile:'line.wav',
+    rhubarb:{mouthCues:[{start:0,end:0.5,value:'D'},{start:0.5,end:1,value:'X'}]}};
+  const spoken = {...testScene,dialogue:[line]};
+  assert.throws(()=>preflight(spoken),/Missing or empty/);
+  // File presence only. Playback is checked in the rendered composition.
+  fs.writeFileSync('public/line.wav','placeholder');
+  preflight(spoken);
+  const speech = captures(spoken,'duck',30,12);
+  assert.equal(speech[0].data.beakPhoneme,2);
+  assert.equal(speech.find(s=>s.ms===500).data.beakPhoneme,1);
+  assert.equal(captures(spoken,'koala',30,12)[0].data.mouthPhoneme,0);
+  line.rhubarb.mouthCues[1].start=0.4;
+  assert.throws(()=>preflight(spoken),/Bad cue/);
+  for(const id of ['koala','duck']){
+    const available = new Set(captures(scene,id,30,12).map(s=>s.ms));
+    for(let f=359;f>=0;f--) assert.ok(available.has(Math.round(tick(scene,id,f,30,12).sec*1000)));
+  }
+} finally {
+  process.chdir(original);
+  fs.rmSync(tmp,{recursive:true,force:true});
+}
+console.log('Rig contract, dialogue, seek, prop timing, asset and alpha tests passed');
