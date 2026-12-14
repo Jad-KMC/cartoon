@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+**/build/
+**/demo_frames/
+**/demo_v3_frames/
+*.pyc
+__pycache__/
