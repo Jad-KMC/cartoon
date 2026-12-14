@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "soundFile": "/home/antigravity/Jad-KMC/cartoon/remotion-studio/public/audio/ep01_line01.wav",
+    "duration": 4.53
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.23, "value": "X" },
+    { "start": 0.23, "end": 0.40, "value": "F" },
+    { "start": 0.40, "end": 0.61, "value": "E" },
+    { "start": 0.61, "end": 0.68, "value": "C" },
+    { "start": 0.68, "end": 1.03, "value": "B" },
+    { "start": 1.03, "end": 1.10, "value": "C" },
+    { "start": 1.10, "end": 1.31, "value": "B" },
+    { "start": 1.31, "end": 1.93, "value": "X" },
+    { "start": 1.93, "end": 2.09, "value": "F" },
+    { "start": 2.09, "end": 2.30, "value": "B" },
+    { "start": 2.30, "end": 2.37, "value": "C" },
+    { "start": 2.37, "end": 2.68, "value": "E" },
+    { "start": 2.68, "end": 3.28, "value": "B" },
+    { "start": 3.28, "end": 3.35, "value": "D" },
+    { "start": 3.35, "end": 3.42, "value": "G" },
+    { "start": 3.42, "end": 3.77, "value": "B" },
+    { "start": 3.77, "end": 3.84, "value": "G" },
+    { "start": 3.84, "end": 3.91, "value": "E" },
+    { "start": 3.91, "end": 3.98, "value": "B" },
+    { "start": 3.98, "end": 4.12, "value": "E" },
+    { "start": 4.12, "end": 4.53, "value": "X" }
+  ]
+}

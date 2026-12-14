@@ -1,0 +1,80 @@
+{
+  "episodeNumber": 1,
+  "title": "Finding Red, Blue, and Yellow in the Woods",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 12,
+  "scenes": [
+    {
+      "id": "scene_01_woodland_discovery",
+      "title": "Spotting Red Berries & a Blue Feather",
+      "durationSec": 12,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "camera": [
+        { "sec": 0, "zoom": 1.0, "panX": 0, "panY": 0 },
+        { "sec": 6, "zoom": 1.06, "panX": -28, "panY": -14 },
+        { "sec": 12, "zoom": 1.03, "panX": 18, "panY": -8 }
+      ],
+      "characters": {
+        "koala": [
+          { "sec": 0, "x": 360, "y": 935, "scale": 1.0, "locomotion": "walk_calm", "viewAngle": "side", "outfit": "default", "emotion": "curious", "handPose": "relaxed", "gazeX": 0.6, "gazeY": 0.2 },
+          { "sec": 3.2, "x": 680, "y": 935, "scale": 1.0, "locomotion": "idle_stand", "viewAngle": "three_quarter", "outfit": "default", "emotion": "happy", "handPose": "point", "gazeX": 0.5, "gazeY": 0.45 },
+          { "sec": 8.0, "x": 680, "y": 935, "scale": 1.0, "locomotion": "reach_grab", "viewAngle": "three_quarter", "outfit": "default", "emotion": "happy", "handPose": "cup", "gazeX": 0.4, "gazeY": 0.5 }
+        ],
+        "duck": [
+          { "sec": 0, "x": 1560, "y": 945, "scale": 0.88, "locomotion": "walk_calm", "viewAngle": "side", "outfit": "default", "emotion": "happy", "handPose": "relaxed", "gazeX": -0.6, "gazeY": 0.2 },
+          { "sec": 3.5, "x": 1250, "y": 945, "scale": 0.88, "locomotion": "idle_stand", "viewAngle": "three_quarter", "outfit": "default", "emotion": "curious", "handPose": "wave", "gazeX": -0.6, "gazeY": 0.45 },
+          { "sec": 9.0, "x": 1160, "y": 945, "scale": 0.88, "locomotion": "duck_fly", "viewAngle": "three_quarter", "outfit": "default", "emotion": "giggle", "handPose": "wave", "gazeX": -0.4, "gazeY": 0.1 }
+        ]
+      },
+      "props": [
+        {
+          "id": "blue_feather",
+          "spritePath": "props/learning_nature/blue_feather.png",
+          "zIndex": 25,
+          "keyframes": [
+            { "sec": 0, "x": 960, "y": 910, "scale": 0.52, "rotation": -14 },
+            { "sec": 8.5, "x": 960, "y": 910, "scale": 0.52, "rotation": -14 },
+            { "sec": 10.5, "x": 845, "y": 730, "scale": 0.55, "rotation": 8 }
+          ]
+        },
+        {
+          "id": "red_berries",
+          "spritePath": "props/learning_nature/red_berries.png",
+          "zIndex": 18,
+          "keyframes": [
+            { "sec": 0, "x": 1540, "y": 875, "scale": 0.62, "rotation": 0 }
+          ]
+        },
+        {
+          "id": "woven_basket",
+          "spritePath": "props/playroom_kitchen/woven_basket.png",
+          "zIndex": 26,
+          "keyframes": [
+            { "sec": 0, "x": 1390, "y": 915, "scale": 0.55, "rotation": 0 }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "line_01",
+          "speaker": "koala",
+          "startSec": 3.4,
+          "endSec": 6.6,
+          "text": "Look on the trail! What color is that soft little feather?"
+        },
+        {
+          "id": "line_02",
+          "speaker": "duck",
+          "startSec": 7.0,
+          "endSec": 10.8,
+          "text": "Quack! It's blue! And I spy bright red berries over there!"
+        }
+      ],
+      "fx": {
+        "dustMotes": true
+      }
+    }
+  ]
+}

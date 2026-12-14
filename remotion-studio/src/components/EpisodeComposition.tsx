@@ -1,0 +1,197 @@
+import React from 'react';
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { CharacterKeyframe, EpisodeScene, EpisodeScript, PropKeyframe } from '../types/episode';
+import { getPhonemeAtTime } from '../lib/rhubarb';
+import { RivePuppet } from './RivePuppet';
+import { WaterAndWeatherFX } from './WaterAndWeatherFX';
+
+function sampleCharacter(keys: CharacterKeyframe[], sec: number) {
+  if (keys.length === 1 || sec <= keys[0].sec) return keys[0];
+  const last = keys[keys.length - 1];
+  if (sec >= last.sec) return last;
+
+  let i = 0;
+  while (i < keys.length - 1 && keys[i + 1].sec < sec) i++;
+  const a = keys[i];
+  const b = keys[i + 1];
+  const p = interpolate(sec, [a.sec, b.sec], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+  return {
+    ...a,
+    x: a.x + (b.x - a.x) * p,
+    y: a.y + (b.y - a.y) * p,
+    scale: (a.scale ?? 1) + ((b.scale ?? 1) - (a.scale ?? 1)) * p,
+    gazeX: (a.gazeX ?? 0) + ((b.gazeX ?? 0) - (a.gazeX ?? 0)) * p,
+    gazeY: (a.gazeY ?? 0) + ((b.gazeY ?? 0) - (a.gazeY ?? 0)) * p,
+  };
+}
+
+function sampleProp(keys: PropKeyframe[], sec: number) {
+  if (keys.length === 1 || sec <= keys[0].sec) return keys[0];
+  const last = keys[keys.length - 1];
+  if (sec >= last.sec) return last;
+  let i = 0;
+  while (i < keys.length - 1 && keys[i + 1].sec < sec) i++;
+  const a = keys[i];
+  const b = keys[i + 1];
+  const p = interpolate(sec, [a.sec, b.sec], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return {
+    ...a,
+    x: a.x + (b.x - a.x) * p,
+    y: a.y + (b.y - a.y) * p,
+    scale: (a.scale ?? 1) + ((b.scale ?? 1) - (a.scale ?? 1)) * p,
+    rotation: (a.rotation ?? 0) + ((b.rotation ?? 0) - (a.rotation ?? 0)) * p,
+  };
+}
+
+const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ scene, steppedFps }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sec = frame / fps;
+
+  // Smooth camera zoom/pan interpolation
+  let zoom = 1, panX = 0, panY = 0;
+  if (scene.camera?.length) {
+    const cams = scene.camera;
+    const times = cams.map((c) => c.sec);
+    if (cams.length === 1) {
+      zoom = cams[0].zoom; panX = cams[0].panX; panY = cams[0].panY;
+    } else {
+      zoom = interpolate(sec, times, cams.map((c) => c.zoom), { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      panX = interpolate(sec, times, cams.map((c) => c.panX), { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      panY = interpolate(sec, times, cams.map((c) => c.panY), { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    }
+  }
+
+  const koalaPose = sampleCharacter(scene.characters.koala, sec);
+  const duckPose = sampleCharacter(scene.characters.duck, sec);
+  const koalaLip = getPhonemeAtTime(scene.dialogue, 'koala', sec);
+  const duckLip = getPhonemeAtTime(scene.dialogue, 'duck', sec);
+  const activeCaption = koalaLip.activeLine?.text ?? duckLip.activeLine?.text ?? '';
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#1a1a1a', overflow: 'hidden' }}>
+      {/* Camera Transform Container */}
+      <AbsoluteFill
+        style={{
+          transform: `scale(${zoom}) translate(${panX}px, ${panY}px)`,
+          transformOrigin: '50% 50%',
+        }}
+      >
+        {/* Static High-Fidelity Location Plate */}
+        <img
+          src={staticFile(`assets/${scene.backgroundPath}`)}
+          alt={scene.title}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
+        />
+
+        {/* Characters (Rive .riv rigs or automatic PNG preview fallback) */}
+        <RivePuppet
+          character="koala"
+          x={koalaPose.x}
+          y={koalaPose.y}
+          scale={koalaPose.scale}
+          flipX={koalaPose.flipX}
+          locomotion={koalaPose.locomotion}
+          viewAngle={koalaPose.viewAngle}
+          outfit={koalaPose.outfit}
+          emotion={koalaPose.emotion}
+          handPose={koalaPose.handPose}
+          mouthPhoneme={koalaLip.phoneme}
+          gazeX={koalaPose.gazeX}
+          gazeY={koalaPose.gazeY}
+          steppedFps={steppedFps}
+        />
+
+        <RivePuppet
+          character="duck"
+          x={duckPose.x}
+          y={duckPose.y}
+          scale={duckPose.scale}
+          flipX={duckPose.flipX}
+          locomotion={duckPose.locomotion}
+          viewAngle={duckPose.viewAngle}
+          outfit={duckPose.outfit}
+          emotion={duckPose.emotion}
+          handPose={duckPose.handPose}
+          mouthPhoneme={duckLip.phoneme}
+          gazeX={duckPose.gazeX}
+          gazeY={duckPose.gazeY}
+          steppedFps={steppedFps}
+        />
+
+        {/* Animated Props */}
+        {scene.props?.map((prop) => {
+          const p = sampleProp(prop.keyframes, sec);
+          if (p.visible === false) return null;
+          return (
+            <img
+              key={prop.id}
+              src={staticFile(`assets/${prop.spritePath}`)}
+              alt={prop.id}
+              style={{
+                position: 'absolute',
+                left: p.x,
+                top: p.y,
+                zIndex: prop.zIndex ?? 20,
+                transform: `translate(-50%, -50%) rotate(${p.rotation ?? 0}deg) scale(${p.scale ?? 1})`,
+              }}
+            />
+          );
+        })}
+
+        {/* Deterministic Water, Rain, Splash, Dust & Firefly FX */}
+        <WaterAndWeatherFX fx={scene.fx} />
+      </AbsoluteFill>
+
+      {/* Dialogue Audio Clips */}
+      {scene.dialogue?.map((line) =>
+        line.audioFile ? (
+          <Sequence key={line.id} from={Math.round(line.startSec * fps)}>
+            <Audio src={staticFile(line.audioFile)} />
+          </Sequence>
+        ) : null
+      )}
+
+      {/* Optional Calm Caption Bar */}
+      {activeCaption ? (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 42,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            backgroundColor: 'rgba(28, 22, 16, 0.78)',
+            color: '#FFFDF7',
+            padding: '14px 32px',
+            borderRadius: 999,
+            fontSize: 30,
+            fontWeight: 600,
+            fontFamily: 'system-ui, -apple-system, sans-serif',
+            zIndex: 60,
+          }}
+        >
+          {activeCaption}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+export const EpisodeComposition: React.FC<{ script: EpisodeScript }> = ({ script }) => {
+  let cursorFrame = 0;
+  return (
+    <AbsoluteFill>
+      {script.scenes.map((scene) => {
+        const from = cursorFrame;
+        const durationInFrames = Math.round(scene.durationSec * script.fps);
+        cursorFrame += durationInFrames;
+        return (
+          <Sequence key={scene.id} from={from} durationInFrames={durationInFrames}>
+            <SceneRenderer scene={scene} steppedFps={script.steppedCharacterFps ?? 12} />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
