@@ -2,6 +2,17 @@
 
 Goal — production-ready Milo and Pip rigs and a reproducible 12-second woodland test for Finding Red, Blue, and Yellow in the Woods.
 
+## Assignments
+
+| Owner | Assigned branch | Status |
+| --- | --- | --- |
+| Pipeline | `production/pipeline` | In progress |
+| Milo | `production/milo` | In progress |
+| Pip | `production/pip` | In progress |
+| Episode 1 | Unassigned until release | Blocked |
+
+The master thread records evidence and releases Episode 1 only when all three acceptance boxes are checked. A branch or passing compilation alone does not release the scene.
+
 ## Baseline
 
 - [x] Both source scenes verified with Rive 1.14.1, zero errors or warnings, empty inspection problem lists.
@@ -36,4 +47,4 @@ Goal — production-ready Milo and Pip rigs and a reproducible 12-second woodlan
 
 ## Sign-off
 
-Each owner updates only their section against the latest revision. Record commit, tests, evidence and unresolved blockers. Pending visual QA or blocked work does not count as acceptance. Preserve existing RML IDs and character identities.
+Each owner reports evidence to the master thread. Record commit, tests, evidence and unresolved blockers. Pending visual QA or blocked work does not count as acceptance. Preserve existing RML IDs and character identities.
