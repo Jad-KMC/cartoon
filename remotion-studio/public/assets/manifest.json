@@ -1,0 +1,740 @@
+{
+  "version": "rig_v2",
+  "total_sprites": 121,
+  "backgrounds": [
+    "backgrounds/bg_playroom.jpg",
+    "backgrounds/bg_woodland_trail_log.jpg"
+  ],
+  "turnarounds": [
+    "turnarounds/koala_turnaround_master.jpg",
+    "turnarounds/duck_turnaround_master.jpg"
+  ],
+  "sprites": [
+    {
+      "key": "duck/body_limbs_34/fly_wing_left",
+      "path": "duck/body_limbs_34/fly_wing_left.png",
+      "width": 236,
+      "height": 260
+    },
+    {
+      "key": "duck/body_limbs_34/fly_wing_right",
+      "path": "duck/body_limbs_34/fly_wing_right.png",
+      "width": 236,
+      "height": 260
+    },
+    {
+      "key": "duck/body_limbs_34/foot_flat_front",
+      "path": "duck/body_limbs_34/foot_flat_front.png",
+      "width": 160,
+      "height": 168
+    },
+    {
+      "key": "duck/body_limbs_34/foot_flat_side",
+      "path": "duck/body_limbs_34/foot_flat_side.png",
+      "width": 164,
+      "height": 154
+    },
+    {
+      "key": "duck/body_limbs_34/foot_lifted",
+      "path": "duck/body_limbs_34/foot_lifted.png",
+      "width": 128,
+      "height": 176
+    },
+    {
+      "key": "duck/body_limbs_34/leg_left",
+      "path": "duck/body_limbs_34/leg_left.png",
+      "width": 92,
+      "height": 192
+    },
+    {
+      "key": "duck/body_limbs_34/leg_right",
+      "path": "duck/body_limbs_34/leg_right.png",
+      "width": 92,
+      "height": 194
+    },
+    {
+      "key": "duck/body_limbs_34/torso_stand",
+      "path": "duck/body_limbs_34/torso_stand.png",
+      "width": 304,
+      "height": 338
+    },
+    {
+      "key": "duck/body_limbs_34/wing_left",
+      "path": "duck/body_limbs_34/wing_left.png",
+      "width": 124,
+      "height": 216
+    },
+    {
+      "key": "duck/body_limbs_34/wing_right",
+      "path": "duck/body_limbs_34/wing_right.png",
+      "width": 126,
+      "height": 226
+    },
+    {
+      "key": "duck/face_wings/beak_ah",
+      "path": "duck/face_wings/beak_ah.png",
+      "width": 142,
+      "height": 106
+    },
+    {
+      "key": "duck/face_wings/beak_blow",
+      "path": "duck/face_wings/beak_blow.png",
+      "width": 118,
+      "height": 86
+    },
+    {
+      "key": "duck/face_wings/beak_grin",
+      "path": "duck/face_wings/beak_grin.png",
+      "width": 148,
+      "height": 104
+    },
+    {
+      "key": "duck/face_wings/beak_oh",
+      "path": "duck/face_wings/beak_oh.png",
+      "width": 112,
+      "height": 110
+    },
+    {
+      "key": "duck/face_wings/beak_quack_small",
+      "path": "duck/face_wings/beak_quack_small.png",
+      "width": 130,
+      "height": 96
+    },
+    {
+      "key": "duck/face_wings/beak_smile",
+      "path": "duck/face_wings/beak_smile.png",
+      "width": 138,
+      "height": 84
+    },
+    {
+      "key": "duck/face_wings/beak_worried",
+      "path": "duck/face_wings/beak_worried.png",
+      "width": 142,
+      "height": 84
+    },
+    {
+      "key": "duck/face_wings/extra_5",
+      "path": "duck/face_wings/extra_5.png",
+      "width": 152,
+      "height": 96
+    },
+    {
+      "key": "duck/face_wings/eyes_giggle",
+      "path": "duck/face_wings/eyes_giggle.png",
+      "width": 140,
+      "height": 76
+    },
+    {
+      "key": "duck/face_wings/eyes_open",
+      "path": "duck/face_wings/eyes_open.png",
+      "width": 146,
+      "height": 100
+    },
+    {
+      "key": "duck/face_wings/eyes_sleepy",
+      "path": "duck/face_wings/eyes_sleepy.png",
+      "width": 152,
+      "height": 96
+    },
+    {
+      "key": "duck/face_wings/eyes_worried",
+      "path": "duck/face_wings/eyes_worried.png",
+      "width": 146,
+      "height": 92
+    },
+    {
+      "key": "duck/face_wings/head_blank_34",
+      "path": "duck/face_wings/head_blank_34.png",
+      "width": 296,
+      "height": 298
+    },
+    {
+      "key": "duck/face_wings/head_blank_front",
+      "path": "duck/face_wings/head_blank_front.png",
+      "width": 298,
+      "height": 298
+    },
+    {
+      "key": "duck/face_wings/wing_cup",
+      "path": "duck/face_wings/wing_cup.png",
+      "width": 148,
+      "height": 78
+    },
+    {
+      "key": "duck/face_wings/wing_point",
+      "path": "duck/face_wings/wing_point.png",
+      "width": 146,
+      "height": 108
+    },
+    {
+      "key": "duck/face_wings/wing_wave",
+      "path": "duck/face_wings/wing_wave.png",
+      "width": 138,
+      "height": 148
+    },
+    {
+      "key": "duck/side_profile/beak_side_ah",
+      "path": "duck/side_profile/beak_side_ah.png",
+      "width": 114,
+      "height": 82
+    },
+    {
+      "key": "duck/side_profile/beak_side_oh",
+      "path": "duck/side_profile/beak_side_oh.png",
+      "width": 100,
+      "height": 116
+    },
+    {
+      "key": "duck/side_profile/beak_side_quack",
+      "path": "duck/side_profile/beak_side_quack.png",
+      "width": 136,
+      "height": 106
+    },
+    {
+      "key": "duck/side_profile/beak_side_smile",
+      "path": "duck/side_profile/beak_side_smile.png",
+      "width": 144,
+      "height": 108
+    },
+    {
+      "key": "duck/side_profile/fly_wing_down_side",
+      "path": "duck/side_profile/fly_wing_down_side.png",
+      "width": 176,
+      "height": 228
+    },
+    {
+      "key": "duck/side_profile/fly_wing_up_side",
+      "path": "duck/side_profile/fly_wing_up_side.png",
+      "width": 236,
+      "height": 262
+    },
+    {
+      "key": "duck/side_profile/foot_lifted_side",
+      "path": "duck/side_profile/foot_lifted_side.png",
+      "width": 126,
+      "height": 176
+    },
+    {
+      "key": "duck/side_profile/foot_stand_side",
+      "path": "duck/side_profile/foot_stand_side.png",
+      "width": 166,
+      "height": 154
+    },
+    {
+      "key": "duck/side_profile/head_blank_side",
+      "path": "duck/side_profile/head_blank_side.png",
+      "width": 286,
+      "height": 336
+    },
+    {
+      "key": "duck/side_profile/leg_side",
+      "path": "duck/side_profile/leg_side.png",
+      "width": 92,
+      "height": 192
+    },
+    {
+      "key": "duck/side_profile/torso_side",
+      "path": "duck/side_profile/torso_side.png",
+      "width": 304,
+      "height": 338
+    },
+    {
+      "key": "duck/side_profile/wing_relax_side",
+      "path": "duck/side_profile/wing_relax_side.png",
+      "width": 126,
+      "height": 224
+    },
+    {
+      "key": "koala/body_limbs_34/foot_left",
+      "path": "koala/body_limbs_34/foot_left.png",
+      "width": 118,
+      "height": 132
+    },
+    {
+      "key": "koala/body_limbs_34/foot_right",
+      "path": "koala/body_limbs_34/foot_right.png",
+      "width": 116,
+      "height": 132
+    },
+    {
+      "key": "koala/body_limbs_34/leg_left",
+      "path": "koala/body_limbs_34/leg_left.png",
+      "width": 136,
+      "height": 228
+    },
+    {
+      "key": "koala/body_limbs_34/leg_right",
+      "path": "koala/body_limbs_34/leg_right.png",
+      "width": 136,
+      "height": 228
+    },
+    {
+      "key": "koala/body_limbs_34/pelvis_sit",
+      "path": "koala/body_limbs_34/pelvis_sit.png",
+      "width": 326,
+      "height": 236
+    },
+    {
+      "key": "koala/body_limbs_34/sleeve_left",
+      "path": "koala/body_limbs_34/sleeve_left.png",
+      "width": 148,
+      "height": 242
+    },
+    {
+      "key": "koala/body_limbs_34/sleeve_right",
+      "path": "koala/body_limbs_34/sleeve_right.png",
+      "width": 148,
+      "height": 242
+    },
+    {
+      "key": "koala/body_limbs_34/torso_stand",
+      "path": "koala/body_limbs_34/torso_stand.png",
+      "width": 262,
+      "height": 314
+    },
+    {
+      "key": "koala/face_hands/eyes_laugh",
+      "path": "koala/face_hands/eyes_laugh.png",
+      "width": 122,
+      "height": 64
+    },
+    {
+      "key": "koala/face_hands/eyes_open",
+      "path": "koala/face_hands/eyes_open.png",
+      "width": 130,
+      "height": 82
+    },
+    {
+      "key": "koala/face_hands/eyes_sleepy",
+      "path": "koala/face_hands/eyes_sleepy.png",
+      "width": 132,
+      "height": 76
+    },
+    {
+      "key": "koala/face_hands/eyes_worried",
+      "path": "koala/face_hands/eyes_worried.png",
+      "width": 132,
+      "height": 76
+    },
+    {
+      "key": "koala/face_hands/hand_cup",
+      "path": "koala/face_hands/hand_cup.png",
+      "width": 174,
+      "height": 140
+    },
+    {
+      "key": "koala/face_hands/hand_grip",
+      "path": "koala/face_hands/hand_grip.png",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "key": "koala/face_hands/hand_point",
+      "path": "koala/face_hands/hand_point.png",
+      "width": 158,
+      "height": 162
+    },
+    {
+      "key": "koala/face_hands/hand_relaxed",
+      "path": "koala/face_hands/hand_relaxed.png",
+      "width": 144,
+      "height": 164
+    },
+    {
+      "key": "koala/face_hands/hand_thumbs_up",
+      "path": "koala/face_hands/hand_thumbs_up.png",
+      "width": 146,
+      "height": 156
+    },
+    {
+      "key": "koala/face_hands/hand_wave",
+      "path": "koala/face_hands/hand_wave.png",
+      "width": 166,
+      "height": 170
+    },
+    {
+      "key": "koala/face_hands/head_blank_34",
+      "path": "koala/face_hands/head_blank_34.png",
+      "width": 414,
+      "height": 284
+    },
+    {
+      "key": "koala/face_hands/head_blank_front",
+      "path": "koala/face_hands/head_blank_front.png",
+      "width": 444,
+      "height": 286
+    },
+    {
+      "key": "koala/face_hands/mouth_ah",
+      "path": "koala/face_hands/mouth_ah.png",
+      "width": 92,
+      "height": 62
+    },
+    {
+      "key": "koala/face_hands/mouth_blow",
+      "path": "koala/face_hands/mouth_blow.png",
+      "width": 48,
+      "height": 52
+    },
+    {
+      "key": "koala/face_hands/mouth_ee",
+      "path": "koala/face_hands/mouth_ee.png",
+      "width": 94,
+      "height": 60
+    },
+    {
+      "key": "koala/face_hands/mouth_frown",
+      "path": "koala/face_hands/mouth_frown.png",
+      "width": 76,
+      "height": 32
+    },
+    {
+      "key": "koala/face_hands/mouth_oh",
+      "path": "koala/face_hands/mouth_oh.png",
+      "width": 40,
+      "height": 58
+    },
+    {
+      "key": "koala/face_hands/mouth_smile",
+      "path": "koala/face_hands/mouth_smile.png",
+      "width": 88,
+      "height": 46
+    },
+    {
+      "key": "koala/side_profile/eye_side_happy",
+      "path": "koala/side_profile/eye_side_happy.png",
+      "width": 86,
+      "height": 114
+    },
+    {
+      "key": "koala/side_profile/eye_side_open",
+      "path": "koala/side_profile/eye_side_open.png",
+      "width": 84,
+      "height": 114
+    },
+    {
+      "key": "koala/side_profile/eye_side_sleepy",
+      "path": "koala/side_profile/eye_side_sleepy.png",
+      "width": 86,
+      "height": 110
+    },
+    {
+      "key": "koala/side_profile/foot_climb_side",
+      "path": "koala/side_profile/foot_climb_side.png",
+      "width": 134,
+      "height": 184
+    },
+    {
+      "key": "koala/side_profile/foot_stand_side",
+      "path": "koala/side_profile/foot_stand_side.png",
+      "width": 118,
+      "height": 134
+    },
+    {
+      "key": "koala/side_profile/head_blank_side",
+      "path": "koala/side_profile/head_blank_side.png",
+      "width": 320,
+      "height": 282
+    },
+    {
+      "key": "koala/side_profile/mouth_side_ah",
+      "path": "koala/side_profile/mouth_side_ah.png",
+      "width": 70,
+      "height": 76
+    },
+    {
+      "key": "koala/side_profile/mouth_side_oh",
+      "path": "koala/side_profile/mouth_side_oh.png",
+      "width": 66,
+      "height": 76
+    },
+    {
+      "key": "koala/side_profile/mouth_side_smile",
+      "path": "koala/side_profile/mouth_side_smile.png",
+      "width": 70,
+      "height": 76
+    },
+    {
+      "key": "koala/side_profile/sleeve_side",
+      "path": "koala/side_profile/sleeve_side.png",
+      "width": 120,
+      "height": 250
+    },
+    {
+      "key": "koala/side_profile/thigh_side",
+      "path": "koala/side_profile/thigh_side.png",
+      "width": 136,
+      "height": 228
+    },
+    {
+      "key": "koala/side_profile/torso_side",
+      "path": "koala/side_profile/torso_side.png",
+      "width": 276,
+      "height": 316
+    },
+    {
+      "key": "outfits/rainy_puddles/duck_boot_l",
+      "path": "outfits/rainy_puddles/duck_boot_l.png",
+      "width": 122,
+      "height": 134
+    },
+    {
+      "key": "outfits/rainy_puddles/duck_boot_r",
+      "path": "outfits/rainy_puddles/duck_boot_r.png",
+      "width": 120,
+      "height": 136
+    },
+    {
+      "key": "outfits/rainy_puddles/duck_rain_hat",
+      "path": "outfits/rainy_puddles/duck_rain_hat.png",
+      "width": 272,
+      "height": 194
+    },
+    {
+      "key": "outfits/rainy_puddles/duck_raincoat",
+      "path": "outfits/rainy_puddles/duck_raincoat.png",
+      "width": 268,
+      "height": 248
+    },
+    {
+      "key": "outfits/rainy_puddles/koala_boot_l",
+      "path": "outfits/rainy_puddles/koala_boot_l.png",
+      "width": 122,
+      "height": 132
+    },
+    {
+      "key": "outfits/rainy_puddles/koala_boot_r",
+      "path": "outfits/rainy_puddles/koala_boot_r.png",
+      "width": 124,
+      "height": 134
+    },
+    {
+      "key": "outfits/rainy_puddles/koala_rain_hat",
+      "path": "outfits/rainy_puddles/koala_rain_hat.png",
+      "width": 288,
+      "height": 186
+    },
+    {
+      "key": "outfits/rainy_puddles/koala_rain_sleeve_l",
+      "path": "outfits/rainy_puddles/koala_rain_sleeve_l.png",
+      "width": 108,
+      "height": 164
+    },
+    {
+      "key": "outfits/rainy_puddles/koala_rain_sleeve_r",
+      "path": "outfits/rainy_puddles/koala_rain_sleeve_r.png",
+      "width": 116,
+      "height": 168
+    },
+    {
+      "key": "outfits/rainy_puddles/koala_raincoat",
+      "path": "outfits/rainy_puddles/koala_raincoat.png",
+      "width": 290,
+      "height": 254
+    },
+    {
+      "key": "outfits/rainy_puddles/rainbow_umbrella",
+      "path": "outfits/rainy_puddles/rainbow_umbrella.png",
+      "width": 308,
+      "height": 280
+    },
+    {
+      "key": "outfits/routines_bedtime/adventure_backpack",
+      "path": "outfits/routines_bedtime/adventure_backpack.png",
+      "width": 228,
+      "height": 240
+    },
+    {
+      "key": "outfits/routines_bedtime/duck_onesie",
+      "path": "outfits/routines_bedtime/duck_onesie.png",
+      "width": 230,
+      "height": 256
+    },
+    {
+      "key": "outfits/routines_bedtime/koala_pajama_top",
+      "path": "outfits/routines_bedtime/koala_pajama_top.png",
+      "width": 276,
+      "height": 252
+    },
+    {
+      "key": "outfits/routines_bedtime/koala_pj_sleeve_l",
+      "path": "outfits/routines_bedtime/koala_pj_sleeve_l.png",
+      "width": 108,
+      "height": 182
+    },
+    {
+      "key": "outfits/routines_bedtime/koala_pj_sleeve_r",
+      "path": "outfits/routines_bedtime/koala_pj_sleeve_r.png",
+      "width": 116,
+      "height": 188
+    },
+    {
+      "key": "outfits/routines_bedtime/picnic_blanket",
+      "path": "outfits/routines_bedtime/picnic_blanket.png",
+      "width": 280,
+      "height": 192
+    },
+    {
+      "key": "outfits/routines_bedtime/rinse_cup",
+      "path": "outfits/routines_bedtime/rinse_cup.png",
+      "width": 176,
+      "height": 160
+    },
+    {
+      "key": "outfits/routines_bedtime/sleeping_cap",
+      "path": "outfits/routines_bedtime/sleeping_cap.png",
+      "width": 274,
+      "height": 210
+    },
+    {
+      "key": "outfits/routines_bedtime/toothbrush",
+      "path": "outfits/routines_bedtime/toothbrush.png",
+      "width": 174,
+      "height": 200
+    },
+    {
+      "key": "outfits/routines_bedtime/washcloth",
+      "path": "outfits/routines_bedtime/washcloth.png",
+      "width": 218,
+      "height": 162
+    },
+    {
+      "key": "props/learning_nature/acorn_pile_3",
+      "path": "props/learning_nature/acorn_pile_3.png",
+      "width": 172,
+      "height": 148
+    },
+    {
+      "key": "props/learning_nature/acorn_single",
+      "path": "props/learning_nature/acorn_single.png",
+      "width": 120,
+      "height": 150
+    },
+    {
+      "key": "props/learning_nature/ant",
+      "path": "props/learning_nature/ant.png",
+      "width": 186,
+      "height": 176
+    },
+    {
+      "key": "props/learning_nature/blue_feather",
+      "path": "props/learning_nature/blue_feather.png",
+      "width": 136,
+      "height": 174
+    },
+    {
+      "key": "props/learning_nature/daisy_flower",
+      "path": "props/learning_nature/daisy_flower.png",
+      "width": 156,
+      "height": 224
+    },
+    {
+      "key": "props/learning_nature/flower_pot",
+      "path": "props/learning_nature/flower_pot.png",
+      "width": 146,
+      "height": 146
+    },
+    {
+      "key": "props/learning_nature/ladybug",
+      "path": "props/learning_nature/ladybug.png",
+      "width": 188,
+      "height": 154
+    },
+    {
+      "key": "props/learning_nature/pinwheel",
+      "path": "props/learning_nature/pinwheel.png",
+      "width": 178,
+      "height": 246
+    },
+    {
+      "key": "props/learning_nature/pumpkin",
+      "path": "props/learning_nature/pumpkin.png",
+      "width": 164,
+      "height": 164
+    },
+    {
+      "key": "props/learning_nature/red_berries",
+      "path": "props/learning_nature/red_berries.png",
+      "width": 180,
+      "height": 158
+    },
+    {
+      "key": "props/learning_nature/seed_sprout",
+      "path": "props/learning_nature/seed_sprout.png",
+      "width": 174,
+      "height": 174
+    },
+    {
+      "key": "props/learning_nature/watering_can",
+      "path": "props/learning_nature/watering_can.png",
+      "width": 202,
+      "height": 168
+    },
+    {
+      "key": "props/playroom_kitchen/block_blue_tri",
+      "path": "props/playroom_kitchen/block_blue_tri.png",
+      "width": 160,
+      "height": 138
+    },
+    {
+      "key": "props/playroom_kitchen/block_green_sq",
+      "path": "props/playroom_kitchen/block_green_sq.png",
+      "width": 148,
+      "height": 146
+    },
+    {
+      "key": "props/playroom_kitchen/block_orange_sq",
+      "path": "props/playroom_kitchen/block_orange_sq.png",
+      "width": 148,
+      "height": 144
+    },
+    {
+      "key": "props/playroom_kitchen/block_yellow_circle",
+      "path": "props/playroom_kitchen/block_yellow_circle.png",
+      "width": 144,
+      "height": 142
+    },
+    {
+      "key": "props/playroom_kitchen/ceramic_plate",
+      "path": "props/playroom_kitchen/ceramic_plate.png",
+      "width": 264,
+      "height": 154
+    },
+    {
+      "key": "props/playroom_kitchen/pastel_cup",
+      "path": "props/playroom_kitchen/pastel_cup.png",
+      "width": 184,
+      "height": 158
+    },
+    {
+      "key": "props/playroom_kitchen/red_apple",
+      "path": "props/playroom_kitchen/red_apple.png",
+      "width": 158,
+      "height": 182
+    },
+    {
+      "key": "props/playroom_kitchen/red_dump_truck",
+      "path": "props/playroom_kitchen/red_dump_truck.png",
+      "width": 304,
+      "height": 212
+    },
+    {
+      "key": "props/playroom_kitchen/teal_napkin",
+      "path": "props/playroom_kitchen/teal_napkin.png",
+      "width": 242,
+      "height": 176
+    },
+    {
+      "key": "props/playroom_kitchen/triangle_sandwich",
+      "path": "props/playroom_kitchen/triangle_sandwich.png",
+      "width": 268,
+      "height": 174
+    },
+    {
+      "key": "props/playroom_kitchen/woven_basket",
+      "path": "props/playroom_kitchen/woven_basket.png",
+      "width": 250,
+      "height": 264
+    }
+  ]
+}
