@@ -28,7 +28,7 @@ const {ownsProp} = require('../.rig/lib/rig');
 assert.equal(ownsProp(scene,'koala',254,30,12),false);
 assert.equal(ownsProp(scene,'koala',255,30,12),true);
 const duck = [{sec:0,locomotion:'grab_block'},{sec:1,locomotion:'release_block'}];
-for (const [f,value] of [[12,false],[13,true],[47,true],[48,false]]) {
+for (const [f,value] of [[12,false],[13,true],[47,true],[48,true],[49,true],[50,false]]) {
   assert.equal(ownsProp({characters:{duck}},'duck',f,30,12),value);
 }
 

@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const {spawnSync} = require('node:child_process');
+const {capture} = require('./matte.cjs');
 const {PNG} = require('pngjs');
 const {captures,bind} = require('../.rig/lib/rig');
 
@@ -81,12 +81,8 @@ function render(script) {
     fs.mkdirSync(path.dirname(dest),{recursive:true});
     const cwd = fs.mkdtempSync(dest+'-');
     try {
-      fs.writeFileSync(path.join(cwd,'frames.txt'),commands(samples));
-      const run = spawnSync('rive',[project,'--commands=frames.txt'],{cwd,encoding:'utf8'});
-      if (run.error || run.status !== 0 || /^err /m.test(run.stdout))
-        throw run.error ?? Error(run.stderr+'\n'+run.stdout);
+      capture(project,cwd,commands(samples));
       for (const {ms} of samples) validateFrame(path.join(cwd,ms+'.png'));
-      fs.unlinkSync(path.join(cwd,'frames.txt'));
       fs.rmSync(dest,{recursive:true,force:true});
       fs.renameSync(cwd,dest);
     } finally {

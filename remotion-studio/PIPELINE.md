@@ -14,8 +14,27 @@ Actions in index order, beginning at zero, driven by locomotionState
 - outfitId for Milo — default, raincoat, pajamas
 - outfitId for Pip — default, bandana, satchel
 
-Milo uses mouthPhoneme with neutral 0 and optional yawn=true for 6. Pip uses beakPhoneme with neutral 1. See src/lib/rhubarb.ts for the cue table. The rig supplies the background transparency. Keep the floor shadow within the transparent artboard.
+Milo uses mouthPhoneme with neutral 0 and optional yawn=true for 6. Pip uses beakPhoneme with neutral 1. See src/lib/rhubarb.ts for the cue table. The capture helper recovers background transparency. Keep the floor shadow within the transparent artboard.
 
 Set heldBy to koala on the world feather and duck on the world block. Keep each world sprite aligned to the grip at both contact and release. Do not bake a second moving copy into the shot. The compositor hides the world sprite during ownership using the sampled animation clock. Contact targets are Milo 28/60s and Pip 10/24s. Release targets are Milo 24/60s and Pip 14/24s. Confirm those frames visually against actual transition timing. Stay in the pickup or hold action until release.
 
 Character captures use absolute millisecond filenames at the stepped rate with extra samples at pose keys. Camera and spatial interpolation run at composition fps. Compare random seeks to linear playback, especially at keyframe boundaries and around each prop contact. Capture acceptance requires actual alpha, audio playback, prop and foot registration checks.
+
+## Isolated playroom diagnostic on macOS
+
+With the two pinned rigs staged as siblings, run from remotion-studio with Rive 1.14.1 and Metal access.
+
+```sh
+npm ci --no-audit --no-fund
+npm run test:rig
+npm run typecheck
+say -v Alex -o public/koala.wav --data-format=LEI16@22050 'Hmm.'
+say -v Samantha -o public/duck.wav --data-format=LEI16@22050 'Oh!'
+cp ../rive-projects/duck/assets/prop_blue_triangle.png public/assets/props/playroom_kitchen/bench.png
+node scripts/capture.cjs src/bench.json
+node_modules/.bin/remotion render src/bench.tsx Bench bench.mp4
+```
+
+These short speech cues are hand-timed fixtures. The props are suspended at grip height for timing checks. Inspect frames 27–30 and 87–95 for doubles or gaps. At 30 fps, Pip still owns the block at frames 93–94 because the sampled release age is 583 ms. Frame 95 switches back to the world sprite.
+
+Native screenshots have an opaque clear color on this host. The capture helper replays the batch twice with temporary black and white shapes behind GroundShadow and recovers straight alpha from the channel differences. Keep the two passes deterministic. A mismatch stops export. The original RML stays untouched.

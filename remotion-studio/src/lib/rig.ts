@@ -57,7 +57,9 @@ export function ownsProp(scene:EpisodeScene,id:CharacterId,frame:number,fps:numb
     if (key.locomotion !== last?.locomotion) last = key;
   }
   if (!last) return false;
-  const age = sec - last.sec + 1e-9;
+  // Rive receives differences of rounded absolute timestamps. At 583ms
+  // Pip still holds the block until the next sample crosses frame 14.
+  const age = (Math.round(sec * 1000) - Math.round(last.sec * 1000)) / 1000;
   switch (last.locomotion) {
     case 'hold_feather': return true;
     case 'reach_grab': return age >= 28/60;

@@ -1,0 +1,149 @@
+{
+  "fps": 30,
+  "steppedCharacterFps": 12,
+  "scenes": [
+    {
+      "id": "bench",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_playroom.jpg",
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "locomotion": "idle_stand",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          },
+          {
+            "sec": 0.5,
+            "locomotion": "reach_grab",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          },
+          {
+            "sec": 2.5,
+            "locomotion": "release_feather",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          },
+          {
+            "sec": 3.75,
+            "locomotion": "idle_stand",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "locomotion": "idle_stand",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          },
+          {
+            "sec": 0.5,
+            "locomotion": "grab_block",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          },
+          {
+            "sec": 2.5,
+            "locomotion": "release_block",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          },
+          {
+            "sec": 3.75,
+            "locomotion": "idle_stand",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          }
+        ]
+      },
+      "props": [
+        {
+          "heldBy": "koala",
+          "id": "koala",
+          "spritePath": "props/learning_nature/blue_feather.png",
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 520,
+              "y": 502,
+              "scale": 0.414,
+              "rotation": 92
+            }
+          ]
+        },
+        {
+          "heldBy": "duck",
+          "id": "duck",
+          "spritePath": "props/playroom_kitchen/bench.png",
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 912,
+              "y": 474,
+              "scale": 0.45,
+              "rotation": 112
+            }
+          ]
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "koala",
+          "speaker": "koala",
+          "text": "Hmm.",
+          "audioFile": "koala.wav",
+          "startSec": 0,
+          "endSec": 1,
+          "rhubarb": {
+            "mouthCues": [
+              {
+                "start": 0,
+                "end": 0.36,
+                "value": "B"
+              },
+              {
+                "start": 0.36,
+                "end": 1,
+                "value": "X"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duck",
+          "speaker": "duck",
+          "text": "Oh!",
+          "audioFile": "duck.wav",
+          "startSec": 2,
+          "endSec": 3,
+          "rhubarb": {
+            "mouthCues": [
+              {
+                "start": 0,
+                "end": 0.36,
+                "value": "E"
+              },
+              {
+                "start": 0.36,
+                "end": 1,
+                "value": "X"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
