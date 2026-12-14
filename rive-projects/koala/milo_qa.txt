@@ -41,7 +41,7 @@ screenshot milo_0_5_701_26.png
 advance 434ms
 screenshot milo_0_5_701_52.png
 data locomotionState=6
-advance 333ms
+advance 334ms
 screenshot milo_0_6_946_20.png
 data locomotionState=7
 advance 467ms
@@ -117,7 +117,7 @@ screenshot milo_1_5_2415_26.png
 advance 434ms
 screenshot milo_1_5_2415_52.png
 data locomotionState=6
-advance 333ms
+advance 334ms
 screenshot milo_1_6_2665_20.png
 data locomotionState=7
 advance 467ms
@@ -193,7 +193,7 @@ screenshot milo_2_5_4135_26.png
 advance 434ms
 screenshot milo_2_5_4135_52.png
 data locomotionState=6
-advance 333ms
+advance 334ms
 screenshot milo_2_6_4385_20.png
 data locomotionState=7
 advance 467ms
