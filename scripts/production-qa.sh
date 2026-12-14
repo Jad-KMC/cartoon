@@ -10,11 +10,16 @@ stage() {
   echo "$1 $2" >> "$qa/revisions.txt"
   git archive "$1" "$2" | tar -xf - -C "$qa"
 }
-stage 7f0b052c83129263a1d38c5744ef33032e1f1a96 rive-projects/koala
+stage 47ae7a9fb04d9315667c48a348a25017b60be2b5 rive-projects/koala
 stage 1979fd801b34a42b71f40c02245de1f414b6b5d7 rive-projects/duck
-stage 2af958c5903a23b33f82a98a3f252ffbaf4ed601 remotion-studio
+stage 589d4f2c1787df968dfff3746e75bb7baefce310 remotion-studio
 cd "$qa"
 rive --version
+for rig in koala duck; do
+  rive "rive-projects/$rig" --verify
+  rive inspect "rive-projects/$rig" --summary > "$rig-inspect.json"
+  node -e 'const p=require("./"+process.argv[1]).problems; if (!Array.isArray(p) || p.length) throw Error(JSON.stringify(p))' "$rig-inspect.json"
+done
 python3 rive-projects/koala/check_milo.py
 python3 rive-projects/duck/check_pip.py
 (
@@ -38,6 +43,10 @@ for(const [dir,name,count] of [['koala','milo',127],['duck','pip',197]]) {
   const folders=fs.readdirSync(base).filter(f=>f.startsWith(name+'-qa-'));
   if(folders.length!==1) throw Error('Expected fresh capture folder for '+name);
   const folder=base+folders[0]+'/';
+  // Replay exactly the diagnostic command stream over both mattes.
+  const batch=fs.readFileSync(folder+'commands.txt','utf8')
+    .replace(/^screenshot .*\//gm,'screenshot ');
+  require('./remotion-studio/scripts/matte.cjs').capture(base,folder,batch);
   const files=fs.readdirSync(folder).filter(f=>f.endsWith('.png')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
   if(files.length!==count) throw Error('Incomplete captures for '+name);
   html.push('<h2>'+name+' • '+count+'</h2>');
