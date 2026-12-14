@@ -1,0 +1,34 @@
+const assert = require('node:assert/strict');
+const {bind,captures,tick} = require('../.rig/lib/rig');
+const {getPhonemeAtTime:lip} = require('../.rig/lib/rhubarb');
+const {commands,preflight} = require('./capture.cjs');
+const keys = [{sec:0,locomotion:'walk_calm'},{sec:3.2,locomotion:'idle_stand'},{sec:8,locomotion:'reach_grab'}];
+const scene = {id:'test',durationSec:12,characters:{koala:keys,duck:keys.slice(0,1)}};
+assert.equal(bind('duck',keys[0],1).locomotionState,1);
+assert.throws(()=>bind('duck',keys[2],1),/Unsupported/);
+assert.throws(()=>bind('koala',{...keys[0],viewAngle:'side'},0));
+assert.throws(()=>preflight({...scene,dialogue:[{id:'bad'}]}),/Missing audio/);
+const samples = captures(scene,'koala',30,12);
+assert.equal(samples.length,145);
+assert.equal(samples.find(s=>s.ms===3200).data.locomotionState,0);
+assert.equal(samples.find(s=>s.ms===8000).data.locomotionState,2);
+assert.match(commands(samples),/advance 33ms\ndata locomotionState=0\nadvance 0ms\nscreenshot 3200.png/);
+for(const frame of [359,96,95,240,0,97,96]){
+  const {key,sec} = tick(scene,'koala',frame,30,12);
+  assert.equal(key.locomotion,frame<96?'walk_calm':frame<240?'idle_stand':'reach_grab');
+  assert.ok(samples.some(s=>s.ms===Math.round(sec*1000)));
+}
+for(const [id,rest,oh] of [['koala',0,2],['duck',1,3]]){
+ const lines=[{speaker:id,startSec:2,endSec:3,rhubarb:{mouthCues:[{start:0,end:0.5,value:'E'}]}}];
+ assert.equal(lip(lines,id,2).phoneme,oh);
+ assert.equal(lip(lines,id,2.5).phoneme,rest);
+ assert.equal(lip(lines,id,3).activeLine,null);
+}
+console.log('Rig contract, dialogue, timeline and seek tests passed');
+const {ownsProp} = require('../.rig/lib/rig');
+assert.equal(ownsProp(scene,'koala',254,30,12),false);
+assert.equal(ownsProp(scene,'koala',255,30,12),true);
+const duck = [{sec:0,locomotion:'grab_block'},{sec:1,locomotion:'release_block'}];
+for (const [f,value] of [[12,false],[13,true],[47,true],[48,false]]) {
+  assert.equal(ownsProp({characters:{duck}},'duck',f,30,12),value);
+}
