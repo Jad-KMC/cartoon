@@ -10,7 +10,7 @@ s=re.sub(r'<Fill name="StudioBg">.*?</Fill>', '',s,flags=re.S)
 # Use one Solo selection for the entire grip, so no opacity is blended.
 a=s.index('            <!-- Prop-Inside-Grip')
 b=s.index('            <Solo',a)
-grip=s[a:b].replace(' opacity="0"','').replace('x="22" y="-22"', 'x="38" y="-27"')
+grip=s[a:b].replace(' opacity="0"','').replace('x="22" y="-22"', 'x="32" y="-31"')
 s=s[:a]+s[b:]
 s=s.replace('                <Image x="10" y="0" rotation="0.61"  scaleX="0.44"  scaleY="0.44" assetId="0:133" name="HandR_Grip" id="0:293"/>',
 '''                <Node name="FeatherGrip" id="0:900">

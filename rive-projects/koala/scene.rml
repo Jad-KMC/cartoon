@@ -808,7 +808,7 @@
             <!-- Prop-Inside-Grip Sandwich: Front Thumb -> Held Feather (quill in C-opening!) -> Back Palm/Fingers -->
             <Node x="10" y="0" rotation="0.61" name="GripPropSandwich">
                 <Image x="0" y="0" scaleX="0.44" scaleY="0.44" assetId="0:137" name="HandR_Grip_ThumbFront" id="0:297"/>
-                <Image x="38" y="-27" scaleX="0.46" scaleY="0.46" rotation="-0.22" assetId="0:145" name="HeldFeather" id="0:296"/>
+                <Image x="32" y="-31" scaleX="0.46" scaleY="0.46" rotation="-0.22" assetId="0:145" name="HeldFeather" id="0:296"/>
             </Node>
                     <Image x="10" y="0" rotation="0.61" scaleX="0.44" scaleY="0.44" assetId="0:133" name="HandR_Grip" id="0:293"/>
                 </Node>
