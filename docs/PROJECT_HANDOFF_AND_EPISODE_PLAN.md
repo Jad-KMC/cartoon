@@ -2,7 +2,9 @@
 
 > **Purpose:** Complete briefing document for any agent or collaborator picking up the **Koala & Baby Duck** preschool YouTube show. Both main character rigs are **final, verified (0 errors / 0 warnings), and user-approved**. The next phase is producing **Episode 1** to production-grade quality.
 
-> **Locked identity (Dec 14, 2026):** Koala = **Milo** (he), Baby Duck = **Pip** (she), world = **Wattle Creek** (Australian bush valley). Show title TBD. Premise: Pip imprinted on Milo at hatching. Full details are in `CHARACTER_BIBLE.md` (read it before scripting).
+> **Current pilot** — [Where’s Yellow?](episodes/ep01_beat_sheet.md) · [screenplay](episodes/ep01_screenplay.md). Use Dozlo and Dippa as working names. Existing filenames and technical references use legacy names. The 12-second starter is a technical test.
+
+> **Legacy identity (Dec 14, 2026):** Koala = **Milo** (he), Baby Duck = **Pip** (she), world = **Wattle Creek** (Australian bush valley). Show title TBD. Premise: Pip imprinted on Milo at hatching. Full details are in `CHARACTER_BIBLE.md` (read it before scripting).
 
 ---
 
@@ -84,7 +86,7 @@ Both rigs are inside `koala_duck_production_export.zip` (and `rive-projects/`). 
 ### 15-Episode Map
 | Ep # | Saved Title / Focus | Location | Key Outfits & Props | Notes |
 |---|---|---|---|---|
-| **#1** | **"Finding Red, Blue, and Yellow in the Woods"** *(starter JSON exists: `ep01_woods_colors.json`)* | 3B Woodland Trail | Default outfits; red berries, blue feather, woven basket | Best candidate for **first full episode** (background & rigs already ready!) |
+| **#1** | **Where’s Yellow?** | Hollow and Creek Trail | Red leaf, flat blue pebble, yellow feather | [Draft 3](episodes/ep01_beat_sheet.md) |
 | **#2** | Woodland Nature / Counting & Sorting *(exact title TBD)* | 3B Woodland Trail | Default outfits; acorns (single & piles), nature props | Uses `props_learning_nature` |
 | **#3** | Backyard Garden / Planting & Growing *(exact title TBD)* | 3C Backyard Garden | Default outfits; watering can, flower pots (big/med/small), sprout/flower stages | Uses `props_learning_nature` |
 | **#4** | **"Kitchen Shapes"** | 3D Kids Kitchen | Default outfits; round plates, square napkins, triangle sandwiches, red apples, cups | Uses `props_playroom_kitchen` |
@@ -121,13 +123,6 @@ Both rigs are inside `koala_duck_production_export.zip` (and `rive-projects/`). 
 
 ---
 
-## 6. Recommended Next Steps for Episode 1
+## 6. Episode 1 status
 
-1. **Confirm Episode 1 choice & lock script:** Recommend **Ep #1 ("Finding Red, Blue, and Yellow in the Woods")** or **Ep #7 ("Red Truck")** since both already have finished backgrounds (`bg_woodland_trail_log.jpg`, `bg_playroom_empty.jpg`) and default character outfits. Write an 8–10 minute beat sheet + full timed script.
-2. **Asset Gap Audit:** List exact props/poses needed by the script vs. what already exists.
-3. **Storyboard / Animatic:** Rough frames timed to placeholder TTS audio to verify calm pacing.
-4. **Parallel Subagent Workstreams (recommended by user to keep context small):**
-   - *Subagent 1 — Assets:* Slice/prep any missing props or poses.
-   - *Subagent 2 — Voice & Lip-Sync:* Generate/ingest VO audio + run Rhubarb (`generate_lipsync.sh`) to map phonemes to `mouthPhoneme` `0–5`.
-   - *Subagent 3 — Compositor:* Build shot-list → Rive `--commands` renderer + Remotion/FFmpeg 1080p compositor.
-   - *Subagent 4 — Audio & QA:* Mix calm music/foley to `-14 LUFS`, run visual QA on 1080p master, prepare YouTube packaging (captions, chapters, thumbnail, COPPA).
+Final beat sheet and first screenplay prepared. [Production decisions](episodes/ep01_wheres_yellow_notes.md) govern timing. Next comes critical script review, asset and shot planning, then the timed animatic. Coordinate with the production QA checklist before rendering. Keep the solo color discovery and closing scenes exclusive to the full episode.
