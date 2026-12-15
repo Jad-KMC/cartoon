@@ -566,7 +566,7 @@
    ],
    "where": "",
    "next": "Add head rotation/tilt inputs to both rigs.",
-   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Evidence via ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin; a planar tilt alone does not prove a turn).",
+   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Evidence via ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin; a planar tilt alone does not prove a turn). Preview proposal (Todd approved Dec 15): headTurn moves features by depth (far eye 5, near eye 8, bill 11 head units at 1.0) and foreshortens each eye about its pupil; gaze stays independent.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra"
@@ -807,7 +807,7 @@
    "title": "Acting instruction schema (action, target, emotion, intensity, gesture, duration, seed) on top of the episode JSON",
    "who": "Both",
    "priority": "P1",
-   "status": "in_progress",
+   "status": "partial",
    "scenes": [
     1,
     2,
@@ -823,10 +823,10 @@
     12,
     13
    ],
-   "where": "branch claude/project-thread-aert2r · performance-engine/",
-   "next": "Versioned schema + validator in performance-engine/ (no Rive/Remotion runtime deps), three runnable fixtures (drawing, interruption, handoff) with failing variants, transform maths with round-trip tests.",
-   "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged.",
-   "owner": "Claude · thread \"Add Character Performance Engine to tracker\"",
+   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/schema.ts, fixtures/",
+   "next": "Agree contract channel names and the minimum manifest format with Astra; then extend the schema only for controls the probes verify.",
+   "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout.",
+   "owner": "",
    "updated": "2026-12-15",
    "lead": "Claude",
    "depends": []
@@ -837,12 +837,12 @@
    "title": "Baseline harness, capability inventory and candidate mode for production-qa.sh",
    "who": "—",
    "priority": "P1",
-   "status": "in_progress",
+   "status": "partial",
    "scenes": [],
-   "where": "branch claude/project-thread-aert2r",
-   "next": "Inventory the real rig controls from both RML files; add a candidate mode to scripts/production-qa.sh (pinned stays default, print loaded versions, fail on mismatch, tree digest for local inputs).",
-   "notes": "Final plan PR A. Baseline = koala 0795ce1, duck c214db2, pipeline fb18c1a. Native baseline runs (324 rig checks, 120 seeks) need the Mac; cloud marks them pending and never substitutes preview output for native evidence.",
-   "owner": "Claude · thread \"Add Character Performance Engine to tracker\"",
+   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · scripts/production-qa.sh, tools/rig_inventory.py, performance-engine/contract/",
+   "next": "Astra: run scripts/production-qa.sh (pinned) on the Mac to record the native baseline, then --candidate with the probe rig revisions.",
+   "notes": "Final plan PR A. Baseline = koala 0795ce1, duck c214db2, pipeline fb18c1a. Native baseline runs (324 rig checks, 120 seeks) need the Mac; cloud marks them pending and never substitutes preview output for native evidence. Dec 15: RML inventory for both rigs + rig contract (docs/performance_engine/RIG_CONTRACT.md); --candidate mode (commits or local dirs with tree digest, prints loaded versions, fails on missing/mismatched candidates, runs engine tests) and --stage-only, tested from a clean clone. Native Rive steps not run in the cloud. Finding: koala handPose exists in the ViewModel but no layer reads it.",
+   "owner": "",
    "updated": "2026-12-15",
    "lead": "Claude",
    "depends": []
@@ -853,7 +853,7 @@
    "title": "Frame manifest: one record of native samples, commands, sockets and ownership shared by capture, RivePuppet and PropTransfer",
    "who": "Both",
    "priority": "P1",
-   "status": "in_progress",
+   "status": "partial",
    "scenes": [
     1,
     2,
@@ -869,10 +869,10 @@
     12,
     13
    ],
-   "where": "branch claude/project-thread-aert2r",
-   "next": "Build a pure planner plus a native-results record keyed by sample id, with the old capture selection kept as an oracle; agree the minimum format with Astra.",
-   "notes": "Final plan PR C (starts alongside PR A). Legacy commands, filenames, ownership lookups and event boundaries must stay byte-identical; add a new-only fixture with an off-grid change; per-actor pass order for handoffs (donor measured before recipient compiled).",
-   "owner": "Claude · thread \"Add Character Performance Engine to tracker\"",
+   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/manifest.ts, passes.ts, results.ts",
+   "next": "Agree the minimum manifest + native results format with Astra; then wire capture.cjs, RivePuppet and PropTransfer to read it (PR C).",
+   "notes": "Final plan PR C (starts alongside PR A). Legacy commands, filenames, ownership lookups and event boundaries must stay byte-identical; add a new-only fixture with an off-grid change; per-actor pass order for handoffs (donor measured before recipient compiled). Dec 15: legacy route byte-identical to fb18c1a (samples, data, command bytes, filenames, frame lookup, ownership lookups), tested against the pipeline's own code; 1090 ms off-grid fixture shows from frame 33 where the old lookup shows 1083 ms; hidden events reported. Capture passes ordered by dependency so props can pass either way (Todd, Dec 15); overlapping opposite transfers rejected. Finding: the repo starter ep01_woods_colors.json uses side view + gaze, which fb18c1a bind() refuses.",
+   "owner": "",
    "updated": "2026-12-15",
    "lead": "Claude",
    "depends": []
@@ -887,7 +887,7 @@
    "scenes": [],
    "where": "",
    "next": "Astra: head offsets on Dippa now (HeadAim zero-offset child at the head origin), then integrate the ART-EYES layers and run the full probe; repeat on Dozlo.",
-   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15).",
+   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed).",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -905,7 +905,7 @@
    "scenes": [],
    "where": "",
    "next": "Astra: dynamic reach (variable X/Y, both sides, during wave/walk, release) with separate L/R weights, then measure real grip position at the native sample and prove one shared transfer.",
-   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15).",
+   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts).",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -928,9 +928,9 @@
     11,
     12
    ],
-   "where": "PR 10 · branch claude/project-thread-aert2r 2593a82 · art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE)",
-   "next": "Todd picks the viewer gaze; Astra wires Dippa's layers into the duck RML (ClippingShape from aperturePath) inside ENG-PROBE-ATTN; then build Dozlo's kit (eyes_laugh stays a swap).",
-   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose.",
+   "where": "PR 10 · branch claude/project-thread-aert2r · art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE)",
+   "next": "Astra wires Dippa's layers into the duck RML (apertures.json gives ClippingShape vertices; reference/ has expected stacks) in ENG-PROBE-ATTN; Todd picks the viewer gaze; then Dozlo's kit.",
+   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved).",
    "owner": "Claude · thread \"Add Character Performance Engine to tracker\"",
    "updated": "2026-12-15",
    "lead": "Claude",
@@ -2390,6 +2390,12 @@
    "who": "Claude (thread: Add Character Performance Engine to tracker)",
    "did": "Applied Todd's approval of the final Performance Engine plan: added optional lead/depends fields; added ENG-QA, ENG-MANIFEST, ENG-PROBE-ATTN, ENG-PROBE-XFER and ART-EYES; Claude owns compiler, adapters, manifest and eye kit, Astra owns RML, generators and native evidence; ENG-LAYERS and ENG-PERSONA blocked on the two native probes; ENG-IK partial with Astra's key-172 evidence; ENG-TEST prerequisites cross-linked. Claimed ENG-SCHEMA, ENG-QA, ENG-MANIFEST, ART-EYES. Dippa eye kit prototype is PR 10.",
    "next": "Claude: PR A (inventory, schema, fixtures, transform tests, QA candidate mode) and the frame manifest prototype. Astra: Dippa head offsets and dynamic reach now, then wire the eye kit (ENG-PROBE-ATTN) and the shared transfer (ENG-PROBE-XFER). Todd: pick the viewer gaze."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Claude (thread: Add Character Performance Engine to tracker)",
+   "did": "PR A cloud groundwork and the frame manifest prototype (performance-engine/, 54 tests, legacy route byte-identical to fb18c1a), dependency-ordered capture passes for transfers either way, production-qa.sh --candidate/--stage-only, RML inventory + rig contract doc. ART-EYES: vector apertures, native reference stacks, bills through the rig mesh, headTurn parallax in the preview.",
+   "next": "Astra: native baseline with production-qa.sh, then ENG-PROBE-ATTN (wire the eye kit with apertures.json) and ENG-PROBE-XFER. Claude: agree the manifest/results format with Astra, then Dozlo's eye kit. Todd: viewer gaze; whether Dippa's left-projected bill should change."
   }
  ]
 }
