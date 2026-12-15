@@ -119,6 +119,10 @@ CASES = [('neutral', 0, 0, 0), ('right', 1, 0, 0), ('left', -1, 0, 0), ('up', 0,
 
 
 APPROVED_DIPPA_VIEWER = (0.35, 0.0)  # Todd, 2026-12-15
+# Todd approved Dozlo's derived look-at-viewer on the face preview (2026-12-15), on condition of
+# the clean pupil-to-ring edge (kit rimUnmix). The derivation is unchanged; its value follows
+# the kit's gaze envelope.
+APPROVED_VIEWER = {'koala': 'approved by Todd 2026-12-15 on the face preview (derived as below)'}
 
 
 def aperture_width(kit, expr, e):
@@ -184,6 +188,8 @@ def main():
     candidate = None
     if man['rig'] != 'duck':
         candidate = viewer_candidate(kit, kit.parent / 'duck')
+        if man['rig'] in APPROVED_VIEWER:
+            candidate['status'] = APPROVED_VIEWER[man['rig']]
         ref['viewerCandidate'] = candidate
     for expr, rec in man['expressions'].items():
         d = kit / expr

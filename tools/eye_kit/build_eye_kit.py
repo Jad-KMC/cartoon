@@ -39,12 +39,16 @@ RIGS = {
     # screenLeft: which eye is on screen-left. Both rigs are 3/4 views, so screen-left is
     #   always the anatomical right eye; Dippa faces screen-left (that eye is far), Dozlo
     #   faces screen-right (that eye is near, and larger in his sprites).
+    # rimUnmix: Dozlo's sclera fades into a light grey ring over 2-3 px. Those pixels are part
+    #   white, part ring, so on the rim layer they would paint a jagged white edge over a pupil
+    #   that reaches the outline. Unmixed, the white goes to the white layer (and the clip),
+    #   and the rim keeps only the ring with partial alpha, so the pupil shows through.
     # closed: expressions whose eyes are closed arcs, cut into per-eye arcs + brows so a
     #   closed eye can be shown under any brow expression (Dozlo's slow_blink uses laugh).
     'duck': {'track': ['open', 'worried', 'sleepy'], 'swap': ['giggle'], 'interiorLum': 140, 'screenLeft': 'far',
              'lid': {'sleepy': 'yellow', 'open': 'yellow', 'worried': 'yellow'}},
     'koala': {'track': ['open', 'worried', 'sleepy'], 'swap': [], 'closed': ['laugh'], 'interiorLum': 222,
-              'screenLeft': 'near', 'lid': {'sleepy': 'band'}},
+              'screenLeft': 'near', 'lid': {'sleepy': 'band'}, 'rimUnmix': True},
 }
 LID_STEPS = [i / 20 for i in range(21)]
 ENVELOPE_INSIDE = 0.80  # share of the pupil that must stay inside the eye opening
@@ -238,7 +242,8 @@ def sides(screen_left, parts):
     return ((screen_left, left, 'R', 'left'), (other, right, 'L', 'right'))
 
 
-def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=140, lid_mode=None, screen_left='far'):
+def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=140, lid_mode=None, screen_left='far',
+                     rim_unmix=False):
     a = np.array(Image.open(src_path).convert('RGBA'))
     solid, white, dark, yellow, lum = classify(a)
     eyes, brows = components(solid)
@@ -297,13 +302,26 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=14
         if band is not None:
             clip = visible | (nd.binary_dilation(visible, structure=np.ones((5, 1), bool)) & lidfix)
 
+        ringedge = np.zeros_like(m)
+        if rim_unmix:
+            # the sclera-to-ring transition just outside the opening (never next to a fixed lid)
+            near = nd.binary_dilation(interior, iterations=3) & m & ~interior
+            ring_px = m & ~interior & ~near & (a[..., 3] == 255) & nd.binary_dilation(near, iterations=2)
+            ring_lum = np.median(lum[ring_px]) if ring_px.any() else 60
+            # only pixels lighter than the ring itself: the ring stays opaque and stops the pupil
+            ringedge = near & (lum > ring_lum + 8)
+            if band is not None:
+                ringedge &= ~nd.binary_dilation(band | lidfix, iterations=3)
+            # smooth, so the vector clip Rive uses follows the ring rather than the pixel classes
+            clip = (nd.gaussian_filter((clip | ringedge).astype(float), 1.2) > 0.5) & filled
         # white: the original eye with only the pupil (and any fixed lid) painted out,
         # so the neutral recomposite is the original pixel for pixel
-        paint = pupil | lidfix
+        paint = pupil | lidfix | ringedge
         inp = smooth_fill(a, (white & m & interior) & ~nd.binary_dilation(paint, iterations=2), paint,
                           deg=1 if band is not None else 3, clamp=lid_mode != 'yellow')
         white_rgba = np.zeros_like(a)
         white_rgba[m & interior] = a[m & interior]
+        white_rgba[ringedge, 3] = a[ringedge, 3]
         white_rgba[paint, :3] = inp[paint]
         white_rgba[paint, 3] = a[paint, 3]
         if band is not None:
@@ -326,6 +344,50 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=14
                 pupil_rgba[hidden, 3] = 255
                 pupil = pupil | hidden
         rim_rgba = layer(a, rim)
+        pedge = np.zeros_like(m)
+        if rim_unmix:
+            # The pupil mask is grown 1 px, so its outline carries sclera-coloured pixels that would
+            # travel with the pupil as a white fringe. Re-express the outline as the dark pupil
+            # colour at partial alpha over the white layer (same pixels at rest).
+            pedge = pupil & ~nd.binary_erosion(pupil, iterations=2)
+            core_px = pupil & (lum < np.percentile(lum[pupil], 30))
+            if pedge.any() and core_px.any():
+                P = np.median(a[core_px][:, :3], 0).astype(float)
+                C = a[pedge, :3].astype(float)
+                Wp = np.maximum(white_rgba[pedge, :3].astype(float), C)
+                lw = Wp @ [0.299, 0.587, 0.114]
+                ap = np.clip((lw - C @ [0.299, 0.587, 0.114]) / np.maximum(lw - P @ [0.299, 0.587, 0.114], 1.0), 0, 1)
+                need = np.where(C < Wp, (Wp - C) / np.maximum(Wp, 1), 0).max(1)  # keep the solved colour >= 0
+                ap = np.clip(np.maximum(ap, need), 0, 1)
+                pcol = (C - (1 - ap[:, None]) * Wp) / np.maximum(ap[:, None], 1e-3)
+                pupil_rgba[pedge, :3] = np.where(ap[:, None] > 1e-3, np.clip(pcol, 0, 255), P).astype(np.uint8)
+                pupil_rgba[pedge, 3] = np.round(ap * a[pedge, 3]).astype(np.uint8)
+                white_rgba[pedge, :3] = np.round(Wp).astype(np.uint8)
+                white_rgba[pedge, 3] = a[pedge, 3]
+                rim_rgba[pedge] = 0  # the pupil's own outline pixels; never drawn over the pupil
+                ringedge = ringedge & ~pedge
+        if ringedge.any():
+            # C = al*L + (1-al)*W  ->  al from luminance, L the ring colour seen through al
+            C = a[ringedge, :3].astype(float)
+            # a pixel lighter than the fitted sclera belongs to the sclera: lift the white, not the rim
+            W = np.maximum(inp[ringedge].astype(float), C)
+            white_rgba[ringedge, :3] = np.round(W).astype(np.uint8)
+            ring = rim & ~ringedge & nd.binary_dilation(ringedge, iterations=3) & (a[..., 3] == 255)
+            L = np.median(a[ring][:, :3], 0).astype(float) if ring.any() else C.min(0)
+            lw = W @ [0.299, 0.587, 0.114]
+            lc = C @ [0.299, 0.587, 0.114]
+            al = np.clip((lw - lc) / np.maximum(lw - L @ [0.299, 0.587, 0.114], 1.0), 0, 1)
+            # smallest alpha that keeps the solved colour in range, so white + rim == original
+            need = np.where(C < W, (W - C) / np.maximum(W, 1), (C - W) / np.maximum(255 - W, 1)).max(1)
+            al = np.clip(np.maximum(al, need), 0, 1)
+            col = (C - (1 - al[:, None]) * W) / np.maximum(al[:, None], 1e-3)
+            col = np.where(al[:, None] > 1e-3, np.clip(col, 0, 255), L)
+            rim_rgba[ringedge, :3] = np.round(col).astype(np.uint8)
+            ar = al * a[ringedge, 3] / 255.0
+            rim_rgba[ringedge, 3] = np.round(ar * 255).astype(np.uint8)
+            # white under the rim: alpha chosen so rim-over-white keeps the original alpha
+            aw = (a[ringedge, 3] / 255.0 - ar) / np.maximum(1 - ar, 1e-3)
+            white_rgba[ringedge, 3] = np.round(np.clip(aw, 0, 1) * 255).astype(np.uint8)
         lidfix_rgba = layer(a, lidfix)
         files = {}
         for key, img in (('white', white_rgba), ('pupil', pupil_rgba), ('rim', rim_rgba)):
@@ -340,7 +402,8 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=14
         files['aperture'] = '%s_aperture.png' % side
         lids = []
         for c in LID_STEPS[1:]:
-            img = draw_lid((h, w), interior, visible, c, lid_rgb, line_rgb)
+            # the lid must cover the whole clip, which rimUnmix widens past the visible opening
+            img = draw_lid((h, w), interior, (visible | (clip & ~lidfix)) if rim_unmix else visible, c, lid_rgb, line_rgb)
             fn = '%s_lid_%03d.png' % (side, round(c * 100))
             Image.fromarray(img).save(out_dir / fn)
             lids.append(fn)
@@ -462,7 +525,8 @@ def main():
     for name in cfg['track']:
         p = args.assets / ('eyes_%s.png' % name)
         manifest['expressions'][name] = build_expression(name, p, args.out / name, lid_rgb, line_rgb,
-                                                         cfg['interiorLum'], cfg['lid'].get(name), cfg['screenLeft'])
+                                                         cfg['interiorLum'], cfg['lid'].get(name), cfg['screenLeft'],
+                                                         cfg.get('rimUnmix', False))
     for name in cfg.get('closed', []):
         manifest.setdefault('closed', {})[name] = build_closed(name, args.assets / ('eyes_%s.png' % name), args.out / name,
                                                                cfg['screenLeft'])

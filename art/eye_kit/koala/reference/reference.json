@@ -27,11 +27,11 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     5.5,
+     9.0,
      0.0
     ],
     "far": [
-     12.0,
+     14.5,
      0.0
     ]
    }
@@ -44,11 +44,11 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -14.5,
+     -17.5,
      0.0
     ],
     "far": [
-     -4.5,
+     -7.5,
      0.0
     ]
    }
@@ -62,11 +62,11 @@
    "pupilOffsetPx": {
     "near": [
      -0.0,
-     -12.5
+     -15.5
     ],
     "far": [
      -0.0,
-     -12.5
+     -15.5
     ]
    }
   },
@@ -79,11 +79,11 @@
    "pupilOffsetPx": {
     "near": [
      0.0,
-     7.5
+     11.0
     ],
     "far": [
      0.0,
-     7.5
+     10.5
     ]
    }
   },
@@ -95,12 +95,12 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     5.303,
-     -5.303
+     8.485,
+     -8.485
     ],
     "far": [
-     10.253,
-     -10.253
+     11.314,
+     -11.314
     ]
    }
   },
@@ -112,28 +112,28 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -8.485,
-     8.485
+     -10.253,
+     10.253
     ],
     "far": [
-     -3.182,
-     3.182
+     -5.303,
+     5.303
     ]
    }
   },
   {
    "expression": "open",
    "file": "reference/open/viewer_candidate.png",
-   "gazeX": -0.43,
+   "gazeX": -0.35,
    "gazeY": 0.0,
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -6.235,
+     -6.125,
      0.0
     ],
     "far": [
-     -1.935,
+     -2.625,
      0.0
     ]
    }
@@ -197,11 +197,11 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     5.5,
+     8.0,
      0.0
     ],
     "far": [
-     9.0,
+     12.5,
      0.0
     ]
    }
@@ -214,11 +214,11 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -11.0,
+     -15.5,
      0.0
     ],
     "far": [
-     -4.5,
+     -7.0,
      0.0
     ]
    }
@@ -232,11 +232,11 @@
    "pupilOffsetPx": {
     "near": [
      -0.0,
-     -8.0
+     -11.0
     ],
     "far": [
      -0.0,
-     -7.5
+     -10.5
     ]
    }
   },
@@ -249,11 +249,11 @@
    "pupilOffsetPx": {
     "near": [
      0.0,
-     5.0
+     8.5
     ],
     "far": [
      0.0,
-     5.0
+     8.5
     ]
    }
   },
@@ -265,12 +265,12 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     4.243,
-     -4.243
+     7.425,
+     -7.425
     ],
     "far": [
-     6.364,
-     -6.364
+     8.485,
+     -8.485
     ]
    }
   },
@@ -282,28 +282,28 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -5.303,
-     5.303
+     -7.425,
+     7.425
     ],
     "far": [
-     -2.475,
-     2.475
+     -5.303,
+     5.303
     ]
    }
   },
   {
    "expression": "worried",
    "file": "reference/worried/viewer_candidate.png",
-   "gazeX": -0.43,
+   "gazeX": -0.35,
    "gazeY": 0.0,
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -4.73,
+     -5.425,
      0.0
     ],
     "far": [
-     -1.935,
+     -2.45,
      0.0
     ]
    }
@@ -367,11 +367,11 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     5.5,
+     6.5,
      0.0
     ],
     "far": [
-     9.5,
+     10.5,
      0.0
     ]
    }
@@ -384,11 +384,11 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -11.5,
+     -12.5,
      0.0
     ],
     "far": [
-     -4.5,
+     -5.0,
      0.0
     ]
    }
@@ -419,11 +419,11 @@
    "pupilOffsetPx": {
     "near": [
      0.0,
-     5.5
+     7.5
     ],
     "far": [
      0.0,
-     5.5
+     7.5
     ]
    }
   },
@@ -435,8 +435,8 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     2.475,
-     -2.475
+     3.182,
+     -3.182
     ],
     "far": [
      2.475,
@@ -452,28 +452,28 @@
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -6.364,
-     6.364
+     -7.425,
+     7.425
     ],
     "far": [
-     -2.475,
-     2.475
+     -3.182,
+     3.182
     ]
    }
   },
   {
    "expression": "sleepy",
    "file": "reference/sleepy/viewer_candidate.png",
-   "gazeX": -0.43,
+   "gazeX": -0.35,
    "gazeY": 0.0,
    "lid": 0,
    "pupilOffsetPx": {
     "near": [
-     -4.945,
+     -4.375,
      0.0
     ],
     "far": [
-     -1.935,
+     -1.75,
      0.0
     ]
    }
@@ -544,9 +544,9 @@
   }
  ],
  "viewerCandidate": {
-  "gazeX": -0.43,
+  "gazeX": -0.35,
   "gazeY": 0.0,
-  "status": "candidate for Todd to review on the face; not approved",
+  "status": "approved by Todd 2026-12-15 on the face preview (derived as below)",
   "derivedFrom": {
    "dippaApproved": [
     0.35,
@@ -558,12 +558,12 @@
    },
    "perEye": {
     "near": {
-     "shiftPx": -5.323,
-     "gazeX": -0.367
+     "shiftPx": -6.102,
+     "gazeX": -0.349
     },
     "far": {
-     "shiftPx": -2.261,
-     "gazeX": -0.502
+     "shiftPx": -2.66,
+     "gazeX": -0.355
     }
    }
   }
