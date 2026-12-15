@@ -1,0 +1,1926 @@
+{
+ "resultsVersion": 1,
+ "planId": "sha256:5c0ee838c58b004aadbb0b949ccedd6de784a8490107a3b60b9a1a3d043cc5ba",
+ "scene": "fixture_handoff",
+ "actor": "duck",
+ "pass": "duck#0",
+ "inputDigest": "sha256:a0a1d56f6ba24f0ede7955869d048b52ec26418dc87b7d54347416ba8ab60b7c",
+ "calibration": {
+  "revision": "MOCK-not-a-rig-revision",
+  "method": "mock"
+ },
+ "mock": true,
+ "samples": {
+  "duck@0": {
+   "file": "0.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 250,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@83": {
+   "file": "83.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.083,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.917,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@167": {
+   "file": "167.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@250": {
+   "file": "250.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@333": {
+   "file": "333.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@417": {
+   "file": "417.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.417,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.583,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@500": {
+   "file": "500.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.5,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.5,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@583": {
+   "file": "583.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.583,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.417,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@667": {
+   "file": "667.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.667,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.333,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@750": {
+   "file": "750.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.75,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.25,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@833": {
+   "file": "833.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.833,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.167,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@917": {
+   "file": "917.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 470.917,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249.083,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1000": {
+   "file": "1000.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 249,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1083": {
+   "file": "1083.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.083,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.917,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1167": {
+   "file": "1167.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1250": {
+   "file": "1250.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1333": {
+   "file": "1333.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1417": {
+   "file": "1417.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.417,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.583,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1500": {
+   "file": "1500.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.5,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.5,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1583": {
+   "file": "1583.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.583,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.417,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1667": {
+   "file": "1667.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.667,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.333,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1750": {
+   "file": "1750.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.75,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.25,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1833": {
+   "file": "1833.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.833,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.167,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@1917": {
+   "file": "1917.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.917,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248.083,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2000": {
+   "file": "2000.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 248,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2083": {
+   "file": "2083.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.083,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.917,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2167": {
+   "file": "2167.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2250": {
+   "file": "2250.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2333": {
+   "file": "2333.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2417": {
+   "file": "2417.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.417,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.583,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2500": {
+   "file": "2500.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.5,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.5,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2600": {
+   "file": "2600.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.6,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.4,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2667": {
+   "file": "2667.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.667,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.333,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2750": {
+   "file": "2750.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.75,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.25,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2833": {
+   "file": "2833.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.833,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.167,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2900": {
+   "file": "2900.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.9,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.1,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@2917": {
+   "file": "2917.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.917,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247.083,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3000": {
+   "file": "3000.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 247,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3083": {
+   "file": "3083.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.083,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.917,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3167": {
+   "file": "3167.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3250": {
+   "file": "3250.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3333": {
+   "file": "3333.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3417": {
+   "file": "3417.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.417,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.583,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3500": {
+   "file": "3500.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.5,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.5,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3583": {
+   "file": "3583.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.583,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.417,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3667": {
+   "file": "3667.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.667,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.333,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3750": {
+   "file": "3750.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.75,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.25,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3833": {
+   "file": "3833.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.833,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.167,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3900": {
+   "file": "3900.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.9,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.1,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@3917": {
+   "file": "3917.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 473.917,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246.083,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4000": {
+   "file": "4000.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 246,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4083": {
+   "file": "4083.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.083,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.917,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4167": {
+   "file": "4167.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4250": {
+   "file": "4250.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4333": {
+   "file": "4333.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4417": {
+   "file": "4417.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.417,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.583,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4500": {
+   "file": "4500.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.5,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.5,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4583": {
+   "file": "4583.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.583,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.417,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4667": {
+   "file": "4667.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.667,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.333,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4750": {
+   "file": "4750.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.75,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.25,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4833": {
+   "file": "4833.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.833,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.167,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@4917": {
+   "file": "4917.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.917,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245.083,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5000": {
+   "file": "5000.png",
+   "ownership": {
+    "leaf": true
+   },
+   "visible": {
+    "leaf": true
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 245,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5100": {
+   "file": "5100.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.1,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.9,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5167": {
+   "file": "5167.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5250": {
+   "file": "5250.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5333": {
+   "file": "5333.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5417": {
+   "file": "5417.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.417,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.583,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5500": {
+   "file": "5500.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.5,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.5,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5583": {
+   "file": "5583.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.583,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.417,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5667": {
+   "file": "5667.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.667,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.333,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5750": {
+   "file": "5750.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.75,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.25,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5833": {
+   "file": "5833.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.833,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.167,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@5917": {
+   "file": "5917.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 475.917,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244.083,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6000": {
+   "file": "6000.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 244,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6083": {
+   "file": "6083.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.083,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.917,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6167": {
+   "file": "6167.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6250": {
+   "file": "6250.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6333": {
+   "file": "6333.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6417": {
+   "file": "6417.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.417,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.583,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6500": {
+   "file": "6500.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.5,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.5,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6583": {
+   "file": "6583.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.583,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.417,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6667": {
+   "file": "6667.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.667,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.333,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6750": {
+   "file": "6750.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.75,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.25,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6833": {
+   "file": "6833.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.833,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.167,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@6917": {
+   "file": "6917.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 476.917,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243.083,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@7000": {
+   "file": "7000.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 477,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 243,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@7083": {
+   "file": "7083.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 477.083,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 242.917,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@7167": {
+   "file": "7167.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 477.167,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 242.833,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@7250": {
+   "file": "7250.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 477.25,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 242.75,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  },
+  "duck@7333": {
+   "file": "7333.png",
+   "ownership": {
+    "leaf": false
+   },
+   "visible": {
+    "leaf": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 477.333,
+     "y": 400,
+     "rotation": 0.1
+    },
+    "gripL": {
+     "x": 242.667,
+     "y": 400,
+     "rotation": 3.041592653589793
+    }
+   }
+  }
+ }
+}

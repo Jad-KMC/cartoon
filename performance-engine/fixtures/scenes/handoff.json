@@ -82,7 +82,8 @@
    "action": "give",
    "side": "R",
    "prop": "leaf",
-   "to": "koala"
+   "to": "koala",
+   "approachStartMs": 3400
   },
   {
    "id": "dozlo.look_leaf",
@@ -108,7 +109,8 @@
    "action": "give",
    "side": "R",
    "prop": "leaf",
-   "to": "duck"
+   "to": "duck",
+   "approachStartMs": 7400
   }
  ]
 }

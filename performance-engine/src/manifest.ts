@@ -12,7 +12,8 @@
 import {CONTRACT, Contract, Mode, capability} from './contract';
 import {Diagnostic} from './diagnostics';
 import {Pass, planPasses} from './passes';
-import {Resolved, hasPerformances, validate} from './schema';
+import {Handoff, Resolved, hasPerformances, validate} from './schema';
+import {digest} from './hash';
 import {ACTORS, ActorId, CharacterKeyframe, DialogueLine, PerformanceScene} from './types';
 
 export const MANIFEST_VERSION = 1;
@@ -45,6 +46,9 @@ export interface ActorTrack {
 
 export interface FrameManifest {
   manifestVersion: number;
+  /** Frozen plan id (see planIdOf). Native results must name it. */
+  planId: string;
+  sceneDigest: string;
   scene: string;
   route: 'legacy' | 'performance';
   fps: number;
@@ -53,6 +57,7 @@ export interface FrameManifest {
   durationFrames: number;
   /** Shared rounding policy for performance boundaries. */
   rounding: 'boundary shows from the first display frame at or after it';
+  handoffs: Handoff[];
   passes: Pass[];
   actors: Partial<Record<ActorId, ActorTrack>>;
 }
@@ -100,13 +105,10 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
     if (!v.resolved) return {diagnostics};
     resolved = v.resolved;
   }
-  const {passes, diagnostics: passDiag} = planPasses(scene.id, durationMs, actors, resolved?.handoffs ?? []);
-  diagnostics.push(...passDiag);
-  if (passDiag.length) return {diagnostics};
-
   const manifest: FrameManifest = {
-    manifestVersion: MANIFEST_VERSION, scene: scene.id, route, fps, hz, durationMs, durationFrames,
-    rounding: 'boundary shows from the first display frame at or after it', passes, actors: {},
+    manifestVersion: MANIFEST_VERSION, planId: '', sceneDigest: sceneDigest(scene, fps, hz), scene: scene.id, route, fps, hz,
+    durationMs, durationFrames, rounding: 'boundary shows from the first display frame at or after it',
+    handoffs: resolved?.handoffs ?? [], passes: [], actors: {},
   };
 
   for (const actor of actors) {
@@ -128,8 +130,9 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
         }
       }
       for (const h of resolved.handoffs) if (h.from === actor || h.to === actor) {
+        if (h.to === actor) add(h.approachStartMs, `approach:${h.event}`);
         add(h.contactMs, `contact:${h.event}`);
-        add(h.atMs, `transfer:${h.event}`);
+        add(h.transferMs, `transfer:${h.event}`);
       }
       for (const line of scene.dialogue ?? []) if (line.speaker === actor) {
         const s = Math.round(line.startSec * 1000);
@@ -207,14 +210,34 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
           fix: 'Lengthen it to at least one display frame or move it onto one.'});
     }
 
-    const mine = passes.filter(p => p.actor === actor);
-    for (const s of samples) s.pass = mine.find(p => p.fromMs <= s.ms && s.ms < p.toMs)!.id;
-    const commands: Record<string, string> = {};
-    for (const p of mine)
-      commands[p.id] = serialize(samples.filter(s => s.ms < p.toMs), ms => ms >= p.fromMs && ms < p.toMs);
-    manifest.actors[actor] = {actor, samples, frames, commands};
+    manifest.actors[actor] = {actor, samples, frames, commands: {}};
   }
+
+  // Passes need the sample times: a recipient segment starts at its first sample that needs donor data.
+  const sampleMs = Object.fromEntries(actors.map(a => [a, manifest.actors[a]!.samples.map(x => x.ms)]));
+  const {passes, diagnostics: passDiag} = planPasses(scene.id, durationMs, sampleMs, manifest.handoffs);
+  diagnostics.push(...passDiag);
+  if (passDiag.length) return {diagnostics};
+  manifest.passes = passes;
+  for (const actor of actors) {
+    const t = manifest.actors[actor]!;
+    const mine = passes.filter(p => p.actor === actor);
+    for (const x of t.samples) x.pass = mine.find(p => p.fromMs <= x.ms && x.ms < p.toMs)!.id;
+    for (const p of mine)
+      t.commands[p.id] = serialize(t.samples.filter(x => x.ms < p.toMs), ms => ms >= p.fromMs && ms < p.toMs);
+  }
+  manifest.planId = planIdOf(manifest);
   return {manifest, diagnostics};
+}
+
+/** Identity of the scene input a plan was made from (stale-capture check before playback). */
+export function sceneDigest(scene: PerformanceScene, fps: number, hz: number) {
+  return digest({scene, fps, hz, manifestVersion: MANIFEST_VERSION});
+}
+
+/** Frozen plan id: digest of the whole manifest except the id itself. */
+export function planIdOf(m: FrameManifest) {
+  return digest({...m, planId: undefined});
 }
 
 /** Sample shown on a display frame. */
@@ -229,6 +252,7 @@ export function sampleAt(m: FrameManifest, actor: ActorId, frame: number): Sampl
 export function checkManifest(m: FrameManifest): string[] {
   const errors: string[] = [];
   if (m.manifestVersion !== MANIFEST_VERSION) errors.push('manifestVersion');
+  if (m.planId !== planIdOf(m)) errors.push('planId does not match the manifest contents');
   for (const [actor, t] of Object.entries(m.actors)) {
     if (!t) continue;
     if (t.frames.length !== m.durationFrames) errors.push(`${actor}: ${t.frames.length} frames, expected ${m.durationFrames}`);
