@@ -1,0 +1,78 @@
+{
+  "duck": {
+    "0": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "8": {
+      "changed": 14402,
+      "maxChannelDelta": 226
+    },
+    "15": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "16": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "17": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "26": {
+      "changed": 17941,
+      "maxChannelDelta": 226
+    },
+    "33": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "34": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "35": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "koala": {
+    "0": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "8": {
+      "changed": 24836,
+      "maxChannelDelta": 208
+    },
+    "15": {
+      "changed": 4,
+      "maxChannelDelta": 1
+    },
+    "16": {
+      "changed": 1,
+      "maxChannelDelta": 1
+    },
+    "17": {
+      "changed": 104,
+      "maxChannelDelta": 1
+    },
+    "26": {
+      "changed": 17838,
+      "maxChannelDelta": 206
+    },
+    "33": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "34": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "35": {
+      "changed": 0,
+      "maxChannelDelta": 0
+    }
+  }
+}

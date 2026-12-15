@@ -883,11 +883,11 @@
    "title": "Native probe A: attention (eyes, head, blink, viewer) on each rig, 3-5 s",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [],
-   "where": "",
-   "next": "Astra: head offsets on Dippa now (HeadAim zero-offset child at the head origin), then integrate the ART-EYES layers and run the full probe; repeat on Dozlo.",
-   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed).",
+   "where": "docs/native/README.md and tools/native",
+   "next": "Review Dippa’s 15° bill adjustment. Repeat gaze and viewer on Dozlo with his eye kit before production wiring.",
+   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo tilt/speech only plus legacy eyes.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -901,11 +901,11 @@
    "title": "Native probe B: Dippa grips and presents a prop, Dozlo takes it, 3-5 s",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [],
-   "where": "",
-   "next": "Astra: dynamic reach (variable X/Y, both sides, during wave/walk, release) with separate L/R weights, then measure real grip position at the native sample and prove one shared transfer.",
-   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts).",
+   "where": "docs/native/README.md and tools/native",
+   "next": "Test grip opening and release, rotated second prop, three positions and reverse direction in production adapter.",
+   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts). Measured one donor-first feather transfer. Max grip mismatch 1.18 px over 6 contact samples. Fixed grip drawings and diagnostic compositor.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -2408,6 +2408,12 @@
    "who": "Codex (Dippa head turn, production/pip)",
    "did": "Saved all five references in 7825d0e. Added independent yaw and pitch in bacda74. Reviewed 660 turned frames. Both rigs verified cleanly and all 197 accepted Dippa PNGs matched byte for byte. P1-HEAD remains partial for frontal bill polish and the other rig. No episode animation.",
    "next": "Review the frontal pucker in docs/production-qa/dippa-pitch.jpg. PIPE-BIND must forward headYaw and headTilt through bind() on production/pipeline. Refresh the Claude tracker dashboard from tracker.json."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Astra · native/dippa-bill-15",
+   "did": "Rendered Dippa’s painted three-quarter speech poses with a 15° rotation at the bridge. Recorded native attention, handoff and baseline evidence in docs/native.",
+   "next": "Review both clips. Keep production gates closed pending remaining probe work."
   }
  ]
 }

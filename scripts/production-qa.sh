@@ -15,19 +15,20 @@ repo=$PWD
 PINNED_koala=0795ce1ad829ec120603ed6c20d71fb21eac468b
 PINNED_duck=c214db2524b245544069ba2f28b8a00a31d4e6c1
 PINNED_pipeline=fb18c1afd1ba0edc2f3f03b07a747f8700f13a83
-declare -A DIR=([koala]=rive-projects/koala [duck]=rive-projects/duck [pipeline]=remotion-studio [engine]=performance-engine)
-declare -A MARK=([koala]=scene.rml [duck]=scene.rml [pipeline]=package.json [engine]=package.json)
+# macOS supplies Bash 3.2. Use fixed validated names for indirect expansion.
+DIR_koala=rive-projects/koala DIR_duck=rive-projects/duck DIR_pipeline=remotion-studio DIR_engine=performance-engine
+MARK_koala=scene.rml MARK_duck=scene.rml MARK_pipeline=package.json MARK_engine=package.json
 mode=pinned stage_only=0
-declare -A SRC=()
+overrides=0
 for arg in "$@"; do
   case "$arg" in
     --candidate) mode=candidate ;;
     --stage-only) stage_only=1 ;;
-    koala=*|duck=*|pipeline=*|engine=*) SRC[${arg%%=*}]=${arg#*=} ;;
+    koala=*|duck=*|pipeline=*|engine=*) printf -v "SRC_${arg%%=*}" "%s" "${arg#*=}"; overrides=1 ;;
     *) echo "Unknown argument: $arg"; exit 2 ;;
   esac
 done
-if [[ $mode == pinned && ${#SRC[@]} -gt 0 ]]; then echo "Component overrides need --candidate"; exit 2; fi
+if [[ $mode == pinned && overrides -gt 0 ]]; then echo "Component overrides need --candidate"; exit 2; fi
 qa=$(mktemp -d "${TMPDIR:-/tmp}/wattle-qa.XXXXXXXX")
 echo "QA evidence: $qa ($mode)"
 exec > >(tee "$qa/run.log") 2>&1
@@ -37,9 +38,10 @@ digest() {  # tree digest of a directory: every file's path and content, uncommi
     | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
 }
 stage() {  # stage NAME SRC
-  local name=$1 src=$2 path=${DIR[$1]} hash
+  local name=$1 src=$2 dirKey=DIR_$1 markerKey=MARK_$1 hash
+  local path=${!dirKey} marker=${!markerKey}
   if [[ -d $src ]]; then
-    [[ -f $src/${MARK[$name]} ]] || { echo "Candidate $name: $src has no ${MARK[$name]}"; exit 1; }
+    [[ -f $src/$marker ]] || { echo "Candidate $name: $src has no $marker"; exit 1; }
     local want; want=$(digest "$src")
     mkdir -p "$qa/$path"
     tar -C "$src" --exclude=./node_modules --exclude=./dist --exclude=./.oracle --exclude=./.rig -cf - . | tar -xf - -C "$qa/$path"
@@ -50,7 +52,7 @@ stage() {  # stage NAME SRC
     hash=$(git rev-parse --verify --quiet "$src^{commit}") || { echo "Candidate $name: $src is not a commit here. Fetch it first."; exit 1; }
     git cat-file -e "$hash:$path" 2>/dev/null || { echo "Candidate $name: $hash has no $path"; exit 1; }
     git archive "$hash" "$path" | tar -xf - -C "$qa"
-    [[ -f $qa/$path/${MARK[$name]} ]] || { echo "Candidate $name: $hash:$path has no ${MARK[$name]}"; exit 1; }
+    [[ -f $qa/$path/$marker ]] || { echo "Candidate $name: $hash:$path has no $marker"; exit 1; }
     echo "$name commit $hash" >> "$qa/revisions.txt"
   fi
 }
@@ -61,12 +63,13 @@ if [[ $mode == pinned ]]; then
     stage "$name" "${!p}"
   done
 else
-  for name in koala duck pipeline; do p=PINNED_$name; stage "$name" "${SRC[$name]:-${!p}}"; done
-  stage engine "${SRC[engine]:-HEAD}"
+  for name in koala duck pipeline; do p=PINNED_$name; key=SRC_$name; stage "$name" "${!key:-${!p}}"; done
+  stage engine "${SRC_engine:-HEAD}"
   mkdir -p "$qa/tools" && git show HEAD:tools/rig_inventory.py > "$qa/tools/rig_inventory.py"
   for name in koala duck pipeline; do
     p=PINNED_$name
-    [[ -n ${SRC[$name]:-} ]] || echo "$name: candidate not given, using pinned ${!p}"
+    key=SRC_$name
+    [[ -n ${!key:-} ]] || echo "$name: candidate not given, using pinned ${!p}"
   done
 fi
 echo "Loaded versions:"; column -t "$qa/revisions.txt" 2>/dev/null || cat "$qa/revisions.txt"
