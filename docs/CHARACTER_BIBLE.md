@@ -1,10 +1,16 @@
 # Character Bible — Milo & Pip
 
-> **Status:** v1.1 LOCKED (Dec 14, 2026). Approved direction: keep the species (koala + duckling) and make them unique through **real-biology specificity**, the way Puffin Rock built Mossy the pygmy shrew.
-> **Locked names:** **Milo** (Koala, he) & **Pip** (Baby Duck, she). **World:** Wattle Creek. **Show title:** TBD.
+> **Status:** v1.1 character reference, see current production direction (Dec 14, 2026). Approved direction: keep the species (koala + duckling) and make them unique through **real-biology specificity**, the way Puffin Rock built Mossy the pygmy shrew.
+> **Legacy names:** **Milo** (Koala, he) & **Pip** (Baby Duck, she). **World:** Wattle Creek. **Show title:** TBD.
 > **Rigs:** Koala v4.11 HD and Baby Duck v3.5 HD (see `PROJECT_HANDOFF_AND_EPISODE_PLAN.md`). Nothing in this bible requires a redesign.
 
 ---
+
+## Current production direction
+
+Use **Dozlo** (DOZE-lo, he) and **Dippa** (DIP-uh, she) in scripts and scratch recordings. Milo and Pip remain the legacy character references below and in production branch names pending name review. Keep koala and duck asset IDs. Dozlo is a protective older buddy who sometimes misses his quiet. Dippa never has reason to doubt she belongs. She can solve problems he cannot. Let each help the other, include one quiet act of affection and carry one object, place or joke into later stories.
+
+[Final pilot beats](episodes/ep01_beat_sheet.md) · [Timed screenplay](episodes/ep01_screenplay.md)
 
 ## 1. Show Premise (One Line)
 
@@ -154,23 +160,20 @@ Pip collects small "treasures" (a blue feather, a smooth pebble, a gum nut, a re
 4. **The Rumble:** once in a while, Milo's surprising deep happy rumble.
 5. **Dabbling:** Pip tips bottom-up in anything with water, including a teacup.
 6. **Closet Mayhem** (from `EPISODE_PRODUCTION_IDEAS.md`): outfit changes happen behind a rattling closet door. Nobody ever comments.
-7. **Treasure of the Day:** opens most episodes, pays off at the end.
+7. **Treasure of the Day** can return in later stories. The soup spoon waits for its day.
 
 ---
 
-## 7. Episode Structure Template (8–10 min)
+## 7. Episode structure (8–10 minutes)
 
-1. **Cold open (≈30s):** Pip finds a treasure. *"Ooh! A treasure!"*
-2. **Theme song (≈30s):** calm, singable, 4 lines.
-3. **Act 1 — Wonder (≈2.5 min):** a question or small problem arises.
-4. **Act 2 — Try (≈3 min):** Pip rushes, it doesn't quite work. Milo suggests *"Slow and see."* They look closely (learning moment #1).
-5. **Act 3 — Together (≈2.5 min):** they solve it together (learning moment #2, a repeat).
-6. **Wind-down (≈1 min):** quiet reflection, peep/hum ritual, a direct gentle question to the viewer.
-7. **Outro (≈30s):** Pip puts the treasure in Milo's paw. Wave goodbye.
+1. Dippa and the viewer knock three times. Vary Dozlo’s response.
+2. Repeat the knocks into a 15-second sung theme.
+3. Give one friend a concrete wish. Let the other complicate or help it. Let children try a discovery before a character names it.
+4. Use the four-note Treasure Satchel ritual. Shake twice, chant, show three items, let the viewer choose and make the choice matter. Save the absurd item for a callback.
+5. Resolve the feeling as well as the practical problem. Keep pauses after questions, allow movement as an answer and vary who leads.
+6. Whisper goodbye to the visiting friend and close with peep and hum. Vary the final action.
 
-Each act is self-contained so it can be cut into compilations.
-
----
+The knock, satchel and whispered goodbye recur. Rotate naps, closet chaos and rumble. From Episode 2 onward hang the leaf, blue stone and yellow tummy portrait above the cushion.
 
 ## 8. Show Rules (Do & Don't)
 
@@ -202,8 +205,8 @@ Light, occasional, real Wattle Creek species (each with one biology-based quirk)
 
 ## 10. Decisions Log
 
-- [x] Names locked: **Milo** (Koala) & **Pip** (Baby Duck).
+- [x] Legacy rig names: **Milo** (Koala) & **Pip** (Baby Duck).
 - [x] World name locked: **Wattle Creek**.
 - [x] Pronouns locked: Milo = he, Pip = she.
-- [ ] Show title: **TBD** (ideas: *Milo & Pip*, *Wait for Me, Milo!*, *Wattle Creek*).
+- [ ] Working title **Dozlo & Dippa** pending name, handle and domain checks.
 - [ ] Next task: re-map the 15-episode list to Wattle Creek names and themes.
