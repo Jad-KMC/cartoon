@@ -1,0 +1,5752 @@
+{
+ "manifestVersion": 1,
+ "planId": "sha256:67d97b9bd2bebfa01d4c7016259b0713a6178bdb834ebd6e04248c7a7786af1f",
+ "sceneDigest": "sha256:b5fb3dd385c7ec0ba06431135a067a7039edb63e3531be09fa2106c3d640e595",
+ "scene": "fixture_handoff",
+ "route": "performance",
+ "mode": "plan",
+ "fps": 30,
+ "hz": 12,
+ "durationMs": 12000,
+ "durationFrames": 360,
+ "rounding": "boundary shows from the first display frame at or after it",
+ "handoffs": [
+  {
+   "prop": "leaf",
+   "from": "duck",
+   "to": "koala",
+   "approachStartMs": 3400,
+   "contactMs": 3900,
+   "transferMs": 5100,
+   "event": "dippa.give_leaf"
+  },
+  {
+   "prop": "leaf",
+   "from": "koala",
+   "to": "duck",
+   "approachStartMs": 7400,
+   "contactMs": 8000,
+   "transferMs": 9200,
+   "event": "dozlo.give_back"
+  }
+ ],
+ "passes": [
+  {
+   "id": "koala#0",
+   "actor": "koala",
+   "fromMs": 0,
+   "toMs": 3400,
+   "replayFromMs": 0,
+   "dependsOn": [],
+   "needs": []
+  },
+  {
+   "id": "duck#0",
+   "actor": "duck",
+   "fromMs": 0,
+   "toMs": 7400,
+   "replayFromMs": 0,
+   "dependsOn": [],
+   "needs": []
+  },
+  {
+   "id": "koala#1",
+   "actor": "koala",
+   "fromMs": 3400,
+   "toMs": 12001,
+   "replayFromMs": 0,
+   "dependsOn": [
+    "duck#0"
+   ],
+   "needs": [
+    {
+     "pass": "duck#0",
+     "actor": "duck",
+     "prop": "leaf",
+     "event": "dippa.give_leaf",
+     "approachStartMs": 3400,
+     "contactMs": 3900,
+     "transferMs": 5100
+    }
+   ]
+  },
+  {
+   "id": "duck#1",
+   "actor": "duck",
+   "fromMs": 7400,
+   "toMs": 12001,
+   "replayFromMs": 0,
+   "dependsOn": [
+    "koala#1"
+   ],
+   "needs": [
+    {
+     "pass": "koala#1",
+     "actor": "koala",
+     "prop": "leaf",
+     "event": "dozlo.give_back",
+     "approachStartMs": 7400,
+     "contactMs": 8000,
+     "transferMs": 9200
+    }
+   ]
+  }
+ ],
+ "actors": {
+  "koala": {
+   "actor": "koala",
+   "samples": [
+    {
+     "id": "koala@0",
+     "ms": 0,
+     "file": "0.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [
+      "locomotionState",
+      "emotionState",
+      "outfitId",
+      "mouthPhoneme"
+     ],
+     "reasons": [
+      "key"
+     ]
+    },
+    {
+     "id": "koala@83",
+     "ms": 83,
+     "file": "83.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@167",
+     "ms": 167,
+     "file": "167.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@250",
+     "ms": 250,
+     "file": "250.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@333",
+     "ms": 333,
+     "file": "333.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@417",
+     "ms": 417,
+     "file": "417.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@500",
+     "ms": 500,
+     "file": "500.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@583",
+     "ms": 583,
+     "file": "583.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@667",
+     "ms": 667,
+     "file": "667.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@750",
+     "ms": 750,
+     "file": "750.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@833",
+     "ms": 833,
+     "file": "833.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@917",
+     "ms": 917,
+     "file": "917.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1000",
+     "ms": 1000,
+     "file": "1000.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1083",
+     "ms": 1083,
+     "file": "1083.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1167",
+     "ms": 1167,
+     "file": "1167.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1250",
+     "ms": 1250,
+     "file": "1250.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1333",
+     "ms": 1333,
+     "file": "1333.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1417",
+     "ms": 1417,
+     "file": "1417.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1500",
+     "ms": 1500,
+     "file": "1500.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1583",
+     "ms": 1583,
+     "file": "1583.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1667",
+     "ms": 1667,
+     "file": "1667.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1750",
+     "ms": 1750,
+     "file": "1750.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1833",
+     "ms": 1833,
+     "file": "1833.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1917",
+     "ms": 1917,
+     "file": "1917.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2000",
+     "ms": 2000,
+     "file": "2000.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2083",
+     "ms": 2083,
+     "file": "2083.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2167",
+     "ms": 2167,
+     "file": "2167.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2250",
+     "ms": 2250,
+     "file": "2250.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2333",
+     "ms": 2333,
+     "file": "2333.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2417",
+     "ms": 2417,
+     "file": "2417.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2500",
+     "ms": 2500,
+     "file": "2500.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2583",
+     "ms": 2583,
+     "file": "2583.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2667",
+     "ms": 2667,
+     "file": "2667.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2750",
+     "ms": 2750,
+     "file": "2750.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2833",
+     "ms": 2833,
+     "file": "2833.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2917",
+     "ms": 2917,
+     "file": "2917.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3000",
+     "ms": 3000,
+     "file": "3000.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3083",
+     "ms": 3083,
+     "file": "3083.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3167",
+     "ms": 3167,
+     "file": "3167.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3250",
+     "ms": 3250,
+     "file": "3250.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3333",
+     "ms": 3333,
+     "file": "3333.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3400",
+     "ms": 3400,
+     "file": "3400.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "start:dozlo.look_leaf",
+      "approach:dippa.give_leaf"
+     ]
+    },
+    {
+     "id": "koala@3417",
+     "ms": 3417,
+     "file": "3417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3500",
+     "ms": 3500,
+     "file": "3500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3583",
+     "ms": 3583,
+     "file": "3583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3667",
+     "ms": 3667,
+     "file": "3667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3750",
+     "ms": 3750,
+     "file": "3750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3833",
+     "ms": 3833,
+     "file": "3833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3900",
+     "ms": 3900,
+     "file": "3900.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "contact:dippa.give_leaf"
+     ]
+    },
+    {
+     "id": "koala@3917",
+     "ms": 3917,
+     "file": "3917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4000",
+     "ms": 4000,
+     "file": "4000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4083",
+     "ms": 4083,
+     "file": "4083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4167",
+     "ms": 4167,
+     "file": "4167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4250",
+     "ms": 4250,
+     "file": "4250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4333",
+     "ms": 4333,
+     "file": "4333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4417",
+     "ms": 4417,
+     "file": "4417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4500",
+     "ms": 4500,
+     "file": "4500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4583",
+     "ms": 4583,
+     "file": "4583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4667",
+     "ms": 4667,
+     "file": "4667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4750",
+     "ms": 4750,
+     "file": "4750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4833",
+     "ms": 4833,
+     "file": "4833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@4917",
+     "ms": 4917,
+     "file": "4917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5000",
+     "ms": 5000,
+     "file": "5000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5100",
+     "ms": 5100,
+     "file": "5100.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "transfer:dippa.give_leaf"
+     ]
+    },
+    {
+     "id": "koala@5167",
+     "ms": 5167,
+     "file": "5167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5250",
+     "ms": 5250,
+     "file": "5250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5333",
+     "ms": 5333,
+     "file": "5333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5417",
+     "ms": 5417,
+     "file": "5417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5500",
+     "ms": 5500,
+     "file": "5500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5583",
+     "ms": 5583,
+     "file": "5583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5667",
+     "ms": 5667,
+     "file": "5667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5750",
+     "ms": 5750,
+     "file": "5750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5800",
+     "ms": 5800,
+     "file": "5800.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "end:dozlo.look_leaf"
+     ]
+    },
+    {
+     "id": "koala@5833",
+     "ms": 5833,
+     "file": "5833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@5917",
+     "ms": 5917,
+     "file": "5917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6000",
+     "ms": 6000,
+     "file": "6000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6083",
+     "ms": 6083,
+     "file": "6083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6167",
+     "ms": 6167,
+     "file": "6167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6250",
+     "ms": 6250,
+     "file": "6250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6333",
+     "ms": 6333,
+     "file": "6333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6417",
+     "ms": 6417,
+     "file": "6417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6500",
+     "ms": 6500,
+     "file": "6500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6583",
+     "ms": 6583,
+     "file": "6583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6667",
+     "ms": 6667,
+     "file": "6667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6750",
+     "ms": 6750,
+     "file": "6750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6833",
+     "ms": 6833,
+     "file": "6833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@6917",
+     "ms": 6917,
+     "file": "6917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7000",
+     "ms": 7000,
+     "file": "7000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7083",
+     "ms": 7083,
+     "file": "7083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7167",
+     "ms": 7167,
+     "file": "7167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7250",
+     "ms": 7250,
+     "file": "7250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7333",
+     "ms": 7333,
+     "file": "7333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7417",
+     "ms": 7417,
+     "file": "7417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7500",
+     "ms": 7500,
+     "file": "7500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7583",
+     "ms": 7583,
+     "file": "7583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7667",
+     "ms": 7667,
+     "file": "7667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7750",
+     "ms": 7750,
+     "file": "7750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7833",
+     "ms": 7833,
+     "file": "7833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@7917",
+     "ms": 7917,
+     "file": "7917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8000",
+     "ms": 8000,
+     "file": "8000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "start:dozlo.give_back",
+      "contact:dozlo.give_back"
+     ]
+    },
+    {
+     "id": "koala@8083",
+     "ms": 8083,
+     "file": "8083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8167",
+     "ms": 8167,
+     "file": "8167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8250",
+     "ms": 8250,
+     "file": "8250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8333",
+     "ms": 8333,
+     "file": "8333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8417",
+     "ms": 8417,
+     "file": "8417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8500",
+     "ms": 8500,
+     "file": "8500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8583",
+     "ms": 8583,
+     "file": "8583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8667",
+     "ms": 8667,
+     "file": "8667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8750",
+     "ms": 8750,
+     "file": "8750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8833",
+     "ms": 8833,
+     "file": "8833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@8917",
+     "ms": 8917,
+     "file": "8917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9000",
+     "ms": 9000,
+     "file": "9000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9083",
+     "ms": 9083,
+     "file": "9083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9167",
+     "ms": 9167,
+     "file": "9167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9200",
+     "ms": 9200,
+     "file": "9200.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "end:dozlo.give_back",
+      "transfer:dozlo.give_back"
+     ]
+    },
+    {
+     "id": "koala@9250",
+     "ms": 9250,
+     "file": "9250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9333",
+     "ms": 9333,
+     "file": "9333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9417",
+     "ms": 9417,
+     "file": "9417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9500",
+     "ms": 9500,
+     "file": "9500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9583",
+     "ms": 9583,
+     "file": "9583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9667",
+     "ms": 9667,
+     "file": "9667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9750",
+     "ms": 9750,
+     "file": "9750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9833",
+     "ms": 9833,
+     "file": "9833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@9917",
+     "ms": 9917,
+     "file": "9917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10000",
+     "ms": 10000,
+     "file": "10000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10083",
+     "ms": 10083,
+     "file": "10083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10167",
+     "ms": 10167,
+     "file": "10167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10250",
+     "ms": 10250,
+     "file": "10250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10333",
+     "ms": 10333,
+     "file": "10333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10417",
+     "ms": 10417,
+     "file": "10417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10500",
+     "ms": 10500,
+     "file": "10500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10583",
+     "ms": 10583,
+     "file": "10583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10667",
+     "ms": 10667,
+     "file": "10667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10750",
+     "ms": 10750,
+     "file": "10750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10833",
+     "ms": 10833,
+     "file": "10833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@10917",
+     "ms": 10917,
+     "file": "10917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11000",
+     "ms": 11000,
+     "file": "11000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11083",
+     "ms": 11083,
+     "file": "11083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11167",
+     "ms": 11167,
+     "file": "11167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11250",
+     "ms": 11250,
+     "file": "11250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11333",
+     "ms": 11333,
+     "file": "11333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11417",
+     "ms": 11417,
+     "file": "11417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11500",
+     "ms": 11500,
+     "file": "11500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11583",
+     "ms": 11583,
+     "file": "11583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11667",
+     "ms": 11667,
+     "file": "11667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11750",
+     "ms": 11750,
+     "file": "11750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11833",
+     "ms": 11833,
+     "file": "11833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@11917",
+     "ms": 11917,
+     "file": "11917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "mouthPhoneme": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    }
+   ],
+   "frames": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    14,
+    15,
+    15,
+    16,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    18,
+    19,
+    19,
+    20,
+    20,
+    20,
+    21,
+    21,
+    22,
+    22,
+    22,
+    23,
+    23,
+    24,
+    24,
+    24,
+    25,
+    25,
+    26,
+    26,
+    26,
+    27,
+    27,
+    28,
+    28,
+    28,
+    29,
+    29,
+    30,
+    30,
+    30,
+    31,
+    31,
+    32,
+    32,
+    32,
+    33,
+    33,
+    34,
+    34,
+    34,
+    35,
+    35,
+    36,
+    36,
+    36,
+    37,
+    37,
+    38,
+    38,
+    38,
+    39,
+    39,
+    40,
+    40,
+    41,
+    42,
+    42,
+    43,
+    43,
+    43,
+    44,
+    44,
+    45,
+    45,
+    45,
+    46,
+    46,
+    47,
+    47,
+    48,
+    49,
+    49,
+    50,
+    50,
+    50,
+    51,
+    51,
+    52,
+    52,
+    52,
+    53,
+    53,
+    54,
+    54,
+    54,
+    55,
+    55,
+    56,
+    56,
+    56,
+    57,
+    57,
+    58,
+    58,
+    58,
+    59,
+    59,
+    60,
+    60,
+    60,
+    61,
+    61,
+    62,
+    62,
+    62,
+    63,
+    63,
+    64,
+    64,
+    64,
+    65,
+    65,
+    66,
+    66,
+    66,
+    67,
+    67,
+    68,
+    68,
+    68,
+    69,
+    69,
+    70,
+    70,
+    70,
+    71,
+    72,
+    73,
+    73,
+    73,
+    74,
+    74,
+    75,
+    75,
+    75,
+    76,
+    76,
+    77,
+    77,
+    77,
+    78,
+    78,
+    79,
+    79,
+    79,
+    80,
+    80,
+    81,
+    81,
+    81,
+    82,
+    82,
+    83,
+    83,
+    83,
+    84,
+    84,
+    85,
+    85,
+    85,
+    86,
+    86,
+    87,
+    87,
+    87,
+    88,
+    88,
+    89,
+    89,
+    89,
+    90,
+    90,
+    91,
+    91,
+    91,
+    92,
+    92,
+    93,
+    93,
+    93,
+    94,
+    94,
+    95,
+    95,
+    95,
+    96,
+    96,
+    97,
+    97,
+    97,
+    98,
+    98,
+    99,
+    99,
+    99,
+    100,
+    100,
+    101,
+    101,
+    101,
+    102,
+    102,
+    103,
+    103,
+    103,
+    104,
+    104,
+    105,
+    105,
+    105,
+    106,
+    106,
+    107,
+    107,
+    107,
+    108,
+    108,
+    109,
+    109,
+    109,
+    110,
+    110,
+    111,
+    111,
+    111,
+    112,
+    112,
+    113,
+    114,
+    114,
+    115,
+    115,
+    116,
+    116,
+    116,
+    117,
+    117,
+    118,
+    118,
+    118,
+    119,
+    119,
+    120,
+    120,
+    120,
+    121,
+    121,
+    122,
+    122,
+    122,
+    123,
+    123,
+    124,
+    124,
+    124,
+    125,
+    125,
+    126,
+    126,
+    126,
+    127,
+    127,
+    128,
+    128,
+    128,
+    129,
+    129,
+    130,
+    130,
+    130,
+    131,
+    131,
+    132,
+    132,
+    132,
+    133,
+    133,
+    134,
+    134,
+    134,
+    135,
+    135,
+    136,
+    136,
+    136,
+    137,
+    137,
+    138,
+    138,
+    138,
+    139,
+    139,
+    140,
+    140,
+    140,
+    141,
+    141,
+    142,
+    142,
+    142,
+    143,
+    143,
+    144,
+    144,
+    144,
+    145,
+    145,
+    146,
+    146,
+    146,
+    147,
+    147
+   ],
+   "commands": {
+    "koala#0": "data locomotionState=0\ndata emotionState=0\ndata outfitId=0\ndata mouthPhoneme=0\nadvance 0ms\nscreenshot 0.png\nadvance 83ms\nscreenshot 83.png\nadvance 84ms\nscreenshot 167.png\nadvance 83ms\nscreenshot 250.png\nadvance 83ms\nscreenshot 333.png\nadvance 84ms\nscreenshot 417.png\nadvance 83ms\nscreenshot 500.png\nadvance 83ms\nscreenshot 583.png\nadvance 84ms\nscreenshot 667.png\nadvance 83ms\nscreenshot 750.png\nadvance 83ms\nscreenshot 833.png\nadvance 84ms\nscreenshot 917.png\nadvance 83ms\nscreenshot 1000.png\nadvance 83ms\nscreenshot 1083.png\nadvance 84ms\nscreenshot 1167.png\nadvance 83ms\nscreenshot 1250.png\nadvance 83ms\nscreenshot 1333.png\nadvance 84ms\nscreenshot 1417.png\nadvance 83ms\nscreenshot 1500.png\nadvance 83ms\nscreenshot 1583.png\nadvance 84ms\nscreenshot 1667.png\nadvance 83ms\nscreenshot 1750.png\nadvance 83ms\nscreenshot 1833.png\nadvance 84ms\nscreenshot 1917.png\nadvance 83ms\nscreenshot 2000.png\nadvance 83ms\nscreenshot 2083.png\nadvance 84ms\nscreenshot 2167.png\nadvance 83ms\nscreenshot 2250.png\nadvance 83ms\nscreenshot 2333.png\nadvance 84ms\nscreenshot 2417.png\nadvance 83ms\nscreenshot 2500.png\nadvance 83ms\nscreenshot 2583.png\nadvance 84ms\nscreenshot 2667.png\nadvance 83ms\nscreenshot 2750.png\nadvance 83ms\nscreenshot 2833.png\nadvance 84ms\nscreenshot 2917.png\nadvance 83ms\nscreenshot 3000.png\nadvance 83ms\nscreenshot 3083.png\nadvance 84ms\nscreenshot 3167.png\nadvance 83ms\nscreenshot 3250.png\nadvance 83ms\nscreenshot 3333.png\n",
+    "koala#1": "data locomotionState=0\ndata emotionState=0\ndata outfitId=0\ndata mouthPhoneme=0\nadvance 0ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 67ms\nscreenshot 3400.png\nadvance 17ms\nscreenshot 3417.png\nadvance 83ms\nscreenshot 3500.png\nadvance 83ms\nscreenshot 3583.png\nadvance 84ms\nscreenshot 3667.png\nadvance 83ms\nscreenshot 3750.png\nadvance 83ms\nscreenshot 3833.png\nadvance 67ms\nscreenshot 3900.png\nadvance 17ms\nscreenshot 3917.png\nadvance 83ms\nscreenshot 4000.png\nadvance 83ms\nscreenshot 4083.png\nadvance 84ms\nscreenshot 4167.png\nadvance 83ms\nscreenshot 4250.png\nadvance 83ms\nscreenshot 4333.png\nadvance 84ms\nscreenshot 4417.png\nadvance 83ms\nscreenshot 4500.png\nadvance 83ms\nscreenshot 4583.png\nadvance 84ms\nscreenshot 4667.png\nadvance 83ms\nscreenshot 4750.png\nadvance 83ms\nscreenshot 4833.png\nadvance 84ms\nscreenshot 4917.png\nadvance 83ms\nscreenshot 5000.png\nadvance 100ms\nscreenshot 5100.png\nadvance 67ms\nscreenshot 5167.png\nadvance 83ms\nscreenshot 5250.png\nadvance 83ms\nscreenshot 5333.png\nadvance 84ms\nscreenshot 5417.png\nadvance 83ms\nscreenshot 5500.png\nadvance 83ms\nscreenshot 5583.png\nadvance 84ms\nscreenshot 5667.png\nadvance 83ms\nscreenshot 5750.png\nadvance 50ms\nscreenshot 5800.png\nadvance 33ms\nscreenshot 5833.png\nadvance 84ms\nscreenshot 5917.png\nadvance 83ms\nscreenshot 6000.png\nadvance 83ms\nscreenshot 6083.png\nadvance 84ms\nscreenshot 6167.png\nadvance 83ms\nscreenshot 6250.png\nadvance 83ms\nscreenshot 6333.png\nadvance 84ms\nscreenshot 6417.png\nadvance 83ms\nscreenshot 6500.png\nadvance 83ms\nscreenshot 6583.png\nadvance 84ms\nscreenshot 6667.png\nadvance 83ms\nscreenshot 6750.png\nadvance 83ms\nscreenshot 6833.png\nadvance 84ms\nscreenshot 6917.png\nadvance 83ms\nscreenshot 7000.png\nadvance 83ms\nscreenshot 7083.png\nadvance 84ms\nscreenshot 7167.png\nadvance 83ms\nscreenshot 7250.png\nadvance 83ms\nscreenshot 7333.png\nadvance 84ms\nscreenshot 7417.png\nadvance 83ms\nscreenshot 7500.png\nadvance 83ms\nscreenshot 7583.png\nadvance 84ms\nscreenshot 7667.png\nadvance 83ms\nscreenshot 7750.png\nadvance 83ms\nscreenshot 7833.png\nadvance 84ms\nscreenshot 7917.png\nadvance 83ms\nscreenshot 8000.png\nadvance 83ms\nscreenshot 8083.png\nadvance 84ms\nscreenshot 8167.png\nadvance 83ms\nscreenshot 8250.png\nadvance 83ms\nscreenshot 8333.png\nadvance 84ms\nscreenshot 8417.png\nadvance 83ms\nscreenshot 8500.png\nadvance 83ms\nscreenshot 8583.png\nadvance 84ms\nscreenshot 8667.png\nadvance 83ms\nscreenshot 8750.png\nadvance 83ms\nscreenshot 8833.png\nadvance 84ms\nscreenshot 8917.png\nadvance 83ms\nscreenshot 9000.png\nadvance 83ms\nscreenshot 9083.png\nadvance 84ms\nscreenshot 9167.png\nadvance 33ms\nscreenshot 9200.png\nadvance 50ms\nscreenshot 9250.png\nadvance 83ms\nscreenshot 9333.png\nadvance 84ms\nscreenshot 9417.png\nadvance 83ms\nscreenshot 9500.png\nadvance 83ms\nscreenshot 9583.png\nadvance 84ms\nscreenshot 9667.png\nadvance 83ms\nscreenshot 9750.png\nadvance 83ms\nscreenshot 9833.png\nadvance 84ms\nscreenshot 9917.png\nadvance 83ms\nscreenshot 10000.png\nadvance 83ms\nscreenshot 10083.png\nadvance 84ms\nscreenshot 10167.png\nadvance 83ms\nscreenshot 10250.png\nadvance 83ms\nscreenshot 10333.png\nadvance 84ms\nscreenshot 10417.png\nadvance 83ms\nscreenshot 10500.png\nadvance 83ms\nscreenshot 10583.png\nadvance 84ms\nscreenshot 10667.png\nadvance 83ms\nscreenshot 10750.png\nadvance 83ms\nscreenshot 10833.png\nadvance 84ms\nscreenshot 10917.png\nadvance 83ms\nscreenshot 11000.png\nadvance 83ms\nscreenshot 11083.png\nadvance 84ms\nscreenshot 11167.png\nadvance 83ms\nscreenshot 11250.png\nadvance 83ms\nscreenshot 11333.png\nadvance 84ms\nscreenshot 11417.png\nadvance 83ms\nscreenshot 11500.png\nadvance 83ms\nscreenshot 11583.png\nadvance 84ms\nscreenshot 11667.png\nadvance 83ms\nscreenshot 11750.png\nadvance 83ms\nscreenshot 11833.png\nadvance 84ms\nscreenshot 11917.png\n"
+   }
+  },
+  "duck": {
+   "actor": "duck",
+   "samples": [
+    {
+     "id": "duck@0",
+     "ms": 0,
+     "file": "0.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [
+      "locomotionState",
+      "emotionState",
+      "outfitId",
+      "beakPhoneme",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "key"
+     ]
+    },
+    {
+     "id": "duck@83",
+     "ms": 83,
+     "file": "83.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@167",
+     "ms": 167,
+     "file": "167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@250",
+     "ms": 250,
+     "file": "250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@333",
+     "ms": 333,
+     "file": "333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@417",
+     "ms": 417,
+     "file": "417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@500",
+     "ms": 500,
+     "file": "500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@583",
+     "ms": 583,
+     "file": "583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@667",
+     "ms": 667,
+     "file": "667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@750",
+     "ms": 750,
+     "file": "750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@833",
+     "ms": 833,
+     "file": "833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@917",
+     "ms": 917,
+     "file": "917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1000",
+     "ms": 1000,
+     "file": "1000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1083",
+     "ms": 1083,
+     "file": "1083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1167",
+     "ms": 1167,
+     "file": "1167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1250",
+     "ms": 1250,
+     "file": "1250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1333",
+     "ms": 1333,
+     "file": "1333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1417",
+     "ms": 1417,
+     "file": "1417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1500",
+     "ms": 1500,
+     "file": "1500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1583",
+     "ms": 1583,
+     "file": "1583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1667",
+     "ms": 1667,
+     "file": "1667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1750",
+     "ms": 1750,
+     "file": "1750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1833",
+     "ms": 1833,
+     "file": "1833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1917",
+     "ms": 1917,
+     "file": "1917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2000",
+     "ms": 2000,
+     "file": "2000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2083",
+     "ms": 2083,
+     "file": "2083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2167",
+     "ms": 2167,
+     "file": "2167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2250",
+     "ms": 2250,
+     "file": "2250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2333",
+     "ms": 2333,
+     "file": "2333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2417",
+     "ms": 2417,
+     "file": "2417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 1,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2500",
+     "ms": 2500,
+     "file": "2500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [
+      "locomotionState"
+     ],
+     "reasons": [
+      "key"
+     ]
+    },
+    {
+     "id": "duck@2600",
+     "ms": 2600,
+     "file": "2600.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "start:dippa.present"
+     ]
+    },
+    {
+     "id": "duck@2667",
+     "ms": 2667,
+     "file": "2667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0.127355
+     },
+     "changed": [
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2750",
+     "ms": 2750,
+     "file": "2750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0.5
+     },
+     "changed": [
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2833",
+     "ms": 2833,
+     "file": "2833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0.872645
+     },
+     "changed": [
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2900",
+     "ms": 2900,
+     "file": "2900.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRWeight"
+     ],
+     "reasons": [
+      "eased:dippa.present.reachRWeight"
+     ]
+    },
+    {
+     "id": "duck@2917",
+     "ms": 2917,
+     "file": "2917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3000",
+     "ms": 3000,
+     "file": "3000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3083",
+     "ms": 3083,
+     "file": "3083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3167",
+     "ms": 3167,
+     "file": "3167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3250",
+     "ms": 3250,
+     "file": "3250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3333",
+     "ms": 3333,
+     "file": "3333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3417",
+     "ms": 3417,
+     "file": "3417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3500",
+     "ms": 3500,
+     "file": "3500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3583",
+     "ms": 3583,
+     "file": "3583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3667",
+     "ms": 3667,
+     "file": "3667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3750",
+     "ms": 3750,
+     "file": "3750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3833",
+     "ms": 3833,
+     "file": "3833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3900",
+     "ms": 3900,
+     "file": "3900.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [
+      "reachRWeight"
+     ],
+     "reasons": [
+      "end:dippa.present",
+      "start:dippa.give_leaf",
+      "contact:dippa.give_leaf"
+     ]
+    },
+    {
+     "id": "duck@3917",
+     "ms": 3917,
+     "file": "3917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4000",
+     "ms": 4000,
+     "file": "4000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4083",
+     "ms": 4083,
+     "file": "4083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4167",
+     "ms": 4167,
+     "file": "4167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4250",
+     "ms": 4250,
+     "file": "4250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4333",
+     "ms": 4333,
+     "file": "4333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4417",
+     "ms": 4417,
+     "file": "4417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4500",
+     "ms": 4500,
+     "file": "4500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4583",
+     "ms": 4583,
+     "file": "4583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4667",
+     "ms": 4667,
+     "file": "4667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4750",
+     "ms": 4750,
+     "file": "4750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4833",
+     "ms": 4833,
+     "file": "4833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@4917",
+     "ms": 4917,
+     "file": "4917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5000",
+     "ms": 5000,
+     "file": "5000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5100",
+     "ms": 5100,
+     "file": "5100.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "end:dippa.give_leaf",
+      "transfer:dippa.give_leaf"
+     ]
+    },
+    {
+     "id": "duck@5167",
+     "ms": 5167,
+     "file": "5167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5250",
+     "ms": 5250,
+     "file": "5250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5333",
+     "ms": 5333,
+     "file": "5333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5417",
+     "ms": 5417,
+     "file": "5417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5500",
+     "ms": 5500,
+     "file": "5500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5583",
+     "ms": 5583,
+     "file": "5583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5667",
+     "ms": 5667,
+     "file": "5667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5750",
+     "ms": 5750,
+     "file": "5750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5833",
+     "ms": 5833,
+     "file": "5833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@5917",
+     "ms": 5917,
+     "file": "5917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6000",
+     "ms": 6000,
+     "file": "6000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6083",
+     "ms": 6083,
+     "file": "6083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6167",
+     "ms": 6167,
+     "file": "6167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6250",
+     "ms": 6250,
+     "file": "6250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6333",
+     "ms": 6333,
+     "file": "6333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6417",
+     "ms": 6417,
+     "file": "6417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6500",
+     "ms": 6500,
+     "file": "6500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6583",
+     "ms": 6583,
+     "file": "6583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6667",
+     "ms": 6667,
+     "file": "6667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6750",
+     "ms": 6750,
+     "file": "6750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6833",
+     "ms": 6833,
+     "file": "6833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@6917",
+     "ms": 6917,
+     "file": "6917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7000",
+     "ms": 7000,
+     "file": "7000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7083",
+     "ms": 7083,
+     "file": "7083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7167",
+     "ms": 7167,
+     "file": "7167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7250",
+     "ms": 7250,
+     "file": "7250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7333",
+     "ms": 7333,
+     "file": "7333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7400",
+     "ms": 7400,
+     "file": "7400.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "approach:dozlo.give_back"
+     ]
+    },
+    {
+     "id": "duck@7417",
+     "ms": 7417,
+     "file": "7417.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7500",
+     "ms": 7500,
+     "file": "7500.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7583",
+     "ms": 7583,
+     "file": "7583.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7667",
+     "ms": 7667,
+     "file": "7667.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7750",
+     "ms": 7750,
+     "file": "7750.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7833",
+     "ms": 7833,
+     "file": "7833.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@7917",
+     "ms": 7917,
+     "file": "7917.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8000",
+     "ms": 8000,
+     "file": "8000.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "contact:dozlo.give_back"
+     ]
+    },
+    {
+     "id": "duck@8083",
+     "ms": 8083,
+     "file": "8083.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8167",
+     "ms": 8167,
+     "file": "8167.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8250",
+     "ms": 8250,
+     "file": "8250.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8333",
+     "ms": 8333,
+     "file": "8333.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8417",
+     "ms": 8417,
+     "file": "8417.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8500",
+     "ms": 8500,
+     "file": "8500.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8583",
+     "ms": 8583,
+     "file": "8583.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8667",
+     "ms": 8667,
+     "file": "8667.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8750",
+     "ms": 8750,
+     "file": "8750.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8833",
+     "ms": 8833,
+     "file": "8833.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@8917",
+     "ms": 8917,
+     "file": "8917.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9000",
+     "ms": 9000,
+     "file": "9000.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9083",
+     "ms": 9083,
+     "file": "9083.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9167",
+     "ms": 9167,
+     "file": "9167.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9200",
+     "ms": 9200,
+     "file": "9200.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "transfer:dozlo.give_back"
+     ]
+    },
+    {
+     "id": "duck@9250",
+     "ms": 9250,
+     "file": "9250.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9333",
+     "ms": 9333,
+     "file": "9333.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9417",
+     "ms": 9417,
+     "file": "9417.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9500",
+     "ms": 9500,
+     "file": "9500.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9583",
+     "ms": 9583,
+     "file": "9583.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9667",
+     "ms": 9667,
+     "file": "9667.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9750",
+     "ms": 9750,
+     "file": "9750.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9833",
+     "ms": 9833,
+     "file": "9833.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@9917",
+     "ms": 9917,
+     "file": "9917.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10000",
+     "ms": 10000,
+     "file": "10000.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10083",
+     "ms": 10083,
+     "file": "10083.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10167",
+     "ms": 10167,
+     "file": "10167.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10250",
+     "ms": 10250,
+     "file": "10250.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10333",
+     "ms": 10333,
+     "file": "10333.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10417",
+     "ms": 10417,
+     "file": "10417.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10500",
+     "ms": 10500,
+     "file": "10500.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10583",
+     "ms": 10583,
+     "file": "10583.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10667",
+     "ms": 10667,
+     "file": "10667.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10750",
+     "ms": 10750,
+     "file": "10750.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10833",
+     "ms": 10833,
+     "file": "10833.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@10917",
+     "ms": 10917,
+     "file": "10917.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11000",
+     "ms": 11000,
+     "file": "11000.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11083",
+     "ms": 11083,
+     "file": "11083.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11167",
+     "ms": 11167,
+     "file": "11167.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11250",
+     "ms": 11250,
+     "file": "11250.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11333",
+     "ms": 11333,
+     "file": "11333.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11417",
+     "ms": 11417,
+     "file": "11417.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11500",
+     "ms": 11500,
+     "file": "11500.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11583",
+     "ms": 11583,
+     "file": "11583.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11667",
+     "ms": 11667,
+     "file": "11667.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11750",
+     "ms": 11750,
+     "file": "11750.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11833",
+     "ms": 11833,
+     "file": "11833.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@11917",
+     "ms": 11917,
+     "file": "11917.png",
+     "pass": "duck#1",
+     "data": {
+      "locomotionState": 0,
+      "emotionState": 0,
+      "outfitId": 0,
+      "beakPhoneme": 1,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    }
+   ],
+   "frames": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    14,
+    15,
+    15,
+    16,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    18,
+    19,
+    19,
+    20,
+    20,
+    20,
+    21,
+    21,
+    22,
+    22,
+    22,
+    23,
+    23,
+    24,
+    24,
+    24,
+    25,
+    25,
+    26,
+    26,
+    26,
+    27,
+    27,
+    28,
+    28,
+    28,
+    29,
+    29,
+    30,
+    30,
+    30,
+    31,
+    31,
+    32,
+    32,
+    32,
+    33,
+    33,
+    34,
+    34,
+    35,
+    36,
+    36,
+    37,
+    37,
+    37,
+    38,
+    38,
+    39,
+    39,
+    39,
+    40,
+    40,
+    41,
+    41,
+    41,
+    42,
+    42,
+    43,
+    43,
+    43,
+    44,
+    44,
+    45,
+    45,
+    45,
+    46,
+    46,
+    47,
+    47,
+    48,
+    49,
+    49,
+    50,
+    50,
+    50,
+    51,
+    51,
+    52,
+    52,
+    52,
+    53,
+    53,
+    54,
+    54,
+    54,
+    55,
+    55,
+    56,
+    56,
+    56,
+    57,
+    57,
+    58,
+    58,
+    58,
+    59,
+    59,
+    60,
+    60,
+    60,
+    61,
+    61,
+    62,
+    62,
+    62,
+    63,
+    63,
+    64,
+    64,
+    64,
+    65,
+    65,
+    66,
+    66,
+    66,
+    67,
+    67,
+    68,
+    68,
+    68,
+    69,
+    69,
+    70,
+    70,
+    70,
+    71,
+    71,
+    72,
+    72,
+    72,
+    73,
+    73,
+    74,
+    74,
+    74,
+    75,
+    75,
+    76,
+    76,
+    76,
+    77,
+    77,
+    78,
+    78,
+    78,
+    79,
+    79,
+    80,
+    80,
+    80,
+    81,
+    81,
+    82,
+    82,
+    82,
+    83,
+    83,
+    84,
+    84,
+    84,
+    85,
+    85,
+    86,
+    86,
+    86,
+    87,
+    87,
+    88,
+    88,
+    88,
+    89,
+    89,
+    90,
+    90,
+    91,
+    92,
+    92,
+    93,
+    93,
+    93,
+    94,
+    94,
+    95,
+    95,
+    95,
+    96,
+    96,
+    97,
+    97,
+    97,
+    98,
+    98,
+    99,
+    99,
+    99,
+    100,
+    100,
+    101,
+    101,
+    101,
+    102,
+    102,
+    103,
+    103,
+    103,
+    104,
+    104,
+    105,
+    105,
+    105,
+    106,
+    106,
+    107,
+    107,
+    107,
+    108,
+    108,
+    109,
+    109,
+    109,
+    110,
+    110,
+    111,
+    111,
+    111,
+    112,
+    112,
+    113,
+    114,
+    114,
+    115,
+    115,
+    116,
+    116,
+    116,
+    117,
+    117,
+    118,
+    118,
+    118,
+    119,
+    119,
+    120,
+    120,
+    120,
+    121,
+    121,
+    122,
+    122,
+    122,
+    123,
+    123,
+    124,
+    124,
+    124,
+    125,
+    125,
+    126,
+    126,
+    126,
+    127,
+    127,
+    128,
+    128,
+    128,
+    129,
+    129,
+    130,
+    130,
+    130,
+    131,
+    131,
+    132,
+    132,
+    132,
+    133,
+    133,
+    134,
+    134,
+    134,
+    135,
+    135,
+    136,
+    136,
+    136,
+    137,
+    137,
+    138,
+    138,
+    138,
+    139,
+    139,
+    140,
+    140,
+    140,
+    141,
+    141,
+    142,
+    142,
+    142,
+    143,
+    143,
+    144,
+    144,
+    144,
+    145,
+    145,
+    146,
+    146,
+    146,
+    147,
+    147
+   ],
+   "commands": {
+    "duck#0": "data locomotionState=1\ndata emotionState=0\ndata outfitId=0\ndata beakPhoneme=1\ndata reachRWeight=0\nadvance 0ms\nscreenshot 0.png\nadvance 83ms\nscreenshot 83.png\nadvance 84ms\nscreenshot 167.png\nadvance 83ms\nscreenshot 250.png\nadvance 83ms\nscreenshot 333.png\nadvance 84ms\nscreenshot 417.png\nadvance 83ms\nscreenshot 500.png\nadvance 83ms\nscreenshot 583.png\nadvance 84ms\nscreenshot 667.png\nadvance 83ms\nscreenshot 750.png\nadvance 83ms\nscreenshot 833.png\nadvance 84ms\nscreenshot 917.png\nadvance 83ms\nscreenshot 1000.png\nadvance 83ms\nscreenshot 1083.png\nadvance 84ms\nscreenshot 1167.png\nadvance 83ms\nscreenshot 1250.png\nadvance 83ms\nscreenshot 1333.png\nadvance 84ms\nscreenshot 1417.png\nadvance 83ms\nscreenshot 1500.png\nadvance 83ms\nscreenshot 1583.png\nadvance 84ms\nscreenshot 1667.png\nadvance 83ms\nscreenshot 1750.png\nadvance 83ms\nscreenshot 1833.png\nadvance 84ms\nscreenshot 1917.png\nadvance 83ms\nscreenshot 2000.png\nadvance 83ms\nscreenshot 2083.png\nadvance 84ms\nscreenshot 2167.png\nadvance 83ms\nscreenshot 2250.png\nadvance 83ms\nscreenshot 2333.png\nadvance 84ms\nscreenshot 2417.png\nadvance 83ms\ndata locomotionState=0\nadvance 0ms\nscreenshot 2500.png\nadvance 100ms\nscreenshot 2600.png\nadvance 67ms\ndata reachRWeight=0.127355\nadvance 0ms\nscreenshot 2667.png\nadvance 83ms\ndata reachRWeight=0.5\nadvance 0ms\nscreenshot 2750.png\nadvance 83ms\ndata reachRWeight=0.872645\nadvance 0ms\nscreenshot 2833.png\nadvance 67ms\ndata reachRWeight=1\nadvance 0ms\nscreenshot 2900.png\nadvance 17ms\nscreenshot 2917.png\nadvance 83ms\nscreenshot 3000.png\nadvance 83ms\nscreenshot 3083.png\nadvance 84ms\nscreenshot 3167.png\nadvance 83ms\nscreenshot 3250.png\nadvance 83ms\nscreenshot 3333.png\nadvance 84ms\nscreenshot 3417.png\nadvance 83ms\nscreenshot 3500.png\nadvance 83ms\nscreenshot 3583.png\nadvance 84ms\nscreenshot 3667.png\nadvance 83ms\nscreenshot 3750.png\nadvance 83ms\nscreenshot 3833.png\nadvance 67ms\ndata reachRWeight=0\nadvance 0ms\nscreenshot 3900.png\nadvance 17ms\nscreenshot 3917.png\nadvance 83ms\nscreenshot 4000.png\nadvance 83ms\nscreenshot 4083.png\nadvance 84ms\nscreenshot 4167.png\nadvance 83ms\nscreenshot 4250.png\nadvance 83ms\nscreenshot 4333.png\nadvance 84ms\nscreenshot 4417.png\nadvance 83ms\nscreenshot 4500.png\nadvance 83ms\nscreenshot 4583.png\nadvance 84ms\nscreenshot 4667.png\nadvance 83ms\nscreenshot 4750.png\nadvance 83ms\nscreenshot 4833.png\nadvance 84ms\nscreenshot 4917.png\nadvance 83ms\nscreenshot 5000.png\nadvance 100ms\nscreenshot 5100.png\nadvance 67ms\nscreenshot 5167.png\nadvance 83ms\nscreenshot 5250.png\nadvance 83ms\nscreenshot 5333.png\nadvance 84ms\nscreenshot 5417.png\nadvance 83ms\nscreenshot 5500.png\nadvance 83ms\nscreenshot 5583.png\nadvance 84ms\nscreenshot 5667.png\nadvance 83ms\nscreenshot 5750.png\nadvance 83ms\nscreenshot 5833.png\nadvance 84ms\nscreenshot 5917.png\nadvance 83ms\nscreenshot 6000.png\nadvance 83ms\nscreenshot 6083.png\nadvance 84ms\nscreenshot 6167.png\nadvance 83ms\nscreenshot 6250.png\nadvance 83ms\nscreenshot 6333.png\nadvance 84ms\nscreenshot 6417.png\nadvance 83ms\nscreenshot 6500.png\nadvance 83ms\nscreenshot 6583.png\nadvance 84ms\nscreenshot 6667.png\nadvance 83ms\nscreenshot 6750.png\nadvance 83ms\nscreenshot 6833.png\nadvance 84ms\nscreenshot 6917.png\nadvance 83ms\nscreenshot 7000.png\nadvance 83ms\nscreenshot 7083.png\nadvance 84ms\nscreenshot 7167.png\nadvance 83ms\nscreenshot 7250.png\nadvance 83ms\nscreenshot 7333.png\n",
+    "duck#1": "data locomotionState=1\ndata emotionState=0\ndata outfitId=0\ndata beakPhoneme=1\ndata reachRWeight=0\nadvance 0ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\ndata locomotionState=0\nadvance 0ms\nadvance 100ms\nadvance 67ms\ndata reachRWeight=0.127355\nadvance 0ms\nadvance 83ms\ndata reachRWeight=0.5\nadvance 0ms\nadvance 83ms\ndata reachRWeight=0.872645\nadvance 0ms\nadvance 67ms\ndata reachRWeight=1\nadvance 0ms\nadvance 17ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 67ms\ndata reachRWeight=0\nadvance 0ms\nadvance 17ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 100ms\nadvance 67ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 67ms\nscreenshot 7400.png\nadvance 17ms\nscreenshot 7417.png\nadvance 83ms\nscreenshot 7500.png\nadvance 83ms\nscreenshot 7583.png\nadvance 84ms\nscreenshot 7667.png\nadvance 83ms\nscreenshot 7750.png\nadvance 83ms\nscreenshot 7833.png\nadvance 84ms\nscreenshot 7917.png\nadvance 83ms\nscreenshot 8000.png\nadvance 83ms\nscreenshot 8083.png\nadvance 84ms\nscreenshot 8167.png\nadvance 83ms\nscreenshot 8250.png\nadvance 83ms\nscreenshot 8333.png\nadvance 84ms\nscreenshot 8417.png\nadvance 83ms\nscreenshot 8500.png\nadvance 83ms\nscreenshot 8583.png\nadvance 84ms\nscreenshot 8667.png\nadvance 83ms\nscreenshot 8750.png\nadvance 83ms\nscreenshot 8833.png\nadvance 84ms\nscreenshot 8917.png\nadvance 83ms\nscreenshot 9000.png\nadvance 83ms\nscreenshot 9083.png\nadvance 84ms\nscreenshot 9167.png\nadvance 33ms\nscreenshot 9200.png\nadvance 50ms\nscreenshot 9250.png\nadvance 83ms\nscreenshot 9333.png\nadvance 84ms\nscreenshot 9417.png\nadvance 83ms\nscreenshot 9500.png\nadvance 83ms\nscreenshot 9583.png\nadvance 84ms\nscreenshot 9667.png\nadvance 83ms\nscreenshot 9750.png\nadvance 83ms\nscreenshot 9833.png\nadvance 84ms\nscreenshot 9917.png\nadvance 83ms\nscreenshot 10000.png\nadvance 83ms\nscreenshot 10083.png\nadvance 84ms\nscreenshot 10167.png\nadvance 83ms\nscreenshot 10250.png\nadvance 83ms\nscreenshot 10333.png\nadvance 84ms\nscreenshot 10417.png\nadvance 83ms\nscreenshot 10500.png\nadvance 83ms\nscreenshot 10583.png\nadvance 84ms\nscreenshot 10667.png\nadvance 83ms\nscreenshot 10750.png\nadvance 83ms\nscreenshot 10833.png\nadvance 84ms\nscreenshot 10917.png\nadvance 83ms\nscreenshot 11000.png\nadvance 83ms\nscreenshot 11083.png\nadvance 84ms\nscreenshot 11167.png\nadvance 83ms\nscreenshot 11250.png\nadvance 83ms\nscreenshot 11333.png\nadvance 84ms\nscreenshot 11417.png\nadvance 83ms\nscreenshot 11500.png\nadvance 83ms\nscreenshot 11583.png\nadvance 84ms\nscreenshot 11667.png\nadvance 83ms\nscreenshot 11750.png\nadvance 83ms\nscreenshot 11833.png\nadvance 84ms\nscreenshot 11917.png\n"
+   }
+  }
+ }
+}

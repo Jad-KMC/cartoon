@@ -6,3 +6,4 @@ export * from './passes';
 export * from './transform';
 export * from './manifest';
 export * from './results';
+export * from './mock';

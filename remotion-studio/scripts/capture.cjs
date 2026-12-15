@@ -1,0 +1,117 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const {capture} = require('./matte.cjs');
+const {PNG} = require('pngjs');
+const {bind,planScene} = require('../.rig/lib/rig');
+const {passRecord,resultsFile,validateResults,checkManifest,serialize} = require('@wattle/performance-engine');
+
+function asset(root, name) {
+  if (typeof name !== 'string' || !name || path.isAbsolute(name) || name.split(/[\\/]/).includes('..'))
+    throw Error('Unsafe asset path '+name);
+  const file = path.join(root,name);
+  if (!fs.statSync(file,{throwIfNoEntry:false})?.isFile() || !fs.statSync(file).size)
+    throw Error('Missing or empty asset '+file);
+}
+
+function preflight(scene, fps=30) {
+  if (!Number.isFinite(scene.durationSec) || Math.round(scene.durationSec * fps)<1)
+    throw Error('Invalid scene duration');
+  if (typeof scene.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(scene.id)) throw Error('Unsafe scene id');
+  for (const id of ['koala','duck']) {
+    const keys = scene.characters[id];
+    if (keys[0]?.sec !== 0) throw Error('Missing opening pose for '+id);
+    keys.forEach((k,i)=>{
+      if (!Number.isFinite(k.sec) || (i && k.sec <= keys[i-1].sec)) throw Error('Unsorted keys '+id);
+      bind(id,k,0);
+      if (k.sec > scene.durationSec || !Number.isFinite(k.x) || !Number.isFinite(k.y) ||
+          !Number.isFinite(k.scale ?? 1) || (k.scale ?? 1) <= 0) throw Error('Invalid position for '+id);
+    });
+  }
+  for (const line of scene.dialogue ?? []) {
+    if (!line.audioFile || !line.rhubarb?.mouthCues?.length || !(line.endSec > line.startSec))
+      throw Error('Missing audio, timing or cues for '+line.id);
+    if (!['koala','duck'].includes(line.speaker) || !(line.startSec >= 0 && line.endSec <= scene.durationSec) ||
+        Math.round(line.endSec*fps) <= Math.round(line.startSec*fps)) throw Error('Invalid line timing or speaker '+line.id);
+    asset('public',line.audioFile);
+    let end=0;
+    for (const cue of line.rhubarb.mouthCues) {
+      if (!/^[A-HX]$/.test(cue.value) || !Number.isFinite(cue.start) || !Number.isFinite(cue.end) ||
+          cue.start < end || !(cue.end > cue.start)) throw Error('Bad cue on '+line.id);
+      end=cue.end;
+    }
+  }
+  for (const file of [scene.backgroundPath,...(scene.props ?? []).map(p=>p.spritePath)])
+    asset('public/assets',file);
+}
+
+// The capture.cjs command serializer now lives in the engine (byte-identical on the legacy route).
+const commands = samples => serialize(samples);
+
+function validateFrame(file) {
+  const {width,height,data} = PNG.sync.read(fs.readFileSync(file));
+  let populated = 0;
+  for(let i=3; i<data.length && populated<1024; i+=4) if(data[i]>128) populated++;
+  if (width !== 720 || height !== 720 ||
+      [0,719,719*720,720*720-1].some(i=>data[4*i+3] !== 0) ||
+      populated < 1024) throw Error('Expected transparent populated 720px frame '+file);
+}
+
+// One manifest per scene. Passes run in its dependency order (a recipient after the donor
+// segments it reads); every pass replays its actor from 0 ms and screenshots only its own
+// segment. Each pass writes one results record (results/<actor>.<n>.json) next to manifest.json.
+function render(script, {mode='production'} = {}) {
+  const hz = script.steppedCharacterFps ?? 12;
+  if (!(hz>0 && hz<=script.fps)) throw Error('Invalid capture rate');
+  if (!Number.isInteger(script.fps) || !script.scenes.length ||
+      new Set(script.scenes.map(s=>s.id)).size !== script.scenes.length) throw Error('Invalid fps or duplicate/empty scenes');
+  script.scenes.forEach(scene=>preflight(scene,script.fps));
+  const manifests = script.scenes.map(scene=>planScene(scene,script.fps,hz,mode));
+  manifests.forEach(m=>{const e=checkManifest(m); if (e.length) throw Error(m.scene+': '+e.join('; '));});
+  script.scenes.forEach((scene,i)=>captureScene(scene,manifests[i]));
+}
+
+function captureScene(scene, m) {
+  const dest = path.resolve('public/captures',scene.id);
+  fs.mkdirSync(path.dirname(dest),{recursive:true});
+  const cwd = fs.mkdtempSync(dest+'-');
+  try {
+    fs.mkdirSync(path.join(cwd,'results'));
+    const records = [];
+    for (const pass of m.passes) {
+      const id = pass.actor;
+      const owner = scene.props?.find(p=>p.heldBy===id);
+      const project = path.resolve('../rive-projects',id);
+      const actorDir = path.join(cwd,id);
+      const work = path.join(cwd,'.pass-'+pass.id.replace('#','.'));
+      fs.mkdirSync(actorDir,{recursive:true});
+      fs.mkdirSync(work);
+      capture(project,work,m.actors[id].commands[pass.id],owner ? id : undefined);
+      const own = m.actors[id].samples.filter(s=>s.pass===pass.id);
+      for (const s of own) validateFrame(path.join(work,s.file));
+      let held;
+      if (owner) {
+        held = JSON.parse(fs.readFileSync(path.join(work,'ownership.json'),'utf8'));
+        for (const s of own) if (typeof held[s.ms] !== 'boolean') throw Error('Missing ownership for '+id+' at '+s.ms);
+      }
+      for (const name of fs.readdirSync(work)) if (name.endsWith('.png')) fs.renameSync(path.join(work,name),path.join(actorDir,name));
+      fs.rmSync(work,{recursive:true,force:true});
+      const donors = pass.dependsOn.map(d=>records.find(r=>r.pass===d));
+      const record = passRecord(m,pass,s=>held ? {ownership:{[owner.id]:held[s.ms]}} : undefined,donors);
+      records.push(record);
+      fs.writeFileSync(path.join(cwd,resultsFile(pass.id)),JSON.stringify(record,null,1)+'\n');
+    }
+    const {errors} = validateResults(m,records);
+    if (errors.length) throw Error(errors.join('\n'));
+    fs.writeFileSync(path.join(cwd,'manifest.json'),JSON.stringify(m,null,1)+'\n');
+    fs.rmSync(dest,{recursive:true,force:true});
+    fs.renameSync(cwd,dest);
+  } finally {
+    fs.rmSync(cwd,{recursive:true,force:true});
+  }
+}
+if (require.main === module) {
+  const mode = (process.argv.find(a=>a.startsWith('--mode='))??'--mode=production').slice(7);
+  if (!['probe','production'].includes(mode)) throw Error('--mode must be probe or production');
+  render(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),{mode});
+}
+module.exports = {render,captureScene,preflight,commands,validateFrame};

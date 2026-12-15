@@ -1,0 +1,276 @@
+{
+  "fps": 30,
+  "steppedCharacterFps": 12,
+  "scenes": [
+    {
+      "id": "bench",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_playroom.jpg",
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "locomotion": "idle_stand",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          },
+          {
+            "sec": 0.5,
+            "locomotion": "reach_grab",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          },
+          {
+            "sec": 2.5,
+            "locomotion": "release_feather",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          },
+          {
+            "sec": 3.75,
+            "locomotion": "idle_stand",
+            "x": 355,
+            "y": 580,
+            "scale": 0.9
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "locomotion": "idle_stand",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          },
+          {
+            "sec": 0.5,
+            "locomotion": "grab_block",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          },
+          {
+            "sec": 2.5,
+            "locomotion": "release_block",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          },
+          {
+            "sec": 3.75,
+            "locomotion": "idle_stand",
+            "x": 915,
+            "y": 580,
+            "scale": 0.75
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "feather-stand",
+          "spritePath": "props/playroom_kitchen/block_green_sq.png",
+          "zIndex": 10,
+          "contactShadow": true,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 521,
+              "y": 548,
+              "scale": 0.73
+            }
+          ]
+        },
+        {
+          "id": "tower-bottom",
+          "spritePath": "props/playroom_kitchen/block_orange_sq.png",
+          "zIndex": 10,
+          "contactShadow": true,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 818,
+              "y": 554,
+              "scale": 0.66
+            }
+          ]
+        },
+        {
+          "id": "tower-top",
+          "spritePath": "props/playroom_kitchen/block_green_sq.png",
+          "zIndex": 11,
+          "contactShadow": true,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 818,
+              "y": 490,
+              "scale": 0.66
+            }
+          ]
+        },
+        {
+          "heldBy": "koala",
+          "id": "koala",
+          "spritePath": "props/learning_nature/blue_feather.png",
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 518,
+              "y": 509,
+              "scale": 0.414,
+              "rotation": 55
+            },
+            {
+              "sec": 0.85,
+              "x": 518,
+              "y": 509,
+              "scale": 0.414,
+              "rotation": 55
+            },
+            {
+              "sec": 0.9666666666666667,
+              "x": 515,
+              "y": 500,
+              "scale": 0.414,
+              "rotation": 72
+            },
+            {
+              "sec": 2.94,
+              "x": 515,
+              "y": 500,
+              "scale": 0.414,
+              "rotation": 72
+            },
+            {
+              "sec": 3.07,
+              "x": 518,
+              "y": 509,
+              "scale": 0.414,
+              "rotation": 55
+            }
+          ],
+          "contactShadow": true
+        },
+        {
+          "heldBy": "duck",
+          "id": "duck",
+          "spritePath": "props/playroom_kitchen/bench.png",
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 818.5,
+              "y": 436,
+              "scale": 0.45,
+              "rotation": -5
+            }
+          ],
+          "contactShadow": true
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "koala",
+          "speaker": "koala",
+          "text": "Slow and see.",
+          "audioFile": "koala.wav",
+          "startSec": 0,
+          "endSec": 1.5,
+          "rhubarb": {
+            "mouthCues": [
+              {
+                "start": 0,
+                "end": 0.06,
+                "value": "X"
+              },
+              {
+                "start": 0.06,
+                "end": 0.13,
+                "value": "B"
+              },
+              {
+                "start": 0.13,
+                "end": 0.26,
+                "value": "E"
+              },
+              {
+                "start": 0.26,
+                "end": 0.33,
+                "value": "F"
+              },
+              {
+                "start": 0.33,
+                "end": 0.82,
+                "value": "B"
+              },
+              {
+                "start": 0.82,
+                "end": 1.02,
+                "value": "X"
+              }
+            ]
+          }
+        },
+        {
+          "id": "duck",
+          "speaker": "duck",
+          "text": "Ooh, a treasure!",
+          "audioFile": "duck.wav",
+          "startSec": 2,
+          "endSec": 3.5,
+          "rhubarb": {
+            "mouthCues": [
+              {
+                "start": 0,
+                "end": 0.03,
+                "value": "X"
+              },
+              {
+                "start": 0.03,
+                "end": 0.17,
+                "value": "D"
+              },
+              {
+                "start": 0.17,
+                "end": 0.49,
+                "value": "B"
+              },
+              {
+                "start": 0.49,
+                "end": 0.55,
+                "value": "C"
+              },
+              {
+                "start": 0.55,
+                "end": 0.74,
+                "value": "B"
+              },
+              {
+                "start": 0.74,
+                "end": 0.81,
+                "value": "C"
+              },
+              {
+                "start": 0.81,
+                "end": 0.88,
+                "value": "B"
+              },
+              {
+                "start": 0.88,
+                "end": 1.09,
+                "value": "E"
+              },
+              {
+                "start": 1.09,
+                "end": 1.29,
+                "value": "X"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

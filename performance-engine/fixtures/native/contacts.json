@@ -1,0 +1,1264 @@
+{
+ "touch": 21,
+ "handoff": 26,
+ "errorsPx": [
+  1.1816302298096022,
+  1.1816302298096022,
+  0.9409983746937894,
+  0.15541142588657098,
+  0.5947262156590841,
+  0.8307066446175759
+ ],
+ "duck": [
+  {
+   "ms": 0,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 439.0,
+     "rotation": 0.0
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 83,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 439.0,
+     "rotation": 0.0
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 167,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 439.0,
+     "rotation": 0.0
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 250,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 439.0,
+     "rotation": 0.0
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 333,
+   "sockets": {
+    "gripR": {
+     "x": 331.0,
+     "y": 438.0,
+     "rotation": 0.04164257909858842
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 417,
+   "sockets": {
+    "gripR": {
+     "x": 330.0,
+     "y": 436.0,
+     "rotation": 0.07994792414782756
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 500,
+   "sockets": {
+    "gripR": {
+     "x": 329.0,
+     "y": 433.0,
+     "rotation": 0.1217824166130515
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 583,
+   "sockets": {
+    "gripR": {
+     "x": 327.7352941176471,
+     "y": 429.3235294117647,
+     "rotation": 0.17460133230862088
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 667,
+   "sockets": {
+    "gripR": {
+     "x": 326.5,
+     "y": 425.1764705882353,
+     "rotation": 0.22100840075198522
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 750,
+   "sockets": {
+    "gripR": {
+     "x": 325.4142857142857,
+     "y": 420.4142857142857,
+     "rotation": 0.28494549826184873
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 833,
+   "sockets": {
+    "gripR": {
+     "x": 324.74242424242425,
+     "y": 415.43939393939394,
+     "rotation": 0.33894198333236975
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 917,
+   "sockets": {
+    "gripR": {
+     "x": 323.8939393939394,
+     "y": 410.530303030303,
+     "rotation": 0.38252607375290193
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1000,
+   "sockets": {
+    "gripR": {
+     "x": 323.5,
+     "y": 405.5,
+     "rotation": 0.44117948041498106
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1083,
+   "sockets": {
+    "gripR": {
+     "x": 323.3529411764706,
+     "y": 400.9117647058824,
+     "rotation": 0.48292896578727157
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1167,
+   "sockets": {
+    "gripR": {
+     "x": 322.7903225806452,
+     "y": 396.85483870967744,
+     "rotation": 0.5105425081709878
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1250,
+   "sockets": {
+    "gripR": {
+     "x": 322.5625,
+     "y": 393.5625,
+     "rotation": 0.5364052488623304
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1333,
+   "sockets": {
+    "gripR": {
+     "x": 322.46875,
+     "y": 391.25,
+     "rotation": 0.5570481042281361
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1417,
+   "sockets": {
+    "gripR": {
+     "x": 322.15625,
+     "y": 390.21875,
+     "rotation": 0.5625234899369497
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1500,
+   "sockets": {
+    "gripR": {
+     "x": 321.78125,
+     "y": 390.15625,
+     "rotation": 0.543780455574159
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1583,
+   "sockets": {
+    "gripR": {
+     "x": 321.71875,
+     "y": 389.78125,
+     "rotation": 0.5587373796806667
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1667,
+   "sockets": {
+    "gripR": {
+     "x": 321.6290322580645,
+     "y": 389.758064516129,
+     "rotation": 0.5513213614350004
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1750,
+   "sockets": {
+    "gripR": {
+     "x": 321.71875,
+     "y": 389.78125,
+     "rotation": 0.5524574181187734
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1833,
+   "sockets": {
+    "gripR": {
+     "x": 321.71875,
+     "y": 389.78125,
+     "rotation": 0.5587373796806667
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 1917,
+   "sockets": {
+    "gripR": {
+     "x": 321.96875,
+     "y": 390.1875,
+     "rotation": 0.5541480997840074
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2000,
+   "sockets": {
+    "gripR": {
+     "x": 322.1333333333333,
+     "y": 390.3666666666667,
+     "rotation": 0.5567709630906936
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2083,
+   "sockets": {
+    "gripR": {
+     "x": 322.4375,
+     "y": 390.5625,
+     "rotation": 0.5660320759174925
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2167,
+   "sockets": {
+    "gripR": {
+     "x": 322.78125,
+     "y": 391.15625,
+     "rotation": 0.5659287374063076
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2250,
+   "sockets": {
+    "gripR": {
+     "x": 323.1333333333333,
+     "y": 391.3666666666667,
+     "rotation": 0.5719698990121822
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2333,
+   "sockets": {
+    "gripR": {
+     "x": 323.46774193548384,
+     "y": 391.8225806451613,
+     "rotation": 0.5746977205966938
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2417,
+   "sockets": {
+    "gripR": {
+     "x": 323.69354838709677,
+     "y": 392.2096774193548,
+     "rotation": 0.5731116715204384
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2500,
+   "sockets": {
+    "gripR": {
+     "x": 323.95454545454544,
+     "y": 393.07575757575756,
+     "rotation": 0.576137983409955
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2583,
+   "sockets": {
+    "gripR": {
+     "x": 323.96875,
+     "y": 395.1875,
+     "rotation": 0.5541480997840074
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2667,
+   "sockets": {
+    "gripR": {
+     "x": 323.7258064516129,
+     "y": 397.88709677419354,
+     "rotation": 0.5278813329940101
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2750,
+   "sockets": {
+    "gripR": {
+     "x": 323.5,
+     "y": 401.5,
+     "rotation": 0.47999492649644315
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2833,
+   "sockets": {
+    "gripR": {
+     "x": 323.5,
+     "y": 405.5,
+     "rotation": 0.44117948041498106
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2917,
+   "sockets": {
+    "gripR": {
+     "x": 323.53125,
+     "y": 409.96875,
+     "rotation": 0.3781171149798815
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3000,
+   "sockets": {
+    "gripR": {
+     "x": 324.0,
+     "y": 414.5,
+     "rotation": 0.32503461483992546
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3083,
+   "sockets": {
+    "gripR": {
+     "x": 324.74242424242425,
+     "y": 418.92424242424244,
+     "rotation": 0.2666944291264904
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3167,
+   "sockets": {
+    "gripR": {
+     "x": 325.55882352941177,
+     "y": 423.3235294117647,
+     "rotation": 0.20433878078254336
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3250,
+   "sockets": {
+    "gripR": {
+     "x": 326.9117647058824,
+     "y": 427.3235294117647,
+     "rotation": 0.15004778923272796
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3333,
+   "sockets": {
+    "gripR": {
+     "x": 328.24285714285713,
+     "y": 431.04285714285714,
+     "rotation": 0.10280833218692749
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3417,
+   "sockets": {
+    "gripR": {
+     "x": 330.0,
+     "y": 434.0,
+     "rotation": 0.08042317581943244
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3500,
+   "sockets": {
+    "gripR": {
+     "x": 331.0,
+     "y": 437.0,
+     "rotation": 0.0029850657605735597
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3583,
+   "sockets": {
+    "gripR": {
+     "x": 332.04285714285714,
+     "y": 438.75714285714287,
+     "rotation": 0.01013680245618026
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3667,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 439.0,
+     "rotation": 0.0
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3750,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 440.0,
+     "rotation": 0.0
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3833,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 440.0,
+     "rotation": 0.0
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 3917,
+   "sockets": {
+    "gripR": {
+     "x": 332.0,
+     "y": 440.0,
+     "rotation": 0.04164257909858842
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  }
+ ],
+ "koala": [
+  {
+   "ms": 0,
+   "sockets": {
+    "gripR": {
+     "x": 455.75714285714287,
+     "y": 528.5857142857143,
+     "rotation": 1.7900611190207947
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 83,
+   "sockets": {
+    "gripR": {
+     "x": 456.07142857142856,
+     "y": 528.5857142857143,
+     "rotation": 1.7490512584476037
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 167,
+   "sockets": {
+    "gripR": {
+     "x": 455.6764705882353,
+     "y": 528.3823529411765,
+     "rotation": 1.7579370589141032
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 250,
+   "sockets": {
+    "gripR": {
+     "x": 455.07142857142856,
+     "y": 528.5857142857143,
+     "rotation": 1.7527128485831025
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 333,
+   "sockets": {
+    "gripR": {
+     "x": 454.55882352941177,
+     "y": 528.3235294117648,
+     "rotation": 1.7333250988777213
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 417,
+   "sockets": {
+    "gripR": {
+     "x": 454.0,
+     "y": 528.1470588235294,
+     "rotation": 1.695910046537494
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 500,
+   "sockets": {
+    "gripR": {
+     "x": 454.0,
+     "y": 528.0,
+     "rotation": 1.681992195910234
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 583,
+   "sockets": {
+    "gripR": {
+     "x": 453.3235294117647,
+     "y": 527.9705882352941,
+     "rotation": 1.6261584156987814
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 667,
+   "sockets": {
+    "gripR": {
+     "x": 454.0,
+     "y": 527.0,
+     "rotation": 1.6124389058934852
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 750,
+   "sockets": {
+    "gripR": {
+     "x": 457.0,
+     "y": 524.0,
+     "rotation": 1.5291537476963082
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 833,
+   "sockets": {
+    "gripR": {
+     "x": 463.8939393939394,
+     "y": 519.3787878787879,
+     "rotation": 1.4374789054386368
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 917,
+   "sockets": {
+    "gripR": {
+     "x": 474.1875,
+     "y": 510.8125,
+     "rotation": 1.2850400497351124
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1000,
+   "sockets": {
+    "gripR": {
+     "x": 487.25,
+     "y": 498.25,
+     "rotation": 1.0910864451679216
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1083,
+   "sockets": {
+    "gripR": {
+     "x": 500.75,
+     "y": 483.25,
+     "rotation": 0.8924373415256538
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1167,
+   "sockets": {
+    "gripR": {
+     "x": 511.5689655172414,
+     "y": 469.2241379310345,
+     "rotation": 0.7511404714360513
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1250,
+   "sockets": {
+    "gripR": {
+     "x": 519.53125,
+     "y": 458.0,
+     "rotation": 0.6234308114114129
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1333,
+   "sockets": {
+    "gripR": {
+     "x": 527.1774193548387,
+     "y": 447.46774193548384,
+     "rotation": 0.5400152557246402
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1417,
+   "sockets": {
+    "gripR": {
+     "x": 534.0151515151515,
+     "y": 438.40909090909093,
+     "rotation": 0.4890228718467685
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1500,
+   "sockets": {
+    "gripR": {
+     "x": 539.6818181818181,
+     "y": 431.1969696969697,
+     "rotation": 0.45040521603208367
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1583,
+   "sockets": {
+    "gripR": {
+     "x": 544.3333333333334,
+     "y": 425.6666666666667,
+     "rotation": 0.4304117702372303
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1667,
+   "sockets": {
+    "gripR": {
+     "x": 547.4354838709677,
+     "y": 422.66129032258067,
+     "rotation": 0.4667335684701651
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1750,
+   "sockets": {
+    "gripR": {
+     "x": 548.5,
+     "y": 422.0,
+     "rotation": 0.48292896578727157
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1833,
+   "sockets": {
+    "gripR": {
+     "x": 548.5,
+     "y": 422.0,
+     "rotation": 0.48292896578727157
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 1917,
+   "sockets": {
+    "gripR": {
+     "x": 548.6470588235294,
+     "y": 422.0882352941176,
+     "rotation": 0.46069520968724653
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2000,
+   "sockets": {
+    "gripR": {
+     "x": 548.5967741935484,
+     "y": 421.4032258064516,
+     "rotation": 0.42840489638227686
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2083,
+   "sockets": {
+    "gripR": {
+     "x": 548.758064516129,
+     "y": 420.88709677419354,
+     "rotation": 0.3787228525840198
+    }
+   },
+   "ownership": {
+    "feather": false
+   }
+  },
+  {
+   "ms": 2167,
+   "sockets": {
+    "gripR": {
+     "x": 549.0294117647059,
+     "y": 421.11764705882354,
+     "rotation": 0.36430185229415224
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2250,
+   "sockets": {
+    "gripR": {
+     "x": 549.0294117647059,
+     "y": 421.11764705882354,
+     "rotation": 0.36430185229415224
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2333,
+   "sockets": {
+    "gripR": {
+     "x": 548.1875,
+     "y": 421.1875,
+     "rotation": 0.3507315608083525
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2417,
+   "sockets": {
+    "gripR": {
+     "x": 545.8125,
+     "y": 421.8125,
+     "rotation": 0.32110616071167064
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2500,
+   "sockets": {
+    "gripR": {
+     "x": 542.3529411764706,
+     "y": 423.3235294117647,
+     "rotation": 0.29177906666276465
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2583,
+   "sockets": {
+    "gripR": {
+     "x": 537.8125,
+     "y": 425.8125,
+     "rotation": 0.2898876737407658
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2667,
+   "sockets": {
+    "gripR": {
+     "x": 532.5,
+     "y": 429.0,
+     "rotation": 0.3064161659169914
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2750,
+   "sockets": {
+    "gripR": {
+     "x": 526.7121212121212,
+     "y": 432.8333333333333,
+     "rotation": 0.34263954019680315
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2833,
+   "sockets": {
+    "gripR": {
+     "x": 520.4354838709677,
+     "y": 436.7258064516129,
+     "rotation": 0.3953666376023886
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 2917,
+   "sockets": {
+    "gripR": {
+     "x": 513.7727272727273,
+     "y": 440.8636363636364,
+     "rotation": 0.43381412078032006
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3000,
+   "sockets": {
+    "gripR": {
+     "x": 507.0882352941176,
+     "y": 445.3529411764706,
+     "rotation": 0.46144739252919076
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3083,
+   "sockets": {
+    "gripR": {
+     "x": 500.5,
+     "y": 449.5,
+     "rotation": 0.520145780691263
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3167,
+   "sockets": {
+    "gripR": {
+     "x": 493.9193548387097,
+     "y": 453.7258064516129,
+     "rotation": 0.5583157078639281
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3250,
+   "sockets": {
+    "gripR": {
+     "x": 488.11290322580646,
+     "y": 457.46774193548384,
+     "rotation": 0.6047336044463324
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3333,
+   "sockets": {
+    "gripR": {
+     "x": 482.6290322580645,
+     "y": 460.758064516129,
+     "rotation": 0.6376322594862184
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3417,
+   "sockets": {
+    "gripR": {
+     "x": 478.25,
+     "y": 463.75,
+     "rotation": 0.6674299433224041
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3500,
+   "sockets": {
+    "gripR": {
+     "x": 474.5967741935484,
+     "y": 466.01612903225805,
+     "rotation": 0.6994608926409009
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3583,
+   "sockets": {
+    "gripR": {
+     "x": 472.4,
+     "y": 467.8666666666667,
+     "rotation": 0.7242098191272406
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3667,
+   "sockets": {
+    "gripR": {
+     "x": 471.5967741935484,
+     "y": 468.01612903225805,
+     "rotation": 0.7359279812159851
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3750,
+   "sockets": {
+    "gripR": {
+     "x": 471.5967741935484,
+     "y": 468.01612903225805,
+     "rotation": 0.7436608364862399
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3833,
+   "sockets": {
+    "gripR": {
+     "x": 471.69354838709677,
+     "y": 468.1774193548387,
+     "rotation": 0.7550469553256954
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  },
+  {
+   "ms": 3917,
+   "sockets": {
+    "gripR": {
+     "x": 471.8666666666667,
+     "y": 468.6,
+     "rotation": 0.7588312718747162
+    }
+   },
+   "ownership": {
+    "feather": true
+   }
+  }
+ ]
+}

@@ -3,9 +3,11 @@
 Per-eye layers cut from the existing production eye sprites, so gaze, blinks
 and brows can be driven continuously instead of by whole-image swaps.
 
-**Status:** Dippa (duck) prototype. Dozlo (koala) follows once Dippa's layers
-are accepted in Rive. Nothing here is wired into a `.riv` yet; that is Astra's
-RML/generator step.
+**Status:** Dippa (duck) layers, vector apertures and references delivered;
+Astra verified vector clipping natively. Dozlo (koala) layers, apertures and
+references started 2026-12-15 with the same conventions (`koala/`). Nothing
+here is wired into a `.riv` yet; native generator changes and rendered
+validation are Astra's step.
 
 ## Source and preservation
 
@@ -110,3 +112,49 @@ python3 -I tools/eye_kit/make_preview.py rive-projects/duck/assets art/eye_kit/d
 - Viewer gaze for Dippa's 3/4 pose: approved by Todd on Dec 15 as gazeX 0.35, gazeY 0.
 - Astra to check speech (beak) and mirrored (`scale(-s, s)`) playback in native
   capture.
+
+## Dozlo (`koala/`)
+
+Same build, layer names, draw order, canvases and manifest shape as Dippa,
+from `rive-projects/koala/assets/eyes_{open,worried,sleepy,laugh}.png`
+(byte-identical to `production/milo 0795ce1`; hashes in `koala/manifest.json`).
+Rebuild:
+
+    git show 0795ce1:rive-projects/koala/scene.rml > /tmp/koala.rml
+    python3 -I tools/eye_kit/build_eye_kit.py rive-projects/koala/assets art/eye_kit/koala --rig koala \
+      --source-rev "..." --rml /tmp/koala.rml --rml-label "production/milo 0795ce1 rive-projects/koala/scene.rml"
+    python3 -I tools/eye_kit/export_apertures.py art/eye_kit/koala
+
+- **Sides.** Dozlo faces screen-right, so his screen-left eye is the *near*
+  eye (anatomical R, the larger one in every sprite) and his screen-right eye is
+  *far* (anatomical L). Dippa is the mirror case. Every eye and brow records
+  `anatomical` and `screen`.
+- **Registration.** Read from the rig RML: every `Eyes_*` image sits at
+  EyesSolo x 42, y -62 (inside HeadUpright, which is x -8 rotated pi/2 inside
+  HeadVisual) with its own scale 1.00 x 0.96, placed by its centre. Each
+  expression keeps its own canvas (open 164x114, worried 166x107, sleepy
+  166x106, laugh 154x92), and `manifest.json` / `apertures.json` carry the
+  registration per expression. Aperture vertices are given in `eyesParent`
+  space (HeadUpright before its rotation).
+- **Opening.** His outline is a light grey ring, so the opening is the
+  near-white sclera only (`interiorLum` 222; Dippa 140).
+- **Sleepy lid.** Grey, ending in a dark lid line that touches the pupil. The
+  lid is cut per column down to the bottom of that line, the pupil's hidden top
+  is completed as a fitted ellipse, and the clip is the visible opening plus
+  2 px under the lid line, so the pupil never shows above the lid.
+- **Closed arc (`laugh/`).** His `slow_blink` shows `Eyes_Laugh` as the closed
+  eye, which also swaps in laugh's brows. The kit cuts laugh into `near_arc`,
+  `far_arc` and two brows, so a closed eye can sit under any expression's brows.
+  `reference/laugh/arcs_with_<expr>_brows.png` shows each pairing on that
+  expression's canvas (arcs shifted by half the canvas size difference, as the
+  shared registration implies).
+- **Blink lids** use his lid grey (196,192,186) and lid line (32,30,25).
+- **Viewer gaze.** Not a copy of Dippa's approved (0.35, 0). The candidate is
+  derived per eye: the same share of each eye's opening as Dippa's approved
+  shift, away from Dozlo's own facing, through his gaze envelope. Result
+  gazeX -0.43, gazeY 0 (`reference/open/viewer_candidate.png`, derivation in
+  `reference/reference.json`). It is for Todd to review on his face and is not
+  approved.
+
+Parity against the originals (premultiplied, pixels over 16 levels): open 3,
+worried 0, sleepy 0, laugh 0. Aperture vector fidelity IoU 0.978 to 0.987.

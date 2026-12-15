@@ -1,0 +1,1265 @@
+{
+ "rig": "koala",
+ "sourceRev": "main 48e9fcc rive-projects/koala/assets (identical to production/milo 0795ce1)",
+ "lidRGB": [
+  196,
+  192,
+  186
+ ],
+ "lineRGB": [
+  32,
+  30,
+  25
+ ],
+ "lidSteps": [
+  0.0,
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95,
+  1.0
+ ],
+ "expressions": {
+  "open": {
+   "source": "eyes_open.png",
+   "sha256": "76a0480c4d8552e3cd296382b12962d0ac4cbd66f3185abfb9823f696d8cce80",
+   "canvas": [
+    164,
+    114
+   ],
+   "eyes": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "files": {
+      "white": "near_white.png",
+      "pupil": "near_pupil.png",
+      "rim": "near_rim.png",
+      "aperture": "near_aperture.png",
+      "lids": [
+       "near_lid_005.png",
+       "near_lid_010.png",
+       "near_lid_015.png",
+       "near_lid_020.png",
+       "near_lid_025.png",
+       "near_lid_030.png",
+       "near_lid_035.png",
+       "near_lid_040.png",
+       "near_lid_045.png",
+       "near_lid_050.png",
+       "near_lid_055.png",
+       "near_lid_060.png",
+       "near_lid_065.png",
+       "near_lid_070.png",
+       "near_lid_075.png",
+       "near_lid_080.png",
+       "near_lid_085.png",
+       "near_lid_090.png",
+       "near_lid_095.png",
+       "near_lid_100.png"
+      ]
+     },
+     "pupilCenter": [
+      37.74842105263158,
+      77.18947368421053
+     ],
+     "pupilArea": 950,
+     "aperturePath": "M40.5 53.5 L31.5 52.5 L23.5 55.5 L19.5 58.5 L13.5 70.5 L13.5 83.5 L15.5 87.5 L21.5 93.5 L24.5 94.5 L26.5 96.5 L36.5 96.5 L37.5 95.5 L41.5 95.5 L46.5 93.5 L50.5 89.5 L54.5 79.5 L53.5 69.5 L50.5 61.5 L44.5 55.5 Z",
+     "aperturePoints": [
+      [
+       40.5,
+       53.5
+      ],
+      [
+       31.5,
+       52.5
+      ],
+      [
+       23.5,
+       55.5
+      ],
+      [
+       19.5,
+       58.5
+      ],
+      [
+       13.5,
+       70.5
+      ],
+      [
+       13.5,
+       83.5
+      ],
+      [
+       15.5,
+       87.5
+      ],
+      [
+       21.5,
+       93.5
+      ],
+      [
+       24.5,
+       94.5
+      ],
+      [
+       26.5,
+       96.5
+      ],
+      [
+       36.5,
+       96.5
+      ],
+      [
+       37.5,
+       95.5
+      ],
+      [
+       41.5,
+       95.5
+      ],
+      [
+       46.5,
+       93.5
+      ],
+      [
+       50.5,
+       89.5
+      ],
+      [
+       54.5,
+       79.5
+      ],
+      [
+       53.5,
+       69.5
+      ],
+      [
+       50.5,
+       61.5
+      ],
+      [
+       44.5,
+       55.5
+      ]
+     ],
+     "gazeEnvelope": {
+      "directions": 24,
+      "radiiPx": [
+       5.5,
+       5.5,
+       5.0,
+       6.0,
+       6.0,
+       6.5,
+       7.5,
+       8.5,
+       9.5,
+       12.0,
+       13.0,
+       13.5,
+       14.5,
+       16.0,
+       15.5,
+       16.0,
+       15.5,
+       15.0,
+       12.5,
+       10.5,
+       9.0,
+       7.5,
+       7.5,
+       6.5
+      ],
+      "minInside": 0.8,
+      "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
+     }
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "files": {
+      "white": "far_white.png",
+      "pupil": "far_pupil.png",
+      "rim": "far_rim.png",
+      "aperture": "far_aperture.png",
+      "lids": [
+       "far_lid_005.png",
+       "far_lid_010.png",
+       "far_lid_015.png",
+       "far_lid_020.png",
+       "far_lid_025.png",
+       "far_lid_030.png",
+       "far_lid_035.png",
+       "far_lid_040.png",
+       "far_lid_045.png",
+       "far_lid_050.png",
+       "far_lid_055.png",
+       "far_lid_060.png",
+       "far_lid_065.png",
+       "far_lid_070.png",
+       "far_lid_075.png",
+       "far_lid_080.png",
+       "far_lid_085.png",
+       "far_lid_090.png",
+       "far_lid_095.png",
+       "far_lid_100.png"
+      ]
+     },
+     "pupilCenter": [
+      129.53155339805826,
+      77.18567961165049
+     ],
+     "pupilArea": 824,
+     "aperturePath": "M131.5 52.5 L126.5 54.5 L120.5 59.5 L120.5 61.5 L118.5 65.5 L118.5 68.5 L117.5 69.5 L117.5 78.5 L116.5 79.5 L116.5 81.5 L118.5 84.5 L119.5 89.5 L124.5 94.5 L129.5 95.5 L130.5 96.5 L137.5 96.5 L144.5 93.5 L148.5 88.5 L148.5 86.5 L150.5 82.5 L150.5 69.5 L149.5 68.5 L148.5 62.5 L145.5 57.5 L139.5 53.5 Z",
+     "aperturePoints": [
+      [
+       131.5,
+       52.5
+      ],
+      [
+       126.5,
+       54.5
+      ],
+      [
+       120.5,
+       59.5
+      ],
+      [
+       120.5,
+       61.5
+      ],
+      [
+       118.5,
+       65.5
+      ],
+      [
+       118.5,
+       68.5
+      ],
+      [
+       117.5,
+       69.5
+      ],
+      [
+       117.5,
+       78.5
+      ],
+      [
+       116.5,
+       79.5
+      ],
+      [
+       116.5,
+       81.5
+      ],
+      [
+       118.5,
+       84.5
+      ],
+      [
+       119.5,
+       89.5
+      ],
+      [
+       124.5,
+       94.5
+      ],
+      [
+       129.5,
+       95.5
+      ],
+      [
+       130.5,
+       96.5
+      ],
+      [
+       137.5,
+       96.5
+      ],
+      [
+       144.5,
+       93.5
+      ],
+      [
+       148.5,
+       88.5
+      ],
+      [
+       148.5,
+       86.5
+      ],
+      [
+       150.5,
+       82.5
+      ],
+      [
+       150.5,
+       69.5
+      ],
+      [
+       149.5,
+       68.5
+      ],
+      [
+       148.5,
+       62.5
+      ],
+      [
+       145.5,
+       57.5
+      ],
+      [
+       139.5,
+       53.5
+      ]
+     ],
+     "gazeEnvelope": {
+      "directions": 24,
+      "radiiPx": [
+       12.0,
+       11.5,
+       10.5,
+       10.5,
+       9.5,
+       8.5,
+       7.5,
+       5.5,
+       5.0,
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       5.0,
+       6.0,
+       8.5,
+       9.5,
+       12.5,
+       15.0,
+       14.5,
+       14.5,
+       13.0,
+       12.5
+      ],
+      "minInside": 0.8,
+      "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
+     }
+    }
+   },
+   "brows": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "file": "brow_near.png",
+     "pivot": [
+      26.290123456790123,
+      9.895061728395062
+     ],
+     "bbox": [
+      15,
+      5,
+      38,
+      17
+     ]
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "file": "brow_far.png",
+     "pivot": [
+      137.54014598540147,
+      10.014598540145986
+     ],
+     "bbox": [
+      127,
+      5,
+      147,
+      17
+     ]
+    }
+   },
+   "parity": {
+    "maxAbsDiff": 69,
+    "pixelsOver2": 6,
+    "note": "premultiplied RGB difference vs the original sprite",
+    "pixelsOver16": 3
+   },
+   "drawOrder": [
+    "white",
+    "pupil (clipped by aperture)",
+    "lid_XX (clipped by aperture)",
+    "lidfix",
+    "rim",
+    "brow"
+   ],
+   "registration": {
+    "node": "Eyes_Open",
+    "asset": "eyes_open.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
+  },
+  "worried": {
+   "source": "eyes_worried.png",
+   "sha256": "b50203805c2e0669328a2968657d615041561bd0dd5cdf292d00556f026a4939",
+   "canvas": [
+    166,
+    107
+   ],
+   "eyes": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "files": {
+      "white": "near_white.png",
+      "pupil": "near_pupil.png",
+      "rim": "near_rim.png",
+      "aperture": "near_aperture.png",
+      "lids": [
+       "near_lid_005.png",
+       "near_lid_010.png",
+       "near_lid_015.png",
+       "near_lid_020.png",
+       "near_lid_025.png",
+       "near_lid_030.png",
+       "near_lid_035.png",
+       "near_lid_040.png",
+       "near_lid_045.png",
+       "near_lid_050.png",
+       "near_lid_055.png",
+       "near_lid_060.png",
+       "near_lid_065.png",
+       "near_lid_070.png",
+       "near_lid_075.png",
+       "near_lid_080.png",
+       "near_lid_085.png",
+       "near_lid_090.png",
+       "near_lid_095.png",
+       "near_lid_100.png"
+      ]
+     },
+     "pupilCenter": [
+      38.950537634408605,
+      72.13010752688172
+     ],
+     "pupilArea": 930,
+     "aperturePath": "M50.5 56.5 L46.5 52.5 L41.5 51.5 L35.5 55.5 L33.5 55.5 L23.5 60.5 L18.5 61.5 L15.5 66.5 L15.5 78.5 L18.5 83.5 L25.5 83.5 L28.5 85.5 L38.5 87.5 L39.5 88.5 L48.5 88.5 L52.5 84.5 L52.5 81.5 L54.5 76.5 L54.5 67.5 Z",
+     "aperturePoints": [
+      [
+       50.5,
+       56.5
+      ],
+      [
+       46.5,
+       52.5
+      ],
+      [
+       41.5,
+       51.5
+      ],
+      [
+       35.5,
+       55.5
+      ],
+      [
+       33.5,
+       55.5
+      ],
+      [
+       23.5,
+       60.5
+      ],
+      [
+       18.5,
+       61.5
+      ],
+      [
+       15.5,
+       66.5
+      ],
+      [
+       15.5,
+       78.5
+      ],
+      [
+       18.5,
+       83.5
+      ],
+      [
+       25.5,
+       83.5
+      ],
+      [
+       28.5,
+       85.5
+      ],
+      [
+       38.5,
+       87.5
+      ],
+      [
+       39.5,
+       88.5
+      ],
+      [
+       48.5,
+       88.5
+      ],
+      [
+       52.5,
+       84.5
+      ],
+      [
+       52.5,
+       81.5
+      ],
+      [
+       54.5,
+       76.5
+      ],
+      [
+       54.5,
+       67.5
+      ]
+     ],
+     "gazeEnvelope": {
+      "directions": 24,
+      "radiiPx": [
+       5.5,
+       5.5,
+       5.0,
+       4.5,
+       4.5,
+       4.5,
+       5.0,
+       5.5,
+       6.0,
+       7.5,
+       9.0,
+       10.5,
+       11.0,
+       11.5,
+       10.5,
+       10.5,
+       9.5,
+       8.5,
+       8.0,
+       7.5,
+       7.0,
+       6.0,
+       6.0,
+       5.5
+      ],
+      "minInside": 0.8,
+      "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
+     }
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "files": {
+      "white": "far_white.png",
+      "pupil": "far_pupil.png",
+      "rim": "far_rim.png",
+      "aperture": "far_aperture.png",
+      "lids": [
+       "far_lid_005.png",
+       "far_lid_010.png",
+       "far_lid_015.png",
+       "far_lid_020.png",
+       "far_lid_025.png",
+       "far_lid_030.png",
+       "far_lid_035.png",
+       "far_lid_040.png",
+       "far_lid_045.png",
+       "far_lid_050.png",
+       "far_lid_055.png",
+       "far_lid_060.png",
+       "far_lid_065.png",
+       "far_lid_070.png",
+       "far_lid_075.png",
+       "far_lid_080.png",
+       "far_lid_085.png",
+       "far_lid_090.png",
+       "far_lid_095.png",
+       "far_lid_100.png"
+      ]
+     },
+     "pupilCenter": [
+      130.5179677819083,
+      71.9182156133829
+     ],
+     "pupilArea": 807,
+     "aperturePath": "M126.5 51.5 L121.5 57.5 L118.5 65.5 L118.5 79.5 L121.5 85.5 L121.5 87.5 L122.5 88.5 L129.5 88.5 L130.5 87.5 L140.5 85.5 L142.5 83.5 L147.5 83.5 L149.5 82.5 L152.5 78.5 L151.5 76.5 L151.5 67.5 L150.5 66.5 L150.5 63.5 L148.5 61.5 L146.5 61.5 L138.5 57.5 L129.5 51.5 Z",
+     "aperturePoints": [
+      [
+       126.5,
+       51.5
+      ],
+      [
+       121.5,
+       57.5
+      ],
+      [
+       118.5,
+       65.5
+      ],
+      [
+       118.5,
+       79.5
+      ],
+      [
+       121.5,
+       85.5
+      ],
+      [
+       121.5,
+       87.5
+      ],
+      [
+       122.5,
+       88.5
+      ],
+      [
+       129.5,
+       88.5
+      ],
+      [
+       130.5,
+       87.5
+      ],
+      [
+       140.5,
+       85.5
+      ],
+      [
+       142.5,
+       83.5
+      ],
+      [
+       147.5,
+       83.5
+      ],
+      [
+       149.5,
+       82.5
+      ],
+      [
+       152.5,
+       78.5
+      ],
+      [
+       151.5,
+       76.5
+      ],
+      [
+       151.5,
+       67.5
+      ],
+      [
+       150.5,
+       66.5
+      ],
+      [
+       150.5,
+       63.5
+      ],
+      [
+       148.5,
+       61.5
+      ],
+      [
+       146.5,
+       61.5
+      ],
+      [
+       138.5,
+       57.5
+      ],
+      [
+       129.5,
+       51.5
+      ]
+     ],
+     "gazeEnvelope": {
+      "directions": 24,
+      "radiiPx": [
+       9.0,
+       8.5,
+       8.5,
+       7.5,
+       6.0,
+       5.5,
+       5.0,
+       4.5,
+       4.0,
+       3.5,
+       4.0,
+       4.5,
+       4.5,
+       4.5,
+       5.0,
+       6.0,
+       6.0,
+       6.5,
+       7.5,
+       8.5,
+       8.5,
+       9.0,
+       9.5,
+       9.5
+      ],
+      "minInside": 0.8,
+      "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
+     }
+    }
+   },
+   "brows": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "file": "brow_near.png",
+     "pivot": [
+      34.609375,
+      14.34375
+     ],
+     "bbox": [
+      20,
+      5,
+      47,
+      20
+     ]
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "file": "brow_far.png",
+     "pivot": [
+      132.71511627906978,
+      14.284883720930232
+     ],
+     "bbox": [
+      122,
+      5,
+      145,
+      20
+     ]
+    }
+   },
+   "parity": {
+    "maxAbsDiff": 5,
+    "pixelsOver2": 12,
+    "note": "premultiplied RGB difference vs the original sprite",
+    "pixelsOver16": 0
+   },
+   "drawOrder": [
+    "white",
+    "pupil (clipped by aperture)",
+    "lid_XX (clipped by aperture)",
+    "lidfix",
+    "rim",
+    "brow"
+   ],
+   "registration": {
+    "node": "Eyes_Worried",
+    "asset": "eyes_worried.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
+  },
+  "sleepy": {
+   "source": "eyes_sleepy.png",
+   "sha256": "f175fa1a423799492859f769dd3b036b0ca7dc45fd5d6348f3b46c9235f028ac",
+   "canvas": [
+    166,
+    106
+   ],
+   "eyes": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "files": {
+      "white": "near_white.png",
+      "pupil": "near_pupil.png",
+      "rim": "near_rim.png",
+      "lidfix": "near_lidfix.png",
+      "aperture": "near_aperture.png",
+      "lids": [
+       "near_lid_005.png",
+       "near_lid_010.png",
+       "near_lid_015.png",
+       "near_lid_020.png",
+       "near_lid_025.png",
+       "near_lid_030.png",
+       "near_lid_035.png",
+       "near_lid_040.png",
+       "near_lid_045.png",
+       "near_lid_050.png",
+       "near_lid_055.png",
+       "near_lid_060.png",
+       "near_lid_065.png",
+       "near_lid_070.png",
+       "near_lid_075.png",
+       "near_lid_080.png",
+       "near_lid_085.png",
+       "near_lid_090.png",
+       "near_lid_095.png",
+       "near_lid_100.png"
+      ]
+     },
+     "pupilCenter": [
+      37.03266090297791,
+      67.53794428434198
+     ],
+     "pupilArea": 1041,
+     "aperturePath": "M55.5 67.5 L44.5 67.5 L43.5 68.5 L35.5 68.5 L34.5 69.5 L27.5 69.5 L26.5 70.5 L14.5 71.5 L14.5 74.5 L18.5 82.5 L27.5 89.5 L38.5 89.5 L45.5 86.5 L50.5 81.5 L52.5 78.5 L52.5 74.5 L55.5 69.5 Z",
+     "aperturePoints": [
+      [
+       55.5,
+       67.5
+      ],
+      [
+       44.5,
+       67.5
+      ],
+      [
+       43.5,
+       68.5
+      ],
+      [
+       35.5,
+       68.5
+      ],
+      [
+       34.5,
+       69.5
+      ],
+      [
+       27.5,
+       69.5
+      ],
+      [
+       26.5,
+       70.5
+      ],
+      [
+       14.5,
+       71.5
+      ],
+      [
+       14.5,
+       74.5
+      ],
+      [
+       18.5,
+       82.5
+      ],
+      [
+       27.5,
+       89.5
+      ],
+      [
+       38.5,
+       89.5
+      ],
+      [
+       45.5,
+       86.5
+      ],
+      [
+       50.5,
+       81.5
+      ],
+      [
+       52.5,
+       78.5
+      ],
+      [
+       52.5,
+       74.5
+      ],
+      [
+       55.5,
+       69.5
+      ]
+     ],
+     "gazeEnvelope": {
+      "directions": 24,
+      "radiiPx": [
+       5.5,
+       5.5,
+       4.5,
+       4.5,
+       4.5,
+       5.5,
+       5.5,
+       6.5,
+       7.5,
+       9.0,
+       9.5,
+       11.5,
+       11.5,
+       8.5,
+       5.0,
+       3.5,
+       2.5,
+       3.5,
+       3.0,
+       3.5,
+       4.0,
+       3.5,
+       4.5,
+       5.5
+      ],
+      "minInside": 0.8,
+      "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
+     }
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "files": {
+      "white": "far_white.png",
+      "pupil": "far_pupil.png",
+      "rim": "far_rim.png",
+      "lidfix": "far_lidfix.png",
+      "aperture": "far_aperture.png",
+      "lids": [
+       "far_lid_005.png",
+       "far_lid_010.png",
+       "far_lid_015.png",
+       "far_lid_020.png",
+       "far_lid_025.png",
+       "far_lid_030.png",
+       "far_lid_035.png",
+       "far_lid_040.png",
+       "far_lid_045.png",
+       "far_lid_050.png",
+       "far_lid_055.png",
+       "far_lid_060.png",
+       "far_lid_065.png",
+       "far_lid_070.png",
+       "far_lid_075.png",
+       "far_lid_080.png",
+       "far_lid_085.png",
+       "far_lid_090.png",
+       "far_lid_095.png",
+       "far_lid_100.png"
+      ]
+     },
+     "pupilCenter": [
+      132.37618403247632,
+      70.62110960757781
+     ],
+     "pupilArea": 739,
+     "aperturePath": "M118.5 67.5 L118.5 69.5 L120.5 72.5 L120.5 78.5 L122.5 82.5 L127.5 87.5 L131.5 89.5 L141.5 89.5 L148.5 83.5 L150.5 79.5 L150.5 77.5 L153.5 74.5 L153.5 72.5 L152.5 71.5 L149.5 71.5 L148.5 70.5 L136.5 69.5 L135.5 68.5 L129.5 68.5 L128.5 67.5 Z",
+     "aperturePoints": [
+      [
+       118.5,
+       67.5
+      ],
+      [
+       118.5,
+       69.5
+      ],
+      [
+       120.5,
+       72.5
+      ],
+      [
+       120.5,
+       78.5
+      ],
+      [
+       122.5,
+       82.5
+      ],
+      [
+       127.5,
+       87.5
+      ],
+      [
+       131.5,
+       89.5
+      ],
+      [
+       141.5,
+       89.5
+      ],
+      [
+       148.5,
+       83.5
+      ],
+      [
+       150.5,
+       79.5
+      ],
+      [
+       150.5,
+       77.5
+      ],
+      [
+       153.5,
+       74.5
+      ],
+      [
+       153.5,
+       72.5
+      ],
+      [
+       152.5,
+       71.5
+      ],
+      [
+       149.5,
+       71.5
+      ],
+      [
+       148.5,
+       70.5
+      ],
+      [
+       136.5,
+       69.5
+      ],
+      [
+       135.5,
+       68.5
+      ],
+      [
+       129.5,
+       68.5
+      ],
+      [
+       128.5,
+       67.5
+      ]
+     ],
+     "gazeEnvelope": {
+      "directions": 24,
+      "radiiPx": [
+       9.5,
+       9.5,
+       8.5,
+       7.5,
+       7.5,
+       6.5,
+       5.5,
+       4.5,
+       4.5,
+       3.5,
+       4.0,
+       4.5,
+       4.5,
+       4.5,
+       4.0,
+       3.5,
+       3.0,
+       3.5,
+       3.0,
+       3.5,
+       3.0,
+       3.5,
+       5.0,
+       7.5
+      ],
+      "minInside": 0.8,
+      "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
+     }
+    }
+   },
+   "brows": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "file": "brow_near.png",
+     "pivot": [
+      32.166666666666664,
+      12.646464646464647
+     ],
+     "bbox": [
+      17,
+      5,
+      46,
+      18
+     ]
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "file": "brow_far.png",
+     "pivot": [
+      135.13855421686748,
+      12.397590361445783
+     ],
+     "bbox": [
+      124,
+      5,
+      149,
+      18
+     ]
+    }
+   },
+   "parity": {
+    "maxAbsDiff": 0,
+    "pixelsOver2": 0,
+    "note": "premultiplied RGB difference vs the original sprite",
+    "pixelsOver16": 0
+   },
+   "drawOrder": [
+    "white",
+    "pupil (clipped by aperture)",
+    "lid_XX (clipped by aperture)",
+    "lidfix",
+    "rim",
+    "brow"
+   ],
+   "registration": {
+    "node": "Eyes_Sleepy",
+    "asset": "eyes_sleepy.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
+  }
+ },
+ "swap": {},
+ "closed": {
+  "laugh": {
+   "source": "eyes_laugh.png",
+   "sha256": "7fcf9a2335a9f8d6f34f3cc19c1e8b01408b8435bb2f128af8a49c86293f779c",
+   "canvas": [
+    154,
+    92
+   ],
+   "arcs": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "file": "near_arc.png",
+     "pivot": [
+      26.72127659574468,
+      67.88936170212766
+     ],
+     "bbox": [
+      5,
+      59,
+      49,
+      79
+     ]
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "file": "far_arc.png",
+     "pivot": [
+      127.57635467980296,
+      67.67733990147784
+     ],
+     "bbox": [
+      108,
+      59,
+      146,
+      79
+     ]
+    }
+   },
+   "brows": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "file": "brow_near.png",
+     "pivot": [
+      22.323529411764707,
+      12.358823529411765
+     ],
+     "bbox": [
+      11,
+      7,
+      36,
+      20
+     ]
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "file": "brow_far.png",
+     "pivot": [
+      130.09933774834437,
+      12.039735099337749
+     ],
+     "bbox": [
+      119,
+      7,
+      141,
+      20
+     ]
+    }
+   },
+   "note": "closed eyes: arcs are independent of the brows, so a blink can keep the current brow expression",
+   "parity": {
+    "maxAbsDiff": 0,
+    "pixelsOver2": 0,
+    "pixelsOver16": 0,
+    "note": "premultiplied RGB difference vs the original sprite"
+   },
+   "drawOrder": [
+    "arc",
+    "brow"
+   ],
+   "registration": {
+    "node": "Eyes_Laugh",
+    "asset": "eyes_laugh.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
+  }
+ }
+}

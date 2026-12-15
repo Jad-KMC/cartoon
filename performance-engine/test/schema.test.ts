@@ -43,7 +43,7 @@ test('resolution does not depend on the order performances are written', () => {
 
 test('handoffs follow ownership in time order', () => {
   const {resolved} = validate(fixture('handoff'), {mode: 'plan'});
-  assert.deepEqual(resolved!.handoffs.map(h => [h.from, h.to, h.contactMs, h.atMs]), [['duck', 'koala', 3900, 5100], ['koala', 'duck', 8000, 9200]]);
+  assert.deepEqual(resolved!.handoffs.map(h => [h.from, h.to, h.approachStartMs, h.contactMs, h.transferMs]), [['duck', 'koala', 3400, 3900, 5100], ['koala', 'duck', 7400, 8000, 9200]]);
 });
 
 const invalidDir = path.join(ROOT, 'fixtures', 'invalid');
