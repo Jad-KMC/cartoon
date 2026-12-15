@@ -121,6 +121,7 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
                 left: p.x,
                 top: p.y,
                 zIndex: prop.heldBy ? undefined : prop.zIndex ?? 20,
+                filter: prop.contactShadow ? (prop.heldBy ? "drop-shadow(0 2px 2px #46251255)" : "drop-shadow(0 5px 4px #46251252)") : undefined,
                 transform: `translate(-50%, -50%) rotate(${p.rotation ?? 0}deg) scale(${p.scale ?? 1})`,
               }}
             />

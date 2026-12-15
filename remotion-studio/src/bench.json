@@ -70,18 +70,89 @@
       },
       "props": [
         {
+          "id": "feather-stand",
+          "spritePath": "props/playroom_kitchen/block_green_sq.png",
+          "zIndex": 10,
+          "contactShadow": true,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 521,
+              "y": 548,
+              "scale": 0.73
+            }
+          ]
+        },
+        {
+          "id": "tower-bottom",
+          "spritePath": "props/playroom_kitchen/block_orange_sq.png",
+          "zIndex": 10,
+          "contactShadow": true,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 818,
+              "y": 554,
+              "scale": 0.66
+            }
+          ]
+        },
+        {
+          "id": "tower-top",
+          "spritePath": "props/playroom_kitchen/block_green_sq.png",
+          "zIndex": 11,
+          "contactShadow": true,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 818,
+              "y": 490,
+              "scale": 0.66
+            }
+          ]
+        },
+        {
           "heldBy": "koala",
           "id": "koala",
           "spritePath": "props/learning_nature/blue_feather.png",
           "keyframes": [
             {
               "sec": 0,
-              "x": 516.5,
-              "y": 504.8,
+              "x": 518,
+              "y": 509,
               "scale": 0.414,
-              "rotation": 74.5
+              "rotation": 55
+            },
+            {
+              "sec": 0.85,
+              "x": 518,
+              "y": 509,
+              "scale": 0.414,
+              "rotation": 55
+            },
+            {
+              "sec": 0.9666666666666667,
+              "x": 515,
+              "y": 500,
+              "scale": 0.414,
+              "rotation": 72
+            },
+            {
+              "sec": 2.94,
+              "x": 515,
+              "y": 500,
+              "scale": 0.414,
+              "rotation": 72
+            },
+            {
+              "sec": 3.07,
+              "x": 518,
+              "y": 509,
+              "scale": 0.414,
+              "rotation": 55
             }
-          ]
+          ],
+          "contactShadow": true
         },
         {
           "heldBy": "duck",
@@ -90,26 +161,13 @@
           "keyframes": [
             {
               "sec": 0,
-              "x": 909,
-              "y": 469.5,
+              "x": 818.5,
+              "y": 436,
               "scale": 0.45,
-              "rotation": -60
-            },
-            {
-              "sec": 1,
-              "x": 909,
-              "y": 469.5,
-              "scale": 0.45,
-              "rotation": -60
-            },
-            {
-              "sec": 2.9,
-              "x": 906.6,
-              "y": 467.4,
-              "scale": 0.45,
-              "rotation": -57.25
+              "rotation": -5
             }
-          ]
+          ],
+          "contactShadow": true
         }
       ],
       "dialogue": [

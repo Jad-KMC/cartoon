@@ -34,9 +34,9 @@ export const PropTransfer: React.FC<Props> = ({scene, character, pose, steppedFp
     return () => {active = false; continueRender(handle);};
   }, [file, handle]);
   if (!held) return null;
-  if (ownsProp(scene,character,frame,fps,steppedFps,held)) return null;
+  const inGrip = ownsProp(scene,character,frame,fps,steppedFps,held);
   return <div style={{position:'absolute',inset:0,zIndex}}>
-    {children}
+    {!inGrip && children}
     <RivePuppet scene={scene} character={character} {...pose} steppedFps={steppedFps} foreground />
   </div>;
 };

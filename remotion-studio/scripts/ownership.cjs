@@ -29,12 +29,14 @@ function probe(tmp, dest, names, id, replay) {
     for (let i=0;i<img.data.length;i+=4) {
       // Ignore the translucent brown ground shadow (all channels below 64).
       if (mask.data[i+1]>128) pixels++;
-      img.data[i+3] = mask.data[i]>64 ? Math.min(img.data[i+3],mask.data[i]) : 0;
+      // Keep both the gripping limb and its prop in front of any support.
+      const coverage = mask.data[i]+mask.data[i+1];
+      img.data[i+3] = coverage>64 ? Math.min(img.data[i+3],coverage) : 0;
       if (!img.data[i+3]) img.data.fill(0,i,i+3);
     }
     const ms = name.slice(0,-4);
     ownership[ms] = pixels>0;
-    if (!pixels) fs.writeFileSync(path.join(dest,'front-'+name),PNG.sync.write(img));
+    fs.writeFileSync(path.join(dest,'front-'+name),PNG.sync.write(img));
   }
   fs.writeFileSync(path.join(dest,'ownership.json'),JSON.stringify(ownership));
 }

@@ -30,7 +30,7 @@ Use the combined staging directory from production/master-qa’s QA runner. Its 
 bash scripts/bench.sh
 ```
 
-The script regenerates the two WAVs and src/bench.json cue tracks, checks cue continuity, closed rests and the 96 sampled speaker bindings, and renders a four-second playroom test. The clips and props are diagnostic fixtures. Props start at grip height so the hands can be checked in isolation. Keep the generated cues paired with their audio.
+The script regenerates the two WAVs and src/bench.json cue tracks, checks cue continuity, closed rests and the 96 sampled speaker bindings, and renders a four-second playroom test. The clips and props are diagnostic fixtures. Pip lifts the triangle from two stacked wooden cubes and returns it to the stack. Milo tilts the feather off its own cube as he crouches. The foreground pass keeps both grips and their props above the support surfaces. Keep the generated cues paired with their audio.
 
 Review bench.mp4 with sound and out/contacts.png for the four handoffs. The first row shows Pip at frames 27–28 and 89–90. The second shows Milo at 29–30 and 87–88. The check allows four pixels of drift on the exposed right and bottom edges. out/seek-results.json records SHA-256 hashes of decoded RGBA for all 120 sequential frames after independent out-of-order still renders match. Compare within a run, as voices and browser rasterization can differ between hosts.
 

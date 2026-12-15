@@ -54,6 +54,7 @@ export interface PropKeyframe {
 }
 
 export interface SceneProp {
+  contactShadow?: boolean;
   heldBy?: CharacterId; // suppress the world sprite while its rig owns this prop
   id: string;
   spritePath: string; // relative to public/assets/, e.g. "props/learning_nature/blue_feather.png"

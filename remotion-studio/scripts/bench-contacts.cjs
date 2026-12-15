@@ -8,7 +8,7 @@ const sheet = new PNG({width:800,height:300});
 for (const [row, frames] of [[0,[27,28,89,90]],[1,[29,30,87,88]]]) {
   const boxes = frames.map((f,i)=>{
     const img = PNG.sync.read(fs.readFileSync('out/bench-'+f+'.png'));
-    PNG.bitblt(img,sheet,row?425:806,390,200,150,i*200,row*150);
+    PNG.bitblt(img,sheet,row?425:720,390,200,150,i*200,row*150);
     const xs = [], ys = [];
     for (let y=0;y<150;y++) for (let x=0;x<200;x++) {
       const k = ((row*150+y)*800+i*200+x)*4;
