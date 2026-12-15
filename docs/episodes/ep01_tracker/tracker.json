@@ -825,7 +825,7 @@
    ],
    "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/schema.ts, fixtures/",
    "next": "Agree contract channel names and the minimum manifest format with Astra; then extend the schema only for controls the probes verify.",
-   "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout.",
+   "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout. Dec 15: give accepts approachStartMs (before contact); handoffs keep approach, contact and transfer times separately.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Claude",
@@ -869,9 +869,9 @@
     12,
     13
    ],
-   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/manifest.ts, passes.ts, results.ts",
-   "next": "Agree the minimum manifest + native results format with Astra; then wire capture.cjs, RivePuppet and PropTransfer to read it (PR C).",
-   "notes": "Final plan PR C (starts alongside PR A). Legacy commands, filenames, ownership lookups and event boundaries must stay byte-identical; add a new-only fixture with an off-grid change; per-actor pass order for handoffs (donor measured before recipient compiled). Dec 15: legacy route byte-identical to fb18c1a (samples, data, command bytes, filenames, frame lookup, ownership lookups), tested against the pipeline's own code; 1090 ms off-grid fixture shows from frame 33 where the old lookup shows 1083 ms; hidden events reported. Capture passes ordered by dependency so props can pass either way (Todd, Dec 15); overlapping opposite transfers rejected. Finding: the repo starter ep01_woods_colors.json uses side view + gaze, which fb18c1a bind() refuses.",
+   "where": "branch claude/project-thread-aert2r (PR C) · performance-engine/src/manifest.ts, passes.ts, results.ts · remotion-studio/src/lib/rig.ts, scripts/capture.cjs, src/components/CaptureManifest.tsx · example: performance-engine/fixtures/results/handoff/ (MOCK)",
+   "next": "Astra: Mac integration. Run npm run test:rig and a real capture on the candidate pipeline; produce per-pass native results (gripR/gripL sockets + calibration revision) in the results v1 shape. Native controls stay unverified until Todd reviews the evidence.",
+   "notes": "Final plan PR C (starts alongside PR A). Legacy commands, filenames, ownership lookups and event boundaries must stay byte-identical; add a new-only fixture with an off-grid change; per-actor pass order for handoffs (donor measured before recipient compiled). Dec 15: legacy route byte-identical to fb18c1a (samples, data, command bytes, filenames, frame lookup, ownership lookups), tested against the pipeline's own code; 1090 ms off-grid fixture shows from frame 33 where the old lookup shows 1083 ms; hidden events reported. Capture passes ordered by dependency so props can pass either way (Todd, Dec 15); overlapping opposite transfers rejected. Finding: the repo starter ep01_woods_colors.json uses side view + gaze, which fb18c1a bind() refuses. Dec 15 (PR C, Astra accepted the manifest v1 shape and per-pass results): capture preflight, command selection, RivePuppet, PropTransfer and ownership now read one manifest; matches fb18c1a on 4 legacy scenes (2,820 actor-frames) against the independent oracle, plus the 1090 ms off-grid boundary end to end. Recipient passes start at the first sample at or after approachStartMs; native history replays from 0. Per-pass results are validated before any lookup (version, planId, scene, actor, pass, sample id, finite sockets, calibration, duplicates, stale donor digest, mock flag). Remotion bundles with no Node modules. Production capture accepts verified controls only.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Claude",
@@ -928,9 +928,9 @@
     11,
     12
    ],
-   "where": "PR 10 · branch claude/project-thread-aert2r · art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE)",
-   "next": "Astra wires Dippa's layers into the duck RML (apertures.json gives ClippingShape vertices; reference/ has expected stacks) in ENG-PROBE-ATTN; Todd picks the viewer gaze; then Dozlo's kit.",
-   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved).",
+   "where": "art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE) · art/eye_kit/koala (Dozlo, started) · tools/eye_kit/",
+   "next": "Astra wires Dippa's layers in ENG-PROBE-ATTN, then Dozlo's (koala/apertures.json, reference/). Todd reviews a Dozlo viewer gaze on his face (0.35, 0 is approved for Dippa only).",
+   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved). Dec 15: Dozlo kit started with Dippa's conventions: open/worried/sleepy layers, lids, brows, vector apertures (IoU 0.978-0.987) and reference stacks; laugh stays a swap. Parity vs originals: open 3 px over 16 levels, worried 0, sleepy exact. His sleepy lid is cut along its dark lid line and the pupil's hidden top is completed. Dippa's kit rebuilds byte-identical.",
    "owner": "Claude · thread \"Add Character Performance Engine to tracker\"",
    "updated": "2026-12-15",
    "lead": "Claude",
@@ -2408,6 +2408,12 @@
    "who": "Codex (Dippa head turn, production/pip)",
    "did": "Saved all five references in 7825d0e. Added independent yaw and pitch in bacda74. Reviewed 660 turned frames. Both rigs verified cleanly and all 197 accepted Dippa PNGs matched byte for byte. P1-HEAD remains partial for frontal bill polish and the other rig. No episode animation.",
    "next": "Review the frontal pucker in docs/production-qa/dippa-pitch.jpg. PIPE-BIND must forward headYaw and headTilt through bind() on production/pipeline. Refresh the Claude tracker dashboard from tracker.json."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Claude (thread: Add Character Performance Engine to tracker)",
+   "did": "PR C adapter work: one frame manifest now drives capture, RivePuppet, PropTransfer and ownership (legacy route identical to fb18c1a); approach-aware pass ordering; validated per-pass native results with gripR/gripL sockets; MOCK example results for Mac integration. Started Dozlo's eye kit. No mixer, no native verification, no Ep 1 scene work.",
+   "next": "Astra: Mac integration of the candidate pipeline and native results; wire eye layers in ENG-PROBE-ATTN."
   }
  ]
 }

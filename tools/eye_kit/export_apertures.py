@@ -121,12 +121,25 @@ CASES = [('neutral', 0, 0, 0), ('right', 1, 0, 0), ('left', -1, 0, 0), ('up', 0,
 def main():
     kit = Path(sys.argv[1])
     man = json.loads((kit / 'manifest.json').read_text())
-    _, ex, ey, es = PLACE['eyes']
+    if man['rig'] == 'koala':
+        # Dozlo: Eyes_* images (scaleX 1.00, scaleY 0.96) sit at the EyesSolo origin, x 42 y -62
+        # inside HeadUpright, which is HeadVisual's child at x -8 rotated by pi/2.
+        ex, ey, sx, sy, space = 42, -62, 1.0, 0.96, 'headUpright'
+        eyes_image = {'node': 'Eyes_<Expression> under EyesSolo', 'x': ex, 'y': ey, 'scaleX': sx, 'scaleY': sy,
+                      'note': 'from koala 0795ce1: EyesSolo (x 42, y -62) under HeadUpright (x -8, rotation 1.5707963 '
+                              'inside HeadVisual); Rive places images by their centre'}
+        space_note = 'imageLocal * (scaleX, scaleY) + (x, y), in HeadUpright before its rotation'
+    else:
+        _, ex, ey, es = PLACE['eyes']
+        sx = sy = es
+        space = 'headVisual'
+        eyes_image = {'node': 'Eyes_<Expression> under EyesSolo', 'x': ex, 'y': ey, 'scale': es,
+                      'note': 'from duck c214db2 HeadVisual; Rive places images by their centre'}
+        space_note = 'imageLocal * scale + (x, y)'
     out = {'version': 1, 'rig': man['rig'], 'sourceRev': man['sourceRev'],
-           'eyesImage': {'node': 'Eyes_<Expression> under EyesSolo', 'x': ex, 'y': ey, 'scale': es,
-                         'note': 'from duck c214db2 HeadVisual; Rive places images by their centre'},
+           'eyesImage': eyes_image,
            'spaces': {'canvasPx': 'eye sprite pixels, origin top-left', 'imageLocal': 'canvasPx minus half the canvas size',
-                      'headVisual': 'imageLocal * scale + (x, y)'},
+                      space: space_note},
            'expressions': {}}
     ref = {'version': 1, 'note': 'Expected eye stacks for native clipping checks. Offsets are pupil shifts in canvas pixels.',
            'cases': []}
@@ -144,13 +157,16 @@ def main():
                 'anatomical': e['anatomical'], 'svg': '%s/%s_aperture.svg' % (expr, side),
                 'png': '%s/%s' % (expr, e['files']['aperture']), 'path': path, 'vertexCount': len(pts),
                 'canvasPx': [[round(x, 3), round(y, 3)] for x, y in pts], 'imageLocal': loc,
-                'headVisual': [[round(x * es + ex, 3), round(y * es + ey, 3)] for x, y in loc],
+                space: [[round(x * sx + ex, 3), round(y * sy + ey, 3)] for x, y in loc],
                 'fidelity': fidelity(pts, mask),
             }
         out['expressions'][expr] = {'canvas': [w, h], 'eyes': eyes}
         rd = kit / 'reference' / expr
         rd.mkdir(parents=True, exist_ok=True)
         for name, gx, gy, lid in CASES:
+            if name == 'viewer' and man['rig'] != 'duck':
+                # (0.35, 0) is approved for Dippa only; for other rigs it is a starting point to review.
+                name = 'viewer_unapproved'
             img, offsets = stack(d, rec, gx, gy, lid)
             fn = '%s.png' % name
             Image.fromarray(img).save(rd / fn)

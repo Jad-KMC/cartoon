@@ -29,9 +29,15 @@ from PIL import Image
 from scipy import ndimage as nd
 
 RIGS = {
-    # expressions whose eyes can track; 'swap' expressions stay whole sprites
-    'duck': {'track': ['open', 'worried', 'sleepy'], 'swap': ['giggle']},
-    'koala': {'track': ['open', 'worried', 'sleepy'], 'swap': ['laugh']},
+    # expressions whose eyes can track; 'swap' expressions stay whole sprites.
+    # interiorLum: the opening is everything lighter than this (the outline is darker).
+    #   Dippa's outline is brown (~100); Dozlo's is a light grey ring (~150-200), so his
+    #   opening is the near-white sclera only.
+    # lid: how a painted fixed lid is found. 'yellow' = Dippa's yellow lid colour;
+    #   'band' = Dozlo's grey lid ending in a dark lid line that touches the pupil, so the
+    #   lid is everything down to the bottom of that line, per column.
+    'duck': {'track': ['open', 'worried', 'sleepy'], 'swap': ['giggle'], 'interiorLum': 140, 'lid': {'sleepy': 'yellow', 'open': 'yellow', 'worried': 'yellow'}},
+    'koala': {'track': ['open', 'worried', 'sleepy'], 'swap': ['laugh'], 'interiorLum': 222, 'lid': {'sleepy': 'band'}},
 }
 LID_STEPS = [i / 20 for i in range(21)]
 ENVELOPE_INSIDE = 0.80  # share of the pupil that must stay inside the eye opening
@@ -149,7 +155,7 @@ def draw_lid(shape, interior, visible, closure, lid_rgb, line_rgb, ss=4):
     return np.array(img)
 
 
-def smooth_fill(a, sample, target, deg=3):
+def smooth_fill(a, sample, target, deg=3, clamp=False):
     """Fill target pixels with a smooth polynomial fit of the sample pixels' colour.
 
     Inpainting smears the pupil's grey edge into streaks; a low-order fit keeps
@@ -167,6 +173,9 @@ def smooth_fill(a, sample, target, deg=3):
     for ch in range(3):
         coef, *_ = np.linalg.lstsq(A, a[ys, xs, ch].astype(float), rcond=None)
         out[ty, tx, ch] = B @ coef
+        if clamp:  # a large target (Dozlo's whole lid) must not extrapolate past the sclera's own colours
+            lo, hi = np.percentile(a[ys, xs, ch], [5, 100])
+            out[ty, tx, ch] = np.clip(out[ty, tx, ch], lo, hi)
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
@@ -190,7 +199,32 @@ def envelope(pupil, interior):
     return radii
 
 
-def build_expression(name, src_path, out_dir, lid_rgb, line_rgb):
+def lid_band(dark, filled):
+    """Dozlo's painted lid: grey above a dark lid line that runs edge to edge and touches
+    the pupil. Per column the lid ends at the bottom of that line. The line's thickness is
+    measured where nothing dark sits below it (the eye's outer columns)."""
+    h, w = dark.shape
+    cols = [x for x in range(w) if dark[:, x].any()]
+    top = {x: int(np.where(dark[:, x])[0].min()) for x in cols}
+    run = {}
+    for x in cols:
+        y = top[x]
+        while y < h and dark[y, x]:
+            y += 1
+        run[x] = y - top[x]
+    thin = [r for r in run.values() if r <= 8]
+    if len(thin) < 4:
+        raise SystemExit('lid band: no clean lid line found')
+    t = int(np.median(thin))
+    xs = np.array(cols)
+    bottom = nd.median_filter(np.array([top[x] + t - 1 for x in cols]), size=5)
+    yy = np.arange(h)[:, None]
+    limit = np.full(w, -1)
+    limit[xs] = bottom
+    return filled & (limit[None, :] >= 0) & (yy <= limit[None, :])
+
+
+def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=140, lid_mode=None):
     a = np.array(Image.open(src_path).convert('RGBA'))
     solid, white, dark, yellow, lum = classify(a)
     eyes, brows = components(solid)
@@ -207,15 +241,21 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb):
         m = e['mask']
         filled = nd.binary_fill_holes(m)
         dk = dark & m
+        band = None
+        if lid_mode == 'band':
+            band = lid_band(dk, filled)
+            dk = dk & ~band
         lab, n = nd.label(dk)
         if n == 0:
             raise SystemExit('%s %s: no pupil found' % (name, side))
         core = lab == (np.argmax(nd.sum(dk, lab, range(1, n + 1))) + 1)
         pupil = nd.binary_dilation(convex_fill(core), iterations=1) & m
-        yl = yellow & m
-        # the opening is everything lighter than the brown outline, smoothed so
+        if band is not None:
+            pupil &= ~band
+        yl = (yellow & m) if lid_mode == 'yellow' else (band if band is not None else np.zeros_like(m))
+        # the opening is everything lighter than the outline, smoothed so
         # the clip edge is a clean curve rather than a pixel-classification edge
-        core_int = (m & (lum > 140) & (a[..., 3] > 200)) | pupil | yl
+        core_int = (m & (lum > interior_lum) & (a[..., 3] > 200)) | pupil | yl
         interior = nd.binary_fill_holes(nd.binary_closing(core_int, iterations=2)) & filled
         interior = (nd.gaussian_filter(interior.astype(float), 1.6) > 0.5) & filled
         lab2, n2 = nd.label(interior)
@@ -225,7 +265,9 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb):
         interior = nd.binary_erosion(interior, iterations=1)
         rim = m & ~interior
         lidfix = np.zeros_like(m)
-        if yl.sum() > 0.08 * m.sum():  # a real fixed lid, not the tan inner rim
+        if band is not None:
+            lidfix = band & interior
+        elif lid_mode == 'yellow' and yl.sum() > 0.08 * m.sum():  # a real fixed lid, not the tan inner rim
             lowest = np.full(w, -1)
             for x in np.where(yl.any(0))[0]:
                 lowest[x] = np.where(yl[:, x])[0].max()
@@ -235,17 +277,40 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb):
             lidfix = filled & (lowest[None, :] >= 0) & (yy <= lowest[None, :] + 3)
             lidfix = nd.binary_closing(lidfix, iterations=1) & filled & interior
         visible = interior & ~lidfix
+        # Clip for pupil and lids. Dozlo's painted lid is opaque and fixed, so his clip is the
+        # visible opening plus 2 px under the lid line; the pupil can never show above the lid.
+        clip = interior
+        if band is not None:
+            clip = visible | (nd.binary_dilation(visible, structure=np.ones((5, 1), bool)) & lidfix)
 
         # white: the original eye with only the pupil (and any fixed lid) painted out,
         # so the neutral recomposite is the original pixel for pixel
         paint = pupil | lidfix
-        inp = smooth_fill(a, (white & m & interior) & ~nd.binary_dilation(paint, iterations=2), paint)
+        inp = smooth_fill(a, (white & m & interior) & ~nd.binary_dilation(paint, iterations=2), paint,
+                          deg=1 if band is not None else 3, clamp=lid_mode != 'yellow')
         white_rgba = np.zeros_like(a)
         white_rgba[m & interior] = a[m & interior]
         white_rgba[paint, :3] = inp[paint]
         white_rgba[paint, 3] = a[paint, 3]
+        if band is not None:
+            # Dozlo's lid edge is anti-aliased onto the fur; the fixed lid alone carries those pixels.
+            white_rgba[lidfix & (a[..., 3] < 255), 3] = 0
 
         pupil_rgba = layer(a, pupil)
+        if band is not None:
+            # The lid hides the pupil's top. Complete it as the ellipse fitted to the visible
+            # outline (lid edge excluded), in the pupil's own dark colour, so a downward gaze
+            # never shows a flat cut. Hidden pixels only: visible ones stay original.
+            edge = pupil & ~nd.binary_erosion(pupil) & ~nd.binary_dilation(band, iterations=2)
+            pts = np.argwhere(edge)[:, ::-1].astype(np.float32)
+            if len(pts) >= 5:
+                (ex, ey), (ew, eh), ang = cv2.fitEllipse(pts)
+                ell = np.zeros(pupil.shape, np.uint8)
+                cv2.ellipse(ell, ((ex, ey), (ew, eh), ang), 1, -1)
+                hidden = ell.astype(bool) & band & interior & ~pupil & (a[..., 3] == 255)
+                pupil_rgba[hidden, :3] = np.median(a[pupil & dark][:, :3], 0).astype(np.uint8)
+                pupil_rgba[hidden, 3] = 255
+                pupil = pupil | hidden
         rim_rgba = layer(a, rim)
         lidfix_rgba = layer(a, lidfix)
         files = {}
@@ -257,7 +322,7 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb):
             fn = '%s_lidfix.png' % side
             Image.fromarray(lidfix_rgba).save(out_dir / fn)
             files['lidfix'] = fn
-        Image.fromarray((interior * 255).astype(np.uint8)).save(out_dir / ('%s_aperture.png' % side))
+        Image.fromarray((clip * 255).astype(np.uint8)).save(out_dir / ('%s_aperture.png' % side))
         files['aperture'] = '%s_aperture.png' % side
         lids = []
         for c in LID_STEPS[1:]:
@@ -266,9 +331,9 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb):
             Image.fromarray(img).save(out_dir / fn)
             lids.append(fn)
         files['lids'] = lids
-        pts, d = contour_path(interior)
+        pts, d = contour_path(clip)
         ys, xs = np.where(pupil)
-        radii = envelope(pupil, interior)
+        radii = envelope(pupil & clip if band is not None else pupil, clip)
 
         # neutral recomposite: white, pupil, fixed lid, rim
         for img in (white_rgba, pupil_rgba, lidfix_rgba, rim_rgba):
@@ -304,17 +369,28 @@ def main():
     cfg = RIGS[args.rig]
     # lid colour comes from the approved sleepy sprite; line colour from the rim
     s = np.array(Image.open(args.assets / 'eyes_sleepy.png').convert('RGBA'))
-    _, wh, dk, ye, _ = classify(s)
-    lid_rgb = s[ye][:, :3].mean(0)
-    o = np.array(Image.open(args.assets / 'eyes_open.png').convert('RGBA'))
-    solid, wh, dk, ye, lum = classify(o)
-    brownish = solid & ~wh & ~dk & (lum > 80) & (lum < 140) & (o[..., 3] > 240)
-    line_rgb = o[brownish][:, :3].mean(0)
+    if cfg['lid'].get('sleepy') == 'band':
+        # Dozlo: lid colour = the painted grey lid, line colour = its dark lid line
+        solid, wh, dk, ye, lum = classify(s)
+        eyes, _ = components(solid)
+        band = np.zeros(solid.shape, bool)
+        for e in eyes:
+            band |= lid_band(dk & e['mask'], nd.binary_fill_holes(e['mask']))
+        lid_rgb = s[band & (lum > 140) & (s[..., 3] > 240)][:, :3].mean(0)
+        line_rgb = s[band & dk & (s[..., 3] > 240)][:, :3].mean(0)
+    else:
+        _, wh, dk, ye, _ = classify(s)
+        lid_rgb = s[ye][:, :3].mean(0)
+        o = np.array(Image.open(args.assets / 'eyes_open.png').convert('RGBA'))
+        solid, wh, dk, ye, lum = classify(o)
+        brownish = solid & ~wh & ~dk & (lum > 80) & (lum < 140) & (o[..., 3] > 240)
+        line_rgb = o[brownish][:, :3].mean(0)
     manifest = {'rig': args.rig, 'sourceRev': args.source_rev, 'lidRGB': [int(v) for v in lid_rgb],
                 'lineRGB': [int(v) for v in line_rgb], 'lidSteps': LID_STEPS, 'expressions': {}, 'swap': {}}
     for name in cfg['track']:
         p = args.assets / ('eyes_%s.png' % name)
-        manifest['expressions'][name] = build_expression(name, p, args.out / name, lid_rgb, line_rgb)
+        manifest['expressions'][name] = build_expression(name, p, args.out / name, lid_rgb, line_rgb,
+                                                         cfg['interiorLum'], cfg['lid'].get(name))
     for name in cfg['swap']:
         p = args.assets / ('eyes_%s.png' % name)
         manifest['swap'][name] = {'source': p.name, 'sha256': sha(p), 'gaze': 'unavailable (eyes closed)'}

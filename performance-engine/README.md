@@ -14,7 +14,7 @@ npm test          # stages the legacy oracle, builds, runs every test
 `npm test` needs the accepted pipeline commit `fb18c1a` and the rig commits in
 git (`git fetch origin production/pipeline production/milo production/pip`).
 
-## What is here (PR A + the manifest prototype)
+## What is here (PR A + PR C adapters)
 
 | Part | File | Status |
 | --- | --- | --- |
@@ -24,7 +24,9 @@ git (`git fetch origin production/pipeline production/milo production/pip`).
 | Transforms (world, rig-local, screen, mirror) | `src/transform.ts` | Done, matches RivePuppet |
 | Capture passes, either transfer direction | `src/passes.ts` | Done |
 | Frame manifest planner | `src/manifest.ts` | Legacy route byte-identical to fb18c1a |
-| Native results record (by sample id) | `src/results.ts` | Done; format to agree with Astra |
+| Native results v1, one record per pass, validated before lookup | `src/results.ts` | Done; shape accepted by Astra |
+| Pipeline wiring: capture, RivePuppet, PropTransfer, ownership | `../remotion-studio` (`rig.ts`, `capture.cjs`, `CaptureManifest.tsx`) | Done; legacy route matches fb18c1a |
+| MOCK example results for Mac integration | `fixtures/results/handoff/` (`npm run example-results`) | Mock only, not evidence |
 | Fixtures: drawing, interruption, handoff + 19 failing variants | `fixtures/` | Done |
 | Mixer, timing profiles, personas | — | Blocked on the native probes (Todd, Dec 15) |
 
@@ -48,15 +50,30 @@ git (`git fetch origin production/pipeline production/milo production/pip`).
   `plan` mode and is refused in `production` with a diagnostic naming the
   scene, actor, event, field and fix. Nothing is dropped silently, and
   unsupported emotions are never mapped to happy.
-- **Capture passes.** Each actor's timeline is cut where it starts receiving a
-  prop; a recipient segment depends on the donor segments overlapping the
-  contact window. Passes are ordered by dependency, so props can pass either
+- **Capture passes.** Each actor's timeline is cut at its first sample that
+  needs measured donor data: the first sample at or after the give's
+  `approachStartMs` (default: contact). That recipient segment depends on every
+  donor segment overlapping `[approachStartMs, transferMs]`. Handoffs keep
+  `approachStartMs`, `contactMs` and `transferMs` separately. Passes are ordered by dependency, so props can pass either
   way in one scene. Every pass replays its actor from 0 ms (the state machine
   has history) and screenshots only its own segment. Overlapping opposite
   transfers are rejected (`E_PASS_CYCLE`).
-- **Native results** are a separate record keyed by sample id
-  (`ownership`, measured `sockets`), read with `ownershipAt` / `socketAt`.
-  `fromLegacyOwnership` wraps today's `ownership.json`.
+- **Native results** (`resultsVersion` 1) are one record per pass, written by
+  capture next to `manifest.json` as `results/<actor>.<n>.json`. Each names the
+  frozen `planId`, scene, actor, pass and an `inputDigest` of the pass commands
+  plus its donors' records, and lists samples by id with `file`, logical
+  `ownership`, `visible` (kept apart from ownership) and `sockets`.
+  `validateResults` checks the whole set first (version, plan, scene, actor,
+  pass, sample ids, files, finite values, calibration revision, duplicates,
+  stale donors, mocks); `ownershipAt` and `socketAt` accept only validated
+  results.
+- **Sockets** are `gripR` / `gripL`, rig suffixes, not screen sides:
+  `{x, y, rotation}` in 720 artboard pixels from the top left, +x right, +y
+  down, rotation clockwise in radians from +x, unmirrored. `gripWorld` moves a
+  socket and its direction into world space once, at the displayed actor
+  transform. `propPose` gives the single transform owner (donor before
+  `transferMs`, recipient from it) and the grips in contact (both from
+  `contactMs`).
 
 ## Checking candidates
 

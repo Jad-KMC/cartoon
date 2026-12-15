@@ -3,9 +3,11 @@
 Per-eye layers cut from the existing production eye sprites, so gaze, blinks
 and brows can be driven continuously instead of by whole-image swaps.
 
-**Status:** Dippa (duck) prototype. Dozlo (koala) follows once Dippa's layers
-are accepted in Rive. Nothing here is wired into a `.riv` yet; that is Astra's
-RML/generator step.
+**Status:** Dippa (duck) layers, vector apertures and references delivered;
+Astra verified vector clipping natively. Dozlo (koala) layers, apertures and
+references started 2026-12-15 with the same conventions (`koala/`). Nothing
+here is wired into a `.riv` yet; native generator changes and rendered
+validation are Astra's step.
 
 ## Source and preservation
 
@@ -110,3 +112,32 @@ python3 -I tools/eye_kit/make_preview.py rive-projects/duck/assets art/eye_kit/d
 - Viewer gaze for Dippa's 3/4 pose: approved by Todd on Dec 15 as gazeX 0.35, gazeY 0.
 - Astra to check speech (beak) and mirrored (`scale(-s, s)`) playback in native
   capture.
+
+## Dozlo (`koala/`)
+
+Same build, layer names, draw order, canvases and manifest shape as Dippa,
+from `rive-projects/koala/assets/eyes_{open,worried,sleepy}.png` (byte-identical
+to `production/milo 0795ce1`; hashes in `koala/manifest.json`). `eyes_laugh.png`
+stays a whole-sprite swap. Rebuild:
+
+    python3 -I tools/eye_kit/build_eye_kit.py rive-projects/koala/assets art/eye_kit/koala --rig koala --source-rev "..."
+    python3 -I tools/eye_kit/export_apertures.py art/eye_kit/koala
+
+Differences from Dippa, all from the art itself:
+
+- Dozlo's outline is a light grey ring, so his opening is the near-white
+  sclera only (`interiorLum` 222; Dippa 140).
+- His sleepy lid is grey and ends in a dark lid line that touches the pupil.
+  The lid is cut per column down to the bottom of that line (`lid_band`), the
+  pupil's hidden top is completed as a fitted ellipse, and the clip is the
+  visible opening plus 2 px under the lid line, so the pupil never shows above
+  the lid. Sleepy recomposites pixel for pixel (max diff 0).
+- Procedural blink lids use his lid grey (196,192,186) and lid line (32,30,25).
+- Eyes sit at EyesSolo x 42, y -62 inside HeadUpright with image scale 1.00 x
+  0.96, so `apertures.json` gives the third space as `headUpright`.
+- The reference case at gaze (0.35, 0) is named `viewer_unapproved`. That value
+  is approved for Dippa only; Dozlo's look-at-viewer value still needs Todd's
+  review on his face.
+
+Parity against the originals (premultiplied, pixels over 16 levels): open 3,
+worried 0, sleepy 0. Aperture vector fidelity IoU 0.978 to 0.987.
