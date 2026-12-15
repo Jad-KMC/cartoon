@@ -1,0 +1,254 @@
+{
+ "curveVersion": "painted-lids-v1",
+ "paintSha256": "7b2fd12c6dd51ceb8fe0a99201febcf534853e713fd1bfc378de21988bef393e",
+ "expressions": {
+  "open": {
+   "mask": "mask_opening_open_4x.png",
+   "maskSha256": "d0067073a3863fdef9d1098e95e57eadfa69f3dc0b13e08eb8f27b64f391bd49",
+   "canvas4x": [
+    656,
+    456
+   ],
+   "eyes": {
+    "near": {
+     "files": [
+      "near_lid_005.png",
+      "near_lid_010.png",
+      "near_lid_015.png",
+      "near_lid_020.png",
+      "near_lid_025.png",
+      "near_lid_030.png",
+      "near_lid_035.png",
+      "near_lid_040.png",
+      "near_lid_045.png",
+      "near_lid_050.png",
+      "near_lid_055.png",
+      "near_lid_060.png",
+      "near_lid_065.png",
+      "near_lid_070.png",
+      "near_lid_075.png",
+      "near_lid_080.png",
+      "near_lid_085.png",
+      "near_lid_090.png",
+      "near_lid_095.png",
+      "near_lid_100.png"
+     ],
+     "coverage": [
+      0.0497,
+      0.0994,
+      0.1496,
+      0.1998,
+      0.2501,
+      0.2998,
+      0.3501,
+      0.4011,
+      0.453,
+      0.5047,
+      0.5365,
+      0.5709,
+      0.6176,
+      0.6712,
+      0.7277,
+      0.7865,
+      0.8469,
+      0.909,
+      0.9724,
+      1.0
+     ],
+     "coverageNote": "alpha-weighted share of the opening per step"
+    },
+    "far": {
+     "files": [
+      "far_lid_005.png",
+      "far_lid_010.png",
+      "far_lid_015.png",
+      "far_lid_020.png",
+      "far_lid_025.png",
+      "far_lid_030.png",
+      "far_lid_035.png",
+      "far_lid_040.png",
+      "far_lid_045.png",
+      "far_lid_050.png",
+      "far_lid_055.png",
+      "far_lid_060.png",
+      "far_lid_065.png",
+      "far_lid_070.png",
+      "far_lid_075.png",
+      "far_lid_080.png",
+      "far_lid_085.png",
+      "far_lid_090.png",
+      "far_lid_095.png",
+      "far_lid_100.png"
+     ],
+     "coverage": [
+      0.0508,
+      0.1017,
+      0.1519,
+      0.2023,
+      0.2525,
+      0.3017,
+      0.3509,
+      0.4014,
+      0.4516,
+      0.5013,
+      0.5334,
+      0.5676,
+      0.6138,
+      0.6673,
+      0.724,
+      0.7832,
+      0.8444,
+      0.9072,
+      0.9716,
+      1.0
+     ],
+     "coverageNote": "alpha-weighted share of the opening per step"
+    }
+   },
+   "keyCheck": {
+    "quarter": {
+     "maxAlphaDiff": 0,
+     "maxRgbDiff": 0
+    },
+    "half": {
+     "maxAlphaDiff": 0,
+     "maxRgbDiff": 0
+    },
+    "closed": {
+     "maxAlphaDiff": 0,
+     "maxRgbDiff": 1
+    }
+   },
+   "firstSegmentMap": {
+    "0.05": 0.14228,
+    "0.1": 0.17331,
+    "0.15": 0.20008,
+    "0.2": 0.2254
+   }
+  },
+  "worried": {
+   "mask": "mask_opening_worried_4x.png",
+   "maskSha256": "10b011d27deffb0df691bdc6a72311f0c650c0d75a1507502c989d2681ae70f2",
+   "canvas4x": [
+    664,
+    428
+   ],
+   "eyes": {
+    "near": {
+     "files": [
+      "near_lid_005.png",
+      "near_lid_010.png",
+      "near_lid_015.png",
+      "near_lid_020.png",
+      "near_lid_025.png",
+      "near_lid_030.png",
+      "near_lid_035.png",
+      "near_lid_040.png",
+      "near_lid_045.png",
+      "near_lid_050.png",
+      "near_lid_055.png",
+      "near_lid_060.png",
+      "near_lid_065.png",
+      "near_lid_070.png",
+      "near_lid_075.png",
+      "near_lid_080.png",
+      "near_lid_085.png",
+      "near_lid_090.png",
+      "near_lid_095.png",
+      "near_lid_100.png"
+     ],
+     "coverage": [
+      0.0518,
+      0.1014,
+      0.1509,
+      0.2008,
+      0.2507,
+      0.2974,
+      0.3449,
+      0.3941,
+      0.4441,
+      0.4955,
+      0.5269,
+      0.5584,
+      0.5995,
+      0.6506,
+      0.7074,
+      0.7696,
+      0.8365,
+      0.905,
+      0.9743,
+      1.0
+     ],
+     "coverageNote": "alpha-weighted share of the opening per step"
+    },
+    "far": {
+     "files": [
+      "far_lid_005.png",
+      "far_lid_010.png",
+      "far_lid_015.png",
+      "far_lid_020.png",
+      "far_lid_025.png",
+      "far_lid_030.png",
+      "far_lid_035.png",
+      "far_lid_040.png",
+      "far_lid_045.png",
+      "far_lid_050.png",
+      "far_lid_055.png",
+      "far_lid_060.png",
+      "far_lid_065.png",
+      "far_lid_070.png",
+      "far_lid_075.png",
+      "far_lid_080.png",
+      "far_lid_085.png",
+      "far_lid_090.png",
+      "far_lid_095.png",
+      "far_lid_100.png"
+     ],
+     "coverage": [
+      0.0467,
+      0.0956,
+      0.1447,
+      0.1933,
+      0.242,
+      0.2885,
+      0.3362,
+      0.3856,
+      0.4371,
+      0.4889,
+      0.5204,
+      0.5521,
+      0.5937,
+      0.646,
+      0.704,
+      0.7678,
+      0.8356,
+      0.904,
+      0.9738,
+      1.0
+     ],
+     "coverageNote": "alpha-weighted share of the opening per step"
+    }
+   },
+   "keyCheck": {
+    "quarter": {
+     "maxAlphaDiff": 0,
+     "maxRgbDiff": 0
+    },
+    "half": {
+     "maxAlphaDiff": 0,
+     "maxRgbDiff": 0
+    },
+    "closed": {
+     "maxAlphaDiff": 0,
+     "maxRgbDiff": 0
+    }
+   },
+   "firstSegmentMap": {
+    "0.05": 0.18536,
+    "0.1": 0.2028,
+    "0.15": 0.2192,
+    "0.2": 0.23484
+   }
+  }
+ }
+}
