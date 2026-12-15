@@ -20,18 +20,18 @@ The master thread records evidence and releases Episode 1 only when all three ac
 
 ## Pipeline
 
-[a3498dc](https://github.com/Jad-KMC/cartoon/commit/a3498dc487c789899cd85df9d73ffe165753c02f) · December 14, 2026. The pipeline converts character actions, dialogue recordings, cues and prop positions into a video with synchronized sound and captions. Native Rive captures the approved rigs at 12 Hz. Remotion composites them at 30 fps with smooth spatial movement, so editors can seek to any frame and reproduce the same shot.
+[fb18c1a](https://github.com/Jad-KMC/cartoon/commit/fb18c1afd1ba0edc2f3f03b07a747f8700f13a83) · December 14, 2026. The pipeline converts character actions, dialogue recordings, cues and prop positions into a video with synchronized sound and captions. Native Rive captures the approved rigs at 12 Hz. Remotion composites them at 30 fps with smooth spatial movement, so editors can seek to any frame and reproduce the same shot.
 
-[Playroom diagnostic with audio](production-qa/playroom.mp4) · [Selected frames](production-qa/play.png) · [Reproduction instructions](https://github.com/Jad-KMC/cartoon/blob/a3498dc487c789899cd85df9d73ffe165753c02f/remotion-studio/PIPELINE.md)
+[Playroom diagnostic with audio](production-qa/playroom.mp4) · [Selected frames](production-qa/play.png) · [Reproduction instructions](https://github.com/Jad-KMC/cartoon/blob/fb18c1afd1ba0edc2f3f03b07a747f8700f13a83/remotion-studio/PIPELINE.md)
 
 | Acceptance check | Evidence |
 | --- | --- |
-| Native rendering | Locked install, rig tests and full TypeScript check passed. Rive 1.14.1 on Metal cleared to opaque gray. Black and white replays recovered transparent 720 × 720 frames for both characters. All 324 PNGs from the clean run matched the reviewed SHA-256 checksums. Both stand at y=580 in the 1280 × 720 playroom. |
+| Native rendering | Locked install, rig tests and full TypeScript check passed. Rive 1.14.1 on Metal cleared to opaque gray. Black and white replays recovered transparent 720 × 720 frames for both characters. The 324 fresh PNGs have updated checksums for the revised rigs. Both stand at y=580 in the 1280 × 720 playroom. |
 | [Prop transfers](production-qa/contacts.png) | Pip’s triangle switches at frames 27–28 and 89–90. Milo’s feather switches at 29–30 and 87–88. The exposed right and bottom edges moved by at most one pixel. The paw and wing cover the world sprites. Both props remained visible through all 120 encoded frames. |
 | [Rendered seeks](production-qa/seek-results.json) | All 120 decoded RGBA hashes from sequential Remotion renders matched independent still renders in shuffled order. Comparison precedes lossy MP4 encoding. |
-| [Generated speech cues](https://github.com/Jad-KMC/cartoon/blob/a3498dc487c789899cd85df9d73ffe165753c02f/remotion-studio/src/bench.json) | Rhubarb 1.14.0 generated six cues for Milo and nine for Pip from two synthesized WAVs. All 96 sampled mouth and beak bindings passed. Checked [mouth shapes and closed rests](production-qa/mouth.png) and heard both lines with silence between them. |
+| [Generated speech cues](https://github.com/Jad-KMC/cartoon/blob/fb18c1afd1ba0edc2f3f03b07a747f8700f13a83/remotion-studio/src/bench.json) | Rhubarb 1.14.0 generated six cues for Milo and nine for Pip from two synthesized WAVs. All 96 sampled mouth and beak bindings passed. Checked [mouth shapes and closed rests](production-qa/mouth.png) and heard both lines with silence between them. |
 
-The earlier timing formula left an empty wing during speech. The compositor now reads actual prop visibility from a separate Rive pass and restores the foreground limb over each free sprite. The diagnostic holds the free props at grip height to isolate registration. Its lines and positions are test fixtures. Rerun capture and review when changing the shot, audio or rigs.
+The earlier timing formula left an empty wing during speech. The compositor now reads actual prop visibility from a separate Rive pass and restores the foreground limb over each free sprite. The [before and after comparison](production-qa/playroom-before-after.png) shows the original poses on the left and the revisions on the right. Pip lifts the triangle from a two-cube tower and returns it flat. Milo tilts a feather off its own cube. The foreground pass keeps the held props in front of the supports. Decoded audio matched the previous render byte for byte. Rerun capture and review when changing the shot, audio or rigs.
 
 - [x] Bind per-character ViewModel names and indices. Reject unsupported values. Document the contract.
 - [x] Render transparent characters on a shared ground line. Fail clearly on missing assets. Ensure deterministic seeks and frame boundaries at 12 Hz in 30 fps.
@@ -40,7 +40,7 @@ The earlier timing formula left an empty wing during speech. The compositor now 
 
 ## Milo
 
-[47ae7a9](https://github.com/Jad-KMC/cartoon/commit/47ae7a9fb04d9315667c48a348a25017b60be2b5) · [127 captures](production-qa/koala.png) · [Foot detail](production-qa/feet.png). Static checks, verify and inspect clean. Feather appears at grab frame 28, persists through 180 and hold, and clears at release frame 24. No visible feather in the 50 ms walk cut. The original 333 ms point showed a relaxed paw. The diagnostic now waits 334 ms for [frame 20 in all three outfits](production-qa/points.png). Reviewed cuffs, legs, boots, gestures, blink, yawn and the 24 face combinations.
+[0795ce1](https://github.com/Jad-KMC/cartoon/commit/0795ce1ad829ec120603ed6c20d71fb21eac468b) · [127 captures](production-qa/koala.png) · [Foot detail](production-qa/feet.png). Static checks, verify and inspect clean. Milo shifts his hips back as his torso leans forward. His ankle targets stay 84 artboard pixels apart through idle, pickup, hold, release and crouch. Feather appears at grab frame 28, persists through 180 and hold, and clears at release frame 24. No visible feather in the 50 ms walk cut. The original 333 ms point showed a relaxed paw. The diagnostic now waits 334 ms for [frame 20 in all three outfits](production-qa/points.png). Reviewed cuffs, legs, boots, gestures, blink, yawn and the 24 face combinations.
 
 - [x] Fix grip occlusion, persistent feather pickup, hold and release. Remove ghosting at 50 ms.
 - [x] Check cuffs, bent elbows, knees, boots and hand orientation in all outfits.
@@ -49,7 +49,7 @@ The earlier timing formula left an empty wing during speech. The compositor now 
 
 ## Pip
 
-[1979fd8](https://github.com/Jad-KMC/cartoon/commit/1979fd801b34a42b71f40c02245de1f414b6b5d7) · [197 captures](production-qa/duck.png). Generator reproduced the scene byte for byte. Static checks, verify and inspect clean. One gripping wing covers the triangle at contact, with a sustained hold through frame 96. The release sample at 583 ms retains the triangle and the next sample clears it. Flutter stayed planted across all three configurations. Reviewed hop, waddle, dabble, gestures, blink, giggle, accessories and 28 facial combinations.
+[c214db2](https://github.com/Jad-KMC/cartoon/commit/c214db2524b245544069ba2f28b8a00a31d4e6c1) · [197 captures](production-qa/duck.png). Generator reproduced the scene byte for byte. Static checks, verify and inspect clean. One gripping wing covers the triangle at contact, with a sustained hold through frame 96. The [grip detail](production-qa/detail.png) shows the triangle clearing between release samples 13 and 14. A four-frame contact hold keeps the base level across the transfer. All seven bill meshes project left while the speech indices and cue timing remain unchanged. Flutter stayed planted across all three configurations. Reviewed hop, waddle, dabble, gestures, blink, giggle, accessories and 28 facial combinations.
 
 - [x] Fix double wing, empty reach, contact, hold and release. Keep flutter grounded.
 - [x] Check waddle, hop, treasure grab, dabble, giggle, blink, wing gestures and all 28 facial combinations.

@@ -10,9 +10,9 @@ stage() {
   echo "$1 $2" >> "$qa/revisions.txt"
   git archive "$1" "$2" | tar -xf - -C "$qa"
 }
-stage 47ae7a9fb04d9315667c48a348a25017b60be2b5 rive-projects/koala
-stage 1979fd801b34a42b71f40c02245de1f414b6b5d7 rive-projects/duck
-stage a3498dc487c789899cd85df9d73ffe165753c02f remotion-studio
+stage 0795ce1ad829ec120603ed6c20d71fb21eac468b rive-projects/koala
+stage c214db2524b245544069ba2f28b8a00a31d4e6c1 rive-projects/duck
+stage fb18c1afd1ba0edc2f3f03b07a747f8700f13a83 remotion-studio
 cd "$qa"
 rive --version
 for rig in koala duck; do
