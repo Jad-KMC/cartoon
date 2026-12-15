@@ -540,9 +540,13 @@
    ],
    "where": "",
    "next": "Add gaze inputs to both rigs, then allow gazeX/gazeY in rig.ts bind().",
-   "notes": "rig.ts bind() throws on gazeX/gazeY today. Top technical priority.",
+   "notes": "rig.ts bind() throws on gazeX/gazeY today. Top technical priority. Art from ART-EYES; Astra adds the rig inputs; evidence via ENG-PROBE-ATTN; Claude allows them in bind() (PIPE-BIND).",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Astra",
+   "depends": [
+    "ART-EYES"
+   ]
   },
   {
    "id": "P1-HEAD",
@@ -562,9 +566,10 @@
    ],
    "where": "production/pip @ bacda74 · rive-projects/duck/scene.rml · docs/production-qa/dippa.md",
    "next": "Review beakPhoneme 6 around yaw 0 in dippa-pitch.jpg for a dedicated frontal pucker. Dozlo remains separate.",
-   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Dippa half. Independent continuous headYaw (-1 left default, 0 front, +1 right) and headTilt (-1 up, 0 level default, +1 down). The frontal pucker has a doubled contour and open bills retain some left bias. No rear art or Dozlo work in this pass.",
+   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Dippa half. Independent continuous headYaw (-1 left default, 0 front, +1 right) and headTilt (-1 up, 0 level default, +1 down). The frontal pucker has a doubled contour and open bills retain some left bias. No rear art or Dozlo work in this pass. Evidence via ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin; a planar tilt alone does not prove a turn). Preview proposal (Todd approved Dec 15): headTurn moves features by depth (far eye 5, near eye 8, bill 11 head units at 1.0) and foreshortens each eye about its pupil; gaze stays independent.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Astra"
   },
   {
    "id": "P1-VIEWER",
@@ -587,9 +592,14 @@
    ],
    "where": "",
    "next": "Build on P1-GAZE + P1-HEAD as a named pose.",
-   "notes": "All six viewer beats (V1-V6) use it.",
+   "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Astra",
+   "depends": [
+    "P1-GAZE",
+    "P1-HEAD"
+   ]
   },
   {
    "id": "P1-LOOKDOWN",
@@ -739,9 +749,13 @@
    ],
    "where": "",
    "next": "Generalise the feather/block grips into a prop-agnostic grip pose per hand/wing.",
-   "notes": "Current grips are tied to the feather and the triangle block.",
+   "notes": "Current grips are tied to the feather and the triangle block. Evidence via ENG-PROBE-XFER (grip position measured at the native sample, not just the requested target).",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Astra",
+   "depends": [
+    "ENG-PROBE-XFER"
+   ]
   },
   {
    "id": "P1-TWOHAND",
@@ -779,9 +793,13 @@
    ],
    "where": "",
    "next": "Name sockets (paws, wings, head top, satchel) and expose positions for the compositor.",
-   "notes": "Covers the leaf on Dippa's head and beak, and Dippa standing on Dozlo's head.",
+   "notes": "Covers the leaf on Dippa's head and beak, and Dippa standing on Dozlo's head. Evidence via ENG-PROBE-XFER (grip position measured at the native sample, not just the requested target).",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Astra",
+   "depends": [
+    "ENG-PROBE-XFER"
+   ]
   },
   {
    "id": "ENG-SCHEMA",
@@ -789,7 +807,7 @@
    "title": "Acting instruction schema (action, target, emotion, intensity, gesture, duration, seed) on top of the episode JSON",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     1,
     2,
@@ -805,11 +823,118 @@
     12,
     13
    ],
-   "where": "",
-   "next": "Write the TypeScript types + validator and a short spec doc; every engine output must still be overridable per input.",
-   "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud.",
+   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/schema.ts, fixtures/",
+   "next": "Agree contract channel names and the minimum manifest format with Astra; then extend the schema only for controls the probes verify.",
+   "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": []
+  },
+  {
+   "id": "ENG-QA",
+   "track": "eng",
+   "title": "Baseline harness, capability inventory and candidate mode for production-qa.sh",
+   "who": "—",
+   "priority": "P1",
+   "status": "partial",
+   "scenes": [],
+   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · scripts/production-qa.sh, tools/rig_inventory.py, performance-engine/contract/",
+   "next": "Astra: run scripts/production-qa.sh (pinned) on the Mac to record the native baseline, then --candidate with the probe rig revisions.",
+   "notes": "Final plan PR A. Baseline = koala 0795ce1, duck c214db2, pipeline fb18c1a. Native baseline runs (324 rig checks, 120 seeks) need the Mac; cloud marks them pending and never substitutes preview output for native evidence. Dec 15: RML inventory for both rigs + rig contract (docs/performance_engine/RIG_CONTRACT.md); --candidate mode (commits or local dirs with tree digest, prints loaded versions, fails on missing/mismatched candidates, runs engine tests) and --stage-only, tested from a clean clone. Native Rive steps not run in the cloud. Finding: koala handPose exists in the ViewModel but no layer reads it.",
+   "owner": "",
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": []
+  },
+  {
+   "id": "ENG-MANIFEST",
+   "track": "eng",
+   "title": "Frame manifest: one record of native samples, commands, sockets and ownership shared by capture, RivePuppet and PropTransfer",
+   "who": "Both",
+   "priority": "P1",
+   "status": "partial",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/manifest.ts, passes.ts, results.ts",
+   "next": "Agree the minimum manifest + native results format with Astra; then wire capture.cjs, RivePuppet and PropTransfer to read it (PR C).",
+   "notes": "Final plan PR C (starts alongside PR A). Legacy commands, filenames, ownership lookups and event boundaries must stay byte-identical; add a new-only fixture with an off-grid change; per-actor pass order for handoffs (donor measured before recipient compiled). Dec 15: legacy route byte-identical to fb18c1a (samples, data, command bytes, filenames, frame lookup, ownership lookups), tested against the pipeline's own code; 1090 ms off-grid fixture shows from frame 33 where the old lookup shows 1083 ms; hidden events reported. Capture passes ordered by dependency so props can pass either way (Todd, Dec 15); overlapping opposite transfers rejected. Finding: the repo starter ep01_woods_colors.json uses side view + gaze, which fb18c1a bind() refuses.",
+   "owner": "",
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": []
+  },
+  {
+   "id": "ENG-PROBE-ATTN",
+   "track": "eng",
+   "title": "Native probe A: attention (eyes, head, blink, viewer) on each rig, 3-5 s",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [],
+   "where": "",
+   "next": "Astra: head offsets on Dippa now (HeadAim zero-offset child at the head origin), then integrate the ART-EYES layers and run the full probe; repeat on Dozlo.",
+   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed).",
+   "owner": "",
+   "updated": "2026-12-15",
+   "lead": "Astra",
+   "depends": [
+    "ART-EYES"
+   ]
+  },
+  {
+   "id": "ENG-PROBE-XFER",
+   "track": "eng",
+   "title": "Native probe B: Dippa grips and presents a prop, Dozlo takes it, 3-5 s",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [],
+   "where": "",
+   "next": "Astra: dynamic reach (variable X/Y, both sides, during wave/walk, release) with separate L/R weights, then measure real grip position at the native sample and prove one shared transfer.",
+   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts).",
+   "owner": "",
+   "updated": "2026-12-15",
+   "lead": "Astra",
+   "depends": []
+  },
+  {
+   "id": "ART-EYES",
+   "track": "eng",
+   "title": "Layered eye artwork: white, pupil, rim, aperture, lids and brows cut from the production eye sprites",
+   "who": "Both",
+   "priority": "P1",
+   "status": "in_progress",
+   "scenes": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    12
+   ],
+   "where": "PR 10 · branch claude/project-thread-aert2r · art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE)",
+   "next": "Astra wires Dippa's layers into the duck RML (apertures.json gives ClippingShape vertices; reference/ has expected stacks) in ENG-PROBE-ATTN; Todd picks the viewer gaze; then Dozlo's kit.",
+   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved).",
+   "owner": "Claude · thread \"Add Character Performance Engine to tracker\"",
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": []
   },
   {
    "id": "ENG-LAYERS",
@@ -817,7 +942,7 @@
    "title": "Layer mixer: body, posture, head, eyes, brows, mouth, each paw/wing, ears, breathing, emotion running together",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "blocked",
    "scenes": [
     1,
     2,
@@ -835,9 +960,14 @@
    ],
    "where": "",
    "next": "Define layer priorities and blend rules (e.g. lip sync owns the mouth, gesture owns one paw), output per-frame rig inputs.",
-   "notes": "Can only drive inputs that exist in the rigs, so it grows as P1 inputs land.",
+   "notes": "Can only drive inputs that exist in the rigs, so it grows as P1 inputs land. BLOCKED (Todd, Dec 15): the full mixer waits for native probes A and B. Per-channel ownership trace, no array-order tie breaking (final plan section 2).",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": [
+    "ENG-PROBE-ATTN",
+    "ENG-PROBE-XFER"
+   ]
   },
   {
    "id": "ENG-TIMING",
@@ -863,9 +993,13 @@
    ],
    "where": "",
    "next": "Implement offsets + easing for look/inspect/react; test on P1-GAZE + P1-HEAD once built.",
-   "notes": "",
+   "notes": "Final plan PR C: completed after the native probes.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": [
+    "ENG-PROBE-ATTN"
+   ]
   },
   {
    "id": "ENG-SEED",
@@ -893,7 +1027,11 @@
    "next": "Add a seeded RNG to the engine; check two renders with the same seed are frame-identical.",
    "notes": "",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": [
+    "ENG-SCHEMA"
+   ]
   },
   {
    "id": "ENG-PERSONA",
@@ -901,7 +1039,7 @@
    "title": "Personality profiles: Dozlo slow and deliberate, Dippa quick and bouncy (reused every episode)",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "blocked",
    "scenes": [
     1,
     2,
@@ -919,9 +1057,14 @@
    ],
    "where": "",
    "next": "Write one config per character (look speed, reaction delay, idle restlessness, walk bounce) and apply it in ENG-TIMING.",
-   "notes": "Dozlo: deliberate, delayed surprise, never boring or sleepy. Dippa: eager, immediate bounce, restless idle.",
+   "notes": "Dozlo: deliberate, delayed surprise, never boring or sleepy. Dippa: eager, immediate bounce, restless idle. BLOCKED (Todd, Dec 15): personality expansion waits for native probes A and B.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": [
+    "ENG-PROBE-ATTN",
+    "ENG-PROBE-XFER"
+   ]
   },
   {
    "id": "ENG-IK",
@@ -929,7 +1072,7 @@
    "title": "Reach to a point (IK): paw or wing moves to a target coordinate",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     4,
@@ -939,11 +1082,15 @@
     8,
     12
    ],
-   "where": "",
-   "next": "Add Rive IK constraints with a target driven by an input in both rigs, then expose reach(target) in the engine.",
-   "notes": "Rig work on production/milo + production/pip, plus engine code. Pairs with P1-GRIP and P1-ATTACH.",
+   "where": "Astra's Mac: Performance-Engine-handoff/reach-evidence (diagnostic patch only, not committed)",
+   "next": "Astra: ENG-PROBE-XFER dynamic reach; then generator support for a bound TranslationConstraint on HandTarget/WingTarget L/R. Claude: reach adapter in the engine.",
+   "notes": "Rig work on production/milo + production/pip, plus engine code. Pairs with P1-GRIP and P1-ATTACH. Evidence (Astra, Dec 15): Rive 1.14.1 binds TranslationConstraint.strength via property key 172. Fixed target on Dippa WingTargetR, weights 0/0.5/1/0 moved the wing and 0 restored the neutral pose pixel-for-pixel. Dynamic reach and transfers not yet verified. Both rigs already have limb IK.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Astra + Claude",
+   "depends": [
+    "ENG-PROBE-XFER"
+   ]
   },
   {
    "id": "ENG-FACE",
@@ -962,9 +1109,13 @@
    ],
    "where": "",
    "next": "Add per-feature face inputs where the artwork allows; Surprised/Thinking/Disappointed become presets of these.",
-   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses.",
+   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude + Astra",
+   "depends": [
+    "ART-EYES"
+   ]
   },
   {
    "id": "ENG-CACHE",
@@ -976,9 +1127,13 @@
    "scenes": [],
    "where": "",
    "next": "Hash each shot's inputs, skip unchanged captures; add a draft preset (low res/fps) and a final preset. Also look at native transparency instead of the black/white pass.",
-   "notes": "Fits with PIPE-RES.",
+   "notes": "Fits with PIPE-RES. Deferred by the final plan; isolated run dirs + manifest identity check prevent stale output now.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": [
+    "ENG-MANIFEST"
+   ]
   },
   {
    "id": "ENG-TEST",
@@ -990,9 +1145,31 @@
    "scenes": [],
    "where": "",
    "next": "Build the test once the P1 rig inputs and ENG-SCHEMA/LAYERS/TIMING exist; Todd reviews it.",
-   "notes": "GATE (Todd, Dec 15): full Ep 1 scene animation does not start until Todd passes this test. Beats: 0-5s Dozlo sits drawing, eyes follow pencil; 5-10s Dippa enters eagerly, notices something; 10-15s Dippa interrupts, Dozlo finishes his stroke before looking up; 15-20s dialogue with distinct reactions; 20-25s Dippa picks up an object and presents it; 25-30s Dozlo reaches and takes it; 30-35s both react offscreen; 35-40s Dippa turns to the viewer for a comedic beat.",
+   "notes": "GATE (Todd, Dec 15): full Ep 1 scene animation does not start until Todd passes this test. Beats: 0-5s Dozlo sits drawing, eyes follow pencil; 5-10s Dippa enters eagerly, notices something; 10-15s Dippa interrupts, Dozlo finishes his stroke before looking up; 15-20s dialogue with distinct reactions; 20-25s Dippa picks up an object and presents it; 25-30s Dozlo reaches and takes it; 30-35s both react offscreen; 35-40s Dippa turns to the viewer for a comedic beat. Prerequisites before assembly (final plan): seated idle, drawing grip, pencil and line path, both actors' attention and head controls, entrance, speech with fixed scratch audio, reaction presets, shared prop, contact masks, viewer pose, usable staging. Todd records his verdict against the exact film hash.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude + Astra",
+   "depends": [
+    "ENG-SCHEMA",
+    "ENG-MANIFEST",
+    "ENG-LAYERS",
+    "ENG-TIMING",
+    "ENG-PERSONA",
+    "ENG-FACE",
+    "ENG-IK",
+    "ART-EYES",
+    "P1-GAZE",
+    "P1-HEAD",
+    "P1-VIEWER",
+    "P1-SEATED",
+    "P1-SIT",
+    "P1-GRIP",
+    "P1-ATTACH",
+    "PIPE-PROPS",
+    "PIPE-RHUBARB",
+    "PR-PENCIL",
+    "BG-INT"
+   ]
   },
   {
    "id": "P2-D-SNIFF",
@@ -1924,9 +2101,14 @@
    "scenes": [],
    "where": "remotion-studio/",
    "next": "Extend bind() as each P1/P3 input lands.",
-   "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed.",
+   "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan).",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": [
+    "P1-GAZE",
+    "P1-HEAD"
+   ]
   },
   {
    "id": "PIPE-PROPS",
@@ -1946,9 +2128,14 @@
    ],
    "where": "remotion-studio/",
    "next": "Generalise ownership.json and the prop pass.",
-   "notes": "",
+   "notes": "Logical ownership per prop, separate from visibility and layer order; legacy feather/triangle keep their route.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude",
+   "depends": [
+    "ENG-PROBE-XFER",
+    "ENG-MANIFEST"
+   ]
   },
   {
    "id": "PIPE-RES",
@@ -2197,6 +2384,24 @@
    "who": "Claude (thread: Add Character Performance Engine to tracker)",
    "did": "Added the 'Performance engine' track (9 ENG items) from the ChatGPT Character Performance Engine proposal. Todd chose ENG-TEST (40 s quality test) as a gate before full Ep 1 scene animation. P1 expressions now planned as ENG-FACE presets. Visual editor, AI director/shot planner and Blender for special shots are noted for after Ep 1, not tracked here.",
    "next": "Order: P1 rig inputs (Astra, Mac) in parallel with ENG-SCHEMA/LAYERS/TIMING (cloud TypeScript); then ENG-TEST for Todd review; scene animation only after it passes."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Claude (thread: Add Character Performance Engine to tracker)",
+   "did": "Applied Todd's approval of the final Performance Engine plan: added optional lead/depends fields; added ENG-QA, ENG-MANIFEST, ENG-PROBE-ATTN, ENG-PROBE-XFER and ART-EYES; Claude owns compiler, adapters, manifest and eye kit, Astra owns RML, generators and native evidence; ENG-LAYERS and ENG-PERSONA blocked on the two native probes; ENG-IK partial with Astra's key-172 evidence; ENG-TEST prerequisites cross-linked. Claimed ENG-SCHEMA, ENG-QA, ENG-MANIFEST, ART-EYES. Dippa eye kit prototype is PR 10.",
+   "next": "Claude: PR A (inventory, schema, fixtures, transform tests, QA candidate mode) and the frame manifest prototype. Astra: Dippa head offsets and dynamic reach now, then wire the eye kit (ENG-PROBE-ATTN) and the shared transfer (ENG-PROBE-XFER). Todd: pick the viewer gaze."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Claude (thread: Add Character Performance Engine to tracker)",
+   "did": "PR A cloud groundwork and the frame manifest prototype (performance-engine/, 54 tests, legacy route byte-identical to fb18c1a), dependency-ordered capture passes for transfers either way, production-qa.sh --candidate/--stage-only, RML inventory + rig contract doc. ART-EYES: vector apertures, native reference stacks, bills through the rig mesh, headTurn parallax in the preview.",
+   "next": "Astra: native baseline with production-qa.sh, then ENG-PROBE-ATTN (wire the eye kit with apertures.json) and ENG-PROBE-XFER. Claude: agree the manifest/results format with Astra, then Dozlo's eye kit. Todd: viewer gaze; whether Dippa's left-projected bill should change."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Claude (thread: Add Character Performance Engine to tracker)",
+   "did": "Todd approved Dippa's look-at-viewer gaze (0.35, 0).",
+   "next": "Use it as the viewer preset in ENG-PROBE-ATTN and the ENG-TEST film."
   },
   {
    "date": "2026-12-15",

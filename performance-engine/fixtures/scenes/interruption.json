@@ -1,0 +1,182 @@
+{
+ "id": "fixture_interruption",
+ "title": "Dippa interrupts; Dozlo finishes his stroke before looking up",
+ "durationSec": 15,
+ "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+ "characters": {
+  "koala": [
+   {
+    "sec": 0,
+    "x": 520,
+    "y": 640,
+    "locomotion": "idle_stand"
+   }
+  ],
+  "duck": [
+   {
+    "sec": 0,
+    "x": 1200,
+    "y": 650,
+    "locomotion": "walk_calm",
+    "flipX": true
+   },
+   {
+    "sec": 6.0,
+    "x": 820,
+    "y": 650,
+    "locomotion": "idle_stand",
+    "flipX": true
+   },
+   {
+    "sec": 9.0,
+    "x": 820,
+    "y": 650,
+    "locomotion": "wave",
+    "flipX": true
+   },
+   {
+    "sec": 10.0,
+    "x": 820,
+    "y": 650,
+    "locomotion": "idle_stand",
+    "flipX": true
+   }
+  ]
+ },
+ "dialogue": [
+  {
+   "id": "dippa_hello",
+   "speaker": "duck",
+   "startSec": 9.0,
+   "endSec": 10.2,
+   "text": "Dozlo, look!",
+   "audioFile": "audio/fixture_dippa_hello.wav",
+   "rhubarb": {
+    "mouthCues": [
+     {
+      "start": 0,
+      "end": 0.2,
+      "value": "B"
+     },
+     {
+      "start": 0.2,
+      "end": 0.45,
+      "value": "E"
+     },
+     {
+      "start": 0.45,
+      "end": 0.8,
+      "value": "C"
+     },
+     {
+      "start": 0.8,
+      "end": 1.2,
+      "value": "X"
+     }
+    ]
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "pencil",
+   "spritePath": "props/pencil.png",
+   "keyframes": [
+    {
+     "sec": 0,
+     "x": 610,
+     "y": 560
+    }
+   ]
+  }
+ ],
+ "performanceVersion": 1,
+ "seed": 4821,
+ "markers": [
+  {
+   "id": "finish_stroke",
+   "atMs": 10800
+  },
+  {
+   "id": "dippa_ask_end",
+   "atMs": 10200
+  }
+ ],
+ "propOwners": {
+  "pencil": "koala"
+ },
+ "performances": [
+  {
+   "id": "dozlo.look_up",
+   "actor": "koala",
+   "start": {
+    "after": "finish_stroke",
+    "offsetMs": 100
+   },
+   "durationMs": 3200,
+   "action": "look_at",
+   "target": {
+    "kind": "actor",
+    "id": "duck",
+    "anchor": "eyes",
+    "mode": "track"
+   },
+   "emotion": "curious",
+   "intensity": 0.6,
+   "overrides": [
+    {
+     "channel": "headTilt",
+     "value": 0.2,
+     "easeInMs": 150,
+     "easeOutMs": 200
+    }
+   ]
+  },
+  {
+   "id": "dozlo.keep_drawing",
+   "actor": "koala",
+   "start": {
+    "atMs": 8000
+   },
+   "durationMs": 2800,
+   "action": "draw_stroke",
+   "target": {
+    "kind": "prop",
+    "id": "pencil",
+    "socket": "tip",
+    "mode": "track"
+   }
+  },
+  {
+   "id": "dippa.look",
+   "actor": "duck",
+   "start": {
+    "atMs": 7500
+   },
+   "durationMs": 1400,
+   "action": "look_at",
+   "target": {
+    "kind": "actor",
+    "id": "koala",
+    "anchor": "head",
+    "mode": "track"
+   },
+   "emotion": "happy"
+  },
+  {
+   "id": "dippa.wait",
+   "actor": "duck",
+   "start": {
+    "after": "dippa_ask_end"
+   },
+   "durationMs": 800,
+   "action": "hold_focus",
+   "target": {
+    "kind": "actor",
+    "id": "koala",
+    "anchor": "eyes",
+    "mode": "track"
+   }
+  }
+ ]
+}

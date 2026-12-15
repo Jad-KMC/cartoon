@@ -1,0 +1,13 @@
+{
+ "base": "handoff",
+ "set": [
+  [
+   "performances.0.side",
+   null
+  ]
+ ],
+ "expect": [
+  "E_TYPE"
+ ],
+ "mode": "plan"
+}

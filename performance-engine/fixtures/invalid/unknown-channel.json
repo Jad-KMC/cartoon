@@ -1,0 +1,13 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.0.overrides.0.channel",
+   "tail"
+  ]
+ ],
+ "expect": [
+  "E_UNKNOWN_CHANNEL"
+ ],
+ "mode": "plan"
+}

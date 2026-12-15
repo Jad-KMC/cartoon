@@ -1,0 +1,17 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.0.overrides.0.easeInMs",
+   2000
+  ],
+  [
+   "performances.0.overrides.0.easeOutMs",
+   1500
+  ]
+ ],
+ "expect": [
+  "E_TRANSITION_TOO_LONG"
+ ],
+ "mode": "plan"
+}

@@ -1,0 +1,21 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.2.start",
+   {
+    "after": "dippa.wait"
+   }
+  ],
+  [
+   "performances.3.start",
+   {
+    "after": "dippa.look"
+   }
+  ]
+ ],
+ "expect": [
+  "E_CYCLE"
+ ],
+ "mode": "plan"
+}

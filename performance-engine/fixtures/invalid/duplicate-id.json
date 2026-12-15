@@ -1,0 +1,13 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "markers.0.id",
+   "dozlo.look_up"
+  ]
+ ],
+ "expect": [
+  "E_DUPLICATE_ID"
+ ],
+ "mode": "plan"
+}

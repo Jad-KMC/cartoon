@@ -1,0 +1,112 @@
+# Layered eye kit (ART-EYES)
+
+Per-eye layers cut from the existing production eye sprites, so gaze, blinks
+and brows can be driven continuously instead of by whole-image swaps.
+
+**Status:** Dippa (duck) prototype. Dozlo (koala) follows once Dippa's layers
+are accepted in Rive. Nothing here is wired into a `.riv` yet; that is Astra's
+RML/generator step.
+
+## Source and preservation
+
+- Source: `rive-projects/duck/assets/eyes_{open,worried,sleepy}.png` at main
+  `fc1f5c4` (byte-identical to `production/pip c214db2`). SHA-256 of each source
+  is in `duck/manifest.json`.
+- The original sprites, the `EyesSolo` group and `eyes_giggle.png` are not
+  changed. Giggle stays a whole-sprite swap (the eyes are closed arcs, so there
+  is no gaze to drive).
+- Every layer keeps the original 211×139 canvas, so it registers in Rive at the
+  same position, scale and origin as the sprite it replaces.
+
+## Layers per expression (`duck/<expression>/`)
+
+Draw order, bottom to top, for each eye (`far` = screen-left, anatomical R;
+`near` = screen-right, anatomical L):
+
+| Layer | File | Notes |
+| --- | --- | --- |
+| White | `<eye>_white.png` | Original interior; pupil area repainted with a smooth fill |
+| Pupil | `<eye>_pupil.png` | Dark core plus catchlight; this is what moves |
+| Lid fix | `<eye>_lidfix.png` | Sleepy only: the sprite's painted lid, kept above the pupil |
+| Lid | `<eye>_lid_005 … _100.png` | 20 closure steps, colour (238,202,129), line (135,106,77) |
+| Rim | `<eye>_rim.png` | Outline ring; never moves |
+| Brows | `brow_far.png`, `brow_near.png` | Separate, so raise/tilt can be bound |
+
+`<eye>_aperture.png` is the clip mask for the pupil. Rive clips with vector
+shapes, not image alpha, so the manifest also carries the same outline as
+`aperturePath` (SVG path) and `aperturePoints`, for a ClippingShape.
+
+`neutral_recomposite.png` is all layers at rest, for parity checks.
+
+## Vector apertures (for Rive ClippingShapes)
+
+Astra confirmed vector clipping on Dippa's RML generator with Rive 1.14.1
+(Dec 15). `tools/eye_kit/export_apertures.py` writes:
+
+- `duck/<expression>/<eye>_aperture.svg`: smooth sub-pixel outline, eye canvas pixels.
+- `duck/apertures.json`: the same outline as `canvasPx`, `imageLocal` (origin at
+  the sprite centre, before the Image's scale) and `headVisual` (after the
+  Eyes Image's x -22, y -66, scale 0.82), plus how closely it matches the PNG
+  mask (IoU 0.987-0.991, no pixel off by more than 0.75 coverage).
+- `duck/reference/<expression>/*.png` + `reference/reference.json`: expected eye
+  stacks at neutral, eight gaze extremes, the viewer value and half/closed lids,
+  with the exact pupil offsets, so a native render can be diffed pixel for pixel.
+
+The aperture PNGs stay as the raster reference.
+
+## Measured results
+
+Neutral parity (premultiplied RGB, recomposite vs original sprite):
+
+| Expression | px > 2/255 | max | px > 16 |
+| --- | --- | --- | --- |
+| open | 11 | 49 | 1 |
+| worried | 5 | 6 | 0 |
+| sleepy | 196 | 55 | 6 |
+
+The few larger values are single anti-aliased edge pixels where the pupil meets
+the rim. At final face scale the max difference is 14 (open), 2 (worried),
+12 (sleepy) on 0–255.
+
+`gazeEnvelope` in the manifest gives, for each eye, the pupil travel (source
+pixels) in 24 directions that keeps at least 80% of the pupil inside the
+aperture. Open, for example: near eye 23 right / 11.5 left, far eye 9.5 right /
+19 left (the outer side of each eye has more room). The compiler should clamp
+gaze to this envelope.
+
+## Review material
+
+- `duck/review/neutral_vs_original.png`: overlay and ×8 difference.
+- `duck/review/gaze_3x3_{open,worried,sleepy}.png`: 3×3 gaze sheet on the face.
+- `duck/review/blinks.png`: open, half, full, and worried → blink → worried.
+- `duck/review/viewer_candidates.png`: "look at viewer" options for the 3/4 pose.
+- `duck/preview.html`: self-contained interactive preview (gaze, lids, blink at
+  12 Hz, brows, beak, headTurn parallax, original / split / difference / flicker).
+
+headTurn parallax in the preview (a 2D proposal for the rig's head turn): at
+headTurn = 1 the far eye and brow move 5 head units, the near eye and brow 8,
+the bill 11; the far eye widens 12% and the near eye narrows 6% about their
+pupils. Gaze is applied inside each eye before this, so it stays independent.
+
+## Bills in the review material
+
+In duck c214db2 every bill is drawn through a mesh that projects it to the
+left (commit "Project all seven bills left"). The sheets and preview bake each
+bill through that mesh (`tools/eye_kit/beaks.py`, reading the RML at c214db2),
+so the face matches the accepted rig. The main-branch RML predates those meshes.
+
+## Rebuild
+
+```sh
+pip install numpy pillow opencv-python-headless scipy
+python3 -I tools/eye_kit/build_eye_kit.py rive-projects/duck/assets art/eye_kit/duck --rig duck \
+  --source-rev "main fc1f5c4 rive-projects/duck/assets (identical to production/pip c214db2)"
+python3 -I tools/eye_kit/render_sheets.py rive-projects/duck/assets art/eye_kit/duck art/eye_kit/duck/review
+python3 -I tools/eye_kit/make_preview.py rive-projects/duck/assets art/eye_kit/duck art/eye_kit/duck/preview.html
+```
+
+## Open items (not decided here)
+
+- Viewer gaze for Dippa's 3/4 pose: approved by Todd on Dec 15 as gazeX 0.35, gazeY 0.
+- Astra to check speech (beak) and mirrored (`scale(-s, s)`) playback in native
+  capture.

@@ -1,0 +1,13 @@
+{
+ "base": "handoff",
+ "set": [
+  [
+   "performances.1.prop",
+   "pebble"
+  ]
+ ],
+ "expect": [
+  "E_PROP"
+ ],
+ "mode": "plan"
+}

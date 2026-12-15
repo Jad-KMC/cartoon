@@ -1,0 +1,13 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performanceVersion",
+   2
+  ]
+ ],
+ "expect": [
+  "E_VERSION"
+ ],
+ "mode": "plan"
+}

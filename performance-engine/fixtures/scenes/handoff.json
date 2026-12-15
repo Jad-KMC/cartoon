@@ -1,0 +1,114 @@
+{
+ "id": "fixture_handoff",
+ "title": "Dippa gives Dozlo the leaf; later he hands it back",
+ "durationSec": 12,
+ "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+ "characters": {
+  "koala": [
+   {
+    "sec": 0,
+    "x": 520,
+    "y": 640,
+    "locomotion": "idle_stand"
+   }
+  ],
+  "duck": [
+   {
+    "sec": 0,
+    "x": 900,
+    "y": 650,
+    "locomotion": "walk_calm",
+    "flipX": true
+   },
+   {
+    "sec": 2.5,
+    "x": 700,
+    "y": 650,
+    "locomotion": "idle_stand",
+    "flipX": true
+   }
+  ]
+ },
+ "props": [
+  {
+   "id": "leaf",
+   "spritePath": "props/learning_nature/leaf_red.png",
+   "keyframes": [
+    {
+     "sec": 0,
+     "x": 700,
+     "y": 560
+    }
+   ]
+  }
+ ],
+ "performanceVersion": 1,
+ "seed": 4821,
+ "propOwners": {
+  "leaf": "duck"
+ },
+ "performances": [
+  {
+   "id": "dippa.present",
+   "actor": "duck",
+   "start": {
+    "atMs": 2600
+   },
+   "durationMs": 1300,
+   "action": "reach",
+   "side": "R",
+   "target": {
+    "kind": "actor",
+    "id": "koala",
+    "anchor": "hand",
+    "mode": "track"
+   },
+   "overrides": [
+    {
+     "channel": "reachRWeight",
+     "value": 1,
+     "easeInMs": 300,
+     "easeOutMs": 0
+    }
+   ]
+  },
+  {
+   "id": "dippa.give_leaf",
+   "actor": "duck",
+   "start": {
+    "after": "dippa.present"
+   },
+   "durationMs": 1200,
+   "action": "give",
+   "side": "R",
+   "prop": "leaf",
+   "to": "koala"
+  },
+  {
+   "id": "dozlo.look_leaf",
+   "actor": "koala",
+   "start": {
+    "atMs": 3400
+   },
+   "durationMs": 2400,
+   "action": "look_at",
+   "target": {
+    "kind": "prop",
+    "id": "leaf",
+    "mode": "track"
+   }
+  },
+  {
+   "id": "dozlo.give_back",
+   "actor": "koala",
+   "start": {
+    "atMs": 8000
+   },
+   "durationMs": 1200,
+   "action": "give",
+   "side": "R",
+   "prop": "leaf",
+   "to": "duck"
+  }
+ ]
+}
