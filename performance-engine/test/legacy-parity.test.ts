@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {ActorTrack, plan, sampleAt, checkManifest} from '../src/manifest';
-import {fromLegacyOwnership, ownershipAt} from '../src/results';
+import {fromLegacyOwnership, ownershipAt, validateResults} from '../src/results';
 import {ACTORS, PerformanceScene} from '../src/types';
 import {adapters, fixture, oracle, strip} from './helpers';
 
@@ -34,11 +34,13 @@ for (const scene of scenes) test(`legacy parity: ${scene.id}`, () => {
     // Frame lookup identical to tick(), and ownership lookups identical to ownsProp().
     const held: Record<string, boolean> = {};
     legacy.forEach((s, i) => { held[s.ms] = i % 3 === 1; });
-    const results = fromLegacyOwnership(manifest, 'test', actor, 'prop', held);
+    const pass = manifest.passes.find(p => p.actor === actor)!;
+    const {results, errors} = validateResults(manifest, [fromLegacyOwnership(manifest, pass, 'prop', held)]);
+    assert.deepEqual(errors, []);
     for (let f = 0; f < manifest.durationFrames; f++) {
       const ms = Math.round(o.tick(scene, actor, f, FPS, HZ).sec * 1000);
       assert.equal(sampleAt(manifest, actor, f).ms, ms, `frame ${f}`);
-      assert.equal(ownershipAt(manifest, results, actor, 'prop', f), o.ownsProp(scene, actor, f, FPS, HZ, held), `ownership frame ${f}`);
+      assert.equal(ownershipAt(results!, actor, 'prop', f), o.ownsProp(scene, actor, f, FPS, HZ, held), `ownership frame ${f}`);
     }
     // Event boundaries: every keyframe time is a sample, as in the legacy capture.
     for (const k of scene.characters[actor]) assert.ok(track.samples.some(s => s.ms === Math.round(k.sec * 1000)), `key ${k.sec}`);
@@ -56,6 +58,8 @@ test('the repo starter episode uses gaze and side views, which both the old and 
 test('legacy ownership lookups fail like ownsProp when a sample is missing', () => {
   const scene = scenes[0];
   const {manifest} = plan(scene, {fps: FPS, hz: HZ, adapters: adapters()});
-  assert.throws(() => ownershipAt(manifest!, [], 'koala', 'prop', 10), /Missing ownership for koala at/);
+  const pass = manifest!.passes.find(p => p.actor === 'koala')!;
+  const {results} = validateResults(manifest!, [fromLegacyOwnership(manifest!, pass, 'prop', {})]);
+  assert.throws(() => ownershipAt(results!, 'koala', 'prop', 10), /Missing ownership for koala at/);
   assert.throws(() => o.ownsProp(scene, 'koala', 10, FPS, HZ, {}), /Missing ownership for koala at/);
 });

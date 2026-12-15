@@ -1,0 +1,50 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const {spawnSync} = require('node:child_process');
+const {PNG} = require('pngjs');
+
+// Rive 1.14.1 clears the Metal target to opaque #1d1d1d. Render identical
+// commands over two known backgrounds to recover straight RGBA, including shadows.
+function capture(project, dest, batch, owner) {
+  const names = [...batch.matchAll(/^screenshot (.+)$/gm)].map(m=>m[1]);
+  if (!names.length || names.some(n=>!/^[-\w]+\.png$/.test(n))) throw Error('Expected local PNG names');
+  const source = fs.readFileSync(path.join(project,'scene.rml'),'utf8');
+  const shadow = /<Shape [^>]*name="GroundShadow"[^>]*>[\s\S]*?<\/Shape>/;
+  if (!shadow.test(source)) throw Error('Missing ground shadow');
+  const tmp = fs.mkdtempSync(path.join(dest,'matte-'));
+  try {
+    fs.cpSync(path.join(project,'assets'),path.join(tmp,'assets'),{recursive:true});
+    fs.copyFileSync(path.join(project,'rive.yaml'),path.join(tmp,'rive.yaml'));
+    fs.writeFileSync(path.join(tmp,'frames.txt'),batch);
+    function replay(color) {
+      const plate = '<Shape x="360" y="360" name="Matte"><Rectangle width="724" height="724"/><Fill><SolidColor colorValue="FF'+color+'"/></Fill></Shape>';
+      fs.writeFileSync(path.join(tmp,'scene.rml'),source.replace(shadow,'$&'+plate));
+      const run = spawnSync('rive',['.','--commands=frames.txt'],{cwd:tmp,encoding:'utf8',maxBuffer:32*1024*1024});
+      if (run.error || run.status !== 0 || /^err /m.test(run.stdout))
+        throw run.error ?? Error(run.stderr+'\n'+run.stdout);
+    }
+    for (const color of ['000000','FFFFFF']) {
+      replay(color);
+      for (const name of names) {
+        const file = path.join(tmp,name);
+        const black = file+'.black';
+        if (color==='000000') {fs.renameSync(file,black); continue;}
+        const img = PNG.sync.read(fs.readFileSync(black));
+        const white = PNG.sync.read(fs.readFileSync(file));
+        const b = img.data, w = white.data;
+        if ([white,img].some(p=>p.width!==720 || p.height!==720) || b[0]!==0 || w[0]!==255)
+          throw Error('Invalid matte '+name+' '+b[0]+' '+w[0]);
+        for (let i=0;i<b.length;i+=4) {
+          const r=w[i]-b[i], g=w[i+1]-b[i+1], blue=w[i+2]-b[i+2];
+          if (Math.max(r,g,blue)-Math.min(r,g,blue)>5 || Math.min(r,g,blue)<-2)
+            throw Error('Matte mismatch '+name+' '+i+' '+[r,g,blue]);
+          const a=b[i+3]=Math.min(255,255-Math.round((r+g+blue)/3));
+          for(let c=i;c<i+3;c++) b[c]=a ? Math.min(255,Math.round(b[c]*255/a)) : 0;
+        }
+        fs.writeFileSync(path.join(dest,name),PNG.sync.write(img));
+      }
+    }
+    if (owner) require('./ownership.cjs').probe(tmp,dest,names,owner,replay);
+  } finally {fs.rmSync(tmp,{recursive:true,force:true});}
+}
+module.exports = {capture};

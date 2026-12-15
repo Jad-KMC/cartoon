@@ -38,6 +38,8 @@ export interface Performance {
   side?: 'L' | 'R';
   prop?: string;
   to?: ActorId;
+  /** give only: absolute ms where the recipient starts approaching the donor's grip (default: the give's start). */
+  approachStartMs?: number;
   overrides?: Override[];
 }
 
@@ -54,8 +56,12 @@ export interface PerformanceFields {
 
 export interface ResolvedEvent extends Performance {startMs: number; endMs: number}
 
-/** A transfer: contact starts at contactMs (the give's start); the recipient owns the prop from atMs. */
-export interface Handoff {prop: string; from: ActorId; to: ActorId; contactMs: number; atMs: number; event: string}
+/**
+ * A transfer. The recipient's approach is authored against the donor from approachStartMs;
+ * both grips may touch from contactMs (the give's start); the recipient becomes the prop's
+ * single transform owner at transferMs (the give's end).
+ */
+export interface Handoff {prop: string; from: ActorId; to: ActorId; approachStartMs: number; contactMs: number; transferMs: number; event: string}
 
 export interface Resolved {
   scene: string;
@@ -83,7 +89,7 @@ const MAX_MS = 60 * 60 * 1000;
 const FIELDS = {
   scene: ['performanceVersion', 'seed', 'markers', 'propOwners', 'performances'],
   marker: ['id', 'atMs'],
-  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'overrides'],
+  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'overrides'],
   override: ['channel', 'value', 'easeInMs', 'easeOutMs'],
   target: {point: ['kind', 'x', 'y', 'mode'], actor: ['kind', 'id', 'anchor', 'mode'], prop: ['kind', 'id', 'socket', 'mode'], viewer: ['kind']},
 };
@@ -210,8 +216,9 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
     if (p.action === 'give') {
       if (!p.prop || !props.has(p.prop)) err({...at, code: 'E_PROP', field: 'prop', message: `give needs a prop from scene.props (got "${String(p.prop)}").`});
       if (!p.to || p.to === p.actor || !actorsInScene.includes(p.to)) err({...at, code: 'E_ACTOR', field: 'to', message: 'give needs "to": the other actor in the scene.'});
-    } else if (p.prop !== undefined || p.to !== undefined)
-      err({...at, code: 'E_UNKNOWN_FIELD', field: p.prop !== undefined ? 'prop' : 'to', message: 'prop and to belong to give only.'});
+      if (p.approachStartMs !== undefined) int(p.approachStartMs, 'approachStartMs', at, 0);
+    } else if (p.prop !== undefined || p.to !== undefined || p.approachStartMs !== undefined)
+      err({...at, code: 'E_UNKNOWN_FIELD', field: p.prop !== undefined ? 'prop' : p.to !== undefined ? 'to' : 'approachStartMs', message: 'prop, to and approachStartMs belong to give only.'});
 
     // Emotion presets.
     if (p.emotion !== undefined && actorsInScene.includes(p.actor)) {
@@ -283,6 +290,8 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
   const events: ResolvedEvent[] = perfs.map(p => ({...p, startMs: startOf.get(p.id)!, endMs: startOf.get(p.id)! + p.durationMs}));
   for (const e of events) {
     if (e.startMs < 0) err({event: e.id, actor: e.actor, timeMs: e.startMs, code: 'E_SPAN', field: 'start', message: 'Resolved start is before 0 ms.'});
+    if (e.approachStartMs !== undefined && e.approachStartMs > e.startMs)
+      err({event: e.id, actor: e.actor, timeMs: e.approachStartMs, code: 'E_SPAN', field: 'approachStartMs', message: `approachStartMs (${e.approachStartMs}) is after contact starts (${e.startMs}).`, fix: 'The approach must start at or before contact.'});
     if (e.endMs > durationMs) err({event: e.id, actor: e.actor, timeMs: e.endMs, code: 'E_OUT_OF_SHOT', field: 'durationMs', message: `Ends at ${e.endMs} ms, after the scene ends (${durationMs} ms).`, fix: 'Shorten it, start it earlier, or lengthen the scene.'});
   }
 
@@ -328,7 +337,7 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
       continue;
     }
     owners.set(g.prop!, g.to!);
-    handoffs.push({prop: g.prop!, from: g.actor, to: g.to!, contactMs: g.startMs, atMs: g.endMs, event: g.id});
+    handoffs.push({prop: g.prop!, from: g.actor, to: g.to!, approachStartMs: g.approachStartMs ?? g.startMs, contactMs: g.startMs, transferMs: g.endMs, event: g.id});
   }
 
   if (out.some(d => d.code.startsWith('E_'))) return {diagnostics: dedupe(out)};

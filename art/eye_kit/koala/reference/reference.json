@@ -1,0 +1,571 @@
+{
+ "version": 1,
+ "note": "Expected eye stacks for native clipping checks. Offsets are pupil shifts in canvas pixels.",
+ "cases": [
+  {
+   "expression": "open",
+   "file": "reference/open/neutral.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/right.png",
+   "gazeX": 1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     5.5,
+     0.0
+    ],
+    "far": [
+     12.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/left.png",
+   "gazeX": -1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -14.5,
+     0.0
+    ],
+    "far": [
+     -4.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/up.png",
+   "gazeX": 0,
+   "gazeY": -1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -0.0,
+     -12.5
+    ],
+    "far": [
+     -0.0,
+     -12.5
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/down.png",
+   "gazeX": 0,
+   "gazeY": 1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     7.5
+    ],
+    "far": [
+     0.0,
+     7.5
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/up_right.png",
+   "gazeX": 0.7071,
+   "gazeY": -0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     5.303,
+     -5.303
+    ],
+    "far": [
+     10.253,
+     -10.253
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/down_left.png",
+   "gazeX": -0.7071,
+   "gazeY": 0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -8.485,
+     8.485
+    ],
+    "far": [
+     -3.182,
+     3.182
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/viewer_candidate.png",
+   "gazeX": -0.43,
+   "gazeY": 0.0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -6.235,
+     0.0
+    ],
+    "far": [
+     -1.935,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/lid_half.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0.5,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/lid_closed.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 1,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/neutral.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/right.png",
+   "gazeX": 1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     5.5,
+     0.0
+    ],
+    "far": [
+     9.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/left.png",
+   "gazeX": -1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -11.0,
+     0.0
+    ],
+    "far": [
+     -4.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/up.png",
+   "gazeX": 0,
+   "gazeY": -1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -0.0,
+     -8.0
+    ],
+    "far": [
+     -0.0,
+     -7.5
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/down.png",
+   "gazeX": 0,
+   "gazeY": 1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     5.0
+    ],
+    "far": [
+     0.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/up_right.png",
+   "gazeX": 0.7071,
+   "gazeY": -0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     4.243,
+     -4.243
+    ],
+    "far": [
+     6.364,
+     -6.364
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/down_left.png",
+   "gazeX": -0.7071,
+   "gazeY": 0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -5.303,
+     5.303
+    ],
+    "far": [
+     -2.475,
+     2.475
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/viewer_candidate.png",
+   "gazeX": -0.43,
+   "gazeY": 0.0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -4.73,
+     0.0
+    ],
+    "far": [
+     -1.935,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/lid_half.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0.5,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/lid_closed.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 1,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/neutral.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/right.png",
+   "gazeX": 1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     5.5,
+     0.0
+    ],
+    "far": [
+     9.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/left.png",
+   "gazeX": -1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -11.5,
+     0.0
+    ],
+    "far": [
+     -4.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/up.png",
+   "gazeX": 0,
+   "gazeY": -1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -0.0,
+     -3.0
+    ],
+    "far": [
+     -0.0,
+     -3.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/down.png",
+   "gazeX": 0,
+   "gazeY": 1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     5.5
+    ],
+    "far": [
+     0.0,
+     5.5
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/up_right.png",
+   "gazeX": 0.7071,
+   "gazeY": -0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     2.475,
+     -2.475
+    ],
+    "far": [
+     2.475,
+     -2.475
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/down_left.png",
+   "gazeX": -0.7071,
+   "gazeY": 0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -6.364,
+     6.364
+    ],
+    "far": [
+     -2.475,
+     2.475
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/viewer_candidate.png",
+   "gazeX": -0.43,
+   "gazeY": 0.0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "near": [
+     -4.945,
+     0.0
+    ],
+    "far": [
+     -1.935,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/lid_half.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0.5,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/lid_closed.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 1,
+   "pupilOffsetPx": {
+    "near": [
+     0.0,
+     0.0
+    ],
+    "far": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "closed": "laugh",
+   "file": "reference/laugh/arcs_with_open_brows.png",
+   "arcShiftPx": [
+    5.0,
+    11.0
+   ],
+   "note": "closed arcs (from laugh) under open brows, on the open canvas"
+  },
+  {
+   "expression": "worried",
+   "closed": "laugh",
+   "file": "reference/laugh/arcs_with_worried_brows.png",
+   "arcShiftPx": [
+    6.0,
+    7.5
+   ],
+   "note": "closed arcs (from laugh) under worried brows, on the worried canvas"
+  },
+  {
+   "expression": "sleepy",
+   "closed": "laugh",
+   "file": "reference/laugh/arcs_with_sleepy_brows.png",
+   "arcShiftPx": [
+    6.0,
+    7.0
+   ],
+   "note": "closed arcs (from laugh) under sleepy brows, on the sleepy canvas"
+  }
+ ],
+ "viewerCandidate": {
+  "gazeX": -0.43,
+  "gazeY": 0.0,
+  "status": "candidate for Todd to review on the face; not approved",
+  "derivedFrom": {
+   "dippaApproved": [
+    0.35,
+    0.0
+   ],
+   "dippaShareOfOpening": {
+    "far": 0.0665,
+    "near": 0.1298
+   },
+   "perEye": {
+    "near": {
+     "shiftPx": -5.323,
+     "gazeX": -0.367
+    },
+    "far": {
+     "shiftPx": -2.261,
+     "gazeX": -0.502
+    }
+   }
+  }
+ }
+}
