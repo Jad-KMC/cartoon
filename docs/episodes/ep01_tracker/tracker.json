@@ -1,0 +1,1984 @@
+{
+ "episode": "Episode 1 — Where's Yellow?",
+ "source": "docs/episodes/ep01_screenplay.md (Screenplay 2, 9:17)",
+ "updated": "2026-12-15",
+ "statuses": {
+  "done": "Finished and checked",
+  "built": "Exists and passed rig QA; still needs an Ep 1 render check",
+  "partial": "Started or partly usable",
+  "in_progress": "Someone is working on it now",
+  "todo": "Not started",
+  "blocked": "Waiting on something else"
+ },
+ "tracks": {
+  "existing": "Rig actions we already have",
+  "p1": "Priority 1 · Foundational performance",
+  "p2": "Priority 2 · Character acting",
+  "p3": "Priority 3 · Extra views",
+  "bg": "Backgrounds",
+  "props": "Props",
+  "fx": "Priority 4 · Effects (Remotion)",
+  "pipe": "Pipeline and tech checks",
+  "prep": "Story and audio prep"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "title": "The knock",
+   "start": "0:00",
+   "background": "BG-EXT"
+  },
+  {
+   "n": 2,
+   "title": "Theme",
+   "start": "0:25",
+   "background": "BG-EXT"
+  },
+  {
+   "n": 3,
+   "title": "Hold still",
+   "start": "0:40",
+   "background": "BG-INT"
+  },
+  {
+   "n": 4,
+   "title": "The runaway leaf",
+   "start": "1:40",
+   "background": "BG-TRAIL"
+  },
+  {
+   "n": 5,
+   "title": "A very careful plan",
+   "start": "2:35",
+   "background": "BG-CREEK"
+  },
+  {
+   "n": 6,
+   "title": "Dippa's Treasure Satchel",
+   "start": "3:15",
+   "background": "BG-CREEK"
+  },
+  {
+   "n": 7,
+   "title": "Staying dry",
+   "start": "4:12",
+   "background": "BG-CREEK"
+  },
+  {
+   "n": 8,
+   "title": "Where's yellow?",
+   "start": "4:52",
+   "background": "BG-TRAIL"
+  },
+  {
+   "n": 9,
+   "title": "First flight",
+   "start": "5:37",
+   "background": "BG-TRAIL"
+  },
+  {
+   "n": 10,
+   "title": "A little disappointment",
+   "start": "6:32",
+   "background": "BG-TRAIL"
+  },
+  {
+   "n": 11,
+   "title": "Someone in the water",
+   "start": "6:57",
+   "background": "BG-CREEK"
+  },
+  {
+   "n": 12,
+   "title": "Now it's home",
+   "start": "7:52",
+   "background": "BG-INT"
+  },
+  {
+   "n": 13,
+   "title": "Come knock again",
+   "start": "8:52",
+   "background": "BG-INT"
+  }
+ ],
+ "items": [
+  {
+   "id": "D-IDLE",
+   "track": "existing",
+   "title": "Standing idle",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-WALK",
+   "track": "existing",
+   "title": "Calm walk",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    2,
+    3,
+    4,
+    10,
+    11
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-WAVE",
+   "track": "existing",
+   "title": "Wave",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    13
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-POINT",
+   "track": "existing",
+   "title": "Point",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    6,
+    12
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-CROUCH",
+   "track": "existing",
+   "title": "Crouch",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    9,
+    10
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-HUG",
+   "track": "existing",
+   "title": "Hug (used for the gum tree hug)",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    8,
+    13
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-BLINK",
+   "track": "existing",
+   "title": "Slow blink",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1,
+    8
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-YAWN",
+   "track": "existing",
+   "title": "Yawn",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    13
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-REACH",
+   "track": "existing",
+   "title": "Reach and grab, hold and release (feather only)",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    3,
+    4,
+    6,
+    11
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "D-FACE",
+   "track": "existing",
+   "title": "Faces: open, laugh, sleepy, worried eyes · 7 mouth shapes",
+   "who": "Dozlo",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-IDLE",
+   "track": "existing",
+   "title": "Talking idle",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-WADDLE",
+   "track": "existing",
+   "title": "Waddle walk",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1,
+    3,
+    4,
+    7,
+    11
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-HOP",
+   "track": "existing",
+   "title": "Bouncy hop",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    2,
+    4,
+    9
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-FLAP",
+   "track": "existing",
+   "title": "Flutter / flap",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    9,
+    11,
+    12
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-WAVE",
+   "track": "existing",
+   "title": "Wave",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-POINT",
+   "track": "existing",
+   "title": "Point",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    12
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-GIGGLE",
+   "track": "existing",
+   "title": "Giggle",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    9,
+    12
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-BLINK",
+   "track": "existing",
+   "title": "Blink",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-DABBLE",
+   "track": "existing",
+   "title": "Dabble (tail up, beak down)",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    5,
+    7
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-GRAB",
+   "track": "existing",
+   "title": "Grab and release (block only)",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    5,
+    8
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P-FACE",
+   "track": "existing",
+   "title": "Faces: open, giggle, worried, sleepy · 7 beak shapes · satchel and bandana",
+   "who": "Dippa",
+   "priority": "have",
+   "status": "built",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+   "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-GAZE",
+   "track": "p1",
+   "title": "Independent eye gaze, left/right and up/down",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    9,
+    11,
+    12
+   ],
+   "where": "",
+   "next": "Add gaze inputs to both rigs, then allow gazeX/gazeY in rig.ts bind().",
+   "notes": "rig.ts bind() throws on gazeX/gazeY today. Top technical priority.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-HEAD",
+   "track": "p1",
+   "title": "Head turn and tilt (incl. nod and look over shoulder)",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    4,
+    6,
+    8,
+    9,
+    11,
+    12
+   ],
+   "where": "",
+   "next": "Add head rotation/tilt inputs to both rigs.",
+   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-VIEWER",
+   "track": "p1",
+   "title": "Look toward viewer",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "Build on P1-GAZE + P1-HEAD as a named pose.",
+   "notes": "All six viewer beats (V1-V6) use it.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-LOOKDOWN",
+   "track": "p1",
+   "title": "Look down at objects",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    5,
+    6,
+    11,
+    12
+   ],
+   "where": "",
+   "next": "Build on P1-GAZE + P1-HEAD.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-SIT",
+   "track": "p1",
+   "title": "Sit down and stand up",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    10,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "New action in both rigs.",
+   "notes": "Dippa poses on the cushion; both sit by the puddle.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-SEATED",
+   "track": "p1",
+   "title": "Seated idle and breathing",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    10,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "New loop after P1-SIT.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-LEAN",
+   "track": "p1",
+   "title": "Lean forward and back",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "where": "",
+   "next": "New action in both rigs.",
+   "notes": "Dippa leans over the creek and puddle; Dozlo extends the net.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-SURPRISE",
+   "track": "p1",
+   "title": "Surprised expression",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    4,
+    5,
+    11
+   ],
+   "where": "",
+   "next": "Add to emotion layer of both rigs and to rig.ts emotions.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-THINK",
+   "track": "p1",
+   "title": "Thinking expression",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    5,
+    6,
+    11
+   ],
+   "where": "",
+   "next": "Add to emotion layer.",
+   "notes": "'Hmm. Let me think.'",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-SAD",
+   "track": "p1",
+   "title": "Disappointed expression",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    10
+   ],
+   "where": "",
+   "next": "Add to emotion layer.",
+   "notes": "'Bye, yellow.' / 'I just wanted to make him something nice.'",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-GRIP",
+   "track": "p1",
+   "title": "General grip and release (any prop)",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+   ],
+   "where": "",
+   "next": "Generalise the feather/block grips into a prop-agnostic grip pose per hand/wing.",
+   "notes": "Current grips are tied to the feather and the triangle block.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-TWOHAND",
+   "track": "p1",
+   "title": "Two-handed object handling",
+   "who": "Dozlo",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    6,
+    7,
+    12
+   ],
+   "where": "",
+   "next": "New Dozlo pose: board, net, bark.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P1-ATTACH",
+   "track": "p1",
+   "title": "Character and prop attachment points",
+   "who": "Both",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    4,
+    6,
+    7,
+    9,
+    12
+   ],
+   "where": "",
+   "next": "Name sockets (paws, wings, head top, satchel) and expose positions for the compositor.",
+   "notes": "Covers the leaf on Dippa's head and beak, and Dippa standing on Dozlo's head.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-SNIFF",
+   "track": "p2",
+   "title": "Sniff and inspect",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    3,
+    10
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-DRAW",
+   "track": "p2",
+   "title": "Drawing and writing (pencil)",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    3,
+    12
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Includes sighting along the pencil.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-EAT",
+   "track": "p2",
+   "title": "Eating leaves",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    3
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-HEADSHAKE",
+   "track": "p2",
+   "title": "Gentle head shake",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    3
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-EAR",
+   "track": "p2",
+   "title": "Scratching ear",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    4
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-EARLIFT",
+   "track": "p2",
+   "title": "Ear lift / ear wiggle",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    7,
+    9
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "'His ears lift.' Not in Todd's P2 list; added from the screenplay.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-TOOLS",
+   "track": "p2",
+   "title": "Holding long tools",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    5,
+    6,
+    7
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Bark-boat twig, net.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-WET",
+   "track": "p2",
+   "title": "Wet fur reaction",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    7,
+    8
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Squeezing water from his ears.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-SUPPORT",
+   "track": "p2",
+   "title": "Supporting Dippa (arm alongside, lowering head as a step)",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    9,
+    10,
+    13
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-SLEEPSIT",
+   "track": "p2",
+   "title": "Sleeping while seated",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    13
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Optional for Ep 1.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-D-FOLD",
+   "track": "p2",
+   "title": "Folding arms",
+   "who": "Dozlo",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Not used in Ep 1.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-KNOCK",
+   "track": "p2",
+   "title": "Knock",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    1,
+    2
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-SHAKE",
+   "track": "p2",
+   "title": "Shake dry",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    7
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-SCRATCH",
+   "track": "p2",
+   "title": "Wing scratching",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    4
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-TILT",
+   "track": "p2",
+   "title": "Curious head tilt",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    5,
+    11
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-SATCHEL",
+   "track": "p2",
+   "title": "Satchel interaction (open, tuck in, check)",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    4,
+    6,
+    7,
+    8,
+    12
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-LEAN",
+   "track": "p2",
+   "title": "Leaning against Dozlo",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    10,
+    13
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-FLUTTER",
+   "track": "p2",
+   "title": "Excited full-body flutter",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    9,
+    11,
+    12
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-SLEEPSTAND",
+   "track": "p2",
+   "title": "Sleeping while standing (sway)",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    13
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-FOOT",
+   "track": "p2",
+   "title": "Foot tapping and foot-on-foot balance",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    3,
+    6,
+    12
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Also pressing the spoon down with one foot.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-BOUNCE",
+   "track": "p2",
+   "title": "Impatient bouncing",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Not used in Ep 1.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P2-P-WINGBEAK",
+   "track": "p2",
+   "title": "Wing to beak (shh) and wing open to viewer",
+   "who": "Dippa",
+   "priority": "P2",
+   "status": "todo",
+   "scenes": [
+    3,
+    10
+   ],
+   "where": "",
+   "next": "Build as a reusable action once P1 is in.",
+   "notes": "Added from the screenplay.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P3-OPP34",
+   "track": "p3",
+   "title": "Opposite three-quarter view",
+   "who": "Both",
+   "priority": "P3",
+   "status": "todo",
+   "scenes": [
+    4,
+    5
+   ],
+   "where": "",
+   "next": "Plan per docs/multi_angle_rig_plan.md.",
+   "notes": "Priority view. Dozlo changes sides of the bank; Dippa turns in a circle.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P3-FRONT",
+   "track": "p3",
+   "title": "Front-facing view",
+   "who": "Both",
+   "priority": "P3",
+   "status": "todo",
+   "scenes": [
+    13
+   ],
+   "where": "",
+   "next": "Plan per docs/multi_angle_rig_plan.md.",
+   "notes": "Nice for the goodbye.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P3-REAR34",
+   "track": "p3",
+   "title": "Rear three-quarter view",
+   "who": "Both",
+   "priority": "P3",
+   "status": "todo",
+   "scenes": [
+    4
+   ],
+   "where": "",
+   "next": "Plan per docs/multi_angle_rig_plan.md.",
+   "notes": "Dippa turning in a circle.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P3-REAR",
+   "track": "p3",
+   "title": "Full rear view",
+   "who": "Both",
+   "priority": "P3",
+   "status": "todo",
+   "scenes": [],
+   "where": "",
+   "next": "Plan per docs/multi_angle_rig_plan.md.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P3-SIDE",
+   "track": "p3",
+   "title": "Side profile",
+   "who": "Both",
+   "priority": "P3",
+   "status": "todo",
+   "scenes": [
+    5,
+    11
+   ],
+   "where": "",
+   "next": "Plan per docs/multi_angle_rig_plan.md.",
+   "notes": "Side reference sheets already exist in reference-sheets/.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "P3-TRANS",
+   "track": "p3",
+   "title": "Animated transitions between views",
+   "who": "Both",
+   "priority": "P3",
+   "status": "todo",
+   "scenes": [
+    4
+   ],
+   "where": "",
+   "next": "Plan per docs/multi_angle_rig_plan.md.",
+   "notes": "Dippa's accessories must keep their placement.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "BG-EXT",
+   "track": "bg",
+   "title": "Hollow exterior: round green door, mail slot, doorstep, nearby trees",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    2
+   ],
+   "where": "",
+   "next": "Paint/generate the master plate, then split into layers.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "BG-INT",
+   "track": "bg",
+   "title": "Hollow interior: round window, low drawing table, cushion, pantry, picture peg",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "Paint/generate the master plate, then split into layers.",
+   "notes": "bg_playroom.jpg exists but is a playroom, not the hollow.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "BG-TRAIL",
+   "track": "bg",
+   "title": "Woodland trail: fallen log, branches, leaves, butterfly path",
+   "who": "—",
+   "priority": "P1",
+   "status": "partial",
+   "scenes": [
+    4,
+    8,
+    9,
+    10
+   ],
+   "where": "assets/backgrounds/bg_woodland_trail_log.jpg",
+   "next": "Paint/generate the master plate, then split into layers.",
+   "notes": "One flat plate exists. Needs layers, wider overscan and a portrait crop.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "BG-CREEK",
+   "track": "bg",
+   "title": "Creek bend: shallows, wattle, puddle, canopy, stones",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "where": "",
+   "next": "Paint/generate the master plate, then split into layers.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "BG-LAYERS",
+   "track": "bg",
+   "title": "Separate foreground, middle-ground and background layers for all four",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "Paint/generate the master plate, then split into layers.",
+   "notes": "Plus extra artwork around the edges for camera moves and 9:16 crops.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "BG-INSERTS",
+   "track": "bg",
+   "title": "Insert shots: mail-slot close-up, overhead tool fan, drawing board close-ups, puddle reflection, sky track",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    3,
+    6,
+    9,
+    11,
+    12
+   ],
+   "where": "",
+   "next": "Paint/generate the master plate, then split into layers.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-BOARD",
+   "track": "props",
+   "title": "Drawing board in stages: pencil only → leaf → pebble → Dippa drawn → feather",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    12
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-PENCIL",
+   "track": "props",
+   "title": "Stubby pencil",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    12
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-LEAVES",
+   "track": "props",
+   "title": "Gum leaves (2 near-identical), red gum leaf, green canopy leaf",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    4,
+    8
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-PEBBLE",
+   "track": "props",
+   "title": "Thin flat blue pebble + brown stones",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    5,
+    7,
+    12
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-BOAT",
+   "track": "props",
+   "title": "Curved bark + twig",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    5
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-SATCHEL3",
+   "track": "props",
+   "title": "Long-handled net, small cup, giant-bowl wooden spoon",
+   "who": "—",
+   "priority": "P1",
+   "status": "partial",
+   "scenes": [
+    6,
+    7
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "pastel_cup.png exists; net and spoon do not.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-BRANCH",
+   "track": "props",
+   "title": "Prickly branch, wattle branch",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    4,
+    8
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PR-FEATHER",
+   "track": "props",
+   "title": "Small yellow feather",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    11,
+    12
+   ],
+   "where": "remotion-studio/public/assets/props/",
+   "next": "Make the sprite and register it with the compositor.",
+   "notes": "Existing blue_feather.png is the wrong colour.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-SLOT",
+   "track": "fx",
+   "title": "Mail-slot eye (open, droop, close)",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    1
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-REFLECT",
+   "track": "fx",
+   "title": "Water reflections (sky ripple, Dippa's mirrored reflection)",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    5,
+    11
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-LEAF",
+   "track": "fx",
+   "title": "Falling / drifting leaf",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    4
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-BUTTERFLY",
+   "track": "fx",
+   "title": "Butterfly flight",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    9
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-BEE",
+   "track": "fx",
+   "title": "Bee in a wattle bloom",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    8
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-WATER",
+   "track": "fx",
+   "title": "Water droplets, splashes, shake spray, nose drip, puddle ring",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    5,
+    7,
+    11
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-SATCHEL",
+   "track": "fx",
+   "title": "Satchel wiggle, expansion and pop back",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    6
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-SPOON",
+   "track": "fx",
+   "title": "Oversized spoon rising out of the bag",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    6
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-DRAW",
+   "track": "fx",
+   "title": "Drawing progression (pencil lines appear)",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    3,
+    12
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-FEATHER",
+   "track": "fx",
+   "title": "Floating feather",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    11
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "FX-CONTACT",
+   "track": "fx",
+   "title": "Character contact and attachment (Dippa on Dozlo's head, leaning)",
+   "who": "—",
+   "priority": "P4",
+   "status": "todo",
+   "scenes": [
+    9,
+    10,
+    13
+   ],
+   "where": "remotion-studio/src/components/",
+   "next": "Build in Remotion / compositing layer.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PIPE-MERGE",
+   "track": "pipe",
+   "title": "Merge production/master-qa (accepted rigs + pipeline) into main",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [],
+   "where": "remotion-studio/",
+   "next": "Open a PR from production/master-qa to main after Todd's OK.",
+   "notes": "Every other rig item builds on this.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PIPE-BIND",
+   "track": "pipe",
+   "title": "Allow gaze, head, view angle and hand pose in rig.ts bind()",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [],
+   "where": "remotion-studio/",
+   "next": "Extend bind() as each P1/P3 input lands.",
+   "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PIPE-PROPS",
+   "track": "pipe",
+   "title": "Many props per character (heldBy is pinned to one feather/one block)",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+   ],
+   "where": "remotion-studio/",
+   "next": "Generalise ownership.json and the prop pass.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PIPE-RES",
+   "track": "pipe",
+   "title": "Resolution test: close-ups at 720, 1440 and 2160",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [],
+   "where": "remotion-studio/",
+   "next": "Render the same close-ups at all three; compare texture, mesh, face, edges; decide on higher-res source art.",
+   "notes": "Both artboards are 720 × 720. Upscaling can't recover missing detail.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PIPE-PORTRAIT",
+   "track": "pipe",
+   "title": "9:16 portrait framing and social clip exports (S1-S7)",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    9
+   ],
+   "where": "remotion-studio/",
+   "next": "Add a portrait camera to the composition.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PIPE-NAMES",
+   "track": "pipe",
+   "title": "Show Dozlo/Dippa on screen while rig ids stay koala/duck",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [],
+   "where": "remotion-studio/",
+   "next": "Display names only. Names not cleared yet.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PIPE-RHUBARB",
+   "track": "pipe",
+   "title": "Real Rhubarb speech on Ep 1 lines",
+   "who": "—",
+   "priority": "P1",
+   "status": "partial",
+   "scenes": [],
+   "where": "remotion-studio/",
+   "next": "Bench passed on two lines; run on Ep 1 scratch voices.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PREP-SCREENPLAY",
+   "track": "prep",
+   "title": "Screenplay 2 (9:17, 13 scenes)",
+   "who": "—",
+   "priority": "P1",
+   "status": "done",
+   "scenes": [],
+   "where": "docs/episodes/ep01_screenplay.md",
+   "next": "",
+   "notes": "Merged to main in PR 7.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PREP-SHOTLIST",
+   "track": "prep",
+   "title": "Shot list with camera, background and poses per shot",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "Break each scene into shots from this tracker's scene matrix.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PREP-SCRATCH",
+   "track": "prep",
+   "title": "Scratch voices for every line",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "remotion-studio/scripts/generate_tts.sh",
+   "next": "edge-tts scratch reads for timing.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PREP-ANIMATIC",
+   "track": "prep",
+   "title": "Timed animatic",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "Stills + scratch audio. Gate for judging scenes 5-7 length.",
+   "notes": "Watch with a real 2-year-old before trimming 5-7.",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PREP-THEME",
+   "track": "prep",
+   "title": "Theme song (knock-knock lyrics)",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    2,
+    11
+   ],
+   "where": "",
+   "next": "Compose/record.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PREP-SFX",
+   "track": "prep",
+   "title": "Sound effects list and pulls",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "Knocks, squeak, click, plip, flute notes, pencil scratches.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "PREP-VOICES",
+   "track": "prep",
+   "title": "Final voices for Dozlo and Dippa",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "After the animatic.",
+   "notes": "",
+   "owner": "",
+   "updated": "2026-12-15"
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-15",
+   "who": "Claude (thread: Track Episode 1 animation and prep)",
+   "did": "Created the tracker from Screenplay 2 and Todd's review sections 6-8. Checked rig branches milo 0795ce1, pip c214db2, pipeline fb18c1a.",
+   "next": "Todd to confirm priorities; then merge production/master-qa and start P1-GAZE."
+  }
+ ]
+}

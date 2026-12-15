@@ -13,3 +13,6 @@ Always verify both Rive projects before committing changes:
 rive rive-projects/koala --verify
 rive rive-projects/duck --verify
 ```
+
+## Episode 1 work
+Before any Episode 1 animation or prep work, read `docs/episodes/ep01_tracker/HANDOFF.md`. Claim items in `tracker.json`, and log your handoff there when you stop.
