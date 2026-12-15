@@ -1,9 +1,10 @@
 {
  "manifestVersion": 1,
- "planId": "sha256:5c0ee838c58b004aadbb0b949ccedd6de784a8490107a3b60b9a1a3d043cc5ba",
+ "planId": "sha256:67d97b9bd2bebfa01d4c7016259b0713a6178bdb834ebd6e04248c7a7786af1f",
  "sceneDigest": "sha256:b5fb3dd385c7ec0ba06431135a067a7039edb63e3531be09fa2106c3d640e595",
  "scene": "fixture_handoff",
  "route": "performance",
+ "mode": "plan",
  "fps": 30,
  "hz": 12,
  "durationMs": 12000,

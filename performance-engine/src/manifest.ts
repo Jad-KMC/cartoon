@@ -51,6 +51,8 @@ export interface FrameManifest {
   sceneDigest: string;
   scene: string;
   route: 'legacy' | 'performance';
+  /** Capability gate the plan was compiled under. Production accepts verified controls only. */
+  mode: Mode;
   fps: number;
   hz: number;
   durationMs: number;
@@ -106,7 +108,7 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
     resolved = v.resolved;
   }
   const manifest: FrameManifest = {
-    manifestVersion: MANIFEST_VERSION, planId: '', sceneDigest: sceneDigest(scene, fps, hz), scene: scene.id, route, fps, hz,
+    manifestVersion: MANIFEST_VERSION, planId: '', sceneDigest: sceneDigest(scene, fps, hz), scene: scene.id, route, mode: opts.mode ?? 'production', fps, hz,
     durationMs, durationFrames, rounding: 'boundary shows from the first display frame at or after it',
     handoffs: resolved?.handoffs ?? [], passes: [], actors: {},
   };

@@ -1,42 +1,24 @@
-import React, {useEffect, useState} from 'react';
-import {cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {ownsProp} from '../lib/rig';
-import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {ownershipAt} from '@wattle/performance-engine';
+import type {CharacterId, CharacterKeyframe} from '../types/episode';
+import {useCapture} from './CaptureManifest';
 import {RivePuppet} from './RivePuppet';
 
 type Props = React.PropsWithChildren<{
-  scene: EpisodeScene;
+  prop: string;
   character: CharacterId;
   pose: CharacterKeyframe;
-  steppedFps: number;
   zIndex: number;
 }>;
 
-// Mount once per scene and owner. The sampled Rive output is authoritative,
-// including when a simultaneous expression change affects release timing.
-export const PropTransfer: React.FC<Props> = ({scene, character, pose, steppedFps, zIndex, children}) => {
-  const [held, setHeld] = useState<Record<string, boolean>>();
-  const [handle] = useState(() => delayRender('Reading native prop ownership'));
-  const {fps} = useVideoConfig();
-  const frame = useCurrentFrame();
-  const file = staticFile(`captures/${scene.id}/${character}/ownership.json`);
-  useEffect(() => {
-    let active = true;
-    fetch(file).then(response => {
-      if (!response.ok) throw Error('Missing prop capture ' + file);
-      return response.json();
-    }).then(data => {
-      if (active) {
-        setHeld(data);
-        continueRender(handle);
-      }
-    }).catch(error => {if (active) cancelRender(error);});
-    return () => {active = false; continueRender(handle);};
-  }, [file, handle]);
-  if (!held) return null;
-  const inGrip = ownsProp(scene,character,frame,fps,steppedFps,held);
+// The sampled Rive output is authoritative: logical ownership comes from the validated
+// native results of the pass that captured the displayed sample.
+export const PropTransfer: React.FC<Props> = ({prop, character, pose, zIndex, children}) => {
+  const {results} = useCapture();
+  const inGrip = ownershipAt(results, character, prop, useCurrentFrame());
   return <div style={{position:'absolute',inset:0,zIndex}}>
     {!inGrip && children}
-    <RivePuppet scene={scene} character={character} {...pose} steppedFps={steppedFps} foreground />
+    <RivePuppet character={character} {...pose} foreground />
   </div>;
 };

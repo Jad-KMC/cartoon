@@ -1,3 +1,4 @@
+import {CaptureManifest} from './CaptureManifest';
 import {PropTransfer} from './PropTransfer';
 import React from 'react';
 import { AbsoluteFill, Img, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
@@ -45,7 +46,7 @@ function sampleProp(keys: PropKeyframe[], sec: number) {
   };
 }
 
-const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ scene, steppedFps }) => {
+const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sec = frame / fps;
@@ -93,8 +94,6 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
           y={koalaPose.y}
           scale={koalaPose.scale}
           flipX={koalaPose.flipX}
-          scene={scene}
-          steppedFps={steppedFps}
         />
 
         <RivePuppet
@@ -103,8 +102,6 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
           y={duckPose.y}
           scale={duckPose.scale}
           flipX={duckPose.flipX}
-          scene={scene}
-          steppedFps={steppedFps}
         />
 
         {/* Animated Props */}
@@ -128,7 +125,7 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
           );
           if (!prop.heldBy) return sprite;
           return <PropTransfer key={scene.id+'-'+prop.id+'-'+prop.heldBy}
-            scene={scene} character={prop.heldBy} steppedFps={steppedFps}
+            prop={prop.id} character={prop.heldBy}
             pose={prop.heldBy==='koala'?koalaPose:duckPose} zIndex={prop.zIndex ?? 20}>
             {sprite}
           </PropTransfer>;
@@ -182,7 +179,9 @@ export const EpisodeComposition: React.FC<{ script: EpisodeScript }> = ({ script
         cursorFrame += durationInFrames;
         return (
           <Sequence key={scene.id} from={from} durationInFrames={durationInFrames}>
-            <SceneRenderer scene={scene} steppedFps={script.steppedCharacterFps ?? 12} />
+            <CaptureManifest scene={scene} fps={script.fps} hz={script.steppedCharacterFps ?? 12}>
+              <SceneRenderer scene={scene} />
+            </CaptureManifest>
           </Sequence>
         );
       })}

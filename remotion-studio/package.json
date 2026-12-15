@@ -8,17 +8,19 @@
     "render:ep01": "remotion render src/index.ts Episode01Woods out/ep01_woods_colors.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit",
     "lipsync": "bash scripts/generate_lipsync.sh",
-    "build:rig": "tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .rig src/lib/rig.ts",
-    "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs",
+    "build:rig": "npm run build:engine && tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .rig src/lib/rig.ts src/lib/capture-load.ts",
+    "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs && npm --prefix ../performance-engine run -s oracle && node scripts/manifest.test.cjs",
     "capture:ep01": "npm run build:rig && node scripts/capture.cjs src/episodes/ep01_woods_colors.json",
-    "prerender:ep01": "npm run capture:ep01"
+    "prerender:ep01": "npm run capture:ep01",
+    "build:engine": "cd ../performance-engine && (test -d node_modules || npm ci --no-audit --no-fund) && npm run build"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.240",
     "@rive-app/canvas": "^2.24.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.240"
+    "remotion": "^4.0.240",
+    "@wattle/performance-engine": "file:../performance-engine"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

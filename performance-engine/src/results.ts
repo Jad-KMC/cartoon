@@ -170,15 +170,20 @@ export function propPose(v: ValidatedResults, h: Handoff, frame: number, placeme
   return {owner, contact, pose: gripWorld(local, placement(owner), foot(owner))};
 }
 
-/** Wrap a legacy ownership.json ({ms: held}) from one pass as a results record. */
-export function fromLegacyOwnership(m: FrameManifest, pass: Pass, prop: string, held: Record<string, boolean>, donors: NativeResults[] = []): NativeResults {
+/** Build one pass's record: every sample of the pass with its file, plus what each sample measured. */
+export function passRecord(m: FrameManifest, pass: Pass, measure: (s: Sample) => Omit<SampleResult, 'file'> | undefined,
+  donors: NativeResults[] = [], extra: Pick<NativeResults, 'calibration' | 'mock'> = {}): NativeResults {
   const t = m.actors[pass.actor];
   if (!t) throw Error(`No ${pass.actor} in ${m.scene}`);
   const samples: Record<string, SampleResult> = {};
-  for (const s of t.samples) if (s.pass === pass.id && typeof held[s.ms] === 'boolean')
-    samples[s.id] = {file: s.file, ownership: {[prop]: held[s.ms]}};
+  for (const s of t.samples) if (s.pass === pass.id) samples[s.id] = {file: s.file, ...measure(s)};
   return {resultsVersion: RESULTS_VERSION, planId: m.planId, scene: m.scene, actor: pass.actor, pass: pass.id,
-    inputDigest: passInputDigest(m, pass, donors), samples};
+    inputDigest: passInputDigest(m, pass, donors), ...extra, samples};
+}
+
+/** Wrap a legacy ownership.json ({ms: held}) from one pass as a results record. */
+export function fromLegacyOwnership(m: FrameManifest, pass: Pass, prop: string, held: Record<string, boolean>, donors: NativeResults[] = []): NativeResults {
+  return passRecord(m, pass, s => typeof held[s.ms] === 'boolean' ? {ownership: {[prop]: held[s.ms]}} : undefined, donors);
 }
 
 /** Where a pass's results live next to the manifest: results/<actor>.<n>.json. */

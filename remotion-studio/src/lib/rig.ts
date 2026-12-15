@@ -1,5 +1,7 @@
 import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
 import {getPhonemeAtTime} from './rhubarb';
+import {format, isError, plan, sampleAt} from '@wattle/performance-engine';
+import type {Adapters, FrameManifest, Mode, PerformanceScene} from '@wattle/performance-engine';
 
 export const ground = {koala:644, duck:669};
 export const actions = {
@@ -25,31 +27,51 @@ export function bind(id:CharacterId, key:CharacterKeyframe, phoneme:number) {
   };
 }
 
-// Sample on a fixed grid, with extra samples at discrete pose changes.
-export function tick(scene:EpisodeScene, id:CharacterId, frame:number, fps:number, hz:number) {
-  const grid = Math.floor(frame * hz / fps) / hz;
+// One frame manifest per scene decides which native sample each display frame shows,
+// what each sample sets, which pass captures it, and the native command bytes.
+// Capture, RivePuppet, PropTransfer and the ownership probe all read it.
+// The legacy route (no performance fields) is byte-identical to the accepted pipeline.
+export const adapters: Adapters = {bind, phonemeAt: (d, id, sec) => getPhonemeAtTime(d as never, id, sec).phoneme};
+
+const plans = new WeakMap<object, Map<string, FrameManifest>>();
+export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='production'): FrameManifest {
+  const key = [fps, hz, mode].join('|');
+  const byOpts = plans.get(scene) ?? new Map<string, FrameManifest>();
+  plans.set(scene, byOpts);
+  const hit = byOpts.get(key);
+  if (hit) return hit;
+  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters, mode});
+  if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');
+  byOpts.set(key, manifest);
+  return manifest;
+}
+
+/** Path under public/ of the capture shown on a display frame. */
+export function captureFile(m:FrameManifest, id:CharacterId, frame:number, foreground=false) {
+  return ['captures', m.scene, id, (foreground ? 'front-' : '') + sampleAt(m, id, frame).file].join('/');
+}
+
+function openingKey(scene:EpisodeScene, id:CharacterId, frame:number, fps:number) {
   const key = scene.characters[id].filter(k => k.sec <= frame / fps).at(-1);
   if (!key) throw Error('Missing opening pose for ' + id);
-  return {key, sec: Math.max(grid,key.sec)};
+  return key;
+}
+
+/** The sample shown on a display frame (legacy signature, read from the manifest). */
+export function tick(scene:EpisodeScene, id:CharacterId, frame:number, fps:number, hz:number) {
+  const key = openingKey(scene, id, frame, fps);
+  return {key, sec: sampleAt(planScene(scene, fps, hz), id, frame).ms / 1000};
 }
 
 export function captures(scene:EpisodeScene, id:CharacterId, fps:number, hz:number) {
-  let last = -1;
-  const result = [];
-  for (let frame=0; frame<Math.round(scene.durationSec * fps); frame++) {
-    const {key,sec} = tick(scene,id,frame,fps,hz);
-    const ms = Math.round(sec * 1000);
-    if (ms === last) continue;
-    const data = bind(id,key,getPhonemeAtTime(scene.dialogue,id,sec).phoneme);
-    result.push({ms,data});
-    last = ms;
-  }
-  return result;
+  const track = planScene(scene, fps, hz).actors[id];
+  if (!track) throw Error('Missing opening pose for ' + id);
+  return track.samples.map(({ms, data}) => ({ms, data}));
 }
 
-// Use native ownership at the same timestamp as the rendered puppet.
+// Legacy ownership.json lookup ({ms: held}) at the same sample as the rendered puppet.
 export function ownsProp(scene:EpisodeScene,id:CharacterId,frame:number,fps:number,hz:number,held:Record<string,boolean>) {
-  const ms = Math.round(tick(scene,id,frame,fps,hz).sec*1000);
+  const ms = sampleAt(planScene(scene, fps, hz), id, frame).ms;
   if (typeof held[ms] !== 'boolean') throw Error('Missing ownership for '+id+' at '+ms);
   return held[ms];
 }
