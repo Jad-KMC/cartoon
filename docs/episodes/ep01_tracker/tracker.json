@@ -930,7 +930,7 @@
    ],
    "where": "art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE) · art/eye_kit/koala (Dozlo, started) · tools/eye_kit/",
    "next": "Astra tests Dozlo's kit (rev e05e2cc, art/eye_kit/koala) natively: gaze, closed arcs under each brow set, sleepy, viewer candidate (-0.43, 0). Todd reviews Dozlo's viewer pose on his face. Dippa: Astra checks sleepy and mirrored staging.",
-   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved). Dec 15: Dozlo kit started with Dippa's conventions: open/worried/sleepy layers, lids, brows, vector apertures (IoU 0.978-0.987) and reference stacks; laugh stays a swap. Parity vs originals: open 3 px over 16 levels, worried 0, sleepy exact. His sleepy lid is cut along its dark lid line and the pupil's hidden top is completed. Dippa's kit rebuilds byte-identical. Later Dec 15 (after Astra's native probes): Dozlo faces screen-right, so his screen-left eye is near (anatomical R); sides named on every eye and brow. Per-expression registrations read from the 0795ce1 RML (EyesSolo 42,-62, image scale 1.00 x 0.96, own canvas each). Closed arcs cut from laugh (exact parity) so a blink keeps the current brows; reference stacks for each pairing. Viewer candidate derived from his own geometry (-0.43, 0), not approved.",
+   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved). Dec 15: Dozlo kit started with Dippa's conventions: open/worried/sleepy layers, lids, brows, vector apertures (IoU 0.978-0.987) and reference stacks; laugh stays a swap. Parity vs originals: open 3 px over 16 levels, worried 0, sleepy exact. His sleepy lid is cut along its dark lid line and the pupil's hidden top is completed. Dippa's kit rebuilds byte-identical. Later Dec 15 (after Astra's native probes): Dozlo faces screen-right, so his screen-left eye is near (anatomical R); sides named on every eye and brow. Per-expression registrations read from the 0795ce1 RML (EyesSolo 42,-62, image scale 1.00 x 0.96, own canvas each). Closed arcs cut from laugh (exact parity) so a blink keeps the current brows; reference stacks for each pairing. Viewer candidate derived from his own geometry (-0.43, 0), not approved. Dec 15: Dippa bill shallow-jaw family (speech pass, tools/speech/jaw.py) derived from the approved bill art; approved PNGs and placement unchanged.",
    "owner": "Claude · thread \"Add Character Performance Engine to tracker\"",
    "updated": "2026-12-15",
    "lead": "Claude",
@@ -1098,7 +1098,7 @@
    "title": "Continuous face controls (brow height, lids, cheeks, pupils, mouth curve)",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     1,
     4,
@@ -1107,10 +1107,10 @@
     10,
     11
    ],
-   "where": "",
-   "next": "Add per-feature face inputs where the artwork allows; Surprised/Thinking/Disappointed become presets of these.",
-   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs.",
-   "owner": "",
+   "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) · tools/native/speech_render.py · docs/native/speech/",
+   "next": "Todd picks the natural speech (cap 16 vs 22) from docs/native/speech/preview/compare.mp4. Astra runs tools/native/speech_render.py natively. Then the winner gets a second line, gaze, blink and head tilt.",
+   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet.",
+   "owner": "Claude · thread \"Fix Dippa's speech mouth motion\"",
    "updated": "2026-12-15",
    "lead": "Claude + Astra",
    "depends": [
@@ -2432,6 +2432,12 @@
    "who": "Astra · native/approved-art",
    "did": "Rendered the approved bill and both gaze clips. Checked Dozlo’s rimUnmix kit and measured 96 grip samples through probe capture. Both probes remain partial.",
    "next": "Todd reviews native clips. Claude refits eyelids and refreshes the dashboard after merge. Continue the transfer matrix before promotion."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
+   "did": "Dippa speech pass, first deliverable: fixed the probe A/B cue swap (shared table read from rhubarb.ts), shallow jaw family with a locked upper bill, absolute-time jaw/round curve compiler, 30 Hz opt-in native route, deterministic original vs 16 vs 22 px preview at normal and half speed. 22 speech tests; engine 87/87, test:rig and typecheck pass. Probes stay partial.",
+   "next": "Todd picks 16 or 22 px from docs/native/speech/preview. Astra runs tools/native/speech_render.py on the Mac (command in docs/native/speech/README.md)."
   }
  ]
 }
