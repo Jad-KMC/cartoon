@@ -38,6 +38,13 @@ def keys(anim, node, prop=296):
     path = f"./KeyedObject[@objectId='0:{node}']/KeyedProperty[@propertyKey='{prop}']"
     return [(int(k.attrib['frame']),k.attrib['value']) for k in ids[f'0:{anim}'].find(path)]
 
+for i in range(341,348):
+    bill = ids[f'0:{i}']
+    assert float(bill.get('x')) <= -48
+    mesh = bill.find('Mesh')
+    assert len(mesh.findall('ContourMeshVertex')) == 63
+    left = [float(v.get('x')) for v in mesh if v.get('u') == '0.000000']
+    assert left[3] < left[0]-20, 'Bill tip should lead the bridge'
 assert ids['0:309'].find(".//Solo[@id='0:315']") is not None
 for n in range(10):
     near = 314 if n in (3,5) else 312 if n == 4 else 310
@@ -48,6 +55,8 @@ for n in range(10):
 for anim in [503,505]:
     assert ids[f'0:{anim}'].get('loopValue') == 'oneShot'
 for node, prop in [(230,90),(230,91),(230,15),(231,15),(232,15),(265,15)]:
+    contact = keys(503,node,prop)
+    assert contact[1][0] == 8 and contact[2][0] == 12 and contact[1][1] == contact[2][1]
     assert keys(505,node,prop) == [(24-f,v) for f,v in reversed(keys(503,node,prop))]
 for node,flat in [(366,367),(376,377)]:
     assert keys(504,node) == [(0,f'0:{flat}')]

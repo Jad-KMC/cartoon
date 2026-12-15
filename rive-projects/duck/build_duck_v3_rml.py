@@ -11,6 +11,7 @@ Emotion 4 plays a short blink with existing eye sprites. Return to 0 to
 re-arm. All previous indices and RML IDs are preserved.
 """
 import math
+import base64
 
 from pathlib import Path
 OUT_RML = Path(__file__).with_name("scene.rml")
@@ -102,6 +103,28 @@ def keyed_obj(obj_id, prop_tracks):
         out.append('                </KeyedProperty>')
     out.append('            </KeyedObject>')
     return "\n".join(out)
+
+
+def bill_mesh(width, height, closed):
+    # Project the bill toward screen left. Keep the right cheek hinge fixed,
+    # shorten the far half and let the tip lead the nostril bridge.
+    indices = []
+    vertices = []
+    for row in range(7):
+        v = row/6
+        for col in range(9):
+            u = col/8
+            tip = math.sin(math.pi*v)
+            x = width*(u-.5) - (22 if closed else 13)*tip*(1-u) + 11*(1-tip)*(1-u)
+            y = height*(v-.5) + (10 if closed else 6)*u - 5
+            if closed:
+                y -= 10*math.exp(-((u-.24)/.23)**2)*tip
+            vertices.append(f'<ContourMeshVertex x="{x:.3f}" y="{y:.3f}" u="{u:.6f}" v="{v:.6f}"/>')
+            if row and col:
+                k = row*9+col
+                indices.extend((k-10,k-9,k,k-10,k,k-1))
+    triangles = base64.b64encode(bytes(indices)).decode()
+    return f'<Mesh triangleIndexBytes="{triangles}">' + ''.join(vertices) + '</Mesh>'
 
 
 def build_rml():
@@ -368,18 +391,20 @@ def build_rml():
             tracks.append(keyed_obj(f"0:{target}",[("296",[kf_id(t,f"0:{v}") for t,v in keys])]))
         return "\n".join(tracks+['        </LinearAnimation>'])
 
-    # Low presentation pickup. Stage the external block at the contact frame.
+    # Lean left over the support. Hold the contact pose across the ownership cut.
     grab = {
-        (230,90):[(0,356),(10,340),(24,356)],
+        (230,90):[(0,356),(10,292),(24,356)],
         (230,91):[(0,504),(10,550),(24,504)],
-        (230,15):[(0,-1.5708),(10,-1.69),(24,-1.54)],
-        (231,15):[(0,0),(10,-0.12),(24,0.03)],
-        (232,15):[(0,0),(10,-0.08),(24,-0.05)],
+        (230,15):[(0,-1.5708),(10,-1.82),(24,-1.54)],
+        (231,15):[(0,0),(10,-0.22),(24,0.03)],
+        (232,15):[(0,0),(10,0.18),(24,-0.05)],
         (235,15):[(0,TAIL_LROT),(10,TAIL_LROT+0.25),(24,TAIL_LROT)],
-        (265,15):[(0,GRAB_LROT-0.12),(10,GRAB_LROT-0.75),(24,GRAB_LROT+0.20)],
+        (265,15):[(0,GRAB_LROT-0.12),(10,GRAB_LROT+0.15),(24,GRAB_LROT+0.20)],
         (222,13):[(0,274),(10,244),(24,232)],
         (222,14):[(0,512),(10,490),(24,428)]
     }
+    for key, (start, contact, end) in grab.items():
+        grab[key] = [start, (8,contact[1]), (12,contact[1]), end]
     anim_grab = action(3,"grab_block",24,grab,near=314,block=[(0,316),(10,306)])
     reverse = {k:[(24-t,v) for t,v in reversed(keys)] for k,keys in grab.items()}
     release = action(5,"release_block",24,reverse,near=314,block=[(0,306),(14,316)])
@@ -621,7 +646,7 @@ def build_rml():
                     <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:152" name="WingThumbFrontImg" id="0:302"/>
                     <Solo name="BlockOwnership" id="0:315" activeComponentId="0:316">
                         <Node name="Empty" id="0:316"/>
-                        <Image x="-92.0" y="27.5" scaleX="0.60" scaleY="0.60" rotation="-0.06" assetId="0:153" name="BlueTriangleBlockImg" id="0:306"/>
+                        <Image x="-92.0" y="27.5" scaleX="0.60" scaleY="0.60" rotation="0.23" assetId="0:153" name="BlueTriangleBlockImg" id="0:306"/>
                     </Solo>
                     <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:151" name="WingGripBodyImg" id="0:307"/>
                 </Node>
@@ -638,15 +663,15 @@ def build_rml():
             <TranslationConstraint targetId="0:232" strength="1" name="HeadPos"/>
             <RotationConstraint targetId="0:232" strength="1" copyFactor="1" offset="true" name="HeadRot"/>
 
-            <!-- Beak dropped slightly lower (y=-1) nestled cleanly between rosy cheeks! -->
+            <!-- Left-facing bill projection on every phoneme, with a shared cheek hinge. -->
             <Solo activeComponentId="0:341" name="BeakSolo" id="0:340">
-                <Image x="-38" y="-1" scaleX="0.82" scaleY="0.82" assetId="0:120" name="Beak_Quack" id="0:341"/>
-                <Image x="-36" y="-3" scaleX="0.80" scaleY="0.80" assetId="0:121" name="Beak_Smile" id="0:342"/>
-                <Image x="-38" y="1"  scaleX="0.80" scaleY="0.80" assetId="0:122" name="Beak_Ah" id="0:343"/>
-                <Image x="-38" y="1"  scaleX="0.82" scaleY="0.82" assetId="0:123" name="Beak_Oh" id="0:344"/>
-                <Image x="-38" y="1"  scaleX="0.82" scaleY="0.82" assetId="0:124" name="Beak_Grin" id="0:345"/>
-                <Image x="-38" y="-3" scaleX="0.82" scaleY="0.82" assetId="0:125" name="Beak_Worried" id="0:346"/>
-                <Image x="-40" y="-1" scaleX="0.82" scaleY="0.82" assetId="0:126" name="Beak_Blow" id="0:347"/>
+                <Image x="-48" y="4" scaleX="0.82" scaleY="0.82" assetId="0:120" name="Beak_Quack" id="0:341">{bill_mesh(130,96,False)}</Image>
+                <Image x="-48" y="5" scaleX="0.80" scaleY="0.80" assetId="0:121" name="Beak_Smile" id="0:342">{bill_mesh(138,84,True)}</Image>
+                <Image x="-48" y="5"  scaleX="0.80" scaleY="0.80" assetId="0:122" name="Beak_Ah" id="0:343">{bill_mesh(144,108,False)}</Image>
+                <Image x="-48" y="5"  scaleX="0.82" scaleY="0.82" assetId="0:123" name="Beak_Oh" id="0:344">{bill_mesh(112,110,False)}</Image>
+                <Image x="-48" y="5"  scaleX="0.82" scaleY="0.82" assetId="0:124" name="Beak_Grin" id="0:345">{bill_mesh(148,104,False)}</Image>
+                <Image x="-48" y="5" scaleX="0.82" scaleY="0.82" assetId="0:125" name="Beak_Worried" id="0:346">{bill_mesh(142,84,False)}</Image>
+                <Image x="-50" y="4" scaleX="0.82" scaleY="0.82" assetId="0:126" name="Beak_Blow" id="0:347">{bill_mesh(118,86,False)}</Image>
             </Solo>
 
             <!-- +10% Wider Soulful Eyes & Lifted Brows! -->
