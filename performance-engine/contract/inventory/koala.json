@@ -1,0 +1,1641 @@
+{
+ "inventoryVersion": 1,
+ "rig": "koala",
+ "revision": "0795ce1ad829ec120603ed6c20d71fb21eac468b",
+ "source": "0795ce1ad829ec120603ed6c20d71fb21eac468b:rive-projects/koala/scene.rml",
+ "artboard": {
+  "name": "KoalaRig",
+  "width": 720,
+  "height": 720
+ },
+ "inputs": {
+  "emotionState": {
+   "property": "0:43",
+   "type": "number",
+   "default": 0.0,
+   "layer": "EmotionEyesLayer",
+   "values": {
+    "0": "eyes_open",
+    "1": "eyes_laugh",
+    "2": "eyes_worried",
+    "3": "eyes_sleepy",
+    "4": "slow_blink"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "handPose": {
+   "property": "0:45",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "locomotionState": {
+   "property": "0:42",
+   "type": "number",
+   "default": 0.0,
+   "layer": "LocomotionLayer",
+   "values": {
+    "0": "idle_stand",
+    "1": "walk_calm",
+    "2": "reach_grab",
+    "3": "wave_happy",
+    "4": "hold_feather",
+    "5": "release_feather",
+    "6": "point",
+    "7": "crouch",
+    "8": "hug"
+   },
+   "transitionMs": [
+    120
+   ]
+  },
+  "mouthPhoneme": {
+   "property": "0:44",
+   "type": "number",
+   "default": 0.0,
+   "layer": "MouthLayer",
+   "values": {
+    "0": "mouth_smile",
+    "1": "mouth_ah",
+    "2": "mouth_oh",
+    "3": "mouth_ee",
+    "4": "mouth_frown",
+    "5": "mouth_blow",
+    "6": "yawn"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "outfitId": {
+   "property": "0:46",
+   "type": "number",
+   "default": 0.0,
+   "layer": "OutfitLayer",
+   "values": {
+    "0": "outfit_cardigan",
+    "1": "outfit_raincoat",
+    "2": "outfit_pajamas"
+   },
+   "transitionMs": [
+    0
+   ]
+  }
+ },
+ "dataBindings": [],
+ "animations": [
+  {
+   "name": "crouch",
+   "fps": 60,
+   "frames": 28,
+   "loop": "oneShot",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "eyes_laugh",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "eyes_open",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "eyes_sleepy",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "eyes_worried",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "hold_feather",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "hug",
+   "fps": 60,
+   "frames": 40,
+   "loop": "oneShot",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "idle_stand",
+   "fps": 60,
+   "frames": 120,
+   "loop": "loop",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "mouth_ah",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "MouthSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "mouth_blow",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "MouthSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "mouth_ee",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "MouthSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "mouth_frown",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "MouthSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "mouth_oh",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "MouthSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "mouth_smile",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "MouthSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "outfit_cardigan",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "FootL_Bare": [
+     "opacity"
+    ],
+    "FootL_Boot": [
+     "opacity"
+    ],
+    "FootL_BootBack": [
+     "opacity"
+    ],
+    "FootR_Bare": [
+     "opacity"
+    ],
+    "FootR_Boot": [
+     "opacity"
+    ],
+    "FootR_BootBack": [
+     "opacity"
+    ],
+    "KoalaRainHatBack": [
+     "opacity"
+    ],
+    "KoalaRainHatFront": [
+     "opacity"
+    ],
+    "LegLSolo": [
+     "soloActiveComponentId"
+    ],
+    "LegRSolo": [
+     "soloActiveComponentId"
+    ],
+    "OutfitTorsoSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveLBackSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveLSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveRBackSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveRSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "outfit_pajamas",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "FootL_Bare": [
+     "opacity"
+    ],
+    "FootL_Boot": [
+     "opacity"
+    ],
+    "FootL_BootBack": [
+     "opacity"
+    ],
+    "FootR_Bare": [
+     "opacity"
+    ],
+    "FootR_Boot": [
+     "opacity"
+    ],
+    "FootR_BootBack": [
+     "opacity"
+    ],
+    "KoalaRainHatBack": [
+     "opacity"
+    ],
+    "KoalaRainHatFront": [
+     "opacity"
+    ],
+    "LegLSolo": [
+     "soloActiveComponentId"
+    ],
+    "LegRSolo": [
+     "soloActiveComponentId"
+    ],
+    "OutfitTorsoSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveLBackSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveLSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveRBackSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveRSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "outfit_raincoat",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "FootL_Bare": [
+     "opacity"
+    ],
+    "FootL_Boot": [
+     "opacity"
+    ],
+    "FootL_BootBack": [
+     "opacity"
+    ],
+    "FootR_Bare": [
+     "opacity"
+    ],
+    "FootR_Boot": [
+     "opacity"
+    ],
+    "FootR_BootBack": [
+     "opacity"
+    ],
+    "KoalaRainHatBack": [
+     "opacity"
+    ],
+    "KoalaRainHatFront": [
+     "opacity"
+    ],
+    "LegLSolo": [
+     "soloActiveComponentId"
+    ],
+    "LegRSolo": [
+     "soloActiveComponentId"
+    ],
+    "OutfitTorsoSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveLBackSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveLSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveRBackSolo": [
+     "soloActiveComponentId"
+    ],
+    "SleeveRSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "point",
+   "fps": 60,
+   "frames": 20,
+   "loop": "oneShot",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "reach_grab",
+   "fps": 60,
+   "frames": 62,
+   "loop": "oneShot",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "release_feather",
+   "fps": 60,
+   "frames": 52,
+   "loop": "oneShot",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "slow_blink",
+   "fps": 60,
+   "frames": 28,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "walk_calm",
+   "fps": 60,
+   "frames": 48,
+   "loop": "loop",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "wave_happy",
+   "fps": 60,
+   "frames": 48,
+   "loop": "loop",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "yawn",
+   "fps": 60,
+   "frames": 72,
+   "loop": "oneShot",
+   "keys": {
+    "MouthSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  }
+ ],
+ "constraints": [
+  {
+   "type": "IKConstraint",
+   "name": "LegLIK",
+   "id": "0:242",
+   "on": "ShinLBone",
+   "target": "FootTargetL",
+   "targetId": "0:220",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "LegRIK",
+   "id": "0:252",
+   "on": "ShinRBone",
+   "target": "FootTargetR",
+   "targetId": "0:221",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "ArmLIK",
+   "id": "0:262",
+   "on": "ForearmLBone",
+   "target": "HandTargetL",
+   "targetId": "0:222",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "ArmRIK",
+   "id": "0:282",
+   "on": "ForearmRBone",
+   "target": "HandTargetR",
+   "targetId": "0:223",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "HandLPosFollow",
+   "id": null,
+   "on": "HandLVisual",
+   "target": "WristLNode",
+   "targetId": "0:263",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "HandLRotFollow",
+   "id": null,
+   "on": "HandLVisual",
+   "target": "WristLNode",
+   "targetId": "0:263",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "HeadPosFollow",
+   "id": null,
+   "on": "HeadVisual",
+   "target": "HeadBone",
+   "targetId": "0:232",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "HeadRotFollow",
+   "id": null,
+   "on": "HeadVisual",
+   "target": "HeadBone",
+   "targetId": "0:232",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "TorsoPosFollow",
+   "id": null,
+   "on": "TorsoVisual",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "TorsoRotFollow",
+   "id": null,
+   "on": "TorsoVisual",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "BootLPosFollow",
+   "id": null,
+   "on": "BootLVisual",
+   "target": "AnkleLNode",
+   "targetId": "0:243",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "FootLPosFollow",
+   "id": null,
+   "on": "FootLVisual",
+   "target": "AnkleLNode",
+   "targetId": "0:243",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "BootRPosFollow",
+   "id": null,
+   "on": "BootRVisual",
+   "target": "AnkleRNode",
+   "targetId": "0:253",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "FootRPosFollow",
+   "id": null,
+   "on": "FootRVisual",
+   "target": "AnkleRNode",
+   "targetId": "0:253",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "HandRPosFollow",
+   "id": null,
+   "on": "HandRVisual",
+   "target": "WristRNode",
+   "targetId": "0:283",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "HandRRotFollow",
+   "id": null,
+   "on": "HandRVisual",
+   "target": "WristRNode",
+   "targetId": "0:283",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  }
+ ],
+ "ikChains": [
+  {
+   "type": "IKConstraint",
+   "name": "LegLIK",
+   "id": "0:242",
+   "on": "ShinLBone",
+   "target": "FootTargetL",
+   "targetId": "0:220",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "LegRIK",
+   "id": "0:252",
+   "on": "ShinRBone",
+   "target": "FootTargetR",
+   "targetId": "0:221",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "ArmLIK",
+   "id": "0:262",
+   "on": "ForearmLBone",
+   "target": "HandTargetL",
+   "targetId": "0:222",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "ArmRIK",
+   "id": "0:282",
+   "on": "ForearmRBone",
+   "target": "HandTargetR",
+   "targetId": "0:223",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  }
+ ],
+ "solos": [
+  {
+   "name": "SleeveLSolo",
+   "id": "0:379",
+   "active": "SleeveL_Cardigan",
+   "children": [
+    "SleeveL_Cardigan",
+    "SleeveL_Rain",
+    "SleeveL_PJ"
+   ],
+   "keyedBy": [
+    "outfit_cardigan",
+    "outfit_pajamas",
+    "outfit_raincoat"
+   ]
+  },
+  {
+   "name": "HandSoloL",
+   "id": "0:269",
+   "active": "HandL_Relaxed",
+   "children": [
+    "HandL_Relaxed",
+    "HandL_Wave",
+    "HandL_Point",
+    "HandL_Grip",
+    "HandL_Cup",
+    "HandL_ThumbsUp"
+   ],
+   "keyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "name": "SleeveLBackSolo",
+   "id": "0:390",
+   "active": "SleeveLBack_Cardigan",
+   "children": [
+    "SleeveLBack_Cardigan",
+    "SleeveLBack_Rain",
+    "SleeveLBack_PJ"
+   ],
+   "keyedBy": [
+    "outfit_cardigan",
+    "outfit_pajamas",
+    "outfit_raincoat"
+   ]
+  },
+  {
+   "name": "MouthSolo",
+   "id": "0:370",
+   "active": "Mouth_Smile",
+   "children": [
+    "Mouth_Smile",
+    "Mouth_Ah",
+    "Mouth_Oh",
+    "Mouth_Ee",
+    "Mouth_Frown",
+    "Mouth_Blow"
+   ],
+   "keyedBy": [
+    "mouth_ah",
+    "mouth_blow",
+    "mouth_ee",
+    "mouth_frown",
+    "mouth_oh",
+    "mouth_smile",
+    "yawn"
+   ]
+  },
+  {
+   "name": "EyesSolo",
+   "id": "0:360",
+   "active": "Eyes_Open",
+   "children": [
+    "Eyes_Open",
+    "Eyes_Laugh",
+    "Eyes_Worried",
+    "Eyes_Sleepy"
+   ],
+   "keyedBy": [
+    "eyes_laugh",
+    "eyes_open",
+    "eyes_sleepy",
+    "eyes_worried",
+    "slow_blink"
+   ]
+  },
+  {
+   "name": "OutfitTorsoSolo",
+   "id": "0:344",
+   "active": "Outfit_Cardigan",
+   "children": [
+    "Outfit_Cardigan",
+    "Outfit_Raincoat",
+    "Outfit_Pajamas"
+   ],
+   "keyedBy": [
+    "outfit_cardigan",
+    "outfit_pajamas",
+    "outfit_raincoat"
+   ]
+  },
+  {
+   "name": "LegLSolo",
+   "id": "0:888",
+   "active": "LegLMeshImg",
+   "children": [
+    "LegLMeshImg",
+    "LegL_BootMeshImg"
+   ],
+   "keyedBy": [
+    "outfit_cardigan",
+    "outfit_pajamas",
+    "outfit_raincoat"
+   ]
+  },
+  {
+   "name": "LegRSolo",
+   "id": "0:891",
+   "active": "LegRMeshImg",
+   "children": [
+    "LegRMeshImg",
+    "LegR_BootMeshImg"
+   ],
+   "keyedBy": [
+    "outfit_cardigan",
+    "outfit_pajamas",
+    "outfit_raincoat"
+   ]
+  },
+  {
+   "name": "SleeveRSolo",
+   "id": "0:309",
+   "active": "SleeveR_Cardigan",
+   "children": [
+    "SleeveR_Cardigan",
+    "SleeveR_Rain",
+    "SleeveR_PJ"
+   ],
+   "keyedBy": [
+    "outfit_cardigan",
+    "outfit_pajamas",
+    "outfit_raincoat"
+   ]
+  },
+  {
+   "name": "HandSoloR",
+   "id": "0:289",
+   "active": "HandR_Relaxed",
+   "children": [
+    "HandR_Relaxed",
+    "HandR_Wave",
+    "HandR_Point",
+    "FeatherGrip",
+    "HandR_Cup",
+    "HandR_ThumbsUp"
+   ],
+   "keyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "name": "SleeveRBackSolo",
+   "id": "0:395",
+   "active": "SleeveRBack_Cardigan",
+   "children": [
+    "SleeveRBack_Cardigan",
+    "SleeveRBack_Rain",
+    "SleeveRBack_PJ"
+   ],
+   "keyedBy": [
+    "outfit_cardigan",
+    "outfit_pajamas",
+    "outfit_raincoat"
+   ]
+  }
+ ],
+ "bones": [
+  {
+   "name": "BootLShaftBone",
+   "keyedBy": []
+  },
+  {
+   "name": "BootRShaftBone",
+   "keyedBy": []
+  },
+  {
+   "name": "FootLBaseBone",
+   "keyedBy": []
+  },
+  {
+   "name": "FootLToeBone",
+   "keyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "name": "FootRBaseBone",
+   "keyedBy": []
+  },
+  {
+   "name": "FootRToeBone",
+   "keyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "name": "ForearmLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "ForearmRBone",
+   "keyedBy": []
+  },
+  {
+   "name": "HeadBone",
+   "keyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "name": "PelvisBone",
+   "keyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "name": "ShinLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "ShinRBone",
+   "keyedBy": []
+  },
+  {
+   "name": "ThighLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "ThighRBone",
+   "keyedBy": []
+  },
+  {
+   "name": "TorsoBone",
+   "keyedBy": [
+    "crouch",
+    "hold_feather",
+    "hug",
+    "idle_stand",
+    "point",
+    "reach_grab",
+    "release_feather",
+    "walk_calm",
+    "wave_happy"
+   ]
+  },
+  {
+   "name": "UpperArmLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "UpperArmRBone",
+   "keyedBy": []
+  }
+ ],
+ "images": [
+  "blue_feather",
+  "eyes_laugh",
+  "eyes_open",
+  "eyes_sleepy",
+  "eyes_worried",
+  "foot_right",
+  "hand_cup",
+  "hand_grip",
+  "hand_grip_thumb_front",
+  "hand_point",
+  "hand_point_back",
+  "hand_relaxed",
+  "hand_thumbs_up",
+  "hand_wave",
+  "head_blank_34",
+  "koala_boot_back",
+  "koala_boot_front",
+  "koala_pajama_top",
+  "koala_pj_sleeve_l",
+  "koala_pj_sleeve_l_back",
+  "koala_pj_sleeve_r",
+  "koala_pj_sleeve_r_back",
+  "koala_rain_hat_back",
+  "koala_rain_hat_front",
+  "koala_rain_sleeve_l",
+  "koala_rain_sleeve_l_back",
+  "koala_rain_sleeve_r",
+  "koala_rain_sleeve_r_back",
+  "koala_raincoat",
+  "leg_left",
+  "leg_right",
+  "mouth_ah",
+  "mouth_blow",
+  "mouth_ee",
+  "mouth_frown",
+  "mouth_oh",
+  "mouth_smile",
+  "sleeve_left",
+  "sleeve_left_back",
+  "sleeve_right",
+  "sleeve_right_back",
+  "torso_stand"
+ ],
+ "clippingShapes": 0
+}

@@ -1,0 +1,24 @@
+{
+ "base": "handoff",
+ "set": [
+  [
+   "performances.4",
+   {
+    "id": "dozlo.grab",
+    "actor": "koala",
+    "start": {
+     "atMs": 3900
+    },
+    "durationMs": 1200,
+    "action": "give",
+    "side": "L",
+    "prop": "leaf",
+    "to": "duck"
+   }
+  ]
+ ],
+ "expect": [
+  "E_COMPETING_OWNER"
+ ],
+ "mode": "plan"
+}

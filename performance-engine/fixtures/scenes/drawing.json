@@ -1,0 +1,136 @@
+{
+ "id": "fixture_drawing",
+ "title": "Dozlo draws, eyes follow the pencil tip",
+ "durationSec": 8,
+ "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+ "characters": {
+  "koala": [
+   {
+    "sec": 0,
+    "x": 520,
+    "y": 640,
+    "locomotion": "idle_stand"
+   },
+   {
+    "sec": 5.5,
+    "x": 520,
+    "y": 640,
+    "locomotion": "point"
+   },
+   {
+    "sec": 6.5,
+    "x": 520,
+    "y": 640,
+    "locomotion": "idle_stand"
+   }
+  ],
+  "duck": [
+   {
+    "sec": 0,
+    "x": 1180,
+    "y": 650,
+    "locomotion": "walk_calm",
+    "flipX": true
+   },
+   {
+    "sec": 4.0,
+    "x": 900,
+    "y": 650,
+    "locomotion": "idle_stand",
+    "flipX": true
+   }
+  ]
+ },
+ "props": [
+  {
+   "id": "pencil",
+   "spritePath": "props/pencil.png",
+   "keyframes": [
+    {
+     "sec": 0,
+     "x": 610,
+     "y": 560
+    }
+   ]
+  }
+ ],
+ "performanceVersion": 1,
+ "seed": 4821,
+ "markers": [
+  {
+   "id": "stroke_start",
+   "atMs": 1000
+  },
+  {
+   "id": "stroke_end",
+   "atMs": 4200
+  }
+ ],
+ "propOwners": {
+  "pencil": "koala"
+ },
+ "performances": [
+  {
+   "id": "dozlo.stroke",
+   "actor": "koala",
+   "start": {
+    "after": "stroke_start"
+   },
+   "durationMs": 3200,
+   "action": "draw_stroke",
+   "target": {
+    "kind": "prop",
+    "id": "pencil",
+    "socket": "tip",
+    "mode": "track"
+   }
+  },
+  {
+   "id": "dozlo.follow_tip",
+   "actor": "koala",
+   "start": {
+    "after": "stroke_start"
+   },
+   "durationMs": 3200,
+   "action": "hold_focus",
+   "target": {
+    "kind": "prop",
+    "id": "pencil",
+    "socket": "tip",
+    "mode": "track"
+   },
+   "overrides": [
+    {
+     "channel": "gazeY",
+     "value": 0.45,
+     "easeInMs": 200,
+     "easeOutMs": 250
+    }
+   ]
+  },
+  {
+   "id": "dippa.notice",
+   "actor": "duck",
+   "start": {
+    "atMs": 4100
+   },
+   "durationMs": 1500,
+   "action": "look_at",
+   "target": {
+    "kind": "prop",
+    "id": "pencil",
+    "mode": "snapshot"
+   },
+   "emotion": "curious",
+   "intensity": 0.7,
+   "overrides": [
+    {
+     "channel": "headTilt",
+     "value": -0.25,
+     "easeInMs": 150,
+     "easeOutMs": 200
+    }
+   ]
+  }
+ ]
+}

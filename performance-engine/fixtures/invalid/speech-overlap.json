@@ -1,0 +1,28 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "dialogue.1",
+   {
+    "id": "dippa_again",
+    "speaker": "duck",
+    "startSec": 9.5,
+    "endSec": 10.0,
+    "audioFile": "audio/x.wav",
+    "rhubarb": {
+     "mouthCues": [
+      {
+       "start": 0,
+       "end": 0.5,
+       "value": "X"
+      }
+     ]
+    }
+   }
+  ]
+ ],
+ "expect": [
+  "E_SPEECH_OVERLAP"
+ ],
+ "mode": "plan"
+}

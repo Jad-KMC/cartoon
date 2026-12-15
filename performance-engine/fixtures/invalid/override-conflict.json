@@ -1,0 +1,22 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.1.overrides",
+   [
+    {
+     "channel": "headTilt",
+     "value": -0.1
+    }
+   ]
+  ],
+  [
+   "performances.1.durationMs",
+   3000
+  ]
+ ],
+ "expect": [
+  "E_OVERRIDE_CONFLICT"
+ ],
+ "mode": "plan"
+}
