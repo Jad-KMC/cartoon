@@ -550,7 +550,7 @@
    "title": "Head turn and tilt (incl. nod and look over shoulder)",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "in_progress",
    "scenes": [
     3,
     4,
@@ -562,8 +562,8 @@
    ],
    "where": "",
    "next": "Add head rotation/tilt inputs to both rigs.",
-   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'.",
-   "owner": "",
+   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Dippa half.",
+   "owner": "Codex / production/pip",
    "updated": "2026-12-15"
   },
   {
@@ -1231,7 +1231,7 @@
    "title": "Curious head tilt",
    "who": "Dippa",
    "priority": "P2",
-   "status": "todo",
+   "status": "in_progress",
    "scenes": [
     5,
     11
@@ -1239,7 +1239,7 @@
    "where": "",
    "next": "Build as a reusable action once P1 is in.",
    "notes": "",
-   "owner": "",
+   "owner": "Codex / production/pip",
    "updated": "2026-12-15"
   },
   {
