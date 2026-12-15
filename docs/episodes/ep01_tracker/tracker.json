@@ -592,7 +592,7 @@
    ],
    "where": "",
    "next": "Build on P1-GAZE + P1-HEAD as a named pose.",
-   "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png.",
+   "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -2396,6 +2396,12 @@
    "who": "Claude (thread: Add Character Performance Engine to tracker)",
    "did": "PR A cloud groundwork and the frame manifest prototype (performance-engine/, 54 tests, legacy route byte-identical to fb18c1a), dependency-ordered capture passes for transfers either way, production-qa.sh --candidate/--stage-only, RML inventory + rig contract doc. ART-EYES: vector apertures, native reference stacks, bills through the rig mesh, headTurn parallax in the preview.",
    "next": "Astra: native baseline with production-qa.sh, then ENG-PROBE-ATTN (wire the eye kit with apertures.json) and ENG-PROBE-XFER. Claude: agree the manifest/results format with Astra, then Dozlo's eye kit. Todd: viewer gaze; whether Dippa's left-projected bill should change."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Claude (thread: Add Character Performance Engine to tracker)",
+   "did": "Todd approved Dippa's look-at-viewer gaze (0.35, 0).",
+   "next": "Use it as the viewer preset in ENG-PROBE-ATTN and the ENG-TEST film."
   }
  ]
 }
