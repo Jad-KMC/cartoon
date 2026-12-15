@@ -9,11 +9,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -26,11 +26,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      5.5,
      0.0
     ],
-    "near": [
+    "far": [
      12.0,
      0.0
     ]
@@ -43,11 +43,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -14.5,
      0.0
     ],
-    "near": [
+    "far": [
      -4.5,
      0.0
     ]
@@ -60,11 +60,11 @@
    "gazeY": -1,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -0.0,
      -12.5
     ],
-    "near": [
+    "far": [
      -0.0,
      -12.5
     ]
@@ -77,11 +77,11 @@
    "gazeY": 1,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      7.5
     ],
-    "near": [
+    "far": [
      0.0,
      7.5
     ]
@@ -94,11 +94,11 @@
    "gazeY": -0.7071,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      5.303,
      -5.303
     ],
-    "near": [
+    "far": [
      10.253,
      -10.253
     ]
@@ -111,11 +111,11 @@
    "gazeY": 0.7071,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -8.485,
      8.485
     ],
-    "near": [
+    "far": [
      -3.182,
      3.182
     ]
@@ -123,17 +123,17 @@
   },
   {
    "expression": "open",
-   "file": "reference/open/viewer_unapproved.png",
-   "gazeX": 0.35,
-   "gazeY": 0,
+   "file": "reference/open/viewer_candidate.png",
+   "gazeX": -0.43,
+   "gazeY": 0.0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
-     1.925,
+    "near": [
+     -6.235,
      0.0
     ],
-    "near": [
-     4.2,
+    "far": [
+     -1.935,
      0.0
     ]
    }
@@ -145,11 +145,11 @@
    "gazeY": 0,
    "lid": 0.5,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -162,11 +162,11 @@
    "gazeY": 0,
    "lid": 1,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -179,11 +179,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -196,11 +196,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      5.5,
      0.0
     ],
-    "near": [
+    "far": [
      9.0,
      0.0
     ]
@@ -213,11 +213,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -11.0,
      0.0
     ],
-    "near": [
+    "far": [
      -4.5,
      0.0
     ]
@@ -230,11 +230,11 @@
    "gazeY": -1,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -0.0,
      -8.0
     ],
-    "near": [
+    "far": [
      -0.0,
      -7.5
     ]
@@ -247,11 +247,11 @@
    "gazeY": 1,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      5.0
     ],
-    "near": [
+    "far": [
      0.0,
      5.0
     ]
@@ -264,11 +264,11 @@
    "gazeY": -0.7071,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      4.243,
      -4.243
     ],
-    "near": [
+    "far": [
      6.364,
      -6.364
     ]
@@ -281,11 +281,11 @@
    "gazeY": 0.7071,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -5.303,
      5.303
     ],
-    "near": [
+    "far": [
      -2.475,
      2.475
     ]
@@ -293,17 +293,17 @@
   },
   {
    "expression": "worried",
-   "file": "reference/worried/viewer_unapproved.png",
-   "gazeX": 0.35,
-   "gazeY": 0,
+   "file": "reference/worried/viewer_candidate.png",
+   "gazeX": -0.43,
+   "gazeY": 0.0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
-     1.925,
+    "near": [
+     -4.73,
      0.0
     ],
-    "near": [
-     3.15,
+    "far": [
+     -1.935,
      0.0
     ]
    }
@@ -315,11 +315,11 @@
    "gazeY": 0,
    "lid": 0.5,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -332,11 +332,11 @@
    "gazeY": 0,
    "lid": 1,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -349,11 +349,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -366,11 +366,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      5.5,
      0.0
     ],
-    "near": [
+    "far": [
      9.5,
      0.0
     ]
@@ -383,11 +383,11 @@
    "gazeY": 0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -11.5,
      0.0
     ],
-    "near": [
+    "far": [
      -4.5,
      0.0
     ]
@@ -400,11 +400,11 @@
    "gazeY": -1,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -0.0,
      -3.0
     ],
-    "near": [
+    "far": [
      -0.0,
      -3.0
     ]
@@ -417,11 +417,11 @@
    "gazeY": 1,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      5.5
     ],
-    "near": [
+    "far": [
      0.0,
      5.5
     ]
@@ -434,11 +434,11 @@
    "gazeY": -0.7071,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      2.475,
      -2.475
     ],
-    "near": [
+    "far": [
      2.475,
      -2.475
     ]
@@ -451,11 +451,11 @@
    "gazeY": 0.7071,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      -6.364,
      6.364
     ],
-    "near": [
+    "far": [
      -2.475,
      2.475
     ]
@@ -463,17 +463,17 @@
   },
   {
    "expression": "sleepy",
-   "file": "reference/sleepy/viewer_unapproved.png",
-   "gazeX": 0.35,
-   "gazeY": 0,
+   "file": "reference/sleepy/viewer_candidate.png",
+   "gazeX": -0.43,
+   "gazeY": 0.0,
    "lid": 0,
    "pupilOffsetPx": {
-    "far": [
-     1.925,
+    "near": [
+     -4.945,
      0.0
     ],
-    "near": [
-     3.325,
+    "far": [
+     -1.935,
      0.0
     ]
    }
@@ -485,11 +485,11 @@
    "gazeY": 0,
    "lid": 0.5,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
@@ -502,15 +502,70 @@
    "gazeY": 0,
    "lid": 1,
    "pupilOffsetPx": {
-    "far": [
+    "near": [
      0.0,
      0.0
     ],
-    "near": [
+    "far": [
      0.0,
      0.0
     ]
    }
+  },
+  {
+   "expression": "open",
+   "closed": "laugh",
+   "file": "reference/laugh/arcs_with_open_brows.png",
+   "arcShiftPx": [
+    5.0,
+    11.0
+   ],
+   "note": "closed arcs (from laugh) under open brows, on the open canvas"
+  },
+  {
+   "expression": "worried",
+   "closed": "laugh",
+   "file": "reference/laugh/arcs_with_worried_brows.png",
+   "arcShiftPx": [
+    6.0,
+    7.5
+   ],
+   "note": "closed arcs (from laugh) under worried brows, on the worried canvas"
+  },
+  {
+   "expression": "sleepy",
+   "closed": "laugh",
+   "file": "reference/laugh/arcs_with_sleepy_brows.png",
+   "arcShiftPx": [
+    6.0,
+    7.0
+   ],
+   "note": "closed arcs (from laugh) under sleepy brows, on the sleepy canvas"
   }
- ]
+ ],
+ "viewerCandidate": {
+  "gazeX": -0.43,
+  "gazeY": 0.0,
+  "status": "candidate for Todd to review on the face; not approved",
+  "derivedFrom": {
+   "dippaApproved": [
+    0.35,
+    0.0
+   ],
+   "dippaShareOfOpening": {
+    "far": 0.0665,
+    "near": 0.1298
+   },
+   "perEye": {
+    "near": {
+     "shiftPx": -5.323,
+     "gazeX": -0.367
+    },
+    "far": {
+     "shiftPx": -2.261,
+     "gazeX": -0.502
+    }
+   }
+  }
+ }
 }

@@ -43,35 +43,35 @@
     114
    ],
    "eyes": {
-    "far": {
+    "near": {
      "anatomical": "R",
      "screen": "left",
      "files": {
-      "white": "far_white.png",
-      "pupil": "far_pupil.png",
-      "rim": "far_rim.png",
-      "aperture": "far_aperture.png",
+      "white": "near_white.png",
+      "pupil": "near_pupil.png",
+      "rim": "near_rim.png",
+      "aperture": "near_aperture.png",
       "lids": [
-       "far_lid_005.png",
-       "far_lid_010.png",
-       "far_lid_015.png",
-       "far_lid_020.png",
-       "far_lid_025.png",
-       "far_lid_030.png",
-       "far_lid_035.png",
-       "far_lid_040.png",
-       "far_lid_045.png",
-       "far_lid_050.png",
-       "far_lid_055.png",
-       "far_lid_060.png",
-       "far_lid_065.png",
-       "far_lid_070.png",
-       "far_lid_075.png",
-       "far_lid_080.png",
-       "far_lid_085.png",
-       "far_lid_090.png",
-       "far_lid_095.png",
-       "far_lid_100.png"
+       "near_lid_005.png",
+       "near_lid_010.png",
+       "near_lid_015.png",
+       "near_lid_020.png",
+       "near_lid_025.png",
+       "near_lid_030.png",
+       "near_lid_035.png",
+       "near_lid_040.png",
+       "near_lid_045.png",
+       "near_lid_050.png",
+       "near_lid_055.png",
+       "near_lid_060.png",
+       "near_lid_065.png",
+       "near_lid_070.png",
+       "near_lid_075.png",
+       "near_lid_080.png",
+       "near_lid_085.png",
+       "near_lid_090.png",
+       "near_lid_095.png",
+       "near_lid_100.png"
       ]
      },
      "pupilCenter": [
@@ -190,35 +190,35 @@
       "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
      }
     },
-    "near": {
+    "far": {
      "anatomical": "L",
      "screen": "right",
      "files": {
-      "white": "near_white.png",
-      "pupil": "near_pupil.png",
-      "rim": "near_rim.png",
-      "aperture": "near_aperture.png",
+      "white": "far_white.png",
+      "pupil": "far_pupil.png",
+      "rim": "far_rim.png",
+      "aperture": "far_aperture.png",
       "lids": [
-       "near_lid_005.png",
-       "near_lid_010.png",
-       "near_lid_015.png",
-       "near_lid_020.png",
-       "near_lid_025.png",
-       "near_lid_030.png",
-       "near_lid_035.png",
-       "near_lid_040.png",
-       "near_lid_045.png",
-       "near_lid_050.png",
-       "near_lid_055.png",
-       "near_lid_060.png",
-       "near_lid_065.png",
-       "near_lid_070.png",
-       "near_lid_075.png",
-       "near_lid_080.png",
-       "near_lid_085.png",
-       "near_lid_090.png",
-       "near_lid_095.png",
-       "near_lid_100.png"
+       "far_lid_005.png",
+       "far_lid_010.png",
+       "far_lid_015.png",
+       "far_lid_020.png",
+       "far_lid_025.png",
+       "far_lid_030.png",
+       "far_lid_035.png",
+       "far_lid_040.png",
+       "far_lid_045.png",
+       "far_lid_050.png",
+       "far_lid_055.png",
+       "far_lid_060.png",
+       "far_lid_065.png",
+       "far_lid_070.png",
+       "far_lid_075.png",
+       "far_lid_080.png",
+       "far_lid_085.png",
+       "far_lid_090.png",
+       "far_lid_095.png",
+       "far_lid_100.png"
       ]
      },
      "pupilCenter": [
@@ -363,9 +363,10 @@
     }
    },
    "brows": {
-    "far": {
+    "near": {
      "anatomical": "R",
-     "file": "brow_far.png",
+     "screen": "left",
+     "file": "brow_near.png",
      "pivot": [
       26.290123456790123,
       9.895061728395062
@@ -377,9 +378,10 @@
       17
      ]
     },
-    "near": {
+    "far": {
      "anatomical": "L",
-     "file": "brow_near.png",
+     "screen": "right",
+     "file": "brow_far.png",
      "pivot": [
       137.54014598540147,
       10.014598540145986
@@ -405,7 +407,21 @@
     "lidfix",
     "rim",
     "brow"
-   ]
+   ],
+   "registration": {
+    "node": "Eyes_Open",
+    "asset": "eyes_open.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
   },
   "worried": {
    "source": "eyes_worried.png",
@@ -415,35 +431,35 @@
     107
    ],
    "eyes": {
-    "far": {
+    "near": {
      "anatomical": "R",
      "screen": "left",
      "files": {
-      "white": "far_white.png",
-      "pupil": "far_pupil.png",
-      "rim": "far_rim.png",
-      "aperture": "far_aperture.png",
+      "white": "near_white.png",
+      "pupil": "near_pupil.png",
+      "rim": "near_rim.png",
+      "aperture": "near_aperture.png",
       "lids": [
-       "far_lid_005.png",
-       "far_lid_010.png",
-       "far_lid_015.png",
-       "far_lid_020.png",
-       "far_lid_025.png",
-       "far_lid_030.png",
-       "far_lid_035.png",
-       "far_lid_040.png",
-       "far_lid_045.png",
-       "far_lid_050.png",
-       "far_lid_055.png",
-       "far_lid_060.png",
-       "far_lid_065.png",
-       "far_lid_070.png",
-       "far_lid_075.png",
-       "far_lid_080.png",
-       "far_lid_085.png",
-       "far_lid_090.png",
-       "far_lid_095.png",
-       "far_lid_100.png"
+       "near_lid_005.png",
+       "near_lid_010.png",
+       "near_lid_015.png",
+       "near_lid_020.png",
+       "near_lid_025.png",
+       "near_lid_030.png",
+       "near_lid_035.png",
+       "near_lid_040.png",
+       "near_lid_045.png",
+       "near_lid_050.png",
+       "near_lid_055.png",
+       "near_lid_060.png",
+       "near_lid_065.png",
+       "near_lid_070.png",
+       "near_lid_075.png",
+       "near_lid_080.png",
+       "near_lid_085.png",
+       "near_lid_090.png",
+       "near_lid_095.png",
+       "near_lid_100.png"
       ]
      },
      "pupilCenter": [
@@ -562,35 +578,35 @@
       "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
      }
     },
-    "near": {
+    "far": {
      "anatomical": "L",
      "screen": "right",
      "files": {
-      "white": "near_white.png",
-      "pupil": "near_pupil.png",
-      "rim": "near_rim.png",
-      "aperture": "near_aperture.png",
+      "white": "far_white.png",
+      "pupil": "far_pupil.png",
+      "rim": "far_rim.png",
+      "aperture": "far_aperture.png",
       "lids": [
-       "near_lid_005.png",
-       "near_lid_010.png",
-       "near_lid_015.png",
-       "near_lid_020.png",
-       "near_lid_025.png",
-       "near_lid_030.png",
-       "near_lid_035.png",
-       "near_lid_040.png",
-       "near_lid_045.png",
-       "near_lid_050.png",
-       "near_lid_055.png",
-       "near_lid_060.png",
-       "near_lid_065.png",
-       "near_lid_070.png",
-       "near_lid_075.png",
-       "near_lid_080.png",
-       "near_lid_085.png",
-       "near_lid_090.png",
-       "near_lid_095.png",
-       "near_lid_100.png"
+       "far_lid_005.png",
+       "far_lid_010.png",
+       "far_lid_015.png",
+       "far_lid_020.png",
+       "far_lid_025.png",
+       "far_lid_030.png",
+       "far_lid_035.png",
+       "far_lid_040.png",
+       "far_lid_045.png",
+       "far_lid_050.png",
+       "far_lid_055.png",
+       "far_lid_060.png",
+       "far_lid_065.png",
+       "far_lid_070.png",
+       "far_lid_075.png",
+       "far_lid_080.png",
+       "far_lid_085.png",
+       "far_lid_090.png",
+       "far_lid_095.png",
+       "far_lid_100.png"
       ]
      },
      "pupilCenter": [
@@ -723,9 +739,10 @@
     }
    },
    "brows": {
-    "far": {
+    "near": {
      "anatomical": "R",
-     "file": "brow_far.png",
+     "screen": "left",
+     "file": "brow_near.png",
      "pivot": [
       34.609375,
       14.34375
@@ -737,9 +754,10 @@
       20
      ]
     },
-    "near": {
+    "far": {
      "anatomical": "L",
-     "file": "brow_near.png",
+     "screen": "right",
+     "file": "brow_far.png",
      "pivot": [
       132.71511627906978,
       14.284883720930232
@@ -765,7 +783,21 @@
     "lidfix",
     "rim",
     "brow"
-   ]
+   ],
+   "registration": {
+    "node": "Eyes_Worried",
+    "asset": "eyes_worried.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
   },
   "sleepy": {
    "source": "eyes_sleepy.png",
@@ -775,36 +807,36 @@
     106
    ],
    "eyes": {
-    "far": {
+    "near": {
      "anatomical": "R",
      "screen": "left",
      "files": {
-      "white": "far_white.png",
-      "pupil": "far_pupil.png",
-      "rim": "far_rim.png",
-      "lidfix": "far_lidfix.png",
-      "aperture": "far_aperture.png",
+      "white": "near_white.png",
+      "pupil": "near_pupil.png",
+      "rim": "near_rim.png",
+      "lidfix": "near_lidfix.png",
+      "aperture": "near_aperture.png",
       "lids": [
-       "far_lid_005.png",
-       "far_lid_010.png",
-       "far_lid_015.png",
-       "far_lid_020.png",
-       "far_lid_025.png",
-       "far_lid_030.png",
-       "far_lid_035.png",
-       "far_lid_040.png",
-       "far_lid_045.png",
-       "far_lid_050.png",
-       "far_lid_055.png",
-       "far_lid_060.png",
-       "far_lid_065.png",
-       "far_lid_070.png",
-       "far_lid_075.png",
-       "far_lid_080.png",
-       "far_lid_085.png",
-       "far_lid_090.png",
-       "far_lid_095.png",
-       "far_lid_100.png"
+       "near_lid_005.png",
+       "near_lid_010.png",
+       "near_lid_015.png",
+       "near_lid_020.png",
+       "near_lid_025.png",
+       "near_lid_030.png",
+       "near_lid_035.png",
+       "near_lid_040.png",
+       "near_lid_045.png",
+       "near_lid_050.png",
+       "near_lid_055.png",
+       "near_lid_060.png",
+       "near_lid_065.png",
+       "near_lid_070.png",
+       "near_lid_075.png",
+       "near_lid_080.png",
+       "near_lid_085.png",
+       "near_lid_090.png",
+       "near_lid_095.png",
+       "near_lid_100.png"
       ]
      },
      "pupilCenter": [
@@ -915,36 +947,36 @@
       "note": "radius per direction, 0 = +x (screen right), clockwise in image space"
      }
     },
-    "near": {
+    "far": {
      "anatomical": "L",
      "screen": "right",
      "files": {
-      "white": "near_white.png",
-      "pupil": "near_pupil.png",
-      "rim": "near_rim.png",
-      "lidfix": "near_lidfix.png",
-      "aperture": "near_aperture.png",
+      "white": "far_white.png",
+      "pupil": "far_pupil.png",
+      "rim": "far_rim.png",
+      "lidfix": "far_lidfix.png",
+      "aperture": "far_aperture.png",
       "lids": [
-       "near_lid_005.png",
-       "near_lid_010.png",
-       "near_lid_015.png",
-       "near_lid_020.png",
-       "near_lid_025.png",
-       "near_lid_030.png",
-       "near_lid_035.png",
-       "near_lid_040.png",
-       "near_lid_045.png",
-       "near_lid_050.png",
-       "near_lid_055.png",
-       "near_lid_060.png",
-       "near_lid_065.png",
-       "near_lid_070.png",
-       "near_lid_075.png",
-       "near_lid_080.png",
-       "near_lid_085.png",
-       "near_lid_090.png",
-       "near_lid_095.png",
-       "near_lid_100.png"
+       "far_lid_005.png",
+       "far_lid_010.png",
+       "far_lid_015.png",
+       "far_lid_020.png",
+       "far_lid_025.png",
+       "far_lid_030.png",
+       "far_lid_035.png",
+       "far_lid_040.png",
+       "far_lid_045.png",
+       "far_lid_050.png",
+       "far_lid_055.png",
+       "far_lid_060.png",
+       "far_lid_065.png",
+       "far_lid_070.png",
+       "far_lid_075.png",
+       "far_lid_080.png",
+       "far_lid_085.png",
+       "far_lid_090.png",
+       "far_lid_095.png",
+       "far_lid_100.png"
       ]
      },
      "pupilCenter": [
@@ -1069,9 +1101,10 @@
     }
    },
    "brows": {
-    "far": {
+    "near": {
      "anatomical": "R",
-     "file": "brow_far.png",
+     "screen": "left",
+     "file": "brow_near.png",
      "pivot": [
       32.166666666666664,
       12.646464646464647
@@ -1083,9 +1116,10 @@
       18
      ]
     },
-    "near": {
+    "far": {
      "anatomical": "L",
-     "file": "brow_near.png",
+     "screen": "right",
+     "file": "brow_far.png",
      "pivot": [
       135.13855421686748,
       12.397590361445783
@@ -1111,14 +1145,121 @@
     "lidfix",
     "rim",
     "brow"
-   ]
+   ],
+   "registration": {
+    "node": "Eyes_Sleepy",
+    "asset": "eyes_sleepy.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
   }
  },
- "swap": {
+ "swap": {},
+ "closed": {
   "laugh": {
    "source": "eyes_laugh.png",
    "sha256": "7fcf9a2335a9f8d6f34f3cc19c1e8b01408b8435bb2f128af8a49c86293f779c",
-   "gaze": "unavailable (eyes closed)"
+   "canvas": [
+    154,
+    92
+   ],
+   "arcs": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "file": "near_arc.png",
+     "pivot": [
+      26.72127659574468,
+      67.88936170212766
+     ],
+     "bbox": [
+      5,
+      59,
+      49,
+      79
+     ]
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "file": "far_arc.png",
+     "pivot": [
+      127.57635467980296,
+      67.67733990147784
+     ],
+     "bbox": [
+      108,
+      59,
+      146,
+      79
+     ]
+    }
+   },
+   "brows": {
+    "near": {
+     "anatomical": "R",
+     "screen": "left",
+     "file": "brow_near.png",
+     "pivot": [
+      22.323529411764707,
+      12.358823529411765
+     ],
+     "bbox": [
+      11,
+      7,
+      36,
+      20
+     ]
+    },
+    "far": {
+     "anatomical": "L",
+     "screen": "right",
+     "file": "brow_far.png",
+     "pivot": [
+      130.09933774834437,
+      12.039735099337749
+     ],
+     "bbox": [
+      119,
+      7,
+      141,
+      20
+     ]
+    }
+   },
+   "note": "closed eyes: arcs are independent of the brows, so a blink can keep the current brow expression",
+   "parity": {
+    "maxAbsDiff": 0,
+    "pixelsOver2": 0,
+    "pixelsOver16": 0,
+    "note": "premultiplied RGB difference vs the original sprite"
+   },
+   "drawOrder": [
+    "arc",
+    "brow"
+   ],
+   "registration": {
+    "node": "Eyes_Laugh",
+    "asset": "eyes_laugh.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
+   }
   }
  }
 }

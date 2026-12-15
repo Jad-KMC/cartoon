@@ -473,6 +473,7 @@
    "brows": {
     "far": {
      "anatomical": "R",
+     "screen": "left",
      "file": "brow_far.png",
      "pivot": [
       24.952380952380953,
@@ -487,6 +488,7 @@
     },
     "near": {
      "anatomical": "L",
+     "screen": "right",
      "file": "brow_near.png",
      "pivot": [
       174.79835390946502,
@@ -957,6 +959,7 @@
    "brows": {
     "far": {
      "anatomical": "R",
+     "screen": "left",
      "file": "brow_far.png",
      "pivot": [
       33.15925925925926,
@@ -971,6 +974,7 @@
     },
     "near": {
      "anatomical": "L",
+     "screen": "right",
      "file": "brow_near.png",
      "pivot": [
       166.13664596273293,
@@ -1463,6 +1467,7 @@
    "brows": {
     "far": {
      "anatomical": "R",
+     "screen": "left",
      "file": "brow_far.png",
      "pivot": [
       31.49402390438247,
@@ -1477,6 +1482,7 @@
     },
     "near": {
      "anatomical": "L",
+     "screen": "right",
      "file": "brow_near.png",
      "pivot": [
       174.97297297297297,

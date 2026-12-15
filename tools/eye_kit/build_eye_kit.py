@@ -36,8 +36,15 @@ RIGS = {
     # lid: how a painted fixed lid is found. 'yellow' = Dippa's yellow lid colour;
     #   'band' = Dozlo's grey lid ending in a dark lid line that touches the pupil, so the
     #   lid is everything down to the bottom of that line, per column.
-    'duck': {'track': ['open', 'worried', 'sleepy'], 'swap': ['giggle'], 'interiorLum': 140, 'lid': {'sleepy': 'yellow', 'open': 'yellow', 'worried': 'yellow'}},
-    'koala': {'track': ['open', 'worried', 'sleepy'], 'swap': ['laugh'], 'interiorLum': 222, 'lid': {'sleepy': 'band'}},
+    # screenLeft: which eye is on screen-left. Both rigs are 3/4 views, so screen-left is
+    #   always the anatomical right eye; Dippa faces screen-left (that eye is far), Dozlo
+    #   faces screen-right (that eye is near, and larger in his sprites).
+    # closed: expressions whose eyes are closed arcs, cut into per-eye arcs + brows so a
+    #   closed eye can be shown under any brow expression (Dozlo's slow_blink uses laugh).
+    'duck': {'track': ['open', 'worried', 'sleepy'], 'swap': ['giggle'], 'interiorLum': 140, 'screenLeft': 'far',
+             'lid': {'sleepy': 'yellow', 'open': 'yellow', 'worried': 'yellow'}},
+    'koala': {'track': ['open', 'worried', 'sleepy'], 'swap': [], 'closed': ['laugh'], 'interiorLum': 222,
+              'screenLeft': 'near', 'lid': {'sleepy': 'band'}},
 }
 LID_STEPS = [i / 20 for i in range(21)]
 ENVELOPE_INSIDE = 0.80  # share of the pupil that must stay inside the eye opening
@@ -224,7 +231,14 @@ def lid_band(dark, filled):
     return filled & (limit[None, :] >= 0) & (yy <= limit[None, :])
 
 
-def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=140, lid_mode=None):
+def sides(screen_left, parts):
+    """(side, part, anatomical, screen) for the screen-left then screen-right part."""
+    left, right = parts
+    other = 'near' if screen_left == 'far' else 'far'
+    return ((screen_left, left, 'R', 'left'), (other, right, 'L', 'right'))
+
+
+def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=140, lid_mode=None, screen_left='far'):
     a = np.array(Image.open(src_path).convert('RGBA'))
     solid, white, dark, yellow, lum = classify(a)
     eyes, brows = components(solid)
@@ -236,8 +250,8 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=14
     rec = {'source': src_path.name, 'sha256': sha(src_path), 'canvas': [w, h], 'eyes': {}, 'brows': {}}
     neutral = np.zeros_like(a)
 
-    # far eye is screen-left (smaller); near eye is screen-right
-    for side, e, anat in (('far', eyes[0], 'R'), ('near', eyes[1], 'L')):
+    # screen-left eye is anatomical R; whether it is far or near depends on the rig's facing
+    for side, e, anat, screen in sides(screen_left, eyes):
         m = e['mask']
         filled = nd.binary_fill_holes(m)
         dk = dark & m
@@ -339,16 +353,16 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=14
         for img in (white_rgba, pupil_rgba, lidfix_rgba, rim_rgba):
             over(neutral, img)
         rec['eyes'][side] = {
-            'anatomical': anat, 'screen': 'left' if side == 'far' else 'right', 'files': files,
+            'anatomical': anat, 'screen': screen, 'files': files,
             'pupilCenter': [float(xs.mean()), float(ys.mean())], 'pupilArea': int(len(xs)),
             'aperturePath': d, 'aperturePoints': pts,
             'gazeEnvelope': {'directions': DIRECTIONS, 'radiiPx': radii, 'minInside': ENVELOPE_INSIDE,
                              'note': 'radius per direction, 0 = +x (screen right), clockwise in image space'},
         }
-    for side, b, anat in (('far', brows[0], 'R'), ('near', brows[1], 'L')):
+    for side, b, anat, screen in sides(screen_left, brows):
         fn = 'brow_%s.png' % side
         Image.fromarray(layer(a, b['mask'])).save(out_dir / fn)
-        rec['brows'][side] = {'anatomical': anat, 'file': fn, 'pivot': [b['cx'], b['cy']], 'bbox': b['bbox']}
+        rec['brows'][side] = {'anatomical': anat, 'screen': screen, 'file': fn, 'pivot': [b['cx'], b['cy']], 'bbox': b['bbox']}
         over(neutral, layer(a, b['mask']))
     Image.fromarray(neutral).save(out_dir / 'neutral_recomposite.png')
     pm = lambda x: x[..., :3].astype(float) * x[..., 3:4] / 255
@@ -359,12 +373,70 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=14
     return rec
 
 
+def build_closed(name, src_path, out_dir, screen_left):
+    """Closed-eye arcs and brows as separate layers on the original canvas."""
+    a = np.array(Image.open(src_path).convert('RGBA'))
+    solid = a[..., 3] > 20
+    lab, n = nd.label(solid)
+    comps = []
+    for i in range(1, n + 1):
+        m = lab == i
+        ys, xs = np.where(m)
+        comps.append({'mask': m, 'n': len(xs), 'cx': float(xs.mean()), 'cy': float(ys.mean()),
+                      'bbox': [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]})
+    if len(comps) != 4:
+        raise SystemExit('%s: expected two brows above two arcs, found %d parts' % (name, len(comps)))
+    comps.sort(key=lambda c: c['cy'])
+    brows, arcs = sorted(comps[:2], key=lambda c: c['cx']), sorted(comps[2:], key=lambda c: c['cx'])
+    faint = a[..., 3] > 0
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rec = {'source': src_path.name, 'sha256': sha(src_path), 'canvas': [a.shape[1], a.shape[0]], 'arcs': {}, 'brows': {},
+           'note': 'closed eyes: arcs are independent of the brows, so a blink can keep the current brow expression'}
+    neutral = np.zeros_like(a)
+    for kind, parts, key in (('arc', arcs, 'arcs'), ('brow', brows, 'brows')):
+        for side, c, anat, screen in sides(screen_left, parts):
+            m = nd.binary_dilation(c['mask'], iterations=3) & faint
+            fn = '%s_%s.png' % (side, kind) if kind == 'arc' else 'brow_%s.png' % side
+            img = layer(a, m)
+            Image.fromarray(img).save(out_dir / fn)
+            over(neutral, img)
+            rec[key][side] = {'anatomical': anat, 'screen': screen, 'file': fn, 'pivot': [c['cx'], c['cy']], 'bbox': c['bbox']}
+    Image.fromarray(neutral).save(out_dir / 'neutral_recomposite.png')
+    pm = lambda x: x[..., :3].astype(float) * x[..., 3:4] / 255
+    diff = np.abs(pm(neutral) - pm(a))
+    rec['parity'] = {'maxAbsDiff': int(diff.max()), 'pixelsOver2': int((diff.max(-1) > 2).sum()),
+                     'pixelsOver16': int((diff.max(-1) > 16).sum()), 'note': 'premultiplied RGB difference vs the original sprite'}
+    rec['drawOrder'] = ['arc', 'brow']
+    return rec
+
+
+def registrations(rml_text, rml_label):
+    """Each Eyes_* image's registration in the rig: parent EyesSolo translation and the
+    image's own (possibly nonuniform) scale. Rive places an image by its centre."""
+    import re
+    assets = {m.group(2): m.group(1) for m in re.finditer(r'<ImageAsset file="assets/([^"]+)"[^>]*id="([^"]+)"', rml_text)}
+    solo = re.search(r'<Solo ([^>]*name="EyesSolo"[^>]*)>(.*?)</Solo>', rml_text, re.S)
+    attr = lambda t, k, d: float(re.search(r'\b%s="([^"]+)"' % k, t).group(1)) if re.search(r'\b%s="' % k, t) else d
+    out = {}
+    for img in re.finditer(r'<Image ([^>]*)/>', solo.group(2)):
+        t = img.group(1)
+        f = assets[re.search(r'assetId="([^"]+)"', t).group(1)]
+        out[f[:-4].replace('eyes_', '')] = {
+            'node': re.search(r'name="([^"]+)"', t).group(1), 'asset': f, 'parent': 'EyesSolo',
+            'soloX': attr(solo.group(1), 'x', 0.0), 'soloY': attr(solo.group(1), 'y', 0.0),
+            'x': attr(t, 'x', 0.0), 'y': attr(t, 'y', 0.0), 'scaleX': attr(t, 'scaleX', 1.0), 'scaleY': attr(t, 'scaleY', 1.0),
+            'rotation': attr(t, 'rotation', 0.0), 'placedBy': 'image centre', 'from': rml_label}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('assets', type=Path)
     ap.add_argument('out', type=Path)
     ap.add_argument('--rig', default='duck')
     ap.add_argument('--source-rev', default='')
+    ap.add_argument('--rml', default='', help='rig scene.rml, to record each expression\'s registration')
+    ap.add_argument('--rml-label', default='')
     args = ap.parse_args()
     cfg = RIGS[args.rig]
     # lid colour comes from the approved sleepy sprite; line colour from the rim
@@ -390,7 +462,15 @@ def main():
     for name in cfg['track']:
         p = args.assets / ('eyes_%s.png' % name)
         manifest['expressions'][name] = build_expression(name, p, args.out / name, lid_rgb, line_rgb,
-                                                         cfg['interiorLum'], cfg['lid'].get(name))
+                                                         cfg['interiorLum'], cfg['lid'].get(name), cfg['screenLeft'])
+    for name in cfg.get('closed', []):
+        manifest.setdefault('closed', {})[name] = build_closed(name, args.assets / ('eyes_%s.png' % name), args.out / name,
+                                                               cfg['screenLeft'])
+    if args.rml:
+        reg = registrations(Path(args.rml).read_text(), args.rml_label or args.rml)
+        for group in ('expressions', 'closed'):
+            for name, rec in manifest.get(group, {}).items():
+                rec['registration'] = reg[name]
     for name in cfg['swap']:
         p = args.assets / ('eyes_%s.png' % name)
         manifest['swap'][name] = {'source': p.name, 'sha256': sha(p), 'gaze': 'unavailable (eyes closed)'}

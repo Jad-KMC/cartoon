@@ -87,8 +87,6 @@ python3 rive-projects/duck/check_pip.py
 (
   cd remotion-studio
   npm ci --no-audit --no-fund
-  # A candidate pipeline also checks its manifest wiring against the fb18c1a oracle from git.
-  export REPO_ROOT=$repo
   npm run test:rig
   npm run typecheck
 )

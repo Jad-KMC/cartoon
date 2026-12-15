@@ -14,6 +14,7 @@ const {render} = require('./capture.cjs');
 const ENGINE = path.resolve(__dirname, '../../performance-engine');
 const ORACLE = path.join(ENGINE, '.oracle/remotion-studio');
 if (!fs.existsSync(path.join(ORACLE, '.rig/lib/rig.js'))) throw Error('Oracle missing: npm --prefix ../performance-engine run oracle');
+assert.equal(fs.readFileSync(path.join(ENGINE, '.oracle/REVISION'), 'utf8').trim(), 'fb18c1afd1ba0edc2f3f03b07a747f8700f13a83', 'oracle must be pipeline fb18c1a');
 const o = require(path.join(ORACLE, '.rig/lib/rig.js'));
 const oCommands = require(path.join(ORACLE, 'scripts/capture.cjs')).commands;
 const FPS = 30, HZ = 12;
@@ -81,6 +82,11 @@ try {
   const calls = readLog();
   assert.deepEqual(calls.map(c => c.actor), ['koala','koala','koala','duck','duck']);  // black, white, probe; black, white
   assert.equal(calls[0].commands, oCommands(o.captures(withProp,'koala',FPS,HZ)));
+  // Replay identity: the black and white mattes and the ownership/marker pass get the identical
+  // ordered stream of data writes, advances and screenshots.
+  assert.equal(calls[1].commands, calls[0].commands);
+  assert.equal(calls[2].commands, calls[0].commands);
+  assert.equal(calls[4].commands, calls[3].commands);
   assert.equal(calls[3].commands, oCommands(o.captures(withProp,'duck',FPS,HZ)));
   const loaded = loadSync(withProp);
   for (let f = 0; f < loaded.manifest.durationFrames; f++) for (const id of ['koala','duck']) {

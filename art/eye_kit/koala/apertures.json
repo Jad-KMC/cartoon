@@ -4,16 +4,13 @@
  "sourceRev": "main 48e9fcc rive-projects/koala/assets (identical to production/milo 0795ce1)",
  "eyesImage": {
   "node": "Eyes_<Expression> under EyesSolo",
-  "x": 42,
-  "y": -62,
-  "scaleX": 1.0,
-  "scaleY": 0.96,
-  "note": "from koala 0795ce1: EyesSolo (x 42, y -62) under HeadUpright (x -8, rotation 1.5707963 inside HeadVisual); Rive places images by their centre"
+  "perExpression": true,
+  "note": "see expressions.<name>.registration; from production/milo 0795ce1 rive-projects/koala/scene.rml"
  },
  "spaces": {
   "canvasPx": "eye sprite pixels, origin top-left",
   "imageLocal": "canvasPx minus half the canvas size",
-  "headUpright": "imageLocal * (scaleX, scaleY) + (x, y), in HeadUpright before its rotation"
+  "eyesParent": "imageLocal * (scaleX, scaleY) + (soloX + x, soloY + y): the space of the node that holds EyesSolo (Dozlo: HeadUpright, x -8 rotated pi/2 inside HeadVisual), before that node's own transform"
  },
  "expressions": {
   "open": {
@@ -22,10 +19,10 @@
     114
    ],
    "eyes": {
-    "far": {
+    "near": {
      "anatomical": "R",
-     "svg": "open/far_aperture.svg",
-     "png": "open/far_aperture.png",
+     "svg": "open/near_aperture.svg",
+     "png": "open/near_aperture.png",
      "path": "M40.062 53.062 L36.938 53.062 L35.062 52.062 L31.938 52.062 L30.062 53.062 L27.562 53.188 L23.312 55.312 L20.688 57.812 L19.438 58.312 L18.812 59.688 L17.312 61.312 L14.188 67.562 L14.062 69.062 L13.062 70.938 L13.062 83.062 L15.312 87.688 L21.312 93.688 L24.688 95.188 L26.938 96.938 L36.062 96.938 L37.938 95.938 L41.062 95.938 L42.562 95.062 L44.062 94.938 L46.688 93.688 L50.688 89.688 L52.812 85.438 L52.938 83.938 L54.938 79.062 L54.938 75.938 L53.938 74.062 L53.938 69.938 L53.062 68.438 L52.938 66.938 L52.062 65.438 L51.938 63.938 L50.688 61.312 L44.688 55.312 Z",
      "vertexCount": 38,
      "canvasPx": [
@@ -336,7 +333,7 @@
        -1.688
       ]
      ],
-     "headUpright": [
+     "eyesParent": [
       [
        0.062,
        -65.78
@@ -496,10 +493,10 @@
       "pixelsOverHalf": 0
      }
     },
-    "near": {
+    "far": {
      "anatomical": "L",
-     "svg": "open/near_aperture.svg",
-     "png": "open/near_aperture.png",
+     "svg": "open/far_aperture.svg",
+     "png": "open/far_aperture.png",
      "path": "M131.938 52.062 L130.438 52.938 L128.938 53.062 L126.312 54.312 L124.688 55.812 L123.312 56.312 L120.312 59.312 L119.938 61.438 L119.062 62.938 L118.938 64.438 L118.062 65.938 L118.062 68.062 L117.062 69.938 L117.062 78.062 L116.188 79.562 L116.062 81.062 L117.938 84.562 L118.062 86.062 L118.938 87.562 L119.312 89.688 L124.312 94.688 L126.938 95.938 L129.438 96.062 L130.938 96.938 L137.062 96.938 L138.562 96.062 L140.438 95.812 L144.688 93.688 L146.688 91.688 L147.188 90.312 L148.688 88.688 L149.062 86.562 L149.938 85.062 L150.062 83.562 L150.938 82.062 L150.938 69.938 L149.938 68.062 L149.938 65.938 L149.062 64.438 L148.812 62.562 L145.562 57.312 L144.312 56.812 L141.688 54.312 L139.438 53.188 L136.938 53.062 L135.062 52.062 Z",
      "vertexCount": 46,
      "canvasPx": [
@@ -874,7 +871,7 @@
        -4.938
       ]
      ],
-     "headUpright": [
+     "eyesParent": [
       [
        91.938,
        -66.74
@@ -1066,6 +1063,20 @@
       "pixelsOverHalf": 0
      }
     }
+   },
+   "registration": {
+    "node": "Eyes_Open",
+    "asset": "eyes_open.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
    }
   },
   "worried": {
@@ -1074,10 +1085,10 @@
     107
    ],
    "eyes": {
-    "far": {
+    "near": {
      "anatomical": "R",
-     "svg": "worried/far_aperture.svg",
-     "png": "worried/far_aperture.png",
+     "svg": "worried/near_aperture.svg",
+     "png": "worried/near_aperture.png",
      "path": "M49.938 55.438 L46.688 52.312 L44.062 51.062 L41.938 51.062 L39.312 52.312 L37.688 53.812 L35.438 54.938 L33.562 55.188 L28.438 57.938 L26.562 58.188 L23.438 59.938 L21.938 60.062 L20.438 60.938 L18.312 61.312 L17.312 62.312 L15.062 66.938 L15.062 78.062 L17.312 82.688 L18.938 83.938 L25.062 83.938 L28.562 85.812 L30.062 85.938 L31.938 86.938 L34.062 86.938 L35.938 87.938 L38.062 87.938 L39.938 88.938 L48.688 88.688 L52.812 84.438 L52.938 81.938 L53.938 80.062 L53.938 77.938 L54.938 76.062 L54.938 67.938 L53.938 66.062 L53.812 63.562 L52.062 60.438 L51.812 58.562 Z",
      "vertexCount": 38,
      "canvasPx": [
@@ -1388,7 +1399,7 @@
        5.062
       ]
      ],
-     "headUpright": [
+     "eyesParent": [
       [
        8.938,
        -60.14
@@ -1548,10 +1559,10 @@
       "pixelsOverHalf": 0
      }
     },
-    "near": {
+    "far": {
      "anatomical": "L",
-     "svg": "worried/near_aperture.svg",
-     "png": "worried/near_aperture.png",
+     "svg": "worried/far_aperture.svg",
+     "png": "worried/far_aperture.png",
      "path": "M126.312 51.312 L123.312 54.312 L122.812 55.688 L121.312 57.312 L120.188 59.562 L120.062 61.062 L119.188 62.562 L118.938 64.438 L118.062 65.938 L118.062 79.062 L118.938 80.562 L119.188 82.438 L120.938 85.562 L121.312 87.688 L122.938 88.938 L129.062 88.938 L130.938 87.938 L133.062 87.938 L134.938 86.938 L137.062 86.938 L138.562 86.062 L140.438 85.812 L142.938 83.938 L147.062 83.938 L149.562 82.688 L150.188 81.312 L152.812 78.438 L152.812 77.562 L151.938 76.062 L151.938 67.938 L150.938 66.062 L150.688 63.312 L148.688 61.312 L146.562 60.938 L138.312 56.812 L136.688 55.312 L131.312 52.812 L129.438 51.188 Z",
      "vertexCount": 38,
      "canvasPx": [
@@ -1862,7 +1873,7 @@
        -2.312
       ]
      ],
-     "headUpright": [
+     "eyesParent": [
       [
        85.312,
        -64.1
@@ -2022,6 +2033,20 @@
       "pixelsOverHalf": 0
      }
     }
+   },
+   "registration": {
+    "node": "Eyes_Worried",
+    "asset": "eyes_worried.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
    }
   },
   "sleepy": {
@@ -2030,10 +2055,10 @@
     106
    ],
    "eyes": {
-    "far": {
+    "near": {
      "anatomical": "R",
-     "svg": "sleepy/far_aperture.svg",
-     "png": "sleepy/far_aperture.png",
+     "svg": "sleepy/near_aperture.svg",
+     "png": "sleepy/near_aperture.png",
      "path": "M55.938 68.062 L55.688 67.438 L54.938 67.062 L44.938 67.062 L43.062 68.062 L35.938 68.062 L34.062 69.062 L27.938 69.062 L26.062 70.062 L20.938 70.062 L19.062 71.062 L14.438 71.312 L14.062 72.062 L14.062 74.062 L18.312 82.688 L20.312 84.688 L24.688 87.188 L27.312 89.688 L38.062 89.938 L39.562 89.062 L41.438 88.812 L45.688 86.688 L50.688 81.688 L51.188 80.312 L52.812 78.438 L52.938 74.938 L55.812 69.438 Z",
      "vertexCount": 27,
      "canvasPx": [
@@ -2256,7 +2281,7 @@
        16.438
       ]
      ],
-     "headUpright": [
+     "eyesParent": [
       [
        14.938,
        -47.54
@@ -2372,10 +2397,10 @@
       "pixelsOverHalf": 0
      }
     },
-    "near": {
+    "far": {
      "anatomical": "L",
-     "svg": "sleepy/near_aperture.svg",
-     "png": "sleepy/near_aperture.png",
+     "svg": "sleepy/far_aperture.svg",
+     "png": "sleepy/far_aperture.png",
      "path": "M118.062 68.062 L118.188 69.438 L120.062 72.938 L120.062 78.062 L122.312 82.688 L127.312 87.688 L131.938 89.938 L141.688 89.688 L144.312 87.188 L145.688 86.688 L148.688 83.688 L150.812 79.438 L151.188 77.312 L153.688 74.688 L153.938 73.938 L153.688 72.312 L152.438 71.188 L149.938 71.062 L148.062 70.062 L143.938 70.062 L142.062 69.062 L136.938 69.062 L135.062 68.062 L129.938 68.062 L128.062 67.062 L119.062 67.062 L118.438 67.312 Z",
      "vertexCount": 27,
      "canvasPx": [
@@ -2598,7 +2623,7 @@
        14.312
       ]
      ],
-     "headUpright": [
+     "eyesParent": [
       [
        77.062,
        -47.54
@@ -2714,6 +2739,20 @@
       "pixelsOverHalf": 0
      }
     }
+   },
+   "registration": {
+    "node": "Eyes_Sleepy",
+    "asset": "eyes_sleepy.png",
+    "parent": "EyesSolo",
+    "soloX": 42.0,
+    "soloY": -62.0,
+    "x": 0.0,
+    "y": 0.0,
+    "scaleX": 1.0,
+    "scaleY": 0.96,
+    "rotation": 0.0,
+    "placedBy": "image centre",
+    "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
    }
   }
  }

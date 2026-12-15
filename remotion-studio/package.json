@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lipsync": "bash scripts/generate_lipsync.sh",
     "build:rig": "npm run build:engine && tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .rig src/lib/rig.ts src/lib/capture-load.ts",
-    "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs && npm --prefix ../performance-engine run -s oracle && node scripts/manifest.test.cjs",
+    "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs && (test -f ../performance-engine/.oracle/REVISION || npm --prefix ../performance-engine run -s oracle) && node scripts/manifest.test.cjs",
     "capture:ep01": "npm run build:rig && node scripts/capture.cjs src/episodes/ep01_woods_colors.json",
     "prerender:ep01": "npm run capture:ep01",
     "build:engine": "cd ../performance-engine && (test -d node_modules || npm ci --no-audit --no-fund) && npm run build"
