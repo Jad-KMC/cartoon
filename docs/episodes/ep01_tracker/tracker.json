@@ -885,9 +885,9 @@
    "priority": "P1",
    "status": "partial",
    "scenes": [],
-   "where": "docs/native/README.md and tools/native",
-   "next": "Review Dippa’s 15° bill adjustment. Repeat gaze and viewer on Dozlo with his eye kit before production wiring.",
-   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo tilt/speech only plus legacy eyes.",
+   "where": "native/approved-art · docs/native/README.md and tools/native",
+   "next": "Todd reviews native speech and gaze. Claude refits textured lids, checks sleepy/down and gets Todd’s approval before Rive.",
+   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -903,9 +903,9 @@
    "priority": "P1",
    "status": "partial",
    "scenes": [],
-   "where": "docs/native/README.md and tools/native",
-   "next": "Test grip opening and release, rotated second prop, three positions and reverse direction in production adapter.",
-   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts). Measured one donor-first feather transfer. Max grip mismatch 1.18 px over 6 contact samples. Fixed grip drawings and diagnostic compositor.",
+   "where": "native/approved-art · docs/native/README.md and tools/native",
+   "next": "Test opening and release, two props at low/middle/high positions, rotation and reversed transfer in the production adapter.",
+   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts). Measured one donor-first feather transfer. Max grip mismatch 1.18 px over 6 contact samples. Fixed grip drawings and diagnostic compositor. Three real native records passed validateResults. Reader switches at frame 65. Calibrated feather fixture only.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -2426,6 +2426,12 @@
    "who": "Astra · native/dippa-bill-15",
    "did": "Rendered Dippa’s painted three-quarter speech poses with a 15° rotation at the bridge. Recorded native attention, handoff and baseline evidence in docs/native.",
    "next": "Review both clips. Keep production gates closed pending remaining probe work."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Astra · native/approved-art",
+   "did": "Rendered the approved bill and both gaze clips. Checked Dozlo’s rimUnmix kit and measured 96 grip samples through probe capture. Both probes remain partial.",
+   "next": "Todd reviews native clips. Claude refits eyelids and refreshes the dashboard after merge. Continue the transfer matrix before promotion."
   }
  ]
 }

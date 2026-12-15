@@ -14,7 +14,8 @@ def sprite(canvas,image,anchor,pos,r,sx,sy):
     trans=(c/sx,s/sx,anchor[0]-(c*pos.real+s*pos.imag)/sx,-s/sy,c/sy,anchor[1]+(s*pos.real-c*pos.imag)/sy)
     canvas.alpha_composite(image.transform(canvas.size,Image.Transform.AFFINE,trans,Image.Resampling.BICUBIC))
 def compose():
-    info=json.loads((out/'contacts.json').read_text())
+    info=json.loads((root/'measured.json').read_text())
+    capture=Path('remotion-studio/public/captures/native_feather')
     plate=Image.open(bench/'public/assets/backgrounds/bg_playroom.jpg').convert('RGBA').resize((1280,720))
     feather=Image.open(bench/'public/assets/props/learning_nature/blue_feather.png').convert('RGBA')
     dest=root/'stage';dest.mkdir(exist_ok=True)
@@ -27,7 +28,8 @@ def compose():
             d=a=='duck'
             origin=complex(126,12)+(complex(396,109) if d else 0)
             scale=.8 if d else 1
-            frame=Image.open(root/(a+'-transfer')/'rgba'/f'f{i:03}.png').convert('RGBA')
+            ms=info[a][i]['ms']
+            frame=Image.open(capture/a/f'{ms}.png').convert('RGBA')
             if d:frame=frame.resize((576,576),Image.Resampling.LANCZOS)
             stage.alpha_composite(frame,(int(origin.real),int(origin.imag)))
             sock=info[a][i]['sockets']['gripR']
@@ -48,6 +50,7 @@ def compose():
             sheet.paste(stage.crop((530,365,840,545)),(j%3*310,j//3*180))
     sheet.save(out/'handoff.png')
     movie(dest,'handoff.mp4')
+    Image.open(dest/'f026.png').resize((800,450)).save(out/'bill-scene.png')
 if __name__=='__main__':
     compose()
     for a in ['duck','koala']:movie(root/(a+'-attention'),a+'.mp4',bench/'public'/(a+'.wav'))

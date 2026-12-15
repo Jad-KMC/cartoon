@@ -1,0 +1,2003 @@
+{
+ "manifestVersion": 1,
+ "planId": "sha256:c28732e7c0ac87b6c126e0064324d7ffc19dca0738cc6dc366fe90dba0da453a",
+ "sceneDigest": "sha256:5cb2b5cc4f22bd5590d3918c15a21bb4970b6020a0b9f07ffeddb2ff6c5f300a",
+ "scene": "native_feather",
+ "route": "performance",
+ "mode": "probe",
+ "fps": 30,
+ "hz": 12,
+ "durationMs": 4000,
+ "durationFrames": 120,
+ "rounding": "boundary shows from the first display frame at or after it",
+ "handoffs": [
+  {
+   "prop": "feather",
+   "from": "duck",
+   "to": "koala",
+   "approachStartMs": 583,
+   "contactMs": 1750,
+   "transferMs": 2167,
+   "event": "dippa.give"
+  }
+ ],
+ "passes": [
+  {
+   "id": "koala#0",
+   "actor": "koala",
+   "fromMs": 0,
+   "toMs": 583,
+   "replayFromMs": 0,
+   "dependsOn": [],
+   "needs": []
+  },
+  {
+   "id": "duck#0",
+   "actor": "duck",
+   "fromMs": 0,
+   "toMs": 4001,
+   "replayFromMs": 0,
+   "dependsOn": [],
+   "needs": []
+  },
+  {
+   "id": "koala#1",
+   "actor": "koala",
+   "fromMs": 583,
+   "toMs": 4001,
+   "replayFromMs": 0,
+   "dependsOn": [
+    "duck#0"
+   ],
+   "needs": [
+    {
+     "pass": "duck#0",
+     "actor": "duck",
+     "prop": "feather",
+     "event": "dippa.give",
+     "approachStartMs": 583,
+     "contactMs": 1750,
+     "transferMs": 2167
+    }
+   ]
+  }
+ ],
+ "actors": {
+  "koala": {
+   "actor": "koala",
+   "samples": [
+    {
+     "id": "koala@0",
+     "ms": 0,
+     "file": "0.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [
+      "locomotionState",
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "key"
+     ]
+    },
+    {
+     "id": "koala@83",
+     "ms": 83,
+     "file": "83.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@167",
+     "ms": 167,
+     "file": "167.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@250",
+     "ms": 250,
+     "file": "250.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@333",
+     "ms": 333,
+     "file": "333.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@417",
+     "ms": 417,
+     "file": "417.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@500",
+     "ms": 500,
+     "file": "500.png",
+     "pass": "koala#0",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@583",
+     "ms": 583,
+     "file": "583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458,
+      "reachRY": 505,
+      "reachRWeight": 0
+     },
+     "changed": [],
+     "reasons": [
+      "approach:dippa.give"
+     ]
+    },
+    {
+     "id": "koala@667",
+     "ms": 667,
+     "file": "667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 459.145928,
+      "reachRY": 504.226775,
+      "reachRWeight": 0.055394
+     },
+     "changed": [
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@750",
+     "ms": 750,
+     "file": "750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 462.306413,
+      "reachRY": 501.850711,
+      "reachRWeight": 0.198251
+     },
+     "changed": [
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@833",
+     "ms": 833,
+     "file": "833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 467.115995,
+      "reachRY": 497.81711,
+      "reachRWeight": 0.393586
+     },
+     "changed": [
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@917",
+     "ms": 917,
+     "file": "917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 473.171298,
+      "reachRY": 492.161254,
+      "reachRWeight": 0.606414
+     },
+     "changed": [
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1000",
+     "ms": 1000,
+     "file": "1000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 480.218852,
+      "reachRY": 484.946242,
+      "reachRWeight": 0.801749
+     },
+     "changed": [
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1083",
+     "ms": 1083,
+     "file": "1083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 487.949146,
+      "reachRY": 476.482734,
+      "reachRWeight": 0.944606
+     },
+     "changed": [
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1167",
+     "ms": 1167,
+     "file": "1167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 495.82146,
+      "reachRY": 467.14974,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY",
+      "reachRWeight"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1250",
+     "ms": 1250,
+     "file": "1250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 503.760401,
+      "reachRY": 457.49693,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1333",
+     "ms": 1333,
+     "file": "1333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 511.407335,
+      "reachRY": 448.192983,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1417",
+     "ms": 1417,
+     "file": "1417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 518.239962,
+      "reachRY": 440.050781,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1500",
+     "ms": 1500,
+     "file": "1500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 523.999381,
+      "reachRY": 433.511762,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1583",
+     "ms": 1583,
+     "file": "1583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 528.643016,
+      "reachRY": 428.147398,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1667",
+     "ms": 1667,
+     "file": "1667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 531.624764,
+      "reachRY": 424.808329,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1750",
+     "ms": 1750,
+     "file": "1750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 532.785662,
+      "reachRY": 423.64061,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "contact:dippa.give"
+     ]
+    },
+    {
+     "id": "koala@1833",
+     "ms": 1833,
+     "file": "1833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 532.785662,
+      "reachRY": 423.64061,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@1917",
+     "ms": 1917,
+     "file": "1917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 532.985662,
+      "reachRY": 423.96561,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2000",
+     "ms": 2000,
+     "file": "2000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 533.117329,
+      "reachRY": 424.108943,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2083",
+     "ms": 2083,
+     "file": "2083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 533.360662,
+      "reachRY": 424.26561,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2167",
+     "ms": 2167,
+     "file": "2167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 533.635662,
+      "reachRY": 424.74061,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "transfer:dippa.give"
+     ]
+    },
+    {
+     "id": "koala@2250",
+     "ms": 2250,
+     "file": "2250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 533.635662,
+      "reachRY": 424.74061,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2333",
+     "ms": 2333,
+     "file": "2333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 532.86136,
+      "reachRY": 425.152112,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2417",
+     "ms": 2417,
+     "file": "2417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 530.664869,
+      "reachRY": 426.319434,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2500",
+     "ms": 2500,
+     "file": "2500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 527.235816,
+      "reachRY": 428.141801,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2583",
+     "ms": 2583,
+     "file": "2583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 522.763825,
+      "reachRY": 430.518436,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2667",
+     "ms": 2667,
+     "file": "2667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 517.438521,
+      "reachRY": 433.348563,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2750",
+     "ms": 2750,
+     "file": "2750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 511.449529,
+      "reachRY": 436.531406,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2833",
+     "ms": 2833,
+     "file": "2833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 504.986475,
+      "reachRY": 439.96619,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@2917",
+     "ms": 2917,
+     "file": "2917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 498.238983,
+      "reachRY": 443.552137,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3000",
+     "ms": 3000,
+     "file": "3000.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 491.396679,
+      "reachRY": 447.188473,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3083",
+     "ms": 3083,
+     "file": "3083.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 484.649187,
+      "reachRY": 450.77442,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3167",
+     "ms": 3167,
+     "file": "3167.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 478.186133,
+      "reachRY": 454.209203,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3250",
+     "ms": 3250,
+     "file": "3250.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 472.197141,
+      "reachRY": 457.392047,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3333",
+     "ms": 3333,
+     "file": "3333.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 466.871837,
+      "reachRY": 460.222174,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3417",
+     "ms": 3417,
+     "file": "3417.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 462.399846,
+      "reachRY": 462.598809,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3500",
+     "ms": 3500,
+     "file": "3500.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 458.970793,
+      "reachRY": 464.421175,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3583",
+     "ms": 3583,
+     "file": "3583.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 456.774302,
+      "reachRY": 465.588498,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3667",
+     "ms": 3667,
+     "file": "3667.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 456,
+      "reachRY": 466,
+      "reachRWeight": 1
+     },
+     "changed": [
+      "reachRX",
+      "reachRY"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3750",
+     "ms": 3750,
+     "file": "3750.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 456,
+      "reachRY": 466,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3833",
+     "ms": 3833,
+     "file": "3833.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 456,
+      "reachRY": 466,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "koala@3917",
+     "ms": 3917,
+     "file": "3917.png",
+     "pass": "koala#1",
+     "data": {
+      "locomotionState": 0,
+      "reachRX": 456,
+      "reachRY": 466,
+      "reachRWeight": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    }
+   ],
+   "frames": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    14,
+    15,
+    15,
+    16,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    18,
+    19,
+    19,
+    20,
+    20,
+    20,
+    21,
+    21,
+    22,
+    22,
+    22,
+    23,
+    23,
+    24,
+    24,
+    24,
+    25,
+    25,
+    26,
+    26,
+    26,
+    27,
+    27,
+    28,
+    28,
+    28,
+    29,
+    29,
+    30,
+    30,
+    30,
+    31,
+    31,
+    32,
+    32,
+    32,
+    33,
+    33,
+    34,
+    34,
+    34,
+    35,
+    35,
+    36,
+    36,
+    36,
+    37,
+    37,
+    38,
+    38,
+    38,
+    39,
+    39,
+    40,
+    40,
+    40,
+    41,
+    41,
+    42,
+    42,
+    42,
+    43,
+    43,
+    44,
+    44,
+    44,
+    45,
+    45,
+    46,
+    46,
+    46,
+    47,
+    47
+   ],
+   "commands": {
+    "koala#0": "data locomotionState=0\ndata reachRX=458\ndata reachRY=505\ndata reachRWeight=0\nadvance 0ms\nscreenshot 0.png\nadvance 83ms\nscreenshot 83.png\nadvance 84ms\nscreenshot 167.png\nadvance 83ms\nscreenshot 250.png\nadvance 83ms\nscreenshot 333.png\nadvance 84ms\nscreenshot 417.png\nadvance 83ms\nscreenshot 500.png\n",
+    "koala#1": "data locomotionState=0\ndata reachRX=458\ndata reachRY=505\ndata reachRWeight=0\nadvance 0ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nadvance 84ms\nadvance 83ms\nadvance 83ms\nscreenshot 583.png\nadvance 84ms\ndata reachRX=459.145928\ndata reachRY=504.226775\ndata reachRWeight=0.055394\nadvance 0ms\nscreenshot 667.png\nadvance 83ms\ndata reachRX=462.306413\ndata reachRY=501.850711\ndata reachRWeight=0.198251\nadvance 0ms\nscreenshot 750.png\nadvance 83ms\ndata reachRX=467.115995\ndata reachRY=497.81711\ndata reachRWeight=0.393586\nadvance 0ms\nscreenshot 833.png\nadvance 84ms\ndata reachRX=473.171298\ndata reachRY=492.161254\ndata reachRWeight=0.606414\nadvance 0ms\nscreenshot 917.png\nadvance 83ms\ndata reachRX=480.218852\ndata reachRY=484.946242\ndata reachRWeight=0.801749\nadvance 0ms\nscreenshot 1000.png\nadvance 83ms\ndata reachRX=487.949146\ndata reachRY=476.482734\ndata reachRWeight=0.944606\nadvance 0ms\nscreenshot 1083.png\nadvance 84ms\ndata reachRX=495.82146\ndata reachRY=467.14974\ndata reachRWeight=1\nadvance 0ms\nscreenshot 1167.png\nadvance 83ms\ndata reachRX=503.760401\ndata reachRY=457.49693\nadvance 0ms\nscreenshot 1250.png\nadvance 83ms\ndata reachRX=511.407335\ndata reachRY=448.192983\nadvance 0ms\nscreenshot 1333.png\nadvance 84ms\ndata reachRX=518.239962\ndata reachRY=440.050781\nadvance 0ms\nscreenshot 1417.png\nadvance 83ms\ndata reachRX=523.999381\ndata reachRY=433.511762\nadvance 0ms\nscreenshot 1500.png\nadvance 83ms\ndata reachRX=528.643016\ndata reachRY=428.147398\nadvance 0ms\nscreenshot 1583.png\nadvance 84ms\ndata reachRX=531.624764\ndata reachRY=424.808329\nadvance 0ms\nscreenshot 1667.png\nadvance 83ms\ndata reachRX=532.785662\ndata reachRY=423.64061\nadvance 0ms\nscreenshot 1750.png\nadvance 83ms\nscreenshot 1833.png\nadvance 84ms\ndata reachRX=532.985662\ndata reachRY=423.96561\nadvance 0ms\nscreenshot 1917.png\nadvance 83ms\ndata reachRX=533.117329\ndata reachRY=424.108943\nadvance 0ms\nscreenshot 2000.png\nadvance 83ms\ndata reachRX=533.360662\ndata reachRY=424.26561\nadvance 0ms\nscreenshot 2083.png\nadvance 84ms\ndata reachRX=533.635662\ndata reachRY=424.74061\nadvance 0ms\nscreenshot 2167.png\nadvance 83ms\nscreenshot 2250.png\nadvance 83ms\ndata reachRX=532.86136\ndata reachRY=425.152112\nadvance 0ms\nscreenshot 2333.png\nadvance 84ms\ndata reachRX=530.664869\ndata reachRY=426.319434\nadvance 0ms\nscreenshot 2417.png\nadvance 83ms\ndata reachRX=527.235816\ndata reachRY=428.141801\nadvance 0ms\nscreenshot 2500.png\nadvance 83ms\ndata reachRX=522.763825\ndata reachRY=430.518436\nadvance 0ms\nscreenshot 2583.png\nadvance 84ms\ndata reachRX=517.438521\ndata reachRY=433.348563\nadvance 0ms\nscreenshot 2667.png\nadvance 83ms\ndata reachRX=511.449529\ndata reachRY=436.531406\nadvance 0ms\nscreenshot 2750.png\nadvance 83ms\ndata reachRX=504.986475\ndata reachRY=439.96619\nadvance 0ms\nscreenshot 2833.png\nadvance 84ms\ndata reachRX=498.238983\ndata reachRY=443.552137\nadvance 0ms\nscreenshot 2917.png\nadvance 83ms\ndata reachRX=491.396679\ndata reachRY=447.188473\nadvance 0ms\nscreenshot 3000.png\nadvance 83ms\ndata reachRX=484.649187\ndata reachRY=450.77442\nadvance 0ms\nscreenshot 3083.png\nadvance 84ms\ndata reachRX=478.186133\ndata reachRY=454.209203\nadvance 0ms\nscreenshot 3167.png\nadvance 83ms\ndata reachRX=472.197141\ndata reachRY=457.392047\nadvance 0ms\nscreenshot 3250.png\nadvance 83ms\ndata reachRX=466.871837\ndata reachRY=460.222174\nadvance 0ms\nscreenshot 3333.png\nadvance 84ms\ndata reachRX=462.399846\ndata reachRY=462.598809\nadvance 0ms\nscreenshot 3417.png\nadvance 83ms\ndata reachRX=458.970793\ndata reachRY=464.421175\nadvance 0ms\nscreenshot 3500.png\nadvance 83ms\ndata reachRX=456.774302\ndata reachRY=465.588498\nadvance 0ms\nscreenshot 3583.png\nadvance 84ms\ndata reachRX=456\ndata reachRY=466\nadvance 0ms\nscreenshot 3667.png\nadvance 83ms\nscreenshot 3750.png\nadvance 83ms\nscreenshot 3833.png\nadvance 84ms\nscreenshot 3917.png\n"
+   }
+  },
+  "duck": {
+   "actor": "duck",
+   "samples": [
+    {
+     "id": "duck@0",
+     "ms": 0,
+     "file": "0.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "locomotionState",
+      "presentRad",
+      "beakPhoneme"
+     ],
+     "reasons": [
+      "key"
+     ]
+    },
+    {
+     "id": "duck@83",
+     "ms": 83,
+     "file": "83.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@167",
+     "ms": 167,
+     "file": "167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@250",
+     "ms": 250,
+     "file": "250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.007007,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@333",
+     "ms": 333,
+     "file": "333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.026726,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@417",
+     "ms": 417,
+     "file": "417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.0572,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@500",
+     "ms": 500,
+     "file": "500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.096474,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@583",
+     "ms": 583,
+     "file": "583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.142593,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@667",
+     "ms": 667,
+     "file": "667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.1936,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@750",
+     "ms": 750,
+     "file": "750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.247541,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@833",
+     "ms": 833,
+     "file": "833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.302459,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@917",
+     "ms": 917,
+     "file": "917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.3564,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1000",
+     "ms": 1000,
+     "file": "1000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.407407,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1083",
+     "ms": 1083,
+     "file": "1083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.453526,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1167",
+     "ms": 1167,
+     "file": "1167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.4928,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1250",
+     "ms": 1250,
+     "file": "1250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.523274,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1333",
+     "ms": 1333,
+     "file": "1333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.542993,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1417",
+     "ms": 1417,
+     "file": "1417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1500",
+     "ms": 1500,
+     "file": "1500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1583",
+     "ms": 1583,
+     "file": "1583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1667",
+     "ms": 1667,
+     "file": "1667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1750",
+     "ms": 1750,
+     "file": "1750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "start:dippa.give",
+      "contact:dippa.give"
+     ]
+    },
+    {
+     "id": "duck@1833",
+     "ms": 1833,
+     "file": "1833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@1917",
+     "ms": 1917,
+     "file": "1917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2000",
+     "ms": 2000,
+     "file": "2000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2083",
+     "ms": 2083,
+     "file": "2083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2167",
+     "ms": 2167,
+     "file": "2167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "end:dippa.give",
+      "transfer:dippa.give"
+     ]
+    },
+    {
+     "id": "duck@2250",
+     "ms": 2250,
+     "file": "2250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2333",
+     "ms": 2333,
+     "file": "2333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2417",
+     "ms": 2417,
+     "file": "2417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.55,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2500",
+     "ms": 2500,
+     "file": "2500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.542993,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2583",
+     "ms": 2583,
+     "file": "2583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.523274,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2667",
+     "ms": 2667,
+     "file": "2667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.4928,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2750",
+     "ms": 2750,
+     "file": "2750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.453526,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2833",
+     "ms": 2833,
+     "file": "2833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.407407,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@2917",
+     "ms": 2917,
+     "file": "2917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.3564,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3000",
+     "ms": 3000,
+     "file": "3000.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.302459,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3083",
+     "ms": 3083,
+     "file": "3083.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.247541,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3167",
+     "ms": 3167,
+     "file": "3167.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.1936,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3250",
+     "ms": 3250,
+     "file": "3250.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.142593,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3333",
+     "ms": 3333,
+     "file": "3333.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.096474,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3417",
+     "ms": 3417,
+     "file": "3417.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.0572,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3500",
+     "ms": 3500,
+     "file": "3500.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.026726,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3583",
+     "ms": 3583,
+     "file": "3583.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0.007007,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3667",
+     "ms": 3667,
+     "file": "3667.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0,
+      "beakPhoneme": 1
+     },
+     "changed": [
+      "presentRad"
+     ],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3750",
+     "ms": 3750,
+     "file": "3750.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3833",
+     "ms": 3833,
+     "file": "3833.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    },
+    {
+     "id": "duck@3917",
+     "ms": 3917,
+     "file": "3917.png",
+     "pass": "duck#0",
+     "data": {
+      "locomotionState": 0,
+      "presentRad": 0,
+      "beakPhoneme": 1
+     },
+     "changed": [],
+     "reasons": [
+      "grid"
+     ]
+    }
+   ],
+   "frames": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    12,
+    13,
+    13,
+    14,
+    14,
+    14,
+    15,
+    15,
+    16,
+    16,
+    16,
+    17,
+    17,
+    18,
+    18,
+    18,
+    19,
+    19,
+    20,
+    20,
+    20,
+    21,
+    21,
+    22,
+    22,
+    22,
+    23,
+    23,
+    24,
+    24,
+    24,
+    25,
+    25,
+    26,
+    26,
+    26,
+    27,
+    27,
+    28,
+    28,
+    28,
+    29,
+    29,
+    30,
+    30,
+    30,
+    31,
+    31,
+    32,
+    32,
+    32,
+    33,
+    33,
+    34,
+    34,
+    34,
+    35,
+    35,
+    36,
+    36,
+    36,
+    37,
+    37,
+    38,
+    38,
+    38,
+    39,
+    39,
+    40,
+    40,
+    40,
+    41,
+    41,
+    42,
+    42,
+    42,
+    43,
+    43,
+    44,
+    44,
+    44,
+    45,
+    45,
+    46,
+    46,
+    46,
+    47,
+    47
+   ],
+   "commands": {
+    "duck#0": "data locomotionState=0\ndata presentRad=0\ndata beakPhoneme=1\nadvance 0ms\nscreenshot 0.png\nadvance 83ms\nscreenshot 83.png\nadvance 84ms\nscreenshot 167.png\nadvance 83ms\ndata presentRad=0.007007\nadvance 0ms\nscreenshot 250.png\nadvance 83ms\ndata presentRad=0.026726\nadvance 0ms\nscreenshot 333.png\nadvance 84ms\ndata presentRad=0.0572\nadvance 0ms\nscreenshot 417.png\nadvance 83ms\ndata presentRad=0.096474\nadvance 0ms\nscreenshot 500.png\nadvance 83ms\ndata presentRad=0.142593\nadvance 0ms\nscreenshot 583.png\nadvance 84ms\ndata presentRad=0.1936\nadvance 0ms\nscreenshot 667.png\nadvance 83ms\ndata presentRad=0.247541\nadvance 0ms\nscreenshot 750.png\nadvance 83ms\ndata presentRad=0.302459\nadvance 0ms\nscreenshot 833.png\nadvance 84ms\ndata presentRad=0.3564\nadvance 0ms\nscreenshot 917.png\nadvance 83ms\ndata presentRad=0.407407\nadvance 0ms\nscreenshot 1000.png\nadvance 83ms\ndata presentRad=0.453526\nadvance 0ms\nscreenshot 1083.png\nadvance 84ms\ndata presentRad=0.4928\nadvance 0ms\nscreenshot 1167.png\nadvance 83ms\ndata presentRad=0.523274\nadvance 0ms\nscreenshot 1250.png\nadvance 83ms\ndata presentRad=0.542993\nadvance 0ms\nscreenshot 1333.png\nadvance 84ms\ndata presentRad=0.55\nadvance 0ms\nscreenshot 1417.png\nadvance 83ms\nscreenshot 1500.png\nadvance 83ms\nscreenshot 1583.png\nadvance 84ms\nscreenshot 1667.png\nadvance 83ms\nscreenshot 1750.png\nadvance 83ms\nscreenshot 1833.png\nadvance 84ms\nscreenshot 1917.png\nadvance 83ms\nscreenshot 2000.png\nadvance 83ms\nscreenshot 2083.png\nadvance 84ms\nscreenshot 2167.png\nadvance 83ms\nscreenshot 2250.png\nadvance 83ms\nscreenshot 2333.png\nadvance 84ms\nscreenshot 2417.png\nadvance 83ms\ndata presentRad=0.542993\nadvance 0ms\nscreenshot 2500.png\nadvance 83ms\ndata presentRad=0.523274\nadvance 0ms\nscreenshot 2583.png\nadvance 84ms\ndata presentRad=0.4928\nadvance 0ms\nscreenshot 2667.png\nadvance 83ms\ndata presentRad=0.453526\nadvance 0ms\nscreenshot 2750.png\nadvance 83ms\ndata presentRad=0.407407\nadvance 0ms\nscreenshot 2833.png\nadvance 84ms\ndata presentRad=0.3564\nadvance 0ms\nscreenshot 2917.png\nadvance 83ms\ndata presentRad=0.302459\nadvance 0ms\nscreenshot 3000.png\nadvance 83ms\ndata presentRad=0.247541\nadvance 0ms\nscreenshot 3083.png\nadvance 84ms\ndata presentRad=0.1936\nadvance 0ms\nscreenshot 3167.png\nadvance 83ms\ndata presentRad=0.142593\nadvance 0ms\nscreenshot 3250.png\nadvance 83ms\ndata presentRad=0.096474\nadvance 0ms\nscreenshot 3333.png\nadvance 84ms\ndata presentRad=0.0572\nadvance 0ms\nscreenshot 3417.png\nadvance 83ms\ndata presentRad=0.026726\nadvance 0ms\nscreenshot 3500.png\nadvance 83ms\ndata presentRad=0.007007\nadvance 0ms\nscreenshot 3583.png\nadvance 84ms\ndata presentRad=0\nadvance 0ms\nscreenshot 3667.png\nadvance 83ms\nscreenshot 3750.png\nadvance 83ms\nscreenshot 3833.png\nadvance 84ms\nscreenshot 3917.png\n"
+   }
+  }
+ },
+ "probeCalibration": {
+  "duck": "11d32f2eefd8ae322c58f4c2c426b22083cb602743faa57d41607158321297dd",
+  "koala": "efeae7e6ca45db7af5f49ad43c990dc207b9a52212811645913f42c35709d881"
+ }
+}

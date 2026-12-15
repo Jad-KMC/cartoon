@@ -1,0 +1,126 @@
+{
+ "resultsVersion": 1,
+ "planId": "sha256:c28732e7c0ac87b6c126e0064324d7ffc19dca0738cc6dc366fe90dba0da453a",
+ "scene": "native_feather",
+ "actor": "koala",
+ "pass": "koala#0",
+ "inputDigest": "sha256:25183b940a8201203558ec1dde86ea71eedaa101c455d72683fe2721ad38f88f",
+ "calibration": {
+  "revision": "efeae7e6ca45db7af5f49ad43c990dc207b9a52212811645913f42c35709d881",
+  "method": "Rive two-marker 24px gripR"
+ },
+ "samples": {
+  "koala@0": {
+   "file": "0.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 455.75714285714287,
+     "y": 528.5857142857143,
+     "rotation": 1.7900611190207947
+    }
+   }
+  },
+  "koala@83": {
+   "file": "83.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 456.07142857142856,
+     "y": 528.5857142857143,
+     "rotation": 1.7490512584476037
+    }
+   }
+  },
+  "koala@167": {
+   "file": "167.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 455.6764705882353,
+     "y": 528.3823529411765,
+     "rotation": 1.7579370589141035
+    }
+   }
+  },
+  "koala@250": {
+   "file": "250.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 455.07142857142856,
+     "y": 528.5857142857143,
+     "rotation": 1.7527128485831025
+    }
+   }
+  },
+  "koala@333": {
+   "file": "333.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 454.55882352941177,
+     "y": 528.3235294117648,
+     "rotation": 1.7333250988777213
+    }
+   }
+  },
+  "koala@417": {
+   "file": "417.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 454,
+     "y": 528.1470588235294,
+     "rotation": 1.695910046537494
+    }
+   }
+  },
+  "koala@500": {
+   "file": "500.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 454,
+     "y": 528,
+     "rotation": 1.6819921959102342
+    }
+   }
+  }
+ }
+}

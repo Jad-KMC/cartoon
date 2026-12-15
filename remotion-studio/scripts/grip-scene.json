@@ -1,0 +1,14 @@
+{
+ "fps":30,"steppedCharacterFps":12,
+ "scenes":[{
+   "id":"native_feather","title":"A feather for Dozlo","durationSec":4,
+   "backgroundPath":"backgrounds/bg_playroom.jpg",
+   "characters":{
+     "koala":[{"sec":0,"x":486,"y":656,"locomotion":"idle_stand"}],
+     "duck":[{"sec":0,"x":810,"y":656.2,"scale":0.8,"locomotion":"idle_stand"}]
+   },
+   "props":[{"id":"feather","spritePath":"props/learning_nature/blue_feather.png","keyframes":[{"sec":0,"x":700,"y":472}]}],
+   "performanceVersion":1,"seed":4821,"propOwners":{"feather":"duck"},
+   "performances":[{"id":"dippa.give","actor":"duck","action":"give","side":"R","prop":"feather","to":"koala","start":{"atMs":1750},"durationMs":417,"approachStartMs":583}]
+ }]
+}
