@@ -59,18 +59,19 @@ function validateFrame(file) {
 // One manifest per scene. Passes run in its dependency order (a recipient after the donor
 // segments it reads); every pass replays its actor from 0 ms and screenshots only its own
 // segment. Each pass writes one results record (results/<actor>.<n>.json) next to manifest.json.
-function render(script, {mode='production'} = {}) {
+function render(script, {mode='production',nativeGrip=false} = {}) {
   const hz = script.steppedCharacterFps ?? 12;
   if (!(hz>0 && hz<=script.fps)) throw Error('Invalid capture rate');
   if (!Number.isInteger(script.fps) || !script.scenes.length ||
       new Set(script.scenes.map(s=>s.id)).size !== script.scenes.length) throw Error('Invalid fps or duplicate/empty scenes');
   script.scenes.forEach(scene=>preflight(scene,script.fps));
-  const manifests = script.scenes.map(scene=>planScene(scene,script.fps,hz,mode));
+  const grip = nativeGrip ? require('./grip-probe.cjs') : null;
+  const manifests = grip ? [grip.prepare(script,mode)] : script.scenes.map(scene=>planScene(scene,script.fps,hz,mode));
   manifests.forEach(m=>{const e=checkManifest(m); if (e.length) throw Error(m.scene+': '+e.join('; '));});
-  script.scenes.forEach((scene,i)=>captureScene(scene,manifests[i]));
+  script.scenes.forEach((scene,i)=>captureScene(scene,manifests[i],grip));
 }
 
-function captureScene(scene, m) {
+function captureScene(scene, m, grip=null) {
   const dest = path.resolve('public/captures',scene.id);
   fs.mkdirSync(path.dirname(dest),{recursive:true});
   const cwd = fs.mkdtempSync(dest+'-');
@@ -80,7 +81,7 @@ function captureScene(scene, m) {
     for (const pass of m.passes) {
       const id = pass.actor;
       const owner = scene.props?.find(p=>p.heldBy===id);
-      const project = path.resolve('../rive-projects',id);
+      const project = grip ? grip.project(id,'beauty') : path.resolve('../rive-projects',id);
       const actorDir = path.join(cwd,id);
       const work = path.join(cwd,'.pass-'+pass.id.replace('#','.'));
       fs.mkdirSync(actorDir,{recursive:true});
@@ -94,9 +95,12 @@ function captureScene(scene, m) {
         for (const s of own) if (typeof held[s.ms] !== 'boolean') throw Error('Missing ownership for '+id+' at '+s.ms);
       }
       for (const name of fs.readdirSync(work)) if (name.endsWith('.png')) fs.renameSync(path.join(work,name),path.join(actorDir,name));
-      fs.rmSync(work,{recursive:true,force:true});
       const donors = pass.dependsOn.map(d=>records.find(r=>r.pass===d));
-      const record = passRecord(m,pass,s=>held ? {ownership:{[owner.id]:held[s.ms]}} : undefined,donors);
+      const measure = grip ? grip.measure(m,pass,work) :
+        s=>held ? {ownership:{[owner.id]:held[s.ms]}} : undefined;
+      const extra = grip ? {calibration:{revision:m.probeCalibration[id],method:'Rive two-marker 24px gripR'}} : {};
+      const record = passRecord(m,pass,measure,donors,extra);
+      fs.rmSync(work,{recursive:true,force:true});
       records.push(record);
       fs.writeFileSync(path.join(cwd,resultsFile(pass.id)),JSON.stringify(record,null,1)+'\n');
     }
@@ -112,6 +116,6 @@ function captureScene(scene, m) {
 if (require.main === module) {
   const mode = (process.argv.find(a=>a.startsWith('--mode='))??'--mode=production').slice(7);
   if (!['probe','production'].includes(mode)) throw Error('--mode must be probe or production');
-  render(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),{mode});
+  render(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),{mode,nativeGrip:process.argv.includes('--native-grip')});
 }
 module.exports = {render,captureScene,preflight,commands,validateFrame};

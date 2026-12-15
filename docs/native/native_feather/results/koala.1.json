@@ -1,0 +1,670 @@
+{
+ "resultsVersion": 1,
+ "planId": "sha256:c28732e7c0ac87b6c126e0064324d7ffc19dca0738cc6dc366fe90dba0da453a",
+ "scene": "native_feather",
+ "actor": "koala",
+ "pass": "koala#1",
+ "inputDigest": "sha256:62bf61e409a3494122ccbf46eaf93151161d1c8f2f81e768e0c11417bc73f4cc",
+ "calibration": {
+  "revision": "efeae7e6ca45db7af5f49ad43c990dc207b9a52212811645913f42c35709d881",
+  "method": "Rive two-marker 24px gripR"
+ },
+ "samples": {
+  "koala@583": {
+   "file": "583.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 453.3235294117647,
+     "y": 527.9705882352941,
+     "rotation": 1.6261584156987816
+    }
+   }
+  },
+  "koala@667": {
+   "file": "667.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 454,
+     "y": 527,
+     "rotation": 1.6124389058934852
+    }
+   }
+  },
+  "koala@750": {
+   "file": "750.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 457,
+     "y": 524,
+     "rotation": 1.5291537476963082
+    }
+   }
+  },
+  "koala@833": {
+   "file": "833.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 463.8939393939394,
+     "y": 519.3787878787879,
+     "rotation": 1.4374789054386368
+    }
+   }
+  },
+  "koala@917": {
+   "file": "917.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.1875,
+     "y": 510.8125,
+     "rotation": 1.2850400497351124
+    }
+   }
+  },
+  "koala@1000": {
+   "file": "1000.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 487.25,
+     "y": 498.25,
+     "rotation": 1.0910864451679216
+    }
+   }
+  },
+  "koala@1083": {
+   "file": "1083.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 500.75,
+     "y": 483.25,
+     "rotation": 0.8924373415256538
+    }
+   }
+  },
+  "koala@1167": {
+   "file": "1167.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 511.5689655172414,
+     "y": 469.2241379310345,
+     "rotation": 0.7511404714360513
+    }
+   }
+  },
+  "koala@1250": {
+   "file": "1250.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 519.53125,
+     "y": 458,
+     "rotation": 0.6234308114114129
+    }
+   }
+  },
+  "koala@1333": {
+   "file": "1333.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 527.1774193548387,
+     "y": 447.46774193548384,
+     "rotation": 0.5400152557246402
+    }
+   }
+  },
+  "koala@1417": {
+   "file": "1417.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 534.0151515151515,
+     "y": 438.40909090909093,
+     "rotation": 0.48902287184676846
+    }
+   }
+  },
+  "koala@1500": {
+   "file": "1500.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 539.6818181818181,
+     "y": 431.1969696969697,
+     "rotation": 0.45040521603208367
+    }
+   }
+  },
+  "koala@1583": {
+   "file": "1583.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 544.3333333333334,
+     "y": 425.6666666666667,
+     "rotation": 0.4304117702372304
+    }
+   }
+  },
+  "koala@1667": {
+   "file": "1667.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 547.4354838709677,
+     "y": 422.66129032258067,
+     "rotation": 0.46673356847016517
+    }
+   }
+  },
+  "koala@1750": {
+   "file": "1750.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 548.5,
+     "y": 422,
+     "rotation": 0.48292896578727157
+    }
+   }
+  },
+  "koala@1833": {
+   "file": "1833.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 548.5,
+     "y": 422,
+     "rotation": 0.48292896578727157
+    }
+   }
+  },
+  "koala@1917": {
+   "file": "1917.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 548.6470588235294,
+     "y": 422.0882352941176,
+     "rotation": 0.46069520968724653
+    }
+   }
+  },
+  "koala@2000": {
+   "file": "2000.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 548.5967741935484,
+     "y": 421.4032258064516,
+     "rotation": 0.42840489638227686
+    }
+   }
+  },
+  "koala@2083": {
+   "file": "2083.png",
+   "ownership": {
+    "feather": false
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 548.758064516129,
+     "y": 420.88709677419354,
+     "rotation": 0.3787228525840198
+    }
+   }
+  },
+  "koala@2167": {
+   "file": "2167.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 549.0294117647059,
+     "y": 421.11764705882354,
+     "rotation": 0.36430185229415224
+    }
+   }
+  },
+  "koala@2250": {
+   "file": "2250.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 549.0294117647059,
+     "y": 421.11764705882354,
+     "rotation": 0.36430185229415224
+    }
+   }
+  },
+  "koala@2333": {
+   "file": "2333.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 548.1875,
+     "y": 421.1875,
+     "rotation": 0.3507315608083525
+    }
+   }
+  },
+  "koala@2417": {
+   "file": "2417.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 545.8125,
+     "y": 421.8125,
+     "rotation": 0.32110616071167064
+    }
+   }
+  },
+  "koala@2500": {
+   "file": "2500.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 542.3529411764706,
+     "y": 423.3235294117647,
+     "rotation": 0.29177906666276465
+    }
+   }
+  },
+  "koala@2583": {
+   "file": "2583.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 537.8125,
+     "y": 425.8125,
+     "rotation": 0.2898876737407658
+    }
+   }
+  },
+  "koala@2667": {
+   "file": "2667.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 532.5,
+     "y": 429,
+     "rotation": 0.3064161659169914
+    }
+   }
+  },
+  "koala@2750": {
+   "file": "2750.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 526.7121212121212,
+     "y": 432.8333333333333,
+     "rotation": 0.3426395401968032
+    }
+   }
+  },
+  "koala@2833": {
+   "file": "2833.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 520.4354838709677,
+     "y": 436.7258064516129,
+     "rotation": 0.3953666376023886
+    }
+   }
+  },
+  "koala@2917": {
+   "file": "2917.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 513.7727272727273,
+     "y": 440.8636363636364,
+     "rotation": 0.43381412078032
+    }
+   }
+  },
+  "koala@3000": {
+   "file": "3000.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 507.0882352941176,
+     "y": 445.3529411764706,
+     "rotation": 0.46144739252919076
+    }
+   }
+  },
+  "koala@3083": {
+   "file": "3083.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 500.5,
+     "y": 449.5,
+     "rotation": 0.520145780691263
+    }
+   }
+  },
+  "koala@3167": {
+   "file": "3167.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 493.9193548387097,
+     "y": 453.7258064516129,
+     "rotation": 0.5583157078639281
+    }
+   }
+  },
+  "koala@3250": {
+   "file": "3250.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 488.11290322580646,
+     "y": 457.46774193548384,
+     "rotation": 0.6047336044463324
+    }
+   }
+  },
+  "koala@3333": {
+   "file": "3333.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 482.6290322580645,
+     "y": 460.758064516129,
+     "rotation": 0.6376322594862184
+    }
+   }
+  },
+  "koala@3417": {
+   "file": "3417.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 478.25,
+     "y": 463.75,
+     "rotation": 0.6674299433224042
+    }
+   }
+  },
+  "koala@3500": {
+   "file": "3500.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 474.5967741935484,
+     "y": 466.01612903225805,
+     "rotation": 0.6994608926409009
+    }
+   }
+  },
+  "koala@3583": {
+   "file": "3583.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 472.4,
+     "y": 467.8666666666667,
+     "rotation": 0.7242098191272406
+    }
+   }
+  },
+  "koala@3667": {
+   "file": "3667.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.5967741935484,
+     "y": 468.01612903225805,
+     "rotation": 0.7359279812159851
+    }
+   }
+  },
+  "koala@3750": {
+   "file": "3750.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.5967741935484,
+     "y": 468.01612903225805,
+     "rotation": 0.7436608364862399
+    }
+   }
+  },
+  "koala@3833": {
+   "file": "3833.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.69354838709677,
+     "y": 468.1774193548387,
+     "rotation": 0.7550469553256953
+    }
+   }
+  },
+  "koala@3917": {
+   "file": "3917.png",
+   "ownership": {
+    "feather": true
+   },
+   "visible": {
+    "feather": false
+   },
+   "sockets": {
+    "gripR": {
+     "x": 471.8666666666667,
+     "y": 468.6,
+     "rotation": 0.7588312718747162
+    }
+   }
+  }
+ }
+}

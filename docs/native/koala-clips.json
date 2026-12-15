@@ -1,0 +1,122 @@
+{
+  "reference/open/down.png": {
+    "mean": 0.18461746417950797,
+    "max": 68,
+    "over16": 84
+  },
+  "reference/worried/down.png": {
+    "mean": 0.232022168153555,
+    "max": 46,
+    "over16": 95
+  },
+  "reference/sleepy/down.png": {
+    "mean": 0.21697756150310896,
+    "max": 50,
+    "over16": 104
+  },
+  "reference/open/down_left.png": {
+    "mean": 0.3075966477426331,
+    "max": 65,
+    "over16": 115
+  },
+  "reference/worried/down_left.png": {
+    "mean": 0.2781697756150311,
+    "max": 43,
+    "over16": 91
+  },
+  "reference/sleepy/down_left.png": {
+    "mean": 0.2364963503649635,
+    "max": 58,
+    "over16": 104
+  },
+  "reference/open/left.png": {
+    "mean": 0.2962287104622871,
+    "max": 41,
+    "over16": 128
+  },
+  "reference/worried/left.png": {
+    "mean": 0.14201135442011353,
+    "max": 39,
+    "over16": 35
+  },
+  "reference/sleepy/left.png": {
+    "mean": 0.12718302243849688,
+    "max": 52,
+    "over16": 40
+  },
+  "reference/open/neutral.png": {
+    "mean": 0.053338740200054066,
+    "max": 12,
+    "over16": 0
+  },
+  "reference/worried/neutral.png": {
+    "mean": 0.07081643687483104,
+    "max": 36,
+    "over16": 14
+  },
+  "reference/sleepy/neutral.png": {
+    "mean": 0.13087320897539875,
+    "max": 53,
+    "over16": 45
+  },
+  "reference/open/right.png": {
+    "mean": 0.2016220600162206,
+    "max": 67,
+    "over16": 82
+  },
+  "reference/worried/right.png": {
+    "mean": 0.18641524736415246,
+    "max": 46,
+    "over16": 82
+  },
+  "reference/sleepy/right.png": {
+    "mean": 0.21023249526899163,
+    "max": 44,
+    "over16": 83
+  },
+  "reference/open/up.png": {
+    "mean": 0.19114625574479588,
+    "max": 32,
+    "over16": 34
+  },
+  "reference/worried/up.png": {
+    "mean": 0.09205190592051905,
+    "max": 29,
+    "over16": 9
+  },
+  "reference/sleepy/up.png": {
+    "mean": 0.1332927818329278,
+    "max": 43,
+    "over16": 38
+  },
+  "reference/open/up_right.png": {
+    "mean": 0.2958096782914301,
+    "max": 48,
+    "over16": 134
+  },
+  "reference/worried/up_right.png": {
+    "mean": 0.3454176804541768,
+    "max": 51,
+    "over16": 165
+  },
+  "reference/sleepy/up_right.png": {
+    "mean": 0.23319816166531496,
+    "max": 44,
+    "over16": 77
+  },
+  "reference/open/viewer_candidate.png": {
+    "mean": 0.20739389024060556,
+    "max": 36,
+    "over16": 44
+  },
+  "reference/worried/viewer_candidate.png": {
+    "mean": 0.26507164098404973,
+    "max": 26,
+    "over16": 67
+  },
+  "reference/sleepy/viewer_candidate.png": {
+    "mean": 0.2507434441741011,
+    "max": 53,
+    "over16": 87
+  }
+}

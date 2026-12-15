@@ -29,11 +29,11 @@ class Rig:
         self.vm=self.tree.find('.//ViewModel')
         self.inst=self.vm.find('ViewModelInstance')
         self.ids={e.get('id'):e for e in self.tree.iter() if e.get('id')}
+        self.params={}
+        self.n=99000
         if actor=='duck' and correct:
             from bill import install
             install(self)
-        self.params={}
-        self.n=99000
     def uid(self):
         self.n+=1
         return '0:'+str(self.n)
@@ -57,11 +57,12 @@ class Rig:
         for c in self.tree.iter():
             if c.get('targetId')=='0:232' and c.get('name','').startswith('Head'):
                 c.set('targetId',aim.get('id'))
-        if self.actor=='koala':return
-        self.bind(self.get(340),13,'billShift')
+        duck=self.actor=='duck'
+        kit=Path('art/eye_kit')/self.actor
+        if duck:self.bind(self.get(340),13,'billShift')
         aps=json.loads((kit/'apertures.json').read_text())['expressions']
         for expr,num in [('open',331),('worried',333),('sleepy',334)]:
-            node=self.get(num)
+            node=self.get(num if duck else num+30)
             node.tag='Node'
             del node.attrib['assetId']
             for side in ['far','near']:
@@ -70,18 +71,19 @@ class Rig:
                 self.bind(group,13,side+'Shift')
                 self.bind(group,16,side+'Scale',1)
                 self.image(group,src/('brow_'+side+'.png'))
-                # At full closure use only the closed arc from the original blink.
-                # Keeping the separate brow prevents a worried face flashing happy.
-                m=add(group,'Shape',name=side+'BlinkMask',id=self.uid())
-                add(m,'Rectangle',width=103,height=72,x=-52 if side=='far' else 52,y=36)
                 blink=add(group,'Node',name=side+'Closure')
                 self.bind(blink,18,side+'Closed')
-                add(blink,'ClippingShape',sourceId=m.get('id'))
-                add(blink,'Image',assetId='0:116',y=2/.82)
+                if duck:
+                    m=add(group,'Shape',name=side+'BlinkMask',id=self.uid())
+                    add(m,'Rectangle',width=103,height=72,x=-52 if side=='far' else 52,y=36)
+                    add(blink,'ClippingShape',sourceId=m.get('id'))
+                    add(blink,'Image',assetId='0:116',y=2/.82)
+                else:
+                    self.image(blink,kit/'laugh'/(side+'_arc.png'))
                 group=add(group,'Node',name=side+'Interior')
                 self.bind(group,18,side+'Visible',1)
                 self.image(group,src/(side+'_rim.png'))
-                for level in range(5,101,5):
+                for level in (range(5,101,5) if duck else []):
                     lid=self.image(group,src/(side+f'_lid_{level:03}.png'))
                     self.bind(lid,18,side+'Lid'+str(level))
                 if expr=='sleepy':self.image(group,src/(side+'_lidfix.png'))
@@ -133,32 +135,33 @@ def attention(qa,actor):
     rig=Rig(actor,'attention')
     rig.head()
     rig.save()
+    kit=Path('art/eye_kit')/actor
     manifest=json.loads((kit/'manifest.json').read_text())['expressions']
-    cues=json.loads((qa/'remotion-studio/out'/f'{actor}.json').read_text())['mouthCues']
+    cues=json.loads((qa/'out'/f'{actor}.json').read_text())['mouthCues']
     phon=dict(zip('XABCDEFGH',[1,0,1,2,2,3,3,4,4] if duck else [0,0,3,1,1,2,2,3,3]))
     frames=[]
     for i in range(48):
         t=i/12
         wave=1 if 9<=i<26 else 0
-        emotion=1 if not duck and i in (11,28) else (2 if 25<=i<35 else 0)
+        emotion=2 if 25<=i<35 else 0
         v=next((phon[c['value']] for c in cues if c['start']<=t-1<c['end']),phon['X'])
         turn=curve(i,5,11)*-.64+curve(i,16,22)*1.22-curve(i,29,36)*.58
         data=dict(locomotionState=wave*(7 if duck else 3),emotionState=emotion,headTiltRad=.18*turn)
         data['beakPhoneme' if duck else 'mouthPhoneme']=v
-        if duck:
-            gx=-.95*curve(i,3,6)+1.75*curve(i,14,17)-.45*curve(i,30,35)
-            gy=.52*curve(i,5,8)-.85*curve(i,13,17)+.33*curve(i,29,34)
-            lid={10:50,12:50,27:50,29:50}.get(i,0)
-            data['billShift']=11*turn
-            for side in ['far','near']:
-                eye=manifest['worried' if emotion else 'open']['eyes'][side]
-                x,y=envelope(eye['gazeEnvelope']['radiiPx'],gx,gy)
-                scale=1+turn*(.12 if side=='far' else -.06)
-                shift=turn*(5 if side=='far' else 8)/.82+(1-scale)*(eye['pupilCenter'][0]-105.5)
-                data.update({side+'PupilX':x,side+'PupilY':y,side+'Shift':shift,side+'Scale':scale})
+        gx=(-.95*curve(i,3,6)+1.75*curve(i,14,17)-.45*curve(i,30,35))*(1 if duck else -1)
+        gy=.52*curve(i,5,8)-.85*curve(i,13,17)+.33*curve(i,29,34)
+        if duck:data['billShift']=11*turn
+        for side in ['far','near']:
+            eye=manifest['worried' if emotion else 'open']['eyes'][side]
+            x,y=envelope(eye['gazeEnvelope']['radiiPx'],gx,gy)
+            scale=1+turn*(.12 if side=='far' else -.06) if duck else 1
+            shift=turn*(5 if side=='far' else 8)/.82+(1-scale)*(eye['pupilCenter'][0]-105.5) if duck else 0
+            data.update({side+'PupilX':x,side+'PupilY':y,side+'Shift':shift,side+'Scale':scale})
+            if duck:
+                lid={10:50,12:50,27:50,29:50}.get(i,0)
                 for level in range(5,101,5):data[side+'Lid'+str(level)]=int(lid==level)
-                data[side+'Closed']=int(i in (11,28))
-                data[side+'Visible']=1-data[side+'Closed']
+            data[side+'Closed']=int(i in (11,28))
+            data[side+'Visible']=1-data[side+'Closed']
         frames.append(data)
     rig.capture(frames)
 if __name__=='__main__':
