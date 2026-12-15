@@ -1,0 +1,20 @@
+{
+ "note": "Dippa 3/4 bill poses, all one canvas. Upper bill identical in every pose (traced mouth line). Place in HeadVisual (duck scene.rml) by image centre, no rotation.",
+ "canvasPx": [
+  142,
+  141
+ ],
+ "headVisual": {
+  "x": -35.423,
+  "y": 14.808,
+  "scale": 0.75819,
+  "rotation": 0
+ },
+ "poses": {
+  "rest": "closed (turnaround art)",
+  "part": "small opening",
+  "open": "wide opening",
+  "round": "oo (open narrowed 0.76 about the bridge)"
+ },
+ "source": "reference-sheets/dippa/turn-v1.png row 2 left (rest, upper bill) + speech-v1.png row 2 (lower jaw, reshaped to the 3/4 angle)"
+}

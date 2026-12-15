@@ -402,7 +402,8 @@ def build_expression(name, src_path, out_dir, lid_rgb, line_rgb, interior_lum=14
         files['aperture'] = '%s_aperture.png' % side
         lids = []
         for c in LID_STEPS[1:]:
-            img = draw_lid((h, w), interior, visible, c, lid_rgb, line_rgb)
+            # the lid must cover the whole clip, which rimUnmix widens past the visible opening
+            img = draw_lid((h, w), interior, (visible | (clip & ~lidfix)) if rim_unmix else visible, c, lid_rgb, line_rgb)
             fn = '%s_lid_%03d.png' % (side, round(c * 100))
             Image.fromarray(img).save(out_dir / fn)
             lids.append(fn)
