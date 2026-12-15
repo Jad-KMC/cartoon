@@ -1,0 +1,86 @@
+{
+  "lid_open_quarter.png": {
+    "w": 656,
+    "h": 456,
+    "stats": [
+      {
+        "pixels": 29872,
+        "covered": 0.2501
+      },
+      {
+        "pixels": 25472,
+        "covered": 0.2525
+      }
+    ]
+  },
+  "lid_open_half.png": {
+    "w": 656,
+    "h": 456,
+    "stats": [
+      {
+        "pixels": 29872,
+        "covered": 0.5047
+      },
+      {
+        "pixels": 25472,
+        "covered": 0.5013
+      }
+    ]
+  },
+  "lid_open_closed.png": {
+    "w": 656,
+    "h": 456,
+    "stats": [
+      {
+        "pixels": 29872,
+        "covered": 1
+      },
+      {
+        "pixels": 25472,
+        "covered": 1
+      }
+    ]
+  },
+  "lid_worried_quarter.png": {
+    "w": 664,
+    "h": 428,
+    "stats": [
+      {
+        "pixels": 24064,
+        "covered": 0.2507
+      },
+      {
+        "pixels": 20752,
+        "covered": 0.242
+      }
+    ]
+  },
+  "lid_worried_half.png": {
+    "w": 664,
+    "h": 428,
+    "stats": [
+      {
+        "pixels": 24064,
+        "covered": 0.4955
+      },
+      {
+        "pixels": 20752,
+        "covered": 0.4889
+      }
+    ]
+  },
+  "lid_worried_closed.png": {
+    "w": 664,
+    "h": 428,
+    "stats": [
+      {
+        "pixels": 24064,
+        "covered": 1
+      },
+      {
+        "pixels": 20752,
+        "covered": 1
+      }
+    ]
+  }
+}

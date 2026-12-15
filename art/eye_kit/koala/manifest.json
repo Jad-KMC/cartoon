@@ -1329,5 +1329,26 @@
     "from": "production/milo 0795ce1 rive-projects/koala/scene.rml"
    }
   }
+ },
+ "paintedLids": {
+  "dir": "painted_lids",
+  "index": "painted_lids/lids.json",
+  "expressions": [
+   "open",
+   "worried"
+  ],
+  "canvasScale": 4,
+  "placeScale": 0.25,
+  "tool": "tools/eye_kit/koala_painted_lids.py",
+  "drawOrder": [
+   "white",
+   "pupil (clipped by aperture)",
+   "painted lid_XX (clipped by aperture)",
+   "rim",
+   "brow"
+  ],
+  "fullClosure": "at lid 100 hide white and pupil; the lid alone covers the widened clip",
+  "source": "Astra Dozlo-lids 2 package (painted_lids/source, keys/)",
+  "status": "preview for Todd; not wired in Rive; procedural lids kept as fallback"
  }
 }

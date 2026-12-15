@@ -63,6 +63,12 @@ def main():
                 'radii': info['gazeEnvelope']['radiiPx'], 'center': info['pupilCenter'],
                 'clipPath': aps[e]['eyes'][side]['path'],  # the vector clip Rive uses (canvas px)
             }
+        pl = kit / 'painted_lids' / e
+        if (kit / 'painted_lids' / 'lids.json').exists() and pl.is_dir():
+            pj = json.loads((kit / 'painted_lids' / 'lids.json').read_text())['expressions'].get(e)
+            if pj:
+                for side in eyes:
+                    eyes[side]['plids'] = [open_uri(pl / x) for x in pj['eyes'][side]['files']]
         brows = {s: {'img': open_uri(d / b['file']), 'pivot': b['pivot']} for s, b in rec['brows'].items()}
         kitdata[e] = {'canvas': rec['canvas'], 'eyes': eyes, 'brows': brows, 'parity': rec['parity']}
     closed = {}
@@ -130,7 +136,8 @@ button:hover{border-color:var(--accent)}button.on{background:#e3edf0;border-colo
     <label><span>Both</span><input id="lb" type="range" min="0" max="1" step="0.05" value="0"><output></output></label>
     <label><span>Near (his right)</span><input id="ln" type="range" min="0" max="1" step="0.05" value="0"><output></output></label>
     <label><span>Far (his left)</span><input id="lf" type="range" min="0" max="1" step="0.05" value="0"><output></output></label>
-    <div class="row"><button id="blink">Blink</button></div>
+    <div class="row"><button id="blink">Blink</button><button id="painted" class="on">Painted lids</button><button id="scrub">Slow scrub</button></div>
+    <p class="note">Painted lids: Astra's painted keys (quarter, half, closed) with every step between drawn from the same paint, so the fur never slides. Turn it off to compare the old flat lids.</p>
   </fieldset>
   <fieldset><legend>Brows</legend>
     <label><span>Raise</span><input id="br" type="range" min="-6" max="8" step="0.5" value="0"><output></output></label>
@@ -144,14 +151,15 @@ button:hover{border-color:var(--accent)}button.on{background:#e3edf0;border-colo
 <script>
 const IMG=__IMG__,KIT=__KIT__,CLOSED=__CLOSED__,PLACE=__PLACE__,VIEWER=__VIEWER__,SRC=__SRC__;
 const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
-const st={expr:'open',gx:0,gy:0,ln:0,lf:0,br:0,bt:0,mouth:'mouth_smile',mode:'layered',zoom:3,split:.5};
+const st={painted:true,expr:'open',gx:0,gy:0,ln:0,lf:0,br:0,bt:0,mouth:'mouth_smile',mode:'layered',zoom:3,split:.5};
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');let I={},K={},C={};
 async function init(){
   for(const[k,v]of Object.entries(IMG))I[k]=await load(v);
   for(const[e,rec]of Object.entries(KIT)){K[e]={eyes:{},brows:{}};
     for(const[s,eye]of Object.entries(rec.eyes)){const o={radii:eye.radii,lids:[],clip:new Path2D(eye.clipPath)};
       for(const k of['white','pupil','rim','aperture','lidfix'])o[k]=eye[k]?await load(eye[k]):null;
-      for(const l of eye.lids)o.lids.push(await load(l));K[e].eyes[s]=o}
+      for(const l of eye.lids)o.lids.push(await load(l));
+      if(eye.plids){o.plids=[];for(const l of eye.plids)o.plids.push(await load(l))}K[e].eyes[s]=o}
     for(const[s,b]of Object.entries(rec.brows))K[e].brows[s]={img:await load(b.img),pivot:b.pivot}}
   for(const[e,rec]of Object.entries(CLOSED)){C[e]={arcs:{},brows:{}};
     for(const[s,a]of Object.entries(rec.arcs))C[e].arcs[s]=await load(a);
@@ -173,9 +181,13 @@ function eyesCanvas(expr,s){
   if(CLOSED[expr]){const[w,h]=CLOSED[expr].canvas,c=new OffscreenCanvas(w,h),g=c.getContext('2d');
     for(const side of['far','near'])g.drawImage(C[expr].arcs[side],0,0);brows(g,C[expr].brows);return c}
   const rec=KIT[expr],k=K[expr],[w,h]=rec.canvas,c=new OffscreenCanvas(w,h),g=c.getContext('2d');
-  for(const side of['far','near']){const e=k.eyes[side];g.drawImage(e.white,0,0);const lid=side==='near'?s.ln:s.lf;
-    const t=new OffscreenCanvas(w,h),tg=t.getContext('2d');const[dx,dy]=offset(e.radii,s.gx,s.gy);
-    tg.drawImage(e.pupil,dx,dy);const step=Math.round(lid*20);if(step>0)tg.drawImage(e.lids[step-1],0,0);
+  for(const side of['far','near']){const e=k.eyes[side];const lid=side==='near'?s.ln:s.lf;const step=Math.round(lid*20);
+    const painted=st.painted&&e.plids;
+    // painted lids: at full closure the white and pupil are hidden outright (no bleed at the widened clip)
+    const shut=painted&&step===20;if(!shut)g.drawImage(e.white,0,0);
+    const t=new OffscreenCanvas(w,h),tg=t.getContext('2d');tg.imageSmoothingQuality='high';const[dx,dy]=offset(e.radii,s.gx,s.gy);
+    if(!shut)tg.drawImage(e.pupil,dx,dy);
+    if(step>0){if(painted)tg.drawImage(e.plids[step-1],0,0,w,h);else tg.drawImage(e.lids[step-1],0,0)}
     // vector clip, anti-aliased like Rive's ClippingShape (the PNG mask is only a pixel reference)
     g.save();g.clip(e.clip);g.drawImage(t,0,0);g.restore();
     if(e.lidfix)g.drawImage(e.lidfix,0,0);g.drawImage(e.rim,0,0)}
@@ -223,6 +235,9 @@ let blinking=false;document.getElementById('blink').onclick=()=>{if(blinking||CL
   const curve=t=>t<120?t/120:t<180?1:t<330?1-(t-180)/150:0;
   const tick=now=>{const c=curve(now-t0);st.ln=Math.max(base[0],c);st.lf=Math.max(base[1],c);draw();if(now-t0<360)requestAnimationFrame(tick);else{st.ln=base[0];st.lf=base[1];blinking=false;draw()}};
   requestAnimationFrame(tick)};
+document.getElementById('painted').onclick=e=>{st.painted=!st.painted;e.target.classList.toggle('on',st.painted);draw()};
+let scrub=null;document.getElementById('scrub').onclick=e=>{if(scrub){clearInterval(scrub);scrub=null;e.target.classList.remove('on');return}
+  e.target.classList.add('on');let i=0;scrub=setInterval(()=>{const k=i++%44,v=k<=20?k:k<22?20:k<=42?42-k:0;setVal('lb',v/20)},160)};
 let talk=null;document.getElementById('talk').onclick=e=>{if(talk){clearInterval(talk);talk=null;e.target.classList.remove('on');st.mouth=document.getElementById('mouth').value;draw();return}
   e.target.classList.add('on');const seq=['mouth_ah','mouth_oh','mouth_smile','mouth_ee','mouth_ah','mouth_frown'];let i=0;talk=setInterval(()=>{st.mouth=seq[i++%seq.length];draw()},110)};
 setInterval(()=>{if(st.mode==='flicker'||st.mode==='ab'){flick++;draw()}},st.mode==='ab'?900:700);
