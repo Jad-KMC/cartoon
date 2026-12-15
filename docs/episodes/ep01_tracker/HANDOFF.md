@@ -20,6 +20,14 @@ Every agent working on Episode 1 animation or prep starts and ends here.
 
 Only Todd moves an item to `done` when it is a creative call (look of a pose, a background). Technical items can be marked `done` with evidence in `where`.
 
+## The quality-test gate (Todd, Dec 15)
+
+`ENG-TEST`, a 40-second scene with the real rigs, must be passed by Todd before anyone starts full Ep 1 scene animation. Until then, work on P1 rig inputs, the `ENG-` engine items, P2/P3 capabilities, backgrounds, props, effects and pipeline. The beats are in `ENG-TEST`'s notes.
+
+## The performance engine
+
+The `ENG-` track is our own TypeScript layer between the episode JSON and `rig.ts` `bind()`. It turns acting instructions (`action`, `target`, `emotion`, `intensity`, `gesture`, `duration`, `seed`) into per-frame rig inputs: layered body/head/eyes/face/paws, eyes-then-head-then-body timing, seeded variation, and per-character personality profiles. Every output stays overridable by hand. It is plain code, so it can be built in the cloud while rig inputs are added on a machine with Rive. It can only drive inputs the rigs expose, so it grows with P1. Not tracked for Ep 1: the visual episode editor, an AI director/shot planner, and Blender for special shots.
+
 ## When you start
 
 1. Read `STATUS.md` and the last entry of `log` in `tracker.json`. Its `next` field is where to pick up.
@@ -36,4 +44,4 @@ Only Todd moves an item to `done` when it is a creative call (look of a pose, a 
 
 ## Adding items
 
-Use the existing id patterns: `D-`/`P-` existing rig actions, `P1-` foundational, `P2-D-`/`P2-P-` character acting, `P3-` views, `BG-`, `PR-` props, `FX-` effects, `PIPE-`, `PREP-`. List every scene number the item is needed in, so the scene view stays honest. Prefer reusable capabilities over one-off animations (Todd, Dec 15): build grips, attachment points and balance poses, and assemble specific moments like Dippa on Dozlo's head from them.
+Use the existing id patterns: `D-`/`P-` existing rig actions, `P1-` foundational, `ENG-` performance engine, `P2-D-`/`P2-P-` character acting, `P3-` views, `BG-`, `PR-` props, `FX-` effects, `PIPE-`, `PREP-`. List every scene number the item is needed in, so the scene view stays honest. Prefer reusable capabilities over one-off animations (Todd, Dec 15): build grips, attachment points and balance poses, and assemble specific moments like Dippa on Dozlo's head from them.
