@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from render_sheets import PLACE  # noqa: E402
+from render_sheets import PLACE, BEAKS as WARPED  # noqa: E402
 
 BEAKS = ['beak_smile_34', 'beak_ah', 'beak_oh', 'beak_grin', 'beak_worried', 'beak_quack_small']
 
@@ -36,8 +36,13 @@ def main():
     assets, kit, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     man = json.loads((kit / 'manifest.json').read_text())
     img = {}
-    for name in ['head_blank_34'] + BEAKS + ['eyes_open', 'eyes_worried', 'eyes_sleepy', 'eyes_giggle']:
+    for name in ['head_blank_34', 'eyes_open', 'eyes_worried', 'eyes_sleepy', 'eyes_giggle']:
         img[name] = uri(Image.open(assets / (name + '.png')).convert('RGBA'))
+    beak_place = {}
+    for name in BEAKS:  # drawn through the rig's mesh, as Rive does
+        b, bx, by, bs = WARPED(assets)[name]
+        img[name] = uri(b)
+        beak_place[name] = [bx, by, bs]
     kitdata = {}
     for e, rec in man['expressions'].items():
         d = kit / e
@@ -55,6 +60,7 @@ def main():
         brows = {s: {'img': uri(Image.open(d / b['file'])), 'pivot': b['pivot']} for s, b in rec['brows'].items()}
         kitdata[e] = {'canvas': rec['canvas'], 'eyes': eyes, 'brows': brows, 'parity': rec['parity']}
     place = {k: [v[1], v[2], v[3]] for k, v in PLACE.items()}
+    place['beaks'] = beak_place
     html = TEMPLATE.replace('__IMG__', json.dumps(img)).replace('__KIT__', json.dumps(kitdata)) \
         .replace('__PLACE__', json.dumps(place)).replace('__SRC__', json.dumps(man.get('sourceRev', '')))
     out.write_text(html)
@@ -171,7 +177,7 @@ function face(useOriginal){
   put(I.head_blank_34,PLACE.head);
   if(st.expr==='giggle')put(I.eyes_giggle,PLACE.eyes_giggle,st.turn*6);
   else put(useOriginal?I['eyes_'+st.expr]:eyesCanvas(st.expr),PLACE.eyes,st.turn*6);
-  put(I[st.beak],PLACE.beak,st.turn*9);return c}
+  put(I[st.beak],PLACE.beaks[st.beak],st.turn*9);return c}
 let flick=0;
 function draw(){
   const z=st.zoom,eyesZoom=z===5,S=eyesZoom?5:z,W=eyesZoom?560:300*z,H=eyesZoom?300:300*z;

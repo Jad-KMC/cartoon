@@ -67,6 +67,13 @@ gaze to this envelope.
 - `duck/preview.html`: self-contained interactive preview (gaze, lids, blink at
   12 Hz, brows, beak, turn parallax, original / split / difference / flicker).
 
+## Bills in the review material
+
+In duck c214db2 every bill is drawn through a mesh that projects it to the
+left (commit "Project all seven bills left"). The sheets and preview bake each
+bill through that mesh (`tools/eye_kit/beaks.py`, reading the RML at c214db2),
+so the face matches the accepted rig. The main-branch RML predates those meshes.
+
 ## Rebuild
 
 ```sh

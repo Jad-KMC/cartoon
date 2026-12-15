@@ -3,7 +3,8 @@
 
 Placement comes from the rig's RML (HeadVisual children: image centre x, y and
 scale), so the sheets show the eyes where Rive puts them. This is a 2D preview,
-not native Rive evidence: beak meshes are drawn undeformed at rest.
+not native Rive evidence. Bills are drawn through their c214db2 meshes (beaks.py),
+as Rive does; the main-branch RML predates those meshes.
 
 Usage: python3 -I tools/eye_kit/render_sheets.py <assets_dir> <kit_dir> <out_dir>
 """
@@ -15,6 +16,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from beaks import rig_rml, warped_beaks  # noqa: E402
+
 # duck c214db2 rive-projects/duck/scene.rml, HeadVisual (0:320)
 PLACE = {
     'head': ('head_blank_34.png', -8, -68, 0.86),
@@ -22,6 +26,15 @@ PLACE = {
     'eyes_giggle': ('eyes_giggle.png', -22, -64, 0.82),
     'beak': ('beak_smile_34.png', -48, 5, 0.80),
 }
+_beaks = {}
+
+
+def BEAKS(assets):
+    if not _beaks:
+        _beaks.update(warped_beaks(assets, rig_rml()))
+    return _beaks
+
+
 SS = 3  # supersample before downscaling to the review size
 
 
@@ -98,8 +111,8 @@ def face(assets, eyes_img, size=300, origin=(150, 200), eyes_key='eyes', bg=(243
     place(c, load(assets / hf), hx, hy, hs, origin)
     _, ex, ey, es = PLACE[eyes_key]
     place(c, eyes_img, ex + turn * 6, ey, es, origin)
-    bf, bx, by, bs = PLACE['beak']
-    place(c, load(assets / bf), bx + turn * 9, by, bs, origin)
+    img, bx, by, bs = BEAKS(assets)['beak_smile_34']
+    place(c, img, bx + turn * 9, by, bs, origin)
     return c.resize((size, size), Image.LANCZOS)
 
 
