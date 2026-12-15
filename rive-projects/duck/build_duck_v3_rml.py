@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pip's production rig. Run this script to regenerate scene.rml beside it.
+Dippa's production rig. Run this script to regenerate scene.rml beside it.
 The artboard is transparent. Frames are at 24 fps. Locomotion state 3
 reaches empty and claims the triangle at f10. Hide the matching external
 prop at contact. The last pose holds until another action. Enter state 5
@@ -105,7 +105,7 @@ def keyed_obj(obj_id, prop_tracks):
     return "\n".join(out)
 
 
-def bill_mesh(width, height, closed):
+def bill_mesh(width, height, closed, start, yaw_tracks):
     # Project the bill toward screen left. Keep the right cheek hinge fixed,
     # shorten the far half and let the tip lead the nostril bridge.
     indices = []
@@ -119,7 +119,40 @@ def bill_mesh(width, height, closed):
             y = height*(v-.5) + (10 if closed else 6)*u - 5
             if closed:
                 y -= 10*math.exp(-((u-.24)/.23)**2)*tip
-            vertices.append(f'<ContourMeshVertex x="{x:.3f}" y="{y:.3f}" u="{u:.6f}" v="{v:.6f}"/>')
+            # Reverse the projection, never the texture or the phoneme.
+            vid = start + row*9 + col
+            for angle, tracks in yaw_tracks.items():
+                px = width*(u-.5)
+                py = height*(v-.5)
+                if angle < 0:
+                    px, py = x, y
+                if angle > 0:
+                    px += ((22 if closed else 13)*tip - 11*(1-tip))*u
+                    py += (10 if closed else 2)*(1-u) - 5
+                    if closed:
+                        py -= 10*math.exp(-((u-.76)/.23)**2)*tip
+                if angle >= 0:
+                    strength = (angle+1)/2
+                    if not closed:
+                        # Broaden the near half of the lower jaw on right turns.
+                        jaw = max(0, min(1, (v-.28)*3))
+                        px += strength*(22*(1-u)**2 + (7 + 6*jaw)*math.sin(math.pi*u))
+                        py += strength*(.5-u)*7*tip
+                    py += 3*strength
+                if start in (1600, 1700):
+                    # Align the two readings of the same painted pucker at
+                    # the frontal opening. Only the tip projects sideways.
+                    side = angle if start == 1600 else -angle
+                    q = (0,.37,.51,.65,.75,.82,.89,.96,1)[col]
+                    blend = (0,.08,.5,1,1,.85,.25)[row]
+                    # Keep opposing outer contours registered across the blend.
+                    front = u+(q-u)*blend
+                    edge = (0, .025, .065, .095, .13, .13, .06)[row]
+                    center = width*(front-.5-edge*max(0,1-2*front))
+                    px = x if side < 0 else center
+                    py = y if side < 0 else height*(v-.5)
+                tracks[vid] = {24: round(px, 3), 25: round(py, 3)}
+            vertices.append(f'<ContourMeshVertex id="0:{vid}" x="{x:.3f}" y="{y:.3f}" u="{u:.6f}" v="{v:.6f}"/>')
             if row and col:
                 k = row*9+col
                 indices.extend((k-10,k-9,k,k-10,k,k-1))
@@ -127,7 +160,108 @@ def bill_mesh(width, height, closed):
     return f'<Mesh triangleIndexBytes="{triangles}">' + ''.join(vertices) + '</Mesh>'
 
 
+def axis(name, prop, base, poses):
+    animations, blends = [], []
+    for idx, (value, tracks) in enumerate(poses):
+        aid = f"0:{base+idx+1}"
+        animations.append(f'<LinearAnimation duration="1" name="{name}_{idx}" id="{aid}">')
+        for target, values in tracks.items():
+            animations.append(keyed_obj(f"0:{target}", [(key, [kf_double(0, val, False)]) for key, val in values.items()]))
+        animations.append('</LinearAnimation>')
+        blends.append(f'<BlendAnimation1D value="{value}" animationId="{aid}"/>')
+    layer = f"""<StateMachineLayer name="{name}">
+        <AnyState y="-140"/><ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:{base}"/></EntryState>
+        <BlendState1DViewModel x="180" id="0:{base}">
+            <BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:{prop}" propertyKey="636"/></BindablePropertyNumber>
+            {''.join(blends)}
+        </BlendState1DViewModel>
+    </StateMachineLayer>"""
+    return "\n".join(animations), layer
+
+
+def portrait_mesh(width, height, start, yaw, tilt, kind):
+    """Separate horizontal and vertical channels on a common texture grid."""
+    vertices, indices = [], []
+    for row in range(11):
+        for col in range(11):
+            u, v = col/10, row/10
+            k = row*11+col
+            vid = start+k
+            x, y = width*(u-.5), height*(v-.5)
+            if kind == 'head':
+                # Move the crest and painted blush inside a stable skull.
+                crest = max(0, 1-v*4) * math.sin(math.pi*u)
+                cheek = math.exp(-((v-.73)/.14)**2)
+                dx = 17*crest + 14*cheek*math.sin(math.pi*u)**0.6
+                dy = 11*crest + 12*cheek
+            elif kind == 'eyes':
+                dx = 18 - 0.13*(abs(x)-65) - 6*max(0,1-3*v)
+                dy = (8+19*min(1, v*2)) if v < .5 else 27
+            else:
+                # Pin the lower bag while following the neck at the strap.
+                dx, dy = 9*max(0,1-2*v), 6*max(0,1-2*v)
+            for angle, tracks in yaw.items():
+                tracks[vid] = {24: round(x + dx*(angle+1), 4)}
+            for pitch, tracks in tilt.items():
+                tracks[vid] = {25: round(y + dy*pitch, 4)}
+            vertices.append(f'<ContourMeshVertex id="0:{vid}" x="{x}" y="{y}" u="{u:.8f}" v="{v:.8f}"/>')
+            if row and col:
+                indices.extend((k-12,k-11,k,k-12,k,k-1))
+    triangles = base64.b64encode(bytes(indices)).decode()
+    return f'<Mesh triangleIndexBytes="{triangles}">' + ''.join(vertices) + '</Mesh>'
+
+
+def rest_switch():
+    # Metal samples subdivided textures slightly differently. At exactly the
+    # accepted pose use the original quads. The mesh starts at the same UVs.
+    def condition(prop, value, op):
+        return (f'<TransitionViewModelCondition opValue="{op}">'
+                '<TransitionPropertyViewModelComparator><BindablePropertyNumber>'
+                f'<DataBindContext sourcePathIds="0:40-0:{prop}" propertyKey="636"/>'
+                '</BindablePropertyNumber></TransitionPropertyViewModelComparator>'
+                f'<TransitionValueNumberComparator value="{value}"/>'
+                '</TransitionViewModelCondition>')
+
+    clips = []
+    for moving in (0, 1):
+        clips.append(f'<LinearAnimation duration="1" name="portrait_{moving}" id="0:{820+moving}">')
+        for solo, original, warped in [(830,330,930),(831,325,925),(832,411,911),(833,413,913)]:
+            clips.append(keyed_obj(f'0:{solo}', [(296,[kf_id(0,f"0:{warped if moving else original}")])]))
+        clips.append('</LinearAnimation>')
+    layer = f"""<StateMachineLayer name="PortraitSampling">
+        <AnyState y="-140">
+            <StateTransition stateToId="0:822">{condition(46,-1,'equal')}{condition(47,0,'equal')}</StateTransition>
+            <StateTransition stateToId="0:823">{condition(46,-1,'notEqual')}</StateTransition>
+            <StateTransition stateToId="0:823">{condition(47,0,'notEqual')}</StateTransition>
+        </AnyState>
+        <ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:822"/></EntryState>
+        <AnimationState x="180" animationId="0:820" id="0:822"/>
+        <AnimationState x="360" animationId="0:821" id="0:823"/>
+    </StateMachineLayer>"""
+    return "\n".join(clips), layer
+
+
 def build_rml():
+    rest, rest_layer = rest_switch()
+    # -1 is the accepted three-quarter left view. Positive pitch looks down.
+    horizontal = {a: {3491: {13: 40*(a+1)}, 410: {13: 12+5*(a+1)},
+                      412: {13: 12+5*(a+1)}} for a in (-1,0,1)}
+    vertical = {p: {3491: {14: 18*p, 17: 1-.13*abs(p)}, 410: {14: -20+4*p},
+                    412: {14: -20+4*p}} for p in (-1,0,1)}
+    bills = [bill_mesh(w,h,i==1,1000+100*i,horizontal)
+             for i,(w,h) in enumerate([(130,96),(138,84),(144,108),(112,110),
+                                       (148,104),(142,84),(118,86)])]
+    pucker_mesh = bill_mesh(118,86,False,1700,horizontal)
+    # Limit the overlay to the short interval where the tip faces camera.
+    pucker, pucker_layer = axis('PuckerDirection', 46, 850, [
+        (a, {347: {18: left}, 348: {18: right}})
+        for a, left, right in [(-.1,1,0), (0,1,.5), (.05,1,1), (.1,0,1)]])
+    head = portrait_mesh(296,298,2000,horizontal,vertical,'head')
+    eyes = [portrait_mesh(w,h,2200+i*200,horizontal,vertical,'eyes')
+            for i,(w,h) in enumerate([(211,139),(205,110),(211,130),(219,134)])]
+    straps = [portrait_mesh(316,371,3000+i*200,horizontal,vertical,'strap') for i in range(2)]
+    yaw, yaw_layer = axis('headYaw', 46, 800, horizontal.items())
+    tilt, tilt_layer = axis('headTilt', 47, 810, vertical.items())
     # ==================== SKELETON GEOMETRY (720x720, GROUND Y=656) ====================
     PELVIS_X, PELVIS_Y = 356.0, 504.0
     PELVIS_LEN = 74.0
@@ -437,17 +571,25 @@ def build_rml():
         return "\n".join([
             f'        <LinearAnimation duration="1" name="{name}" id="{anim_id}">',
             keyed_obj(solo_id, [("296", [kf_id(0, target_id)])]),
+            keyed_obj("0:3490", [(18, [kf_double(0, int(target_id == "0:347"), False)])]),
             '        </LinearAnimation>',
         ])
 
+    # The original quads and the turn meshes share one blink schedule.
+    def emotion_clip(index, name, frames):
+        timing = 'fps="24" duration="6" loopValue="oneShot"' if index == 4 else 'duration="1"'
+        lines = [f'<LinearAnimation {timing} name="{name}" id="0:{510+index}">']
+        for solo in (330, 930):
+            keys = [kf_id(t, f'0:{solo+offset}') for t, offset in frames]
+            lines.append(keyed_obj(f'0:{solo}', [(296, keys)]))
+        return "\n".join(lines + ['</LinearAnimation>'])
+
     anims_emo = "\n".join([
-        '        <LinearAnimation fps="24" duration="6" loopValue="oneShot" name="blink" id="0:514">',
-        keyed_obj("0:330",[("296",[kf_id(t,f"0:{v}") for t,v in [(0,331),(1,334),(2,332),(4,334),(5,331)]])]),
-        '        </LinearAnimation>', 
-        solo_anim("0:510", "emo_open", "0:330", "0:331"),
-        solo_anim("0:511", "emo_giggle", "0:330", "0:332"),
-        solo_anim("0:512", "emo_worried", "0:330", "0:333"),
-        solo_anim("0:513", "emo_sleepy", "0:330", "0:334"),
+        emotion_clip(4, "blink", [(0,1),(1,4),(2,2),(4,4),(5,1)]),
+        emotion_clip(0, "emo_open", [(0,1)]),
+        emotion_clip(1, "emo_giggle", [(0,2)]),
+        emotion_clip(2, "emo_worried", [(0,3)]),
+        emotion_clip(3, "emo_sleepy", [(0,4)]),
     ])
     anims_beak = "\n".join([
         solo_anim("0:520", "beak_quack", "0:340", "0:341"),
@@ -466,7 +608,9 @@ def build_rml():
             keyed_obj("0:410", [("18", [kf_double(0, band_op, cubic=False)])]),
             keyed_obj("0:412", [("18", [kf_double(0, band_op, cubic=False)])]),
             keyed_obj("0:411", [("18", [kf_double(0, sat_op, cubic=False)])]),
+            keyed_obj("0:911", [("18", [kf_double(0, sat_op, cubic=False)])]),
             keyed_obj("0:413", [("18", [kf_double(0, sat_op, cubic=False)])]),
+            keyed_obj("0:913", [("18", [kf_double(0, sat_op, cubic=False)])]),
             '        </LinearAnimation>',
         ])
 
@@ -573,11 +717,15 @@ def build_rml():
         <ViewModelPropertyNumber name="beakPhoneme" id="0:44"/>
         <ViewModelPropertyNumber name="outfitId" id="0:45"/>
 
+        <ViewModelPropertyNumber name="headYaw" id="0:46"/>
+        <ViewModelPropertyNumber name="headTilt" id="0:47"/>
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:44"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:45"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="0:46"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:47"/>
         </ViewModelInstance>
     </ViewModel>
 
@@ -664,25 +812,41 @@ def build_rml():
             <RotationConstraint targetId="0:232" strength="1" copyFactor="1" offset="true" name="HeadRot"/>
 
             <!-- Left-facing bill projection on every phoneme, with a shared cheek hinge. -->
+            <Node name="BillProjection" id="0:3491">
+            <Node name="PuckerOverlay" id="0:3490" opacity="0">
+                <Image x="-50" y="4" scaleX="-0.82" scaleY="0.82" assetId="0:126" name="PuckerRight" id="0:348">{pucker_mesh}</Image>
+            </Node>
             <Solo activeComponentId="0:341" name="BeakSolo" id="0:340">
-                <Image x="-48" y="4" scaleX="0.82" scaleY="0.82" assetId="0:120" name="Beak_Quack" id="0:341">{bill_mesh(130,96,False)}</Image>
-                <Image x="-48" y="5" scaleX="0.80" scaleY="0.80" assetId="0:121" name="Beak_Smile" id="0:342">{bill_mesh(138,84,True)}</Image>
-                <Image x="-48" y="5"  scaleX="0.80" scaleY="0.80" assetId="0:122" name="Beak_Ah" id="0:343">{bill_mesh(144,108,False)}</Image>
-                <Image x="-48" y="5"  scaleX="0.82" scaleY="0.82" assetId="0:123" name="Beak_Oh" id="0:344">{bill_mesh(112,110,False)}</Image>
-                <Image x="-48" y="5"  scaleX="0.82" scaleY="0.82" assetId="0:124" name="Beak_Grin" id="0:345">{bill_mesh(148,104,False)}</Image>
-                <Image x="-48" y="5" scaleX="0.82" scaleY="0.82" assetId="0:125" name="Beak_Worried" id="0:346">{bill_mesh(142,84,False)}</Image>
-                <Image x="-50" y="4" scaleX="0.82" scaleY="0.82" assetId="0:126" name="Beak_Blow" id="0:347">{bill_mesh(118,86,False)}</Image>
+                <Image x="-48" y="4" scaleX="0.82" scaleY="0.82" assetId="0:120" name="Beak_Quack" id="0:341">{bills[0]}</Image>
+                <Image x="-48" y="5" scaleX="0.80" scaleY="0.80" assetId="0:121" name="Beak_Smile" id="0:342">{bills[1]}</Image>
+                <Image x="-48" y="5"  scaleX="0.80" scaleY="0.80" assetId="0:122" name="Beak_Ah" id="0:343">{bills[2]}</Image>
+                <Image x="-48" y="5"  scaleX="0.82" scaleY="0.82" assetId="0:123" name="Beak_Oh" id="0:344">{bills[3]}</Image>
+                <Image x="-48" y="5"  scaleX="0.82" scaleY="0.82" assetId="0:124" name="Beak_Grin" id="0:345">{bills[4]}</Image>
+                <Image x="-48" y="5" scaleX="0.82" scaleY="0.82" assetId="0:125" name="Beak_Worried" id="0:346">{bills[5]}</Image>
+                <Image x="-50" y="4" scaleX="0.82" scaleY="0.82" assetId="0:126" name="Beak_Blow" id="0:347">{bills[6]}</Image>
             </Solo>
 
+            </Node>
             <!-- +10% Wider Soulful Eyes & Lifted Brows! -->
+            <Solo name="EyeSampling" activeComponentId="0:330" id="0:830">
             <Solo activeComponentId="0:331" name="EyesSolo" id="0:330">
                 <Image x="-22" y="-66" scaleX="0.82" scaleY="0.82" assetId="0:115" name="Eyes_Open" id="0:331"/>
                 <Image x="-22" y="-64" scaleX="0.82" scaleY="0.82" assetId="0:116" name="Eyes_Giggle" id="0:332"/>
                 <Image x="-22" y="-66" scaleX="0.82" scaleY="0.82" assetId="0:117" name="Eyes_Worried" id="0:333"/>
                 <Image x="-22" y="-66" scaleX="0.82" scaleY="0.82" assetId="0:118" name="Eyes_Sleepy" id="0:334"/>
             </Solo>
+            <Solo activeComponentId="0:931" name="TurnEyesSolo" id="0:930">
+                <Image x="-22" y="-66" scaleX="0.82" scaleY="0.82" assetId="0:115" name="TurnEyes_Open" id="0:931">{eyes[0]}</Image>
+                <Image x="-22" y="-64" scaleX="0.82" scaleY="0.82" assetId="0:116" name="TurnEyes_Giggle" id="0:932">{eyes[1]}</Image>
+                <Image x="-22" y="-66" scaleX="0.82" scaleY="0.82" assetId="0:117" name="TurnEyes_Worried" id="0:933">{eyes[2]}</Image>
+                <Image x="-22" y="-66" scaleX="0.82" scaleY="0.82" assetId="0:118" name="TurnEyes_Sleepy" id="0:934">{eyes[3]}</Image>
+            </Solo>
+            </Solo>
 
-            <Image x="-8" y="-68" scaleX="0.86" scaleY="0.86" assetId="0:111" name="DuckHeadBlank" id="0:325"/>
+            <Solo activeComponentId="0:325" id="0:831">
+                <Image x="-8" y="-68" scaleX="0.86" scaleY="0.86" assetId="0:111" name="DuckHeadBlank" id="0:325"/>
+                <Image x="-8" y="-68" scaleX="0.86" scaleY="0.86" assetId="0:111" name="TurnDuckHeadBlank" id="0:925">{head}</Image>
+            </Solo>
         </Node>
 
         <!-- [LAYER 4] OUTFIT FRONT LAYERS (RED KNIT BANDANA #3 + TAN EXPLORER SATCHEL #10 ON TORSO!) -->
@@ -690,7 +854,10 @@ def build_rml():
             <TranslationConstraint targetId="0:231" strength="1" name="OutFPos"/>
             <RotationConstraint targetId="0:231" strength="1" copyFactor="1" offset="true" name="OutFRot"/>
             <Image x="12" y="-20" scaleX="0.54" scaleY="0.54" rotation="-0.08" assetId="0:160" name="BandanaFrontImg" id="0:410"/>
-            <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:162" name="SatchelFrontImg" id="0:411"/>
+            <Solo activeComponentId="0:411" id="0:832">
+                <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:162" name="SatchelFrontImg" id="0:411"/>
+                <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:162" name="TurnSatchelFrontImg" id="0:911">{straps[0]}</Image>
+            </Solo>
         </Node>
 
         <!-- [LAYER 5] BARE FLUFFY BUTTER-YELLOW DUCKLING TORSO (ZERO LEG OBSTRUCTION!) -->
@@ -705,7 +872,10 @@ def build_rml():
             <TranslationConstraint targetId="0:231" strength="1" name="OutBPos"/>
             <RotationConstraint targetId="0:231" strength="1" copyFactor="1" offset="true" name="OutBRot"/>
             <Image x="12" y="-20" scaleX="0.54" scaleY="0.54" rotation="-0.08" assetId="0:161" name="BandanaBackImg" id="0:412"/>
-            <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:163" name="SatchelBackImg" id="0:413"/>
+            <Solo activeComponentId="0:413" id="0:833">
+                <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:163" name="SatchelBackImg" id="0:413"/>
+                <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:163" name="TurnSatchelBackImg" id="0:913">{straps[1]}</Image>
+            </Solo>
         </Node>
 
         <!-- [LAYER 7] NEAR / ANATOMICAL LEFT SOFT-MESH LEG (HIGH KNEE y=540, EXTENDED BALL-AND-SOCKET ANKLE y=621!) -->
@@ -789,13 +959,21 @@ def build_rml():
 {anims_emo}
 {anims_beak}
 {anims_outfit}
+{yaw}
+{tilt}
+{rest}
+{pucker}
 
-        <!-- ==================== 4-LAYER STATE MACHINE (MainRig) ==================== -->
+        <!-- ==================== 8-LAYER STATE MACHINE (MainRig) ==================== -->
         <StateMachine name="MainRig" id="0:700">
 {sm_loco}
 {sm_emo}
 {sm_beak}
 {sm_outfit}
+{yaw_layer}
+{tilt_layer}
+{rest_layer}
+{pucker_layer}
         </StateMachine>
     </Artboard>
 </Rive>
