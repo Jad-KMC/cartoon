@@ -107,6 +107,6 @@ python3 -I tools/eye_kit/make_preview.py rive-projects/duck/assets art/eye_kit/d
 
 ## Open items (not decided here)
 
-- Viewer gaze value for the 3/4 pose: Todd's call (preview default 0.35, 0).
+- Viewer gaze for Dippa's 3/4 pose: approved by Todd on Dec 15 as gazeX 0.35, gazeY 0.
 - Astra to check speech (beak) and mirrored (`scale(-s, s)`) playback in native
   capture.
