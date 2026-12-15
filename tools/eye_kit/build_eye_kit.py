@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Build a reversible layered eye kit from a rig's production eye PNGs.
+
+The original sprites are never modified. Every layer is written on the
+original registered canvas, so a layer can be placed in Rive with exactly the
+same Image x, y and scale as the sprite it came from.
+
+Per expression and per eye the kit contains:
+  white   reconstructed sclera, extended under the pupil and 1 px under the rim
+  pupil   original pupil pixels with their catchlight (moves with gaze)
+  rim     fixed outline and any fixed lid line (drawn above the pupil)
+  lidfix  the fixed sleepy lid, when the expression has one
+  lid_XX  procedural blink lid at closure XX/100 (stepped fallback for Rive)
+  aperture.png + an SVG path (Rive clips with vector shapes, not image alpha)
+plus one brow layer per side. manifest.json records sources, hashes, pivots,
+gaze envelopes, draw order and the parity check against the original.
+
+Usage: python3 -I tools/eye_kit/build_eye_kit.py <assets_dir> <out_dir> [--rig duck]
+"""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+
+RIGS = {
+    # expressions whose eyes can track; 'swap' expressions stay whole sprites
+    'duck': {'track': ['open', 'worried', 'sleepy'], 'swap': ['giggle']},
+    'koala': {'track': ['open', 'worried', 'sleepy'], 'swap': ['laugh']},
+}
+LID_STEPS = [i / 20 for i in range(21)]
+ENVELOPE_INSIDE = 0.80  # share of the pupil that must stay inside the eye opening
+DIRECTIONS = 24
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def classify(a):
+    r, g, b, al = [a[..., i].astype(float) for i in range(4)]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+    sat = (mx - mn) / (mx + 1)
+    solid = al > 20
+    white = solid & (lum > 150) & (sat < 0.2)
+    dark = solid & (lum < 62)
+    yellow = solid & (r > 175) & (g > 135) & (b < 150) & (sat > 0.22)
+    return solid, white, dark, yellow, lum
+
+
+def components(solid):
+    lab, n = nd.label(solid)
+    comps = []
+    for i in range(1, n + 1):
+        m = lab == i
+        ys, xs = np.where(m)
+        comps.append({'mask': m, 'n': len(xs), 'bbox': [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+                      'cx': float(xs.mean()), 'cy': float(ys.mean())})
+    comps.sort(key=lambda c: -c['n'])
+    eyes = sorted(comps[:2], key=lambda c: c['cx'])
+    brows = sorted(comps[2:4], key=lambda c: c['cx'])
+    if len(comps) != 4 or min(e['cy'] for e in eyes) < max(b['cy'] for b in brows):
+        raise SystemExit('Expected two brows above two eyes, found %d parts' % len(comps))
+    return eyes, brows
+
+
+def convex_fill(mask):
+    pts = np.argwhere(mask)[:, ::-1].astype(np.int32)
+    out = np.zeros(mask.shape, np.uint8)
+    cv2.fillConvexPoly(out, cv2.convexHull(pts), 1)
+    return out.astype(bool)
+
+
+def layer(src, mask, alpha=None):
+    out = np.zeros_like(src)
+    out[mask] = src[mask]
+    if alpha is not None:
+        out[..., 3] = np.where(mask, alpha, 0)
+    return out
+
+
+def over(dst, src):
+    """Straight-alpha source-over, in place, on uint8 RGBA."""
+    sa = src[..., 3:4].astype(float) / 255
+    da = dst[..., 3:4].astype(float) / 255
+    oa = sa + da * (1 - sa)
+    rgb = (src[..., :3] * sa + dst[..., :3] * da * (1 - sa)) / np.maximum(oa, 1e-6)
+    dst[..., :3] = np.clip(np.round(rgb), 0, 255).astype(np.uint8)
+    dst[..., 3] = np.clip(np.round(oa[..., 0] * 255), 0, 255).astype(np.uint8)
+
+
+def contour_path(mask):
+    cs, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c = max(cs, key=cv2.contourArea)
+    c = cv2.approxPolyDP(c, 0.6, True)[:, 0, :]
+    pts = [[float(x) + 0.5, float(y) + 0.5] for x, y in c]
+    d = 'M' + ' L'.join('%.1f %.1f' % (x, y) for x, y in pts) + ' Z'
+    return pts, d
+
+
+def lid_bounds(visible):
+    cols = np.where(visible.any(0))[0]
+    top = {int(x): int(np.where(visible[:, x])[0].min()) for x in cols}
+    bot = {int(x): int(np.where(visible[:, x])[0].max()) for x in cols}
+    return cols, top, bot
+
+
+def draw_lid(shape, interior, visible, closure, lid_rgb, line_rgb, ss=4):
+    """Lid covering the visible opening from its top edge down to closure (0..1).
+
+    Drawn at ss x resolution with a smooth lid line, then reduced; the result is
+    clipped by the aperture at composite time (pupil and lids share one clip)."""
+    from PIL import ImageDraw
+    h, w = shape
+    if closure <= 0:
+        return np.zeros((h, w, 4), np.uint8)
+    cols, top, bot = lid_bounds(visible)
+    xs = np.arange(cols.min(), cols.max() + 1)
+    t = np.array([top.get(int(x), np.nan) for x in xs], float)
+    b = np.array([bot.get(int(x), np.nan) for x in xs], float)
+    ok = ~np.isnan(t)
+    t = np.interp(xs, xs[ok], t[ok])
+    b = np.interp(xs, xs[ok], b[ok])
+    edge = t + closure * (b - 2.0 - t)  # at 1.0 the lid line sits just inside the lower rim
+    k = np.ones(7) / 7
+    edge = np.convolve(np.pad(edge, 3, mode='edge'), k, mode='valid')
+    img = Image.new('RGBA', (w * ss, h * ss))
+    d = ImageDraw.Draw(img)
+    poly = [((x - 1) * ss, (ty - 3) * ss) for x, ty in zip(xs, t)]
+    poly += [((x + 1) * ss, (ey + 0.5) * ss) for x, ey in list(zip(xs, edge))[::-1]]
+    d.polygon(poly, fill=tuple(int(v) for v in lid_rgb) + (255,))
+    # soft shading toward the lid edge
+    arr = np.array(img).astype(float)
+    yy = np.arange(h * ss)[:, None] / ss
+    shade = np.clip((yy - t.min()) / max(1.0, edge.max() - t.min()), 0, 1)
+    arr[..., :3] *= (1.04 - 0.10 * shade)[..., None]
+    img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    line = [(x * ss, (ey + 0.5) * ss) for x, ey in zip(xs, edge)]
+    d.line(line, fill=tuple(int(v) for v in line_rgb) + (255,), width=int(2.2 * ss), joint='curve')
+    img = img.resize((w, h), Image.LANCZOS)
+    return np.array(img)
+
+
+def smooth_fill(a, sample, target, deg=3):
+    """Fill target pixels with a smooth polynomial fit of the sample pixels' colour.
+
+    Inpainting smears the pupil's grey edge into streaks; a low-order fit keeps
+    the sclera's soft shading and nothing else."""
+    ys, xs = np.where(sample)
+    cx, cy, sc = xs.mean(), ys.mean(), max(np.ptp(xs), np.ptp(ys)) / 2 + 1
+    def basis(x, y):
+        x = (x - cx) / sc
+        y = (y - cy) / sc
+        return np.stack([x ** i * y ** j for i in range(deg + 1) for j in range(deg + 1 - i)], -1)
+    A = basis(xs.astype(float), ys.astype(float))
+    out = a[..., :3].astype(float).copy()
+    ty, tx = np.where(target)
+    B = basis(tx.astype(float), ty.astype(float))
+    for ch in range(3):
+        coef, *_ = np.linalg.lstsq(A, a[ys, xs, ch].astype(float), rcond=None)
+        out[ty, tx, ch] = B @ coef
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def envelope(pupil, interior):
+    ys, xs = np.where(pupil)
+    area = len(xs)
+    h, w = interior.shape
+    radii = []
+    for k in range(DIRECTIONS):
+        ang = 2 * math.pi * k / DIRECTIONS
+        dx, dy = math.cos(ang), math.sin(ang)
+        best = 0.0
+        for step in np.arange(0.5, 40, 0.5):
+            px = np.clip(np.round(xs + dx * step).astype(int), 0, w - 1)
+            py = np.clip(np.round(ys + dy * step).astype(int), 0, h - 1)
+            inside = interior[py, px].sum() / area
+            if inside < ENVELOPE_INSIDE:
+                break
+            best = float(step)
+        radii.append(best)
+    return radii
+
+
+def build_expression(name, src_path, out_dir, lid_rgb, line_rgb):
+    a = np.array(Image.open(src_path).convert('RGBA'))
+    solid, white, dark, yellow, lum = classify(a)
+    eyes, brows = components(solid)
+    h, w = solid.shape
+    faint = a[..., 3] > 0
+    for c in eyes + brows:
+        c['mask'] = nd.binary_dilation(c['mask'], iterations=3) & faint
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rec = {'source': src_path.name, 'sha256': sha(src_path), 'canvas': [w, h], 'eyes': {}, 'brows': {}}
+    neutral = np.zeros_like(a)
+
+    # far eye is screen-left (smaller); near eye is screen-right
+    for side, e, anat in (('far', eyes[0], 'R'), ('near', eyes[1], 'L')):
+        m = e['mask']
+        filled = nd.binary_fill_holes(m)
+        dk = dark & m
+        lab, n = nd.label(dk)
+        if n == 0:
+            raise SystemExit('%s %s: no pupil found' % (name, side))
+        core = lab == (np.argmax(nd.sum(dk, lab, range(1, n + 1))) + 1)
+        pupil = nd.binary_dilation(convex_fill(core), iterations=1) & m
+        yl = yellow & m
+        # the opening is everything lighter than the brown outline, smoothed so
+        # the clip edge is a clean curve rather than a pixel-classification edge
+        core_int = (m & (lum > 140) & (a[..., 3] > 200)) | pupil | yl
+        interior = nd.binary_fill_holes(nd.binary_closing(core_int, iterations=2)) & filled
+        interior = (nd.gaussian_filter(interior.astype(float), 1.6) > 0.5) & filled
+        lab2, n2 = nd.label(interior)
+        if n2 > 1:
+            interior = lab2 == (np.argmax(nd.sum(interior, lab2, range(1, n2 + 1))) + 1)
+        # the opening used to clip pupil and lids sits 1 px inside the outline
+        interior = nd.binary_erosion(interior, iterations=1)
+        rim = m & ~interior
+        lidfix = np.zeros_like(m)
+        if yl.sum() > 0.08 * m.sum():  # a real fixed lid, not the tan inner rim
+            lowest = np.full(w, -1)
+            for x in np.where(yl.any(0))[0]:
+                lowest[x] = np.where(yl[:, x])[0].max()
+            yy = np.arange(h)[:, None]
+            have = lowest >= 0
+            lowest = np.where(have, nd.median_filter(np.where(have, lowest, lowest[have].max()), size=9), -1)
+            lidfix = filled & (lowest[None, :] >= 0) & (yy <= lowest[None, :] + 3)
+            lidfix = nd.binary_closing(lidfix, iterations=1) & filled & interior
+        visible = interior & ~lidfix
+
+        # white: the original eye with only the pupil (and any fixed lid) painted out,
+        # so the neutral recomposite is the original pixel for pixel
+        paint = pupil | lidfix
+        inp = smooth_fill(a, (white & m & interior) & ~nd.binary_dilation(paint, iterations=2), paint)
+        white_rgba = np.zeros_like(a)
+        white_rgba[m & interior] = a[m & interior]
+        white_rgba[paint, :3] = inp[paint]
+        white_rgba[paint, 3] = a[paint, 3]
+
+        pupil_rgba = layer(a, pupil)
+        rim_rgba = layer(a, rim)
+        lidfix_rgba = layer(a, lidfix)
+        files = {}
+        for key, img in (('white', white_rgba), ('pupil', pupil_rgba), ('rim', rim_rgba)):
+            fn = '%s_%s.png' % (side, key)
+            Image.fromarray(img).save(out_dir / fn)
+            files[key] = fn
+        if lidfix.any():
+            fn = '%s_lidfix.png' % side
+            Image.fromarray(lidfix_rgba).save(out_dir / fn)
+            files['lidfix'] = fn
+        Image.fromarray((interior * 255).astype(np.uint8)).save(out_dir / ('%s_aperture.png' % side))
+        files['aperture'] = '%s_aperture.png' % side
+        lids = []
+        for c in LID_STEPS[1:]:
+            img = draw_lid((h, w), interior, visible, c, lid_rgb, line_rgb)
+            fn = '%s_lid_%03d.png' % (side, round(c * 100))
+            Image.fromarray(img).save(out_dir / fn)
+            lids.append(fn)
+        files['lids'] = lids
+        pts, d = contour_path(interior)
+        ys, xs = np.where(pupil)
+        radii = envelope(pupil, interior)
+
+        # neutral recomposite: white, pupil, fixed lid, rim
+        for img in (white_rgba, pupil_rgba, lidfix_rgba, rim_rgba):
+            over(neutral, img)
+        rec['eyes'][side] = {
+            'anatomical': anat, 'screen': 'left' if side == 'far' else 'right', 'files': files,
+            'pupilCenter': [float(xs.mean()), float(ys.mean())], 'pupilArea': int(len(xs)),
+            'aperturePath': d, 'aperturePoints': pts,
+            'gazeEnvelope': {'directions': DIRECTIONS, 'radiiPx': radii, 'minInside': ENVELOPE_INSIDE,
+                             'note': 'radius per direction, 0 = +x (screen right), clockwise in image space'},
+        }
+    for side, b, anat in (('far', brows[0], 'R'), ('near', brows[1], 'L')):
+        fn = 'brow_%s.png' % side
+        Image.fromarray(layer(a, b['mask'])).save(out_dir / fn)
+        rec['brows'][side] = {'anatomical': anat, 'file': fn, 'pivot': [b['cx'], b['cy']], 'bbox': b['bbox']}
+        over(neutral, layer(a, b['mask']))
+    Image.fromarray(neutral).save(out_dir / 'neutral_recomposite.png')
+    pm = lambda x: x[..., :3].astype(float) * x[..., 3:4] / 255
+    diff = np.abs(pm(neutral) - pm(a))
+    rec['parity'] = {'maxAbsDiff': int(diff.max()), 'pixelsOver2': int((diff.max(-1) > 2).sum()), 'note': 'premultiplied RGB difference vs the original sprite',
+                     'pixelsOver16': int((diff.max(-1) > 16).sum())}
+    rec['drawOrder'] = ['white', 'pupil (clipped by aperture)', 'lid_XX (clipped by aperture)', 'lidfix', 'rim', 'brow']
+    return rec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('assets', type=Path)
+    ap.add_argument('out', type=Path)
+    ap.add_argument('--rig', default='duck')
+    ap.add_argument('--source-rev', default='')
+    args = ap.parse_args()
+    cfg = RIGS[args.rig]
+    # lid colour comes from the approved sleepy sprite; line colour from the rim
+    s = np.array(Image.open(args.assets / 'eyes_sleepy.png').convert('RGBA'))
+    _, wh, dk, ye, _ = classify(s)
+    lid_rgb = s[ye][:, :3].mean(0)
+    o = np.array(Image.open(args.assets / 'eyes_open.png').convert('RGBA'))
+    solid, wh, dk, ye, lum = classify(o)
+    brownish = solid & ~wh & ~dk & (lum > 80) & (lum < 140) & (o[..., 3] > 240)
+    line_rgb = o[brownish][:, :3].mean(0)
+    manifest = {'rig': args.rig, 'sourceRev': args.source_rev, 'lidRGB': [int(v) for v in lid_rgb],
+                'lineRGB': [int(v) for v in line_rgb], 'lidSteps': LID_STEPS, 'expressions': {}, 'swap': {}}
+    for name in cfg['track']:
+        p = args.assets / ('eyes_%s.png' % name)
+        manifest['expressions'][name] = build_expression(name, p, args.out / name, lid_rgb, line_rgb)
+    for name in cfg['swap']:
+        p = args.assets / ('eyes_%s.png' % name)
+        manifest['swap'][name] = {'source': p.name, 'sha256': sha(p), 'gaze': 'unavailable (eyes closed)'}
+    (args.out / 'manifest.json').write_text(json.dumps(manifest, indent=1))
+    for k, v in manifest['expressions'].items():
+        print(k, v['parity'], {s: [round(r, 1) for r in e['gazeEnvelope']['radiiPx'][::6]] for s, e in v['eyes'].items()})
+
+
+if __name__ == '__main__':
+    main()
