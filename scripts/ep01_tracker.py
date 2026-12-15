@@ -17,6 +17,9 @@ READY = {"done", "built"}
 WHO = {"Dozlo", "Dippa", "Both", "—"}
 FIELDS = ["id", "track", "title", "who", "priority", "status", "scenes",
           "where", "next", "notes", "owner", "updated"]
+# Optional: "lead" (who the agreed plan gives the work to) and "depends"
+# (ids of items this one waits on).
+LEADS = {"Claude", "Astra", "Claude + Astra", "Astra + Claude", "Todd", "—"}
 
 
 def load():
@@ -47,6 +50,14 @@ def check(t):
             errors.append(f"{tag}: unknown scenes {bad}")
         if item["status"] == "in_progress" and not item["owner"]:
             errors.append(f"{tag}: in_progress needs an owner")
+        if item.get("lead", "—") not in LEADS:
+            errors.append(f"{tag}: lead must be one of {sorted(LEADS)}")
+    for item in t["items"]:
+        unknown = [d for d in item.get("depends", []) if d not in seen]
+        if unknown:
+            errors.append(f"{item.get('id')}: depends on unknown ids {unknown}")
+        if item.get("id") in item.get("depends", []):
+            errors.append(f"{item['id']}: depends on itself")
     for s in t["scenes"]:
         if s["background"] not in seen:
             errors.append(f"scene {s['n']}: background {s['background']!r} is not an item id")
@@ -79,9 +90,12 @@ def status_md(t):
         group = [i for i in items if i["track"] == key and i["status"] not in READY]
         if not group:
             continue
-        out += [f"### {name}", "", "| ID | Item | Who | Status | Owner | Next step |", "| --- | --- | --- | --- | --- | --- |"]
+        out += [f"### {name}", "", "| ID | Item | Who | Status | Lead | Owner | Waits on | Next step |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- |"]
         for i in group:
-            out.append(f"| {i['id']} | {i['title']} | {i['who']} | {i['status']} | {i['owner'] or '—'} | {i['next']} |")
+            waits = [d for d in i.get("depends", []) if by_id[d]["status"] not in READY]
+            out.append(f"| {i['id']} | {i['title']} | {i['who']} | {i['status']} | {i.get('lead') or '—'} | "
+                       f"{i['owner'] or '—'} | {', '.join(waits) or '—'} | {i['next']} |")
         out.append("")
     last = t["log"][-1]
     out += ["## Last handoff", "", f"{last['date']} · {last['who']}", "", f"- Did: {last['did']}", f"- Next: {last['next']}", ""]

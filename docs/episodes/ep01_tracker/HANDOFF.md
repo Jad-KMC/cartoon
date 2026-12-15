@@ -18,6 +18,8 @@ Every agent working on Episode 1 animation or prep starts and ends here.
 | `todo` | Not started. |
 | `blocked` | Waiting on another item or a decision. Say on what in `notes`. |
 
+Two optional fields: `lead` is who the agreed plan gives the work to (`Claude`, `Astra`, `Claude + Astra`, `Todd`), which is not the same as a claim in `owner`. `depends` lists the ids an item waits on; `STATUS.md` shows the ones not yet built or done under "Waits on".
+
 Only Todd moves an item to `done` when it is a creative call (look of a pose, a background). Technical items can be marked `done` with evidence in `where`.
 
 ## The quality-test gate (Todd, Dec 15)
@@ -27,6 +29,15 @@ Only Todd moves an item to `done` when it is a creative call (look of a pose, a 
 ## The performance engine
 
 The `ENG-` track is our own TypeScript layer between the episode JSON and `rig.ts` `bind()`. It turns acting instructions (`action`, `target`, `emotion`, `intensity`, `gesture`, `duration`, `seed`) into per-frame rig inputs: layered body/head/eyes/face/paws, eyes-then-head-then-body timing, seeded variation, and per-character personality profiles. Every output stays overridable by hand. It is plain code, so it can be built in the cloud while rig inputs are added on a machine with Rive. It can only drive inputs the rigs expose, so it grows with P1. Not tracked for Ep 1: the visual episode editor, an AI director/shot planner, and Blender for special shots.
+
+### Who does what (final plan, Todd approved Dec 15)
+
+The acceptance criteria live in [`../../performance_engine/FINAL_PLAN.md`](../../performance_engine/FINAL_PLAN.md); this tracker is the only task list.
+
+- **Claude (cloud):** compiler, adapters, frame manifest (`ENG-MANIFEST`), QA harness and candidate mode (`ENG-QA`), schema (`ENG-SCHEMA`), and the layered eye art (`ART-EYES`, Dippa first, then Dozlo).
+- **Astra (Mac, Rive):** RML, generators and all native evidence, starting with the two probes `ENG-PROBE-ATTN` (attention) and `ENG-PROBE-XFER` (prop transfer).
+- **Todd:** creative calls, including the 3/4 viewer pose, and the `ENG-TEST` verdict.
+- The full mixer (`ENG-LAYERS`) and personality profiles (`ENG-PERSONA`) stay `blocked` until both probes report. Native checks that can't run in the cloud are marked pending, never replaced by preview output.
 
 ## When you start
 
