@@ -7,7 +7,11 @@
     "studio": "remotion studio src/index.ts",
     "render:ep01": "remotion render src/index.ts Episode01Woods out/ep01_woods_colors.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit",
-    "lipsync": "bash scripts/generate_lipsync.sh"
+    "lipsync": "bash scripts/generate_lipsync.sh",
+    "build:rig": "tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .rig src/lib/rig.ts",
+    "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs",
+    "capture:ep01": "npm run build:rig && node scripts/capture.cjs src/episodes/ep01_woods_colors.json",
+    "prerender:ep01": "npm run capture:ep01"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.240",
@@ -19,6 +23,7 @@
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "pngjs": "5.0.0"
   }
 }

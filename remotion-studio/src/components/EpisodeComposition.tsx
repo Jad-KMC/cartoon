@@ -1,5 +1,6 @@
+import {PropTransfer} from './PropTransfer';
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CharacterKeyframe, EpisodeScene, EpisodeScript, PropKeyframe } from '../types/episode';
 import { getPhonemeAtTime } from '../lib/rhubarb';
 import { RivePuppet } from './RivePuppet';
@@ -11,7 +12,7 @@ function sampleCharacter(keys: CharacterKeyframe[], sec: number) {
   if (sec >= last.sec) return last;
 
   let i = 0;
-  while (i < keys.length - 1 && keys[i + 1].sec < sec) i++;
+  while (i < keys.length - 1 && keys[i + 1].sec <= sec) i++;
   const a = keys[i];
   const b = keys[i + 1];
   const p = interpolate(sec, [a.sec, b.sec], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -31,7 +32,7 @@ function sampleProp(keys: PropKeyframe[], sec: number) {
   const last = keys[keys.length - 1];
   if (sec >= last.sec) return last;
   let i = 0;
-  while (i < keys.length - 1 && keys[i + 1].sec < sec) i++;
+  while (i < keys.length - 1 && keys[i + 1].sec <= sec) i++;
   const a = keys[i];
   const b = keys[i + 1];
   const p = interpolate(sec, [a.sec, b.sec], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -79,27 +80,20 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
         }}
       >
         {/* Static High-Fidelity Location Plate */}
-        <img
+        <Img
           src={staticFile(`assets/${scene.backgroundPath}`)}
           alt={scene.title}
           style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
         />
 
-        {/* Characters (Rive .riv rigs or automatic PNG preview fallback) */}
+        {/* Characters (Sequential Rive captures) */}
         <RivePuppet
           character="koala"
           x={koalaPose.x}
           y={koalaPose.y}
           scale={koalaPose.scale}
           flipX={koalaPose.flipX}
-          locomotion={koalaPose.locomotion}
-          viewAngle={koalaPose.viewAngle}
-          outfit={koalaPose.outfit}
-          emotion={koalaPose.emotion}
-          handPose={koalaPose.handPose}
-          mouthPhoneme={koalaLip.phoneme}
-          gazeX={koalaPose.gazeX}
-          gazeY={koalaPose.gazeY}
+          scene={scene}
           steppedFps={steppedFps}
         />
 
@@ -109,14 +103,7 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
           y={duckPose.y}
           scale={duckPose.scale}
           flipX={duckPose.flipX}
-          locomotion={duckPose.locomotion}
-          viewAngle={duckPose.viewAngle}
-          outfit={duckPose.outfit}
-          emotion={duckPose.emotion}
-          handPose={duckPose.handPose}
-          mouthPhoneme={duckLip.phoneme}
-          gazeX={duckPose.gazeX}
-          gazeY={duckPose.gazeY}
+          scene={scene}
           steppedFps={steppedFps}
         />
 
@@ -124,8 +111,8 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
         {scene.props?.map((prop) => {
           const p = sampleProp(prop.keyframes, sec);
           if (p.visible === false) return null;
-          return (
-            <img
+          const sprite = (
+            <Img
               key={prop.id}
               src={staticFile(`assets/${prop.spritePath}`)}
               alt={prop.id}
@@ -133,11 +120,18 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
                 position: 'absolute',
                 left: p.x,
                 top: p.y,
-                zIndex: prop.zIndex ?? 20,
+                zIndex: prop.heldBy ? undefined : prop.zIndex ?? 20,
+                filter: prop.contactShadow ? (prop.heldBy ? "drop-shadow(0 2px 2px #46251255)" : "drop-shadow(0 5px 4px #46251252)") : undefined,
                 transform: `translate(-50%, -50%) rotate(${p.rotation ?? 0}deg) scale(${p.scale ?? 1})`,
               }}
             />
           );
+          if (!prop.heldBy) return sprite;
+          return <PropTransfer key={scene.id+'-'+prop.id+'-'+prop.heldBy}
+            scene={scene} character={prop.heldBy} steppedFps={steppedFps}
+            pose={prop.heldBy==='koala'?koalaPose:duckPose} zIndex={prop.zIndex ?? 20}>
+            {sprite}
+          </PropTransfer>;
         })}
 
         {/* Deterministic Water, Rain, Splash, Dust & Firefly FX */}
@@ -147,7 +141,7 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
       {/* Dialogue Audio Clips */}
       {scene.dialogue?.map((line) =>
         line.audioFile ? (
-          <Sequence key={line.id} from={Math.round(line.startSec * fps)}>
+          <Sequence key={line.id} from={Math.round(line.startSec * fps)} durationInFrames={Math.round(line.endSec * fps) - Math.round(line.startSec * fps)}>
             <Audio src={staticFile(line.audioFile)} />
           </Sequence>
         ) : null
@@ -195,3 +189,4 @@ export const EpisodeComposition: React.FC<{ script: EpisodeScript }> = ({ script
     </AbsoluteFill>
   );
 };
+
