@@ -550,7 +550,7 @@
    "title": "Head turn and tilt (incl. nod and look over shoulder)",
    "who": "Both",
    "priority": "P1",
-   "status": "in_progress",
+   "status": "partial",
    "scenes": [
     3,
     4,
@@ -560,10 +560,10 @@
     11,
     12
    ],
-   "where": "",
-   "next": "Add head rotation/tilt inputs to both rigs.",
-   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Dippa half.",
-   "owner": "Codex / production/pip",
+   "where": "production/pip @ bacda74 · rive-projects/duck/scene.rml · docs/production-qa/dippa.md",
+   "next": "Review beakPhoneme 6 around yaw 0 in dippa-pitch.jpg for a dedicated frontal pucker. Dozlo remains separate.",
+   "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Dippa half. Independent continuous headYaw (-1 left default, 0 front, +1 right) and headTilt (-1 up, 0 level default, +1 down). The frontal pucker has a doubled contour and open bills retain some left bias. No rear art or Dozlo work in this pass.",
+   "owner": "",
    "updated": "2026-12-15"
   },
   {
@@ -1231,15 +1231,15 @@
    "title": "Curious head tilt",
    "who": "Dippa",
    "priority": "P2",
-   "status": "in_progress",
+   "status": "built",
    "scenes": [
     5,
     11
    ],
-   "where": "",
-   "next": "Build as a reusable action once P1 is in.",
-   "notes": "",
-   "owner": "Codex / production/pip",
+   "where": "production/pip @ bacda74 · rive-projects/duck/scene.rml · docs/production-qa/dippa.md",
+   "next": "PIPE-BIND on production/pipeline must forward headYaw and headTilt in bind() with defaults -1 and 0.",
+   "notes": "Continuous up/down pitch on DuckRigVM. Verified with all three outfits, seven speech indices, blink, emotions and actions. Pitch uses the existing painted pupils and bill.",
+   "owner": "",
    "updated": "2026-12-15"
   },
   {
@@ -2197,6 +2197,12 @@
    "who": "Claude (thread: Add Character Performance Engine to tracker)",
    "did": "Added the 'Performance engine' track (9 ENG items) from the ChatGPT Character Performance Engine proposal. Todd chose ENG-TEST (40 s quality test) as a gate before full Ep 1 scene animation. P1 expressions now planned as ENG-FACE presets. Visual editor, AI director/shot planner and Blender for special shots are noted for after Ep 1, not tracked here.",
    "next": "Order: P1 rig inputs (Astra, Mac) in parallel with ENG-SCHEMA/LAYERS/TIMING (cloud TypeScript); then ENG-TEST for Todd review; scene animation only after it passes."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Codex (Dippa head turn, production/pip)",
+   "did": "Saved all five references in 7825d0e. Added independent yaw and pitch in bacda74. Reviewed 660 turned frames. Both rigs verified cleanly and all 197 accepted Dippa PNGs matched byte for byte. P1-HEAD remains partial for frontal bill polish and the other rig. No episode animation.",
+   "next": "Review the frontal pucker in docs/production-qa/dippa-pitch.jpg. PIPE-BIND must forward headYaw and headTilt through bind() on production/pipeline. Refresh the Claude tracker dashboard from tracker.json."
   }
  ]
 }
