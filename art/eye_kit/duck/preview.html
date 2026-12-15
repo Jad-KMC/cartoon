@@ -61,9 +61,9 @@ button:hover{border-color:var(--accent)}button.on{background:#f6e6d4;border-colo
     <p class="note">Positive tilt lifts the inner end (toward the beak): a worried shape.</p>
   </fieldset>
   <fieldset><legend>Head and beak</legend>
-    <label><span>Turn (parallax)</span><input id="turn" type="range" min="-1" max="1" step="0.01" value="0"><output></output></label>
+    <label><span>headTurn (parallax)</span><input id="turn" type="range" min="-1" max="1" step="0.01" value="0"><output></output></label>
     <div class="row"><select id="beak"></select><button id="talk">Talk</button></div>
-    <p class="note">Turn shifts the eyes, brows and beak across the head, as a sketch of the head-turn idea. It isn't the rig.</p>
+    <p class="note">headTurn moves each feature by its depth (bill most, far eye least) and narrows or widens each eye about its pupil. Gaze stays independent: it is applied inside each eye first. This is a 2D proposal for Astra's head turn, not the rig.</p>
   </fieldset>
   <fieldset><legend>Kit facts</legend><div id="facts" class="note mono"></div></fieldset>
 </section>
@@ -102,13 +102,25 @@ function eyesCanvas(expr){
     // inner end is toward the beak (screen left) for both eyes on this three-quarter face
     g.save();g.translate(px,py-raise);g.rotate(side==='near'?tilt:-tilt*0.8);g.drawImage(b.img,-px,-py);g.restore()}
   return c}
+// headTurn parallax: one control moves every feature by its depth in front of the
+// head's turn axis (head-local units at headTurn = 1) and foreshortens each eye about
+// its pupil centre. Gaze is applied inside each eye first, so it stays independent.
+const PARALLAX={far:{dx:5,sx:0.12},near:{dx:8,sx:-0.06},beak:{dx:11}};
+const KITRAW=KIT,MID=(KIT.open.eyes.far.center[0]+KIT.open.eyes.near.center[0])/2;
+function half(img,side){const c=new OffscreenCanvas(img.width,img.height),g=c.getContext('2d');
+  g.beginPath();side==='far'?g.rect(0,0,MID,img.height):g.rect(MID,0,img.width-MID,img.height);g.clip();g.drawImage(img,0,0);return c}
 function face(useOriginal){
   const c=new OffscreenCanvas(300,300),g=c.getContext('2d');g.imageSmoothingQuality='high';
   const O=[150,200],put=(img,[x,y,s],dx=0)=>{const w=img.width*s,h=img.height*s;g.drawImage(img,O[0]+x+dx-w/2,O[1]+y-h/2,w,h)};
+  const putEye=(img,[x,y,s],dx,sx,cx)=>{const w=img.width*s,h=img.height*s,left=O[0]+x-w/2,pivot=left+cx*s;
+    g.save();g.translate(pivot+dx,0);g.scale(1+sx,1);g.translate(-pivot,0);g.drawImage(img,left,O[1]+y-h/2,w,h);g.restore()};
+  const T=st.turn;
   put(I.head_blank_34,PLACE.head);
-  if(st.expr==='giggle')put(I.eyes_giggle,PLACE.eyes_giggle,st.turn*6);
-  else put(useOriginal?I['eyes_'+st.expr]:eyesCanvas(st.expr),PLACE.eyes,st.turn*6);
-  put(I[st.beak],PLACE.beaks[st.beak],st.turn*9);return c}
+  const eyes=st.expr==='giggle'?I.eyes_giggle:useOriginal?I['eyes_'+st.expr]:eyesCanvas(st.expr);
+  const place=st.expr==='giggle'?PLACE.eyes_giggle:PLACE.eyes;
+  for(const side of['far','near']){const e=KITRAW.open.eyes[side];
+    putEye(half(eyes,side),place,T*PARALLAX[side].dx,T*PARALLAX[side].sx,e.center[0])}
+  put(I[st.beak],PLACE.beaks[st.beak],T*PARALLAX.beak.dx);return c}
 let flick=0;
 function draw(){
   const z=st.zoom,eyesZoom=z===5,S=eyesZoom?5:z,W=eyesZoom?560:300*z,H=eyesZoom?300:300*z;

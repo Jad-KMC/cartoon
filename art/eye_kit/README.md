@@ -38,6 +38,22 @@ shapes, not image alpha, so the manifest also carries the same outline as
 
 `neutral_recomposite.png` is all layers at rest, for parity checks.
 
+## Vector apertures (for Rive ClippingShapes)
+
+Astra confirmed vector clipping on Dippa's RML generator with Rive 1.14.1
+(Dec 15). `tools/eye_kit/export_apertures.py` writes:
+
+- `duck/<expression>/<eye>_aperture.svg`: smooth sub-pixel outline, eye canvas pixels.
+- `duck/apertures.json`: the same outline as `canvasPx`, `imageLocal` (origin at
+  the sprite centre, before the Image's scale) and `headVisual` (after the
+  Eyes Image's x -22, y -66, scale 0.82), plus how closely it matches the PNG
+  mask (IoU 0.987-0.991, no pixel off by more than 0.75 coverage).
+- `duck/reference/<expression>/*.png` + `reference/reference.json`: expected eye
+  stacks at neutral, eight gaze extremes, the viewer value and half/closed lids,
+  with the exact pupil offsets, so a native render can be diffed pixel for pixel.
+
+The aperture PNGs stay as the raster reference.
+
 ## Measured results
 
 Neutral parity (premultiplied RGB, recomposite vs original sprite):
@@ -65,7 +81,12 @@ gaze to this envelope.
 - `duck/review/blinks.png`: open, half, full, and worried → blink → worried.
 - `duck/review/viewer_candidates.png`: "look at viewer" options for the 3/4 pose.
 - `duck/preview.html`: self-contained interactive preview (gaze, lids, blink at
-  12 Hz, brows, beak, turn parallax, original / split / difference / flicker).
+  12 Hz, brows, beak, headTurn parallax, original / split / difference / flicker).
+
+headTurn parallax in the preview (a 2D proposal for the rig's head turn): at
+headTurn = 1 the far eye and brow move 5 head units, the near eye and brow 8,
+the bill 11; the far eye widens 12% and the near eye narrows 6% about their
+pupils. Gaze is applied inside each eye before this, so it stays independent.
 
 ## Bills in the review material
 
@@ -87,7 +108,5 @@ python3 -I tools/eye_kit/make_preview.py rive-projects/duck/assets art/eye_kit/d
 ## Open items (not decided here)
 
 - Viewer gaze value for the 3/4 pose: Todd's call (preview default 0.35, 0).
-- Astra to confirm the generator can emit a ClippingShape from `aperturePath`;
-  fallback is stepped lid/pupil swaps.
 - Astra to check speech (beak) and mirrored (`scale(-s, s)`) playback in native
   capture.
