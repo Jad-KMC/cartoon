@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write a self-contained interactive HTML preview of Dozlo's layered eye kit on
-his actual face: gaze (with the unapproved look-at-viewer candidate), lids,
+his actual face: gaze (with the approved look-at-viewer value), lids,
 brows, expressions, closed laugh arcs, mouths, and a comparison against the
 original sprites. Placement is HeadUpright-local from the koala scene.rml.
 2D preview, not a Rive render.
@@ -45,6 +45,7 @@ def mask_uri(path):
 def main():
     assets, kit, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     man = json.loads((kit / 'manifest.json').read_text())
+    aps = json.loads((kit / 'apertures.json').read_text())['expressions']
     viewer = json.loads((kit / 'reference' / 'reference.json').read_text())['viewerCandidate']
     img = {n: open_uri(assets / (n + '.png')) for n in ['head_blank_34', 'eyes_open', 'eyes_worried',
                                                           'eyes_sleepy', 'eyes_laugh'] + MOUTHS}
@@ -60,6 +61,7 @@ def main():
                 'lidfix': open_uri(d / f['lidfix']) if 'lidfix' in f else None,
                 'lids': [open_uri(d / x) for x in f['lids']],
                 'radii': info['gazeEnvelope']['radiiPx'], 'center': info['pupilCenter'],
+                'clipPath': aps[e]['eyes'][side]['path'],  # the vector clip Rive uses (canvas px)
             }
         brows = {s: {'img': open_uri(d / b['file']), 'pivot': b['pivot']} for s, b in rec['brows'].items()}
         kitdata[e] = {'canvas': rec['canvas'], 'eyes': eyes, 'brows': brows, 'parity': rec['parity']}
@@ -79,7 +81,7 @@ def main():
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dozlo layered eyes · preview</title>
-<meta name="claude:search" content="An interactive preview of a cartoon koala's layered eye artwork shown on its actual face, including a candidate look-at-viewer gaze. Sliders and buttons move the gaze, close the eyelids, raise and tilt the brows, switch expressions and mouths, and compare against the original drawing.">
+<meta name="claude:search" content="An interactive preview of a cartoon koala's layered eye artwork shown on its actual face, including the approved look-at-viewer gaze. Sliders and buttons move the gaze, close the eyelids, raise and tilt the brows, switch expressions and mouths, and compare against the original drawing.">
 <style>
 :root{--ink:#2d2620;--quiet:#7a6e62;--line:#e4dccf;--bg:#faf7f1;--accent:#5f7f8c}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
@@ -115,8 +117,8 @@ button:hover{border-color:var(--accent)}button.on{background:#e3edf0;border-colo
   <p class="note" id="status"></p>
 </section>
 <section class="panel">
-  <div class="cand"><b>Look-at-viewer candidate</b> <span class="mono" id="vval"></span><br>
-    <span class="note">Not approved. Derived from Dippa's approved (0.35, 0) as the same share of each eye opening, mirrored because Dozlo faces screen right. Per eye: near <span id="vn"></span>, far <span id="vf"></span>.</span>
+  <div class="cand"><b>Look-at-viewer</b> <span class="mono" id="vval"></span><br>
+    <span class="note"><span id="vstatus"></span>. Derived from Dippa's approved (0.35, 0) as the same share of each eye opening, mirrored because Dozlo faces screen right. Per eye: near <span id="vn"></span>, far <span id="vf"></span>.</span>
     <div class="row" style="margin-top:6px"><button id="viewer">Look at viewer</button><button id="centre">Centre</button></div></div>
   <fieldset><legend>Expression</legend><div class="row" id="exprs"></div>
     <p class="note">Laugh uses the closed arcs cut from the laugh sprite, with their own brows.</p></fieldset>
@@ -147,7 +149,7 @@ const cv=document.getElementById('cv'),cx=cv.getContext('2d');let I={},K={},C={}
 async function init(){
   for(const[k,v]of Object.entries(IMG))I[k]=await load(v);
   for(const[e,rec]of Object.entries(KIT)){K[e]={eyes:{},brows:{}};
-    for(const[s,eye]of Object.entries(rec.eyes)){const o={radii:eye.radii,lids:[]};
+    for(const[s,eye]of Object.entries(rec.eyes)){const o={radii:eye.radii,lids:[],clip:new Path2D(eye.clipPath)};
       for(const k of['white','pupil','rim','aperture','lidfix'])o[k]=eye[k]?await load(eye[k]):null;
       for(const l of eye.lids)o.lids.push(await load(l));K[e].eyes[s]=o}
     for(const[s,b]of Object.entries(rec.brows))K[e].brows[s]={img:await load(b.img),pivot:b.pivot}}
@@ -157,6 +159,7 @@ async function init(){
   const ex=document.getElementById('exprs');
   for(const e of[...Object.keys(KIT),...Object.keys(CLOSED)]){const b=document.createElement('button');b.textContent=e;b.dataset.expr=e;if(e===st.expr)b.classList.add('on');ex.appendChild(b)}
   const ms=document.getElementById('mouth');for(const k of Object.keys(IMG).filter(k=>k.startsWith('mouth_'))){const o=document.createElement('option');o.value=k;o.textContent=k.replace('mouth_','');ms.appendChild(o)}
+  document.getElementById('vstatus').textContent=VIEWER.status.startsWith('approved')?'Approved by Todd (Dec 15)':'Not approved';
   document.getElementById('vval').textContent='gazeX '+VIEWER.gazeX+', gazeY '+VIEWER.gazeY;
   document.getElementById('vn').textContent=VIEWER.derivedFrom.perEye.near.gazeX;document.getElementById('vf').textContent=VIEWER.derivedFrom.perEye.far.gazeX;
   facts();draw()}
@@ -173,7 +176,8 @@ function eyesCanvas(expr,s){
   for(const side of['far','near']){const e=k.eyes[side];g.drawImage(e.white,0,0);const lid=side==='near'?s.ln:s.lf;
     const t=new OffscreenCanvas(w,h),tg=t.getContext('2d');const[dx,dy]=offset(e.radii,s.gx,s.gy);
     tg.drawImage(e.pupil,dx,dy);const step=Math.round(lid*20);if(step>0)tg.drawImage(e.lids[step-1],0,0);
-    tg.globalCompositeOperation='destination-in';tg.drawImage(e.aperture,0,0);g.drawImage(t,0,0);
+    // vector clip, anti-aliased like Rive's ClippingShape (the PNG mask is only a pixel reference)
+    g.save();g.clip(e.clip);g.drawImage(t,0,0);g.restore();
     if(e.lidfix)g.drawImage(e.lidfix,0,0);g.drawImage(e.rim,0,0)}
   brows(g,k.brows);return c}
 const FW=400,FH=300,O=[200,225];
@@ -191,11 +195,11 @@ function draw(){
   if(st.mode==='original')src(face(true));
   else if(st.mode==='flicker')src(flick%2?face(true):face(false));
   else if(st.mode==='ab'){const v={...st,gx:flick%2?VIEWER.gazeX:0,gy:flick%2?VIEWER.gazeY:0};src(face(false,v));
-    status(flick%2?'Viewer candidate ('+VIEWER.gazeX+', '+VIEWER.gazeY+')':'Rest (0, 0)');return}
+    status(flick%2?'Look at viewer ('+VIEWER.gazeX+', '+VIEWER.gazeY+')':'Rest (0, 0)');return}
   else if(st.mode==='split'){src(face(true));cx.save();cx.beginPath();cx.rect(W*st.split,0,W,H);cx.clip();src(face(false));cx.restore();
     cx.strokeStyle='#5f7f8c';cx.lineWidth=2;cx.beginPath();cx.moveTo(W*st.split,0);cx.lineTo(W*st.split,H);cx.stroke()}
   else src(face(false));
-  status(CLOSED[st.expr]?'Laugh: closed arcs':'Gaze '+st.gx.toFixed(2)+', '+st.gy.toFixed(2)+(Math.abs(st.gx-VIEWER.gazeX)<0.005&&Math.abs(st.gy-VIEWER.gazeY)<0.005?' (viewer candidate)':'')+' · lids '+st.ln.toFixed(2)+' / '+st.lf.toFixed(2))}
+  status(CLOSED[st.expr]?'Laugh: closed arcs':'Gaze '+st.gx.toFixed(2)+', '+st.gy.toFixed(2)+(Math.abs(st.gx-VIEWER.gazeX)<0.005&&Math.abs(st.gy-VIEWER.gazeY)<0.005?' (look at viewer)':'')+' · lids '+st.ln.toFixed(2)+' / '+st.lf.toFixed(2))}
 function status(t){document.getElementById('status').textContent=t}
 function facts(){const p=KIT[st.expr];let h='Source: '+SRC+'<br>';
   if(p){h+='Neutral parity vs original sprite: '+p.parity.pixelsOver2+' px differ by more than 2/255 (max '+p.parity.maxAbsDiff+')<br>';

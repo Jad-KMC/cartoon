@@ -124,6 +124,7 @@ Rebuild:
     python3 -I tools/eye_kit/build_eye_kit.py rive-projects/koala/assets art/eye_kit/koala --rig koala \
       --source-rev "..." --rml /tmp/koala.rml --rml-label "production/milo 0795ce1 rive-projects/koala/scene.rml"
     python3 -I tools/eye_kit/export_apertures.py art/eye_kit/koala
+    python3 -I tools/eye_kit/make_koala_preview.py rive-projects/koala/assets art/eye_kit/koala art/eye_kit/koala/preview.html
 
 - **Sides.** Dozlo faces screen-right, so his screen-left eye is the *near*
   eye (anatomical R, the larger one in every sprite) and his screen-right eye is
@@ -149,12 +150,21 @@ Rebuild:
   expression's canvas (arcs shifted by half the canvas size difference, as the
   shared registration implies).
 - **Blink lids** use his lid grey (196,192,186) and lid line (32,30,25).
-- **Viewer gaze.** Not a copy of Dippa's approved (0.35, 0). The candidate is
-  derived per eye: the same share of each eye's opening as Dippa's approved
-  shift, away from Dozlo's own facing, through his gaze envelope. Result
-  gazeX -0.43, gazeY 0 (`reference/open/viewer_candidate.png`, derivation in
-  `reference/reference.json`). It is for Todd to review on his face and is not
-  approved.
+- **Pupil-to-ring edge (`rimUnmix`).** Dozlo's sclera fades into his grey ring
+  over 2-3 px, and his pupil mask is grown 1 px. Left as they were, those
+  pixels painted a jagged white edge over a pupil that reached the outline
+  (Todd, Dec 15). The kit now splits them: the white part goes to the white
+  layer and the clip, the ring keeps only its own colour at partial alpha, and
+  the pupil's outline is the pupil colour at partial alpha. At rest the stack
+  still reproduces the original sprite; in motion the eye is white where there
+  is no pupil and pupil-dark where there is.
+- **Viewer gaze.** Approved by Todd on Dec 15 on the face preview
+  (`preview.html`). Not a copy of Dippa's approved (0.35, 0): it is derived per
+  eye as the same share of each eye's opening as Dippa's approved shift, away
+  from Dozlo's own facing, through his gaze envelope. With the rimUnmix opening
+  that is gazeX -0.35, gazeY 0 (`reference/reference.json`); the near eye's
+  pupil sits where it did in the reviewed -0.43 on the previous opening
+  (6.1 px vs 6.2 px), the far eye 0.7 px further.
 
-Parity against the originals (premultiplied, pixels over 16 levels): open 3,
-worried 0, sleepy 0, laugh 0. Aperture vector fidelity IoU 0.978 to 0.987.
+Parity against the originals (premultiplied, pixels over 16 levels): open 1,
+worried 0, sleepy 0, laugh 0. Aperture vector fidelity IoU 0.982 to 0.988.
