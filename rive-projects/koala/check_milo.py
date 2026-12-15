@@ -52,6 +52,18 @@ for i,clip in mapped.items():
         current = max(key for key in keys if key[0]<=frame)[1]
         holding = (i==2 and frame>=28) or i==4 or (i==5 and frame<24)
         require((current == grip.get('id')) == holding, f'Feather ownership mismatch in {actions[i]} at {frame}')
+# Feet must stay in the same lanes from idle through pickup, hold and release.
+for target, x, y in [(220,310,618),(221,394,608)]:
+    for index in (0,2,4,5,7):
+        node = mapped[index].find(f'KeyedObject[@objectId="0:{target}"]')
+        for prop, expected in [(13,x),(14,y)]:
+            track = node.find(f'KeyedProperty[@propertyKey="{prop}"]')
+            require({float(k.get('value')) for k in track} == {expected}, 'Sliding foot')
+for index, frame in [(2,28),(5,23),(7,28)]:
+    pelvis = mapped[index].find('KeyedObject[@objectId="0:230"]')
+    for prop, expected in [(90,336),(91,536)]:
+        key = pelvis.find(f'KeyedProperty[@propertyKey="{prop}"]/KeyFrameDouble[@frame="{frame}"]')
+        require(float(key.get('value')) == expected, 'Inconsistent crouch')
 commands = (project/'milo_qa.txt').read_text().splitlines()
 shots = [c.split()[1] for c in commands if c.startswith('screenshot ')]
 require(len(shots) == len(set(shots)) == 127, 'Expected 127 unique screenshots')
