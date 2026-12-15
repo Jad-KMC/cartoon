@@ -163,7 +163,9 @@ export interface PropPose {
  */
 export function propPose(v: ValidatedResults, h: Handoff, frame: number, placement: (a: ActorId) => Placement,
   foot: (a: ActorId) => number, side: (a: ActorId) => SocketName): PropPose {
-  const t = frame * 1000 / v.manifest.fps;
+  // The displayed sample's time, not the frame's clock time: with legacy rounding a frame can
+  // show a sample up to half a millisecond after its clock time (frame 65 at 30 fps shows 2167 ms).
+  const t = Math.max(sampleAt(v.manifest, h.from, frame).ms, sampleAt(v.manifest, h.to, frame).ms);
   const owner = t >= h.transferMs ? h.to : h.from;
   const contact = t >= h.contactMs && t < h.transferMs ? [h.from, h.to] : [owner];
   const local = socketAt(v, owner, side(owner), frame);
