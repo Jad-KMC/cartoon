@@ -12,7 +12,7 @@ stage() {
 }
 stage 47ae7a9fb04d9315667c48a348a25017b60be2b5 rive-projects/koala
 stage 1979fd801b34a42b71f40c02245de1f414b6b5d7 rive-projects/duck
-stage 589d4f2c1787df968dfff3746e75bb7baefce310 remotion-studio
+stage a3498dc487c789899cd85df9d73ffe165753c02f remotion-studio
 cd "$qa"
 rive --version
 for rig in koala duck; do
