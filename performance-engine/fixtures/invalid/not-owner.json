@@ -1,0 +1,13 @@
+{
+ "base": "handoff",
+ "set": [
+  [
+   "propOwners.leaf",
+   "koala"
+  ]
+ ],
+ "expect": [
+  "E_NOT_OWNER"
+ ],
+ "mode": "plan"
+}

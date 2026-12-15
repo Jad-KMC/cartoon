@@ -1,0 +1,13 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.1.durationMs",
+   "long"
+  ]
+ ],
+ "expect": [
+  "E_NONFINITE"
+ ],
+ "mode": "plan"
+}

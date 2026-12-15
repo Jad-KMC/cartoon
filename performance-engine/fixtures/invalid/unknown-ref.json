@@ -1,0 +1,15 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.0.start",
+   {
+    "after": "nope"
+   }
+  ]
+ ],
+ "expect": [
+  "E_UNKNOWN_REF"
+ ],
+ "mode": "plan"
+}

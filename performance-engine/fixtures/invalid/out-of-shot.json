@@ -1,0 +1,13 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.0.durationMs",
+   9000
+  ]
+ ],
+ "expect": [
+  "E_OUT_OF_SHOT"
+ ],
+ "mode": "plan"
+}

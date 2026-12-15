@@ -1,0 +1,16 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.1.start",
+   {
+    "atMs": 100,
+    "after": "finish_stroke"
+   }
+  ]
+ ],
+ "expect": [
+  "E_START"
+ ],
+ "mode": "plan"
+}

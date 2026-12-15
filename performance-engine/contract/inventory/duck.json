@@ -1,0 +1,1909 @@
+{
+ "inventoryVersion": 1,
+ "rig": "duck",
+ "revision": "c214db2524b245544069ba2f28b8a00a31d4e6c1",
+ "source": "c214db2524b245544069ba2f28b8a00a31d4e6c1:rive-projects/duck/scene.rml",
+ "artboard": {
+  "name": "DuckRig",
+  "width": 720,
+  "height": 720
+ },
+ "inputs": {
+  "beakPhoneme": {
+   "property": "0:44",
+   "type": "number",
+   "default": 0.0,
+   "layer": "BeakLipSyncLayer",
+   "values": {
+    "0": "beak_quack",
+    "1": "beak_smile",
+    "2": "beak_ah",
+    "3": "beak_oh",
+    "4": "beak_grin",
+    "5": "beak_worried",
+    "6": "beak_blow"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "emotionState": {
+   "property": "0:43",
+   "type": "number",
+   "default": 0.0,
+   "layer": "EmotionLayer",
+   "values": {
+    "0": "emo_open",
+    "1": "emo_giggle",
+    "2": "emo_worried",
+    "3": "emo_sleepy",
+    "4": "blink"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "locomotionState": {
+   "property": "0:42",
+   "type": "number",
+   "default": 0.0,
+   "layer": "LocomotionLayer",
+   "values": {
+    "0": "idle_talk",
+    "1": "waddle_walk",
+    "2": "bouncy_hop",
+    "3": "grab_block",
+    "4": "flap_fly",
+    "5": "release_block",
+    "6": "dabble",
+    "7": "wave",
+    "8": "point",
+    "9": "giggle"
+   },
+   "transitionMs": [
+    100
+   ]
+  },
+  "outfitId": {
+   "property": "0:45",
+   "type": "number",
+   "default": 0.0,
+   "layer": "OutfitLayer",
+   "values": {
+    "0": "outfit_both",
+    "1": "outfit_bandana",
+    "2": "outfit_satchel"
+   },
+   "transitionMs": [
+    0
+   ]
+  }
+ },
+ "dataBindings": [],
+ "animations": [
+  {
+   "name": "beak_ah",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "beak_blow",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "beak_grin",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "beak_oh",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "beak_quack",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "beak_smile",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "beak_worried",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "blink",
+   "fps": 24,
+   "frames": 6,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "bouncy_hop",
+   "fps": 24,
+   "frames": 32,
+   "loop": "loop",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "dabble",
+   "fps": 24,
+   "frames": 36,
+   "loop": "oneShot",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "emo_giggle",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "emo_open",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "emo_sleepy",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "emo_worried",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "flap_fly",
+   "fps": 24,
+   "frames": 16,
+   "loop": "loop",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "giggle",
+   "fps": 24,
+   "frames": 12,
+   "loop": "loop",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "grab_block",
+   "fps": 24,
+   "frames": 24,
+   "loop": "oneShot",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "idle_talk",
+   "fps": 24,
+   "frames": 48,
+   "loop": "loop",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "outfit_bandana",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "opacity"
+    ],
+    "BandanaFrontImg": [
+     "opacity"
+    ],
+    "SatchelBackImg": [
+     "opacity"
+    ],
+    "SatchelFrontImg": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "outfit_both",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "opacity"
+    ],
+    "BandanaFrontImg": [
+     "opacity"
+    ],
+    "SatchelBackImg": [
+     "opacity"
+    ],
+    "SatchelFrontImg": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "outfit_satchel",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "opacity"
+    ],
+    "BandanaFrontImg": [
+     "opacity"
+    ],
+    "SatchelBackImg": [
+     "opacity"
+    ],
+    "SatchelFrontImg": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "point",
+   "fps": 24,
+   "frames": 12,
+   "loop": "oneShot",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "release_block",
+   "fps": 24,
+   "frames": 24,
+   "loop": "oneShot",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "waddle_walk",
+   "fps": 24,
+   "frames": 24,
+   "loop": "loop",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "wave",
+   "fps": 24,
+   "frames": 24,
+   "loop": "loop",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  }
+ ],
+ "constraints": [
+  {
+   "type": "IKConstraint",
+   "name": "LegLIK",
+   "id": "0:242",
+   "on": "ShinLBone",
+   "target": "FootTargetL",
+   "targetId": "0:220",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "LegRIK",
+   "id": "0:252",
+   "on": "ShinRBone",
+   "target": "FootTargetR",
+   "targetId": "0:221",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "WingRIK",
+   "id": "0:262",
+   "on": "ForeWingRBone",
+   "target": "WingTargetR",
+   "targetId": "0:223",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "WingLIK",
+   "id": "0:272",
+   "on": "ForeWingLBone",
+   "target": "WingTargetL",
+   "targetId": "0:222",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "GrabPos",
+   "id": null,
+   "on": "GrabAssembly",
+   "target": "GrabArmBone",
+   "targetId": "0:265",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "GrabRot",
+   "id": null,
+   "on": "GrabAssembly",
+   "target": "GrabArmBone",
+   "targetId": "0:265",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "FlyWingRPos",
+   "id": null,
+   "on": "FlyWingNearAnchor",
+   "target": "UpperWingRBone",
+   "targetId": "0:260",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "FlyWingRRot",
+   "id": null,
+   "on": "FlyWingNearAnchor",
+   "target": "UpperWingRBone",
+   "targetId": "0:260",
+   "strength": 0.72,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "HeadPos",
+   "id": null,
+   "on": "HeadVisual",
+   "target": "HeadBone",
+   "targetId": "0:232",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "HeadRot",
+   "id": null,
+   "on": "HeadVisual",
+   "target": "HeadBone",
+   "targetId": "0:232",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "OutFPos",
+   "id": null,
+   "on": "OutfitFrontAnchor",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "OutFRot",
+   "id": null,
+   "on": "OutfitFrontAnchor",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "TorsoPos",
+   "id": null,
+   "on": "TorsoNakedVisual",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "TorsoRot",
+   "id": null,
+   "on": "TorsoNakedVisual",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "OutBPos",
+   "id": null,
+   "on": "OutfitBackAnchor",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "OutBRot",
+   "id": null,
+   "on": "OutfitBackAnchor",
+   "target": "TorsoBone",
+   "targetId": "0:231",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "FootRPos",
+   "id": null,
+   "on": "FootRVisual",
+   "target": "AnkleRNode",
+   "targetId": "0:253",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "FootRRotFollow",
+   "id": "0:364",
+   "on": "FootRVisual",
+   "target": "AnkleRNode",
+   "targetId": "0:253",
+   "strength": 0.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "FootLPos",
+   "id": null,
+   "on": "FootLVisual",
+   "target": "AnkleLNode",
+   "targetId": "0:243",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "FootLRotFollow",
+   "id": "0:374",
+   "on": "FootLVisual",
+   "target": "AnkleLNode",
+   "targetId": "0:243",
+   "strength": 0.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "TailPos",
+   "id": null,
+   "on": "TailVisual",
+   "target": "TailBone",
+   "targetId": "0:235",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "TailRot",
+   "id": null,
+   "on": "TailVisual",
+   "target": "TailBone",
+   "targetId": "0:235",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "WaveShoulder",
+   "id": null,
+   "on": "WaveAnchor",
+   "target": "UpperWingLBone",
+   "targetId": "0:270",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "PointShoulder",
+   "id": null,
+   "on": "PointAnchor",
+   "target": "UpperWingLBone",
+   "targetId": "0:270",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": "FlyWingLPos",
+   "id": null,
+   "on": "FlyWingFarAnchor",
+   "target": "UpperWingLBone",
+   "targetId": "0:270",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": "FlyWingLRot",
+   "id": null,
+   "on": "FlyWingFarAnchor",
+   "target": "UpperWingLBone",
+   "targetId": "0:270",
+   "strength": 0.72,
+   "targetKeyedBy": []
+  }
+ ],
+ "ikChains": [
+  {
+   "type": "IKConstraint",
+   "name": "LegLIK",
+   "id": "0:242",
+   "on": "ShinLBone",
+   "target": "FootTargetL",
+   "targetId": "0:220",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "LegRIK",
+   "id": "0:252",
+   "on": "ShinRBone",
+   "target": "FootTargetR",
+   "targetId": "0:221",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "WingRIK",
+   "id": "0:262",
+   "on": "ForeWingRBone",
+   "target": "WingTargetR",
+   "targetId": "0:223",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "type": "IKConstraint",
+   "name": "WingLIK",
+   "id": "0:272",
+   "on": "ForeWingLBone",
+   "target": "WingTargetL",
+   "targetId": "0:222",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  }
+ ],
+ "solos": [
+  {
+   "name": "WingNearModeSolo",
+   "id": "0:309",
+   "active": "WingNearSoft",
+   "children": [
+    "WingNearSoft",
+    "GripMode",
+    "FlyWingNearAnchor"
+   ],
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "BlockOwnership",
+   "id": "0:315",
+   "active": "Empty",
+   "children": [
+    "Empty",
+    "BlueTriangleBlockImg"
+   ],
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "BeakSolo",
+   "id": "0:340",
+   "active": "Beak_Quack",
+   "children": [
+    "Beak_Quack",
+    "Beak_Smile",
+    "Beak_Ah",
+    "Beak_Oh",
+    "Beak_Grin",
+    "Beak_Worried",
+    "Beak_Blow"
+   ],
+   "keyedBy": [
+    "beak_ah",
+    "beak_blow",
+    "beak_grin",
+    "beak_oh",
+    "beak_quack",
+    "beak_smile",
+    "beak_worried"
+   ]
+  },
+  {
+   "name": "EyesSolo",
+   "id": "0:330",
+   "active": "Eyes_Open",
+   "children": [
+    "Eyes_Open",
+    "Eyes_Giggle",
+    "Eyes_Worried",
+    "Eyes_Sleepy"
+   ],
+   "keyedBy": [
+    "blink",
+    "emo_giggle",
+    "emo_open",
+    "emo_sleepy",
+    "emo_worried"
+   ]
+  },
+  {
+   "name": "FootRShapeSolo",
+   "id": "0:366",
+   "active": "FootR_FlatNear34",
+   "children": [
+    "FootR_FlatNear34",
+    "FootR_Lifted",
+    "FootR_TiptoeContact"
+   ],
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "FootLShapeSolo",
+   "id": "0:376",
+   "active": "FootL_FlatSide",
+   "children": [
+    "FootL_FlatSide",
+    "FootL_Lifted",
+    "FootL_TiptoeContact"
+   ],
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "WingFarModeSolo",
+   "id": "0:389",
+   "active": "WingFarSoft",
+   "children": [
+    "WingFarSoft",
+    "WaveAnchor",
+    "PointAnchor",
+    "FlyWingFarAnchor"
+   ],
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  }
+ ],
+ "bones": [
+  {
+   "name": "ForeWingLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "ForeWingRBone",
+   "keyedBy": []
+  },
+  {
+   "name": "GrabArmBone",
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "HeadBone",
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "PelvisBone",
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "ShinLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "ShinRBone",
+   "keyedBy": []
+  },
+  {
+   "name": "TailBone",
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "ThighLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "ThighRBone",
+   "keyedBy": []
+  },
+  {
+   "name": "TorsoBone",
+   "keyedBy": [
+    "bouncy_hop",
+    "dabble",
+    "flap_fly",
+    "giggle",
+    "grab_block",
+    "idle_talk",
+    "point",
+    "release_block",
+    "waddle_walk",
+    "wave"
+   ]
+  },
+  {
+   "name": "UpperWingLBone",
+   "keyedBy": []
+  },
+  {
+   "name": "UpperWingRBone",
+   "keyedBy": []
+  }
+ ],
+ "images": [
+  "bandana_back",
+  "bandana_front",
+  "beak_ah",
+  "beak_blow",
+  "beak_grin",
+  "beak_oh",
+  "beak_quack_small",
+  "beak_smile_34",
+  "beak_worried",
+  "duck_tail",
+  "eyes_giggle",
+  "eyes_open",
+  "eyes_sleepy",
+  "eyes_worried",
+  "fly_wing_left",
+  "fly_wing_right",
+  "foot_flat_near_v4",
+  "foot_flat_v4",
+  "foot_lifted_v4",
+  "foot_tiptoe_v4",
+  "head_blank_34",
+  "leg_left_v4",
+  "leg_right_v4",
+  "prop_blue_triangle",
+  "satchel_back",
+  "satchel_front",
+  "torso_naked_34",
+  "wing_arm_grip",
+  "wing_arm_grip_thumb_front",
+  "wing_left",
+  "wing_point",
+  "wing_right",
+  "wing_wave"
+ ],
+ "clippingShapes": 0
+}

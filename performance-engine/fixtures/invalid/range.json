@@ -1,0 +1,17 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.0.overrides.0.channel",
+   "gazeX"
+  ],
+  [
+   "performances.0.overrides.0.value",
+   2
+  ]
+ ],
+ "expect": [
+  "E_RANGE"
+ ],
+ "mode": "plan"
+}

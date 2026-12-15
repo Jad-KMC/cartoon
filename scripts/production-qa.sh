@@ -1,18 +1,80 @@
 #!/usr/bin/env bash
 # Run from a fetched cartoon clone. Never writes to a checkout or starts an episode.
+#
+# Pinned mode (default): the accepted revisions below, exactly as before.
+#   scripts/production-qa.sh
+# Candidate mode: any component replaced by a commit or a local directory, plus the
+# performance engine package (default: this checkout's committed HEAD copy).
+#   scripts/production-qa.sh --candidate [koala=SRC] [duck=SRC] [pipeline=SRC] [engine=SRC]
+#   SRC = commit or branch (resolved to its full hash) | path to a local directory
+#   Local directories are copied with uncommitted files and recorded by tree digest.
+# Add --stage-only to stop after staging and printing what was loaded.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+repo=$PWD
+PINNED_koala=0795ce1ad829ec120603ed6c20d71fb21eac468b
+PINNED_duck=c214db2524b245544069ba2f28b8a00a31d4e6c1
+PINNED_pipeline=fb18c1afd1ba0edc2f3f03b07a747f8700f13a83
+declare -A DIR=([koala]=rive-projects/koala [duck]=rive-projects/duck [pipeline]=remotion-studio [engine]=performance-engine)
+declare -A MARK=([koala]=scene.rml [duck]=scene.rml [pipeline]=package.json [engine]=package.json)
+mode=pinned stage_only=0
+declare -A SRC=()
+for arg in "$@"; do
+  case "$arg" in
+    --candidate) mode=candidate ;;
+    --stage-only) stage_only=1 ;;
+    koala=*|duck=*|pipeline=*|engine=*) SRC[${arg%%=*}]=${arg#*=} ;;
+    *) echo "Unknown argument: $arg"; exit 2 ;;
+  esac
+done
+if [[ $mode == pinned && ${#SRC[@]} -gt 0 ]]; then echo "Component overrides need --candidate"; exit 2; fi
 qa=$(mktemp -d "${TMPDIR:-/tmp}/wattle-qa.XXXXXXXX")
-echo "QA evidence: $qa"
+echo "QA evidence: $qa ($mode)"
 exec > >(tee "$qa/run.log") 2>&1
-stage() {
-  git cat-file -e "$1^{commit}" || { echo "Fetch production branches from origin first"; exit 1; }
-  echo "$1 $2" >> "$qa/revisions.txt"
-  git archive "$1" "$2" | tar -xf - -C "$qa"
+
+digest() {  # tree digest of a directory: every file's path and content, uncommitted included
+  (cd "$1" && find . -type f ! -path './node_modules/*' ! -path './dist/*' ! -path './.oracle/*' ! -path './.rig/*' -print0 \
+    | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
 }
-stage 0795ce1ad829ec120603ed6c20d71fb21eac468b rive-projects/koala
-stage c214db2524b245544069ba2f28b8a00a31d4e6c1 rive-projects/duck
-stage fb18c1afd1ba0edc2f3f03b07a747f8700f13a83 remotion-studio
+stage() {  # stage NAME SRC
+  local name=$1 src=$2 path=${DIR[$1]} hash
+  if [[ -d $src ]]; then
+    [[ -f $src/${MARK[$name]} ]] || { echo "Candidate $name: $src has no ${MARK[$name]}"; exit 1; }
+    local want; want=$(digest "$src")
+    mkdir -p "$qa/$path"
+    tar -C "$src" --exclude=./node_modules --exclude=./dist --exclude=./.oracle --exclude=./.rig -cf - . | tar -xf - -C "$qa/$path"
+    local got; got=$(digest "$qa/$path")
+    [[ $want == "$got" ]] || { echo "Candidate $name: staged copy differs from $src"; exit 1; }
+    echo "$name dir $(cd "$src" && pwd) tree:$want" >> "$qa/revisions.txt"
+  else
+    hash=$(git rev-parse --verify --quiet "$src^{commit}") || { echo "Candidate $name: $src is not a commit here. Fetch it first."; exit 1; }
+    git cat-file -e "$hash:$path" 2>/dev/null || { echo "Candidate $name: $hash has no $path"; exit 1; }
+    git archive "$hash" "$path" | tar -xf - -C "$qa"
+    [[ -f $qa/$path/${MARK[$name]} ]] || { echo "Candidate $name: $hash:$path has no ${MARK[$name]}"; exit 1; }
+    echo "$name commit $hash" >> "$qa/revisions.txt"
+  fi
+}
+if [[ $mode == pinned ]]; then
+  for name in koala duck pipeline; do
+    p=PINNED_$name
+    git cat-file -e "${!p}^{commit}" || { echo "Fetch production branches from origin first"; exit 1; }
+    stage "$name" "${!p}"
+  done
+else
+  for name in koala duck pipeline; do p=PINNED_$name; stage "$name" "${SRC[$name]:-${!p}}"; done
+  stage engine "${SRC[engine]:-HEAD}"
+  mkdir -p "$qa/tools" && git show HEAD:tools/rig_inventory.py > "$qa/tools/rig_inventory.py"
+  for name in koala duck pipeline; do
+    p=PINNED_$name
+    [[ -n ${SRC[$name]:-} ]] || echo "$name: candidate not given, using pinned ${!p}"
+  done
+fi
+echo "Loaded versions:"; column -t "$qa/revisions.txt" 2>/dev/null || cat "$qa/revisions.txt"
+echo "node $(node --version 2>/dev/null || echo missing) · python $(python3 --version 2>&1 | cut -d' ' -f2)"
+if ((stage_only)); then echo "Stage only: stopping before Rive and capture."; exit 0; fi
+if [[ $mode == candidate ]]; then
+  (cd "$qa/performance-engine" && npm ci --no-audit --no-fund && REPO_ROOT=$repo npm test)
+fi
 cd "$qa"
 rive --version
 for rig in koala duck; do

@@ -1,0 +1,1191 @@
+{
+ "contractVersion": 1,
+ "notes": "Hand-maintained semantic contract. Inventory files are generated from the RML by tools/rig_inventory.py. Status: proposed = agreed name and convention only; wired = present in a candidate rig; verified = native evidence at a pinned revision. Production compilation accepts only verified.",
+ "composition": {
+  "fps": 30,
+  "nativeHz": 12,
+  "width": 1280,
+  "height": 720
+ },
+ "rigs": {
+  "koala": {
+   "rig": "koala",
+   "displayName": "Dozlo",
+   "revision": "0795ce1ad829ec120603ed6c20d71fb21eac468b",
+   "artboard": {
+    "width": 720,
+    "height": 720
+   },
+   "foot": 644,
+   "inventory": "contract/inventory/koala.json",
+   "capabilities": [
+    {
+     "channel": "locomotion",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "locomotionState",
+     "type": "enum",
+     "values": {
+      "idle_stand": 0,
+      "walk_calm": 1,
+      "reach_grab": 2,
+      "wave": 3,
+      "hold_feather": 4,
+      "release_feather": 5,
+      "point": 6,
+      "crouch": 7,
+      "hug": 8
+     },
+     "neutral": 0,
+     "owner": null,
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": "Rig animation names differ from these ids (see inventory)."
+    },
+    {
+     "channel": "emotion",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "emotionState",
+     "type": "enum",
+     "values": {
+      "happy": 0,
+      "giggle": 1,
+      "worried": 2,
+      "sleepy": 3,
+      "blink": 4
+     },
+     "neutral": 0,
+     "owner": null,
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": "blink is an emotion state today; keep it exclusive of procedural lids."
+    },
+    {
+     "channel": "outfit",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "outfitId",
+     "type": "enum",
+     "values": {
+      "default": 0,
+      "raincoat": 1,
+      "pajamas": 2
+     },
+     "neutral": 0,
+     "owner": null,
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": ""
+    },
+    {
+     "channel": "mouth",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "mouthPhoneme",
+     "type": "enum",
+     "values": {
+      "rhubarb": "cue table in remotion-studio/src/lib/rhubarb.ts"
+     },
+     "neutral": 0,
+     "owner": "dialogue",
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": "Rhubarb owns the mouth while speaking; neutral phoneme 0."
+    },
+    {
+     "channel": "gazeX",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = screen right",
+     "space": "screen, before mirroring",
+     "affects": [
+      "gazeY"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "missing: Dozlo layered eye art (ART-EYES, after Dippa is proven)",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "gazeY",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = screen down",
+     "space": "screen, before mirroring",
+     "affects": [
+      "gazeX"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "missing: Dozlo layered eye art (ART-EYES, after Dippa is proven)",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "headTurn",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = screen right",
+     "space": "screen, before mirroring",
+     "affects": [
+      "gazeX"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin)",
+     "notes": ""
+    },
+    {
+     "channel": "headTilt",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = clockwise",
+     "space": "screen, before mirroring",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-ATTN",
+     "notes": ""
+    },
+    {
+     "channel": "headPitch",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = chin down",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-ATTN",
+     "notes": ""
+    },
+    {
+     "channel": "bodyLean",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = toward the character's forward direction",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": "Audit existing breathing before layering."
+    },
+    {
+     "channel": "breath",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = chest rise",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "lidL",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "closure",
+     "sign": "1 = closed",
+     "space": "anatomical left",
+     "affects": [],
+     "incompatibleActions": [
+      "emotion:blink"
+     ],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "missing: Dozlo lid and brow layers",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "lidR",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "closure",
+     "sign": "1 = closed",
+     "space": "anatomical right",
+     "affects": [],
+     "incompatibleActions": [
+      "emotion:blink"
+     ],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "missing: Dozlo lid and brow layers",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "browL",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = lift",
+     "space": "anatomical left",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "missing: Dozlo lid and brow layers",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "browR",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = lift",
+     "space": "anatomical right",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "missing: Dozlo lid and brow layers",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "mouthCurve",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = smile",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": "Optional, default off; must be compatible with every phoneme."
+    },
+    {
+     "channel": "earL",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = lift",
+     "space": "anatomical left",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "earR",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = lift",
+     "space": "anatomical right",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "reachLX",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard right",
+     "space": "rig local",
+     "affects": [
+      "HandTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachLY",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard down",
+     "space": "rig local",
+     "affects": [
+      "HandTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachLWeight",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "influence",
+     "sign": "1 = target fully applied",
+     "space": "rig",
+     "affects": [
+      "HandTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": "0 must restore the action-driven target (legacy path)."
+    },
+    {
+     "channel": "reachRX",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard right",
+     "space": "rig local",
+     "affects": [
+      "HandTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachRY",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard down",
+     "space": "rig local",
+     "affects": [
+      "HandTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachRWeight",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "influence",
+     "sign": "1 = target fully applied",
+     "space": "rig",
+     "affects": [
+      "HandTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": "0 must restore the action-driven target (legacy path)."
+    }
+   ]
+  },
+  "duck": {
+   "rig": "duck",
+   "displayName": "Dippa",
+   "revision": "c214db2524b245544069ba2f28b8a00a31d4e6c1",
+   "artboard": {
+    "width": 720,
+    "height": 720
+   },
+   "foot": 669,
+   "inventory": "contract/inventory/duck.json",
+   "capabilities": [
+    {
+     "channel": "locomotion",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "locomotionState",
+     "type": "enum",
+     "values": {
+      "idle_stand": 0,
+      "walk_calm": 1,
+      "hop": 2,
+      "grab_block": 3,
+      "flutter": 4,
+      "release_block": 5,
+      "dabble": 6,
+      "wave": 7,
+      "point": 8,
+      "giggle": 9
+     },
+     "neutral": 0,
+     "owner": null,
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": "Rig animation names differ from these ids (see inventory)."
+    },
+    {
+     "channel": "emotion",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "emotionState",
+     "type": "enum",
+     "values": {
+      "happy": 0,
+      "giggle": 1,
+      "worried": 2,
+      "sleepy": 3,
+      "blink": 4
+     },
+     "neutral": 0,
+     "owner": null,
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": "blink is an emotion state today; keep it exclusive of procedural lids."
+    },
+    {
+     "channel": "outfit",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "outfitId",
+     "type": "enum",
+     "values": {
+      "default": 0,
+      "bandana": 1,
+      "satchel": 2
+     },
+     "neutral": 0,
+     "owner": null,
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": ""
+    },
+    {
+     "channel": "mouth",
+     "kind": "discrete",
+     "status": "verified",
+     "nativeProperty": "beakPhoneme",
+     "type": "enum",
+     "values": {
+      "rhubarb": "cue table in remotion-studio/src/lib/rhubarb.ts"
+     },
+     "neutral": 1,
+     "owner": "dialogue",
+     "views": [
+      "three_quarter"
+     ],
+     "evidence": "scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac",
+     "notes": "Rhubarb owns the beak while speaking; neutral phoneme 1."
+    },
+    {
+     "channel": "gazeX",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = screen right",
+     "space": "screen, before mirroring",
+     "affects": [
+      "gazeY"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "ART-EYES Dippa kit: art/eye_kit/duck/manifest.json gazeEnvelope (per eye, 24 directions, 80% of the pupil inside the aperture)",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "gazeY",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = screen down",
+     "space": "screen, before mirroring",
+     "affects": [
+      "gazeX"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "ART-EYES Dippa kit: art/eye_kit/duck/manifest.json gazeEnvelope (per eye, 24 directions, 80% of the pupil inside the aperture)",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "headTurn",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = screen right",
+     "space": "screen, before mirroring",
+     "affects": [
+      "gazeX"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin)",
+     "notes": ""
+    },
+    {
+     "channel": "headTilt",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = clockwise",
+     "space": "screen, before mirroring",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-ATTN",
+     "notes": ""
+    },
+    {
+     "channel": "headPitch",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = chin down",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-ATTN",
+     "notes": ""
+    },
+    {
+     "channel": "bodyLean",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = toward the character's forward direction",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": "Audit existing breathing before layering."
+    },
+    {
+     "channel": "breath",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = chest rise",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "lidL",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "closure",
+     "sign": "1 = closed",
+     "space": "anatomical left",
+     "affects": [],
+     "incompatibleActions": [
+      "emotion:blink"
+     ],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "lidR",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "closure",
+     "sign": "1 = closed",
+     "space": "anatomical right",
+     "affects": [],
+     "incompatibleActions": [
+      "emotion:blink"
+     ],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "browL",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = lift",
+     "space": "anatomical left",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "browR",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = lift",
+     "space": "anatomical right",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
+     "evidence": null,
+     "notes": ""
+    },
+    {
+     "channel": "mouthCurve",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      -1,
+      1
+     ],
+     "units": "normalized",
+     "sign": "positive = smile",
+     "space": "rig",
+     "affects": [],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": null,
+     "notes": "Optional, default off; must be compatible with every phoneme."
+    },
+    {
+     "channel": "reachLX",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard right",
+     "space": "rig local",
+     "affects": [
+      "WingTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachLY",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard down",
+     "space": "rig local",
+     "affects": [
+      "WingTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachLWeight",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "influence",
+     "sign": "1 = target fully applied",
+     "space": "rig",
+     "affects": [
+      "WingTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "pending: ENG-PROBE-XFER",
+     "notes": "0 must restore the action-driven target (legacy path)."
+    },
+    {
+     "channel": "reachRX",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard right",
+     "space": "rig local",
+     "affects": [
+      "WingTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachRY",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": null,
+     "range": [
+      0,
+      720
+     ],
+     "units": "artboard px",
+     "sign": "positive = artboard down",
+     "space": "rig local",
+     "affects": [
+      "WingTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER",
+     "notes": ""
+    },
+    {
+     "channel": "reachRWeight",
+     "kind": "continuous",
+     "status": "proposed",
+     "nativeProperty": null,
+     "type": "number",
+     "neutral": 0,
+     "range": [
+      0,
+      1
+     ],
+     "units": "influence",
+     "sign": "1 = target fully applied",
+     "space": "rig",
+     "affects": [
+      "WingTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": null,
+     "evidence": "diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER",
+     "notes": "0 must restore the action-driven target (legacy path)."
+    }
+   ]
+  }
+ },
+ "emotionPresets": {
+  "koala": {
+   "happy": {
+    "status": "verified",
+    "emotion": "happy"
+   },
+   "giggle": {
+    "status": "verified",
+    "emotion": "giggle"
+   },
+   "worried": {
+    "status": "verified",
+    "emotion": "worried"
+   },
+   "sleepy": {
+    "status": "verified",
+    "emotion": "sleepy"
+   },
+   "curious": {
+    "status": "proposed",
+    "notes": "ENG-FACE preset; needs brows/lids/gaze"
+   },
+   "surprised": {
+    "status": "proposed",
+    "notes": "P1-SURPRISE as an ENG-FACE preset"
+   },
+   "thinking": {
+    "status": "proposed",
+    "notes": "P1-THINK as an ENG-FACE preset"
+   },
+   "disappointed": {
+    "status": "proposed",
+    "notes": "P1-SAD as an ENG-FACE preset"
+   }
+  },
+  "duck": {
+   "happy": {
+    "status": "verified",
+    "emotion": "happy"
+   },
+   "giggle": {
+    "status": "verified",
+    "emotion": "giggle"
+   },
+   "worried": {
+    "status": "verified",
+    "emotion": "worried"
+   },
+   "sleepy": {
+    "status": "verified",
+    "emotion": "sleepy"
+   },
+   "curious": {
+    "status": "proposed",
+    "notes": "ENG-FACE preset; needs brows/lids/gaze"
+   },
+   "surprised": {
+    "status": "proposed",
+    "notes": "P1-SURPRISE as an ENG-FACE preset"
+   },
+   "thinking": {
+    "status": "proposed",
+    "notes": "P1-THINK as an ENG-FACE preset"
+   },
+   "disappointed": {
+    "status": "proposed",
+    "notes": "P1-SAD as an ENG-FACE preset"
+   }
+  }
+ }
+}

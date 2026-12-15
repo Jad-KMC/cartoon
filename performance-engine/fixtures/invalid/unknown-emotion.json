@@ -1,0 +1,13 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.0.emotion",
+   "angry"
+  ]
+ ],
+ "expect": [
+  "E_EMOTION"
+ ],
+ "mode": "plan"
+}

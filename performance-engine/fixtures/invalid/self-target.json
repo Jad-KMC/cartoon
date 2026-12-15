@@ -1,0 +1,17 @@
+{
+ "base": "interruption",
+ "set": [
+  [
+   "performances.0.target",
+   {
+    "kind": "actor",
+    "id": "koala",
+    "anchor": "eyes"
+   }
+  ]
+ ],
+ "expect": [
+  "E_TARGET"
+ ],
+ "mode": "plan"
+}

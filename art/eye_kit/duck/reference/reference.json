@@ -1,0 +1,516 @@
+{
+ "version": 1,
+ "note": "Expected eye stacks for native clipping checks. Offsets are pupil shifts in canvas pixels.",
+ "cases": [
+  {
+   "expression": "open",
+   "file": "reference/open/neutral.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/right.png",
+   "gazeX": 1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     9.5,
+     0.0
+    ],
+    "near": [
+     23.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/left.png",
+   "gazeX": -1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -19.0,
+     0.0
+    ],
+    "near": [
+     -11.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/up.png",
+   "gazeX": 0,
+   "gazeY": -1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -0.0,
+     -24.0
+    ],
+    "near": [
+     -0.0,
+     -22.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/down.png",
+   "gazeX": 0,
+   "gazeY": 1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     11.0
+    ],
+    "near": [
+     0.0,
+     10.5
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/up_right.png",
+   "gazeX": 0.7071,
+   "gazeY": -0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     10.253,
+     -10.253
+    ],
+    "near": [
+     17.324,
+     -17.324
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/down_left.png",
+   "gazeX": -0.7071,
+   "gazeY": 0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -10.253,
+     10.253
+    ],
+    "near": [
+     -6.364,
+     6.364
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/viewer.png",
+   "gazeX": 0.35,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     3.325,
+     0.0
+    ],
+    "near": [
+     8.05,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/lid_half.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0.5,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "open",
+   "file": "reference/open/lid_closed.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 1,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/neutral.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/right.png",
+   "gazeX": 1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     9.0,
+     0.0
+    ],
+    "near": [
+     23.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/left.png",
+   "gazeX": -1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -19.5,
+     0.0
+    ],
+    "near": [
+     -10.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/up.png",
+   "gazeX": 0,
+   "gazeY": -1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -0.0,
+     -20.5
+    ],
+    "near": [
+     -0.0,
+     -15.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/down.png",
+   "gazeX": 0,
+   "gazeY": 1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     10.5
+    ],
+    "near": [
+     0.0,
+     11.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/up_right.png",
+   "gazeX": 0.7071,
+   "gazeY": -0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     9.192,
+     -9.192
+    ],
+    "near": [
+     11.314,
+     -11.314
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/down_left.png",
+   "gazeX": -0.7071,
+   "gazeY": 0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -10.253,
+     10.253
+    ],
+    "near": [
+     -7.425,
+     7.425
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/viewer.png",
+   "gazeX": 0.35,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     3.15,
+     0.0
+    ],
+    "near": [
+     8.05,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/lid_half.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0.5,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "worried",
+   "file": "reference/worried/lid_closed.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 1,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/neutral.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/right.png",
+   "gazeX": 1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     10.0,
+     0.0
+    ],
+    "near": [
+     24.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/left.png",
+   "gazeX": -1,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -20.5,
+     0.0
+    ],
+    "near": [
+     -12.5,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/up.png",
+   "gazeX": 0,
+   "gazeY": -1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -0.0,
+     -38.0
+    ],
+    "near": [
+     -0.0,
+     -38.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/down.png",
+   "gazeX": 0,
+   "gazeY": 1,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     12.5
+    ],
+    "near": [
+     0.0,
+     12.5
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/up_right.png",
+   "gazeX": 0.7071,
+   "gazeY": -0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     12.374,
+     -12.374
+    ],
+    "near": [
+     24.395,
+     -24.395
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/down_left.png",
+   "gazeX": -0.7071,
+   "gazeY": 0.7071,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     -11.314,
+     11.314
+    ],
+    "near": [
+     -7.425,
+     7.425
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/viewer.png",
+   "gazeX": 0.35,
+   "gazeY": 0,
+   "lid": 0,
+   "pupilOffsetPx": {
+    "far": [
+     3.5,
+     0.0
+    ],
+    "near": [
+     8.575,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/lid_half.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 0.5,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "expression": "sleepy",
+   "file": "reference/sleepy/lid_closed.png",
+   "gazeX": 0,
+   "gazeY": 0,
+   "lid": 1,
+   "pupilOffsetPx": {
+    "far": [
+     0.0,
+     0.0
+    ],
+    "near": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ]
+}
