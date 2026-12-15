@@ -1,4 +1,4 @@
-import {ownsProp} from '../lib/rig';
+import {PropTransfer} from './PropTransfer';
 import React from 'react';
 import { AbsoluteFill, Img, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CharacterKeyframe, EpisodeScene, EpisodeScript, PropKeyframe } from '../types/episode';
@@ -109,10 +109,9 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
 
         {/* Animated Props */}
         {scene.props?.map((prop) => {
-          if (prop.heldBy && ownsProp(scene,prop.heldBy,frame,fps,steppedFps)) return null;
           const p = sampleProp(prop.keyframes, sec);
           if (p.visible === false) return null;
-          return (
+          const sprite = (
             <Img
               key={prop.id}
               src={staticFile(`assets/${prop.spritePath}`)}
@@ -121,11 +120,17 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene; steppedFps: number }> = ({ 
                 position: 'absolute',
                 left: p.x,
                 top: p.y,
-                zIndex: prop.zIndex ?? 20,
+                zIndex: prop.heldBy ? undefined : prop.zIndex ?? 20,
                 transform: `translate(-50%, -50%) rotate(${p.rotation ?? 0}deg) scale(${p.scale ?? 1})`,
               }}
             />
           );
+          if (!prop.heldBy) return sprite;
+          return <PropTransfer key={scene.id+'-'+prop.id+'-'+prop.heldBy}
+            scene={scene} character={prop.heldBy} steppedFps={steppedFps}
+            pose={prop.heldBy==='koala'?koalaPose:duckPose} zIndex={prop.zIndex ?? 20}>
+            {sprite}
+          </PropTransfer>;
         })}
 
         {/* Deterministic Water, Rain, Splash, Dust & Firefly FX */}

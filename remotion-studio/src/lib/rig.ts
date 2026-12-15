@@ -47,25 +47,9 @@ export function captures(scene:EpisodeScene, id:CharacterId, fps:number, hz:numb
   return result;
 }
 
-// Contact times are native animation frames. Use the same sampled clock as the PNG.
-// Repeated positioning keys must not restart a running animation.
-export function ownsProp(scene:EpisodeScene,id:CharacterId,frame:number,fps:number,hz:number) {
-  const {sec} = tick(scene,id,frame,fps,hz);
-  let last: CharacterKeyframe | undefined;
-  for (const key of scene.characters[id]) {
-    if (key.sec > sec) break;
-    if (key.locomotion !== last?.locomotion) last = key;
-  }
-  if (!last) return false;
-  // Rive receives differences of rounded absolute timestamps. At 583ms
-  // Pip still holds the block until the next sample crosses frame 14.
-  const age = (Math.round(sec * 1000) - Math.round(last.sec * 1000)) / 1000;
-  switch (last.locomotion) {
-    case 'hold_feather': return true;
-    case 'reach_grab': return age >= 28/60;
-    case 'release_feather': return age < 24/60;
-    case 'grab_block': return age >= 10/24;
-    case 'release_block': return age < 14/24;
-    default: return false;
-  }
+// Use native ownership at the same timestamp as the rendered puppet.
+export function ownsProp(scene:EpisodeScene,id:CharacterId,frame:number,fps:number,hz:number,held:Record<string,boolean>) {
+  const ms = Math.round(tick(scene,id,frame,fps,hz).sec*1000);
+  if (typeof held[ms] !== 'boolean') throw Error('Missing ownership for '+id+' at '+ms);
+  return held[ms];
 }

@@ -25,12 +25,14 @@ for(const [id,rest,oh] of [['koala',0,2],['duck',1,3]]){
  assert.equal(lip(lines,id,3).activeLine,null);
 }
 const {ownsProp} = require('../.rig/lib/rig');
-assert.equal(ownsProp(scene,'koala',254,30,12),false);
-assert.equal(ownsProp(scene,'koala',255,30,12),true);
-const duck = [{sec:0,locomotion:'grab_block'},{sec:1,locomotion:'release_block'}];
-for (const [f,value] of [[12,false],[13,true],[47,true],[48,true],[49,true],[50,false]]) {
-  assert.equal(ownsProp({characters:{duck}},'duck',f,30,12),value);
+const held = {8417:false,8500:true};
+assert.equal(ownsProp(scene,'koala',254,30,12,held),false);
+assert.equal(ownsProp(scene,'koala',255,30,12,held),true);
+assert.throws(()=>ownsProp(scene,'duck',90,30,12,{}),/Missing ownership/);
+for (const [f,value] of [[89,true],[90,false],[94,false],[95,false]]) {
+  assert.equal(ownsProp(scene,'duck',f,30,12,{2917:true,3000:false,3083:false,3167:false}),value);
 }
+assert.equal(ownsProp(scene,'duck',94,30,12,{3083:true}),true);
 
 const {render,validateFrame} = require('./capture.cjs');
 const fs = require('node:fs');

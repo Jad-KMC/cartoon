@@ -5,7 +5,7 @@ const {PNG} = require('pngjs');
 
 // Rive 1.14.1 clears the Metal target to opaque #1d1d1d. Render identical
 // commands over two known backgrounds to recover straight RGBA, including shadows.
-function capture(project, dest, batch) {
+function capture(project, dest, batch, owner) {
   const names = [...batch.matchAll(/^screenshot (.+)$/gm)].map(m=>m[1]);
   if (!names.length || names.some(n=>!/^[-\w]+\.png$/.test(n))) throw Error('Expected local PNG names');
   const source = fs.readFileSync(path.join(project,'scene.rml'),'utf8');
@@ -16,12 +16,15 @@ function capture(project, dest, batch) {
     fs.cpSync(path.join(project,'assets'),path.join(tmp,'assets'),{recursive:true});
     fs.copyFileSync(path.join(project,'rive.yaml'),path.join(tmp,'rive.yaml'));
     fs.writeFileSync(path.join(tmp,'frames.txt'),batch);
-    for (const color of ['000000','FFFFFF']) {
+    function replay(color) {
       const plate = '<Shape x="360" y="360" name="Matte"><Rectangle width="724" height="724"/><Fill><SolidColor colorValue="FF'+color+'"/></Fill></Shape>';
       fs.writeFileSync(path.join(tmp,'scene.rml'),source.replace(shadow,'$&'+plate));
       const run = spawnSync('rive',['.','--commands=frames.txt'],{cwd:tmp,encoding:'utf8',maxBuffer:32*1024*1024});
       if (run.error || run.status !== 0 || /^err /m.test(run.stdout))
         throw run.error ?? Error(run.stderr+'\n'+run.stdout);
+    }
+    for (const color of ['000000','FFFFFF']) {
+      replay(color);
       for (const name of names) {
         const file = path.join(tmp,name);
         const black = file+'.black';
@@ -41,6 +44,7 @@ function capture(project, dest, batch) {
         fs.writeFileSync(path.join(dest,name),PNG.sync.write(img));
       }
     }
+    if (owner) require('./ownership.cjs').probe(tmp,dest,names,owner,replay);
   } finally {fs.rmSync(tmp,{recursive:true,force:true});}
 }
 module.exports = {capture};

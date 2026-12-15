@@ -81,7 +81,7 @@ function render(script) {
     fs.mkdirSync(path.dirname(dest),{recursive:true});
     const cwd = fs.mkdtempSync(dest+'-');
     try {
-      capture(project,cwd,commands(samples));
+      capture(project,cwd,commands(samples),scene.props?.some(p=>p.heldBy===id) ? id : undefined);
       for (const {ms} of samples) validateFrame(path.join(cwd,ms+'.png'));
       fs.rmSync(dest,{recursive:true,force:true});
       fs.renameSync(cwd,dest);

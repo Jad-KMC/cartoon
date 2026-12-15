@@ -76,10 +76,10 @@
           "keyframes": [
             {
               "sec": 0,
-              "x": 520,
-              "y": 502,
+              "x": 516.5,
+              "y": 504.8,
               "scale": 0.414,
-              "rotation": 92
+              "rotation": 74.5
             }
           ]
         },
@@ -90,10 +90,24 @@
           "keyframes": [
             {
               "sec": 0,
-              "x": 912,
-              "y": 474,
+              "x": 909,
+              "y": 469.5,
               "scale": 0.45,
-              "rotation": 112
+              "rotation": -60
+            },
+            {
+              "sec": 1,
+              "x": 909,
+              "y": 469.5,
+              "scale": 0.45,
+              "rotation": -60
+            },
+            {
+              "sec": 2.9,
+              "x": 906.6,
+              "y": 467.4,
+              "scale": 0.45,
+              "rotation": -57.25
             }
           ]
         }
@@ -102,20 +116,40 @@
         {
           "id": "koala",
           "speaker": "koala",
-          "text": "Hmm.",
+          "text": "Slow and see.",
           "audioFile": "koala.wav",
           "startSec": 0,
-          "endSec": 1,
+          "endSec": 1.5,
           "rhubarb": {
             "mouthCues": [
               {
                 "start": 0,
-                "end": 0.36,
+                "end": 0.06,
+                "value": "X"
+              },
+              {
+                "start": 0.06,
+                "end": 0.13,
                 "value": "B"
               },
               {
-                "start": 0.36,
-                "end": 1,
+                "start": 0.13,
+                "end": 0.26,
+                "value": "E"
+              },
+              {
+                "start": 0.26,
+                "end": 0.33,
+                "value": "F"
+              },
+              {
+                "start": 0.33,
+                "end": 0.82,
+                "value": "B"
+              },
+              {
+                "start": 0.82,
+                "end": 1.02,
                 "value": "X"
               }
             ]
@@ -124,20 +158,55 @@
         {
           "id": "duck",
           "speaker": "duck",
-          "text": "Oh!",
+          "text": "Ooh, a treasure!",
           "audioFile": "duck.wav",
           "startSec": 2,
-          "endSec": 3,
+          "endSec": 3.5,
           "rhubarb": {
             "mouthCues": [
               {
                 "start": 0,
-                "end": 0.36,
+                "end": 0.03,
+                "value": "X"
+              },
+              {
+                "start": 0.03,
+                "end": 0.17,
+                "value": "D"
+              },
+              {
+                "start": 0.17,
+                "end": 0.49,
+                "value": "B"
+              },
+              {
+                "start": 0.49,
+                "end": 0.55,
+                "value": "C"
+              },
+              {
+                "start": 0.55,
+                "end": 0.74,
+                "value": "B"
+              },
+              {
+                "start": 0.74,
+                "end": 0.81,
+                "value": "C"
+              },
+              {
+                "start": 0.81,
+                "end": 0.88,
+                "value": "B"
+              },
+              {
+                "start": 0.88,
+                "end": 1.09,
                 "value": "E"
               },
               {
-                "start": 0.36,
-                "end": 1,
+                "start": 1.09,
+                "end": 1.29,
                 "value": "X"
               }
             ]
