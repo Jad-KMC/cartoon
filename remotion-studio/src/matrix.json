@@ -1,0 +1,9 @@
+{
+ "feather_low":{"prop":"feather","rad":0.08,"delta":[104,15]},
+ "feather_mid":{"prop":"feather","rad":0.55,"delta":[105,0]},
+ "feather_high":{"prop":"feather","rad":1.04,"delta":[104,-15]},
+ "daisy_low":{"prop":"daisy","spacing":-63,"rad":0.08,"delta":[50,14]},
+ "daisy_mid":{"prop":"daisy","spacing":-63,"rad":0.55,"delta":[51,0]},
+ "daisy_high":{"prop":"daisy","spacing":-63,"rad":1.04,"delta":[50,-14]},
+ "return_feather":{"prop":"feather","rad":0.55,"delta":[105,0],"reverse":true}
+}

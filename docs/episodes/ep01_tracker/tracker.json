@@ -901,12 +901,12 @@
    "title": "Native probe B: Dippa grips and presents a prop, Dozlo takes it, 3-5 s",
    "who": "Both",
    "priority": "P1",
-   "status": "in_progress",
+   "status": "partial",
    "scenes": [],
-   "where": "native/approved-art · docs/native/README.md and tools/native",
-   "next": "Test opening and release, two props at low/middle/high positions, rotation and reversed transfer in the production adapter.",
-   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts). Measured one donor-first feather transfer. Max grip mismatch 1.18 px over 6 contact samples. Fixed grip drawings and diagnostic compositor. Three real native records passed validateResults. Reader switches at frame 65. Calibrated feather fixture only.",
-   "owner": "Astra native/transfer-matrix",
+   "where": "native/transfer-matrix · docs/native/matrix/README.md and tools/native/run_matrix.sh",
+   "next": "Review the release and thumb masks. Add intermediate grips and supported world pickup. Test moving donor driven reaches in both directions before production integration.",
+   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts). Seven native shots, 672 grip samples. Two props at low/mid/high and a reverse feather. Peak 3.20 px at 1280×720, switch motion ≤3.09 px. Remotion diagnostic also renders mirrored daisy. Invalid states rejected. Two opaque grip poses, stationary suspended start, calibrated paths.",
+   "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
    "depends": []
@@ -2432,6 +2432,12 @@
    "who": "Astra · native/approved-art",
    "did": "Rendered the approved bill and both gaze clips. Checked Dozlo’s rimUnmix kit and measured 96 grip samples through probe capture. Both probes remain partial.",
    "next": "Todd reviews native clips. Claude refits eyelids and refreshes the dashboard after merge. Continue the transfer matrix before promotion."
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Astra · native/transfer-matrix",
+   "did": "Rendered two props at three heights, reverse ownership and mirrored staging in a dedicated Remotion review. Recorded native contact and failure tests. ENG-PROBE-XFER stays partial.",
+   "next": "Todd reviews docs/native/matrix/transfers.mp4. Astra follows up on pickup, grasp and release. Claude refreshes dashboard after integration. Speech and eye work unchanged."
   }
  ]
 }
