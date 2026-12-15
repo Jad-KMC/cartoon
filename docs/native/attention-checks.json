@@ -1,0 +1,20 @@
+{
+  "duck": {
+    "coldReplayMaxChannelDelta": 0,
+    "zeroOffsetMaxChannelDelta": 0,
+    "neutral": {
+      "mean": 0.14118292205248728,
+      "max": 34,
+      "over16": 81
+    },
+    "viewer": {
+      "mean": 0.5863533098315707,
+      "max": 64,
+      "over16": 174
+    }
+  },
+  "koala": {
+    "coldReplayMaxChannelDelta": 0,
+    "zeroOffsetMaxChannelDelta": 0
+  }
+}
