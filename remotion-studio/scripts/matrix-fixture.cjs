@@ -9,7 +9,9 @@ function fixture(name){
   scene.characters.duck[0].x+=specs[name].spacing??0;
   scene.props[0].id=prop;
   if(prop==='daisy')scene.props[0].spritePath='props/learning_nature/daisy_flower.png';
-  scene.propOwners={[prop]:giver};
+  scene.propOwners={[prop]:null};
+  const {pickup,setDown,approachStartMs}=specs[name];
+  Object.assign(scene.performances[0],{support:{pickup,setDown},approachStartMs});
   Object.assign(scene.performances[0],{id:giver+'.give',actor:giver,to:reverse?'duck':'koala',prop});
   return script;
 }

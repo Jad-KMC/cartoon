@@ -13,7 +13,10 @@ function run(name){
   assert.deepEqual(checkManifest(m),[]);
   captureScene(scene,m,grip);
   const dir='public/captures/'+scene.id;
-  for(const actor of ['duck','koala'])fs.copyFileSync(root+'/'+actor+'.png',dir+'/'+actor+'.png');
+  for(const actor of ['duck','koala'])for(let k=0;k<=8;k++){
+    const file=actor+'_front'+k+'.png';
+    fs.copyFileSync(root+'/'+file,dir+'/'+file);
+  }
   fs.writeFileSync(dir+'/scene.json',JSON.stringify(scene,null,1));
   console.log('Captured',name);
 }

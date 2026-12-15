@@ -1,9 +1,182 @@
 {
- "feather_low":{"prop":"feather","rad":0.08,"delta":[104,15]},
- "feather_mid":{"prop":"feather","rad":0.55,"delta":[105,0]},
- "feather_high":{"prop":"feather","rad":1.04,"delta":[104,-15]},
- "daisy_low":{"prop":"daisy","spacing":-63,"rad":0.08,"delta":[50,14]},
- "daisy_mid":{"prop":"daisy","spacing":-63,"rad":0.55,"delta":[51,0]},
- "daisy_high":{"prop":"daisy","spacing":-63,"rad":1.04,"delta":[50,-14]},
- "return_feather":{"prop":"feather","rad":0.55,"delta":[105,0],"reverse":true}
+  "feather_low": {
+    "prop": "feather",
+    "rad": 0.08,
+    "spacing": -13,
+    "approachStartMs": 917,
+    "reverse": false,
+    "perturb": 0,
+    "pickup": {
+      "ms": 833,
+      "x": 692,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "feather_mid": {
+    "prop": "feather",
+    "rad": 0.55,
+    "spacing": -13,
+    "approachStartMs": 917,
+    "reverse": false,
+    "perturb": 0,
+    "pickup": {
+      "ms": 833,
+      "x": 692,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "feather_high": {
+    "prop": "feather",
+    "rad": 1.04,
+    "spacing": -13,
+    "approachStartMs": 917,
+    "reverse": false,
+    "perturb": 0,
+    "pickup": {
+      "ms": 833,
+      "x": 692,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "daisy_low": {
+    "prop": "daisy",
+    "spacing": -76,
+    "rad": 0.08,
+    "approachStartMs": 917,
+    "reverse": false,
+    "perturb": 0,
+    "pickup": {
+      "ms": 833,
+      "x": 683,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "daisy_mid": {
+    "prop": "daisy",
+    "spacing": -76,
+    "rad": 0.55,
+    "approachStartMs": 917,
+    "reverse": false,
+    "perturb": 0,
+    "pickup": {
+      "ms": 833,
+      "x": 683,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "daisy_high": {
+    "prop": "daisy",
+    "spacing": -76,
+    "rad": 1.04,
+    "approachStartMs": 917,
+    "reverse": false,
+    "perturb": 0,
+    "pickup": {
+      "ms": 833,
+      "x": 683,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "return_feather": {
+    "prop": "feather",
+    "rad": 0.55,
+    "reverse": true,
+    "spacing": -13,
+    "approachStartMs": 917,
+    "perturb": 0,
+    "pickup": {
+      "ms": 833,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 692,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "shift_feather": {
+    "prop": "feather",
+    "rad": 0.55,
+    "perturb": 1,
+    "spacing": -13,
+    "approachStartMs": 1000,
+    "reverse": false,
+    "pickup": {
+      "ms": 833,
+      "x": 692,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    }
+  },
+  "shift_return": {
+    "prop": "feather",
+    "rad": 0.55,
+    "reverse": true,
+    "perturb": 1,
+    "spacing": -13,
+    "approachStartMs": 1000,
+    "pickup": {
+      "ms": 833,
+      "x": 606,
+      "y": 498,
+      "rotation": 0
+    },
+    "setDown": {
+      "ms": 3333,
+      "x": 692,
+      "y": 498,
+      "rotation": 0
+    }
+  }
 }

@@ -4,7 +4,7 @@
 // are a fixed rig-local grip with a small drift so lookups can be told apart.
 
 import {FrameManifest} from './manifest';
-import {NativeResults, RESULTS_VERSION, SampleResult, passInputDigest} from './results';
+import {transferOwner, NativeResults, RESULTS_VERSION, SampleResult, passInputDigest} from './results';
 import {ActorId} from './types';
 
 export const MOCK_CALIBRATION = {revision: 'MOCK-not-a-rig-revision', method: 'mock'};
@@ -12,7 +12,10 @@ export const MOCK_CALIBRATION = {revision: 'MOCK-not-a-rig-revision', method: 'm
 /** Who owns each prop at a time, from the scene's initial owners and the handoffs. */
 export function ownerAt(m: FrameManifest, initial: Record<string, ActorId | null>, prop: string, ms: number): ActorId | null {
   let owner = initial[prop] ?? null;
-  for (const h of m.handoffs) if (h.prop === prop && ms >= h.transferMs) owner = h.to;
+  for (const h of m.handoffs) if (h.prop === prop && (h.support || ms >= h.transferMs)) {
+    const current = transferOwner(h, ms);
+    owner = current === 'world' ? null : current;
+  }
   return owner;
 }
 

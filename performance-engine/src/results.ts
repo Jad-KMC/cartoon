@@ -148,9 +148,14 @@ export function gripWorld(t: SocketTransform, actor: Placement, foot: number): S
   return {x: p.x, y: p.y, rotation: Math.atan2(s * Math.sin(t.rotation), sx * Math.cos(t.rotation))};
 }
 
+export function transferOwner(h:Handoff, ms:number) {
+  if (h.support && (ms<h.support.pickup.ms || ms>=h.support.setDown.ms)) return 'world';
+  return ms>=h.transferMs?h.to:h.from;
+}
+
 export interface PropPose {
   /** The single transform owner on this frame. */
-  owner: ActorId;
+  owner: ActorId | 'world';
   /** Grips touching the prop on this frame (both during the contact window). */
   contact: ActorId[];
   pose: SocketTransform;
@@ -166,7 +171,12 @@ export function propPose(v: ValidatedResults, h: Handoff, frame: number, placeme
   // The displayed sample's time, not the frame's clock time: with legacy rounding a frame can
   // show a sample up to half a millisecond after its clock time (frame 65 at 30 fps shows 2167 ms).
   const t = Math.max(sampleAt(v.manifest, h.from, frame).ms, sampleAt(v.manifest, h.to, frame).ms);
-  const owner = t >= h.transferMs ? h.to : h.from;
+  const owner = transferOwner(h,t);
+  if (owner==='world') {
+    const a=h.support!;
+    const {x,y,rotation}=t<a.pickup.ms?a.pickup:a.setDown;
+    return {owner,contact:[],pose:{x,y,rotation}};
+  }
   const contact = t >= h.contactMs && t < h.transferMs ? [h.from, h.to] : [owner];
   const local = socketAt(v, owner, side(owner), frame);
   return {owner, contact, pose: gripWorld(local, placement(owner), foot(owner))};

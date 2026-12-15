@@ -26,7 +26,16 @@ export type Start = {atMs: number} | {after: string; offsetMs?: number};
 
 export interface Override {channel: string; value: number; easeInMs?: number; easeOutMs?: number}
 
+export interface Support {
+  ms: number;
+  x: number;
+  y: number;
+  rotation: number;
+}
+export interface SupportedTransfer {pickup: Support; setDown: Support}
+
 export interface Performance {
+  support?: SupportedTransfer;
   id: string;
   actor: ActorId;
   start: Start;
@@ -61,7 +70,7 @@ export interface ResolvedEvent extends Performance {startMs: number; endMs: numb
  * both grips may touch from contactMs (the give's start); the recipient becomes the prop's
  * single transform owner at transferMs (the give's end).
  */
-export interface Handoff {prop: string; from: ActorId; to: ActorId; approachStartMs: number; contactMs: number; transferMs: number; event: string}
+export interface Handoff {support?: SupportedTransfer; prop: string; from: ActorId; to: ActorId; approachStartMs: number; contactMs: number; transferMs: number; event: string}
 
 export interface Resolved {
   scene: string;
@@ -89,7 +98,7 @@ const MAX_MS = 60 * 60 * 1000;
 const FIELDS = {
   scene: ['performanceVersion', 'seed', 'markers', 'propOwners', 'performances'],
   marker: ['id', 'atMs'],
-  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'overrides'],
+  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'support', 'overrides'],
   override: ['channel', 'value', 'easeInMs', 'easeOutMs'],
   target: {point: ['kind', 'x', 'y', 'mode'], actor: ['kind', 'id', 'anchor', 'mode'], prop: ['kind', 'id', 'socket', 'mode'], viewer: ['kind']},
 };
@@ -216,8 +225,18 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
     if (p.action === 'give') {
       if (!p.prop || !props.has(p.prop)) err({...at, code: 'E_PROP', field: 'prop', message: `give needs a prop from scene.props (got "${String(p.prop)}").`});
       if (!p.to || p.to === p.actor || !actorsInScene.includes(p.to)) err({...at, code: 'E_ACTOR', field: 'to', message: 'give needs "to": the other actor in the scene.'});
+      if (p.support !== undefined) {
+        if (mode !== 'probe' && mode !== 'plan')
+          err({...at, code:'E_UNSUPPORTED', field:'support', message:'Supported transfers are diagnostic only.'});
+        const {pickup, setDown} = p.support ?? {};
+        if (p.support) extra(p.support,['pickup','setDown'],at);
+        for (const t of [pickup,setDown]) if(t) extra(t,['ms','x','y','rotation'],at);
+        if (![pickup,setDown].every(t => t && Number.isInteger(t.ms) && t.ms > 0 && t.ms < durationMs &&
+          [t.x,t.y,t.rotation].every(Number.isFinite)))
+          err({...at, code:'E_SPAN', field:'support', message:'Expected finite world poses and interior pickup and set-down times.'});
+      }
       if (p.approachStartMs !== undefined) int(p.approachStartMs, 'approachStartMs', at, 0);
-    } else if (p.prop !== undefined || p.to !== undefined || p.approachStartMs !== undefined)
+    } else if (p.support !== undefined || p.prop !== undefined || p.to !== undefined || p.approachStartMs !== undefined)
       err({...at, code: 'E_UNKNOWN_FIELD', field: p.prop !== undefined ? 'prop' : p.to !== undefined ? 'to' : 'approachStartMs', message: 'prop, to and approachStartMs belong to give only.'});
 
     // Emotion presets.
@@ -332,12 +351,17 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
       continue;
     }
     const owner = owners.get(g.prop!) ?? null;
-    if (owner !== g.actor) {
+    if (g.support && (owner !== null || handoffs.some(h=>h.prop===g.prop) ||
+        !(g.support.pickup?.ms <= (g.approachStartMs ?? g.startMs) && g.support.setDown?.ms > g.endMs))) {
+      err({event:g.id, actor:g.actor, code:'E_SPAN', field:'support', message:'A supported give needs world ownership and pickup before approach, set-down after transfer.'});
+      continue;
+    }
+    if (!g.support && owner !== g.actor) {
       err({event: g.id, actor: g.actor, timeMs: g.endMs, code: 'E_NOT_OWNER', field: 'prop', message: `${g.actor} gives "${g.prop}" at ${g.endMs} ms but its owner then is ${owner ?? 'the world'}.`, fix: 'Set propOwners or add the earlier transfer.'});
       continue;
     }
-    owners.set(g.prop!, g.to!);
-    handoffs.push({prop: g.prop!, from: g.actor, to: g.to!, approachStartMs: g.approachStartMs ?? g.startMs, contactMs: g.startMs, transferMs: g.endMs, event: g.id});
+    owners.set(g.prop!, g.support ? null : g.to!);
+    handoffs.push({...(g.support ? {support:g.support} : {}), prop: g.prop!, from: g.actor, to: g.to!, approachStartMs: g.approachStartMs ?? g.startMs, contactMs: g.startMs, transferMs: g.endMs, event: g.id});
   }
 
   if (out.some(d => d.code.startsWith('E_'))) return {diagnostics: dedupe(out)};

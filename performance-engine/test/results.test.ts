@@ -132,3 +132,42 @@ test('the committed Mac integration fixture matches this plan and validates as a
   assert.deepEqual(validateResults(manifest, records, {allowMock: true}).errors, []);
   assert.ok(validateResults(manifest, records).errors.length > 0);
 });
+
+function supported() {
+  const scene = fixture('handoff');
+  scene.propOwners = {leaf:null};
+  scene.performances = scene.performances!.filter(p=>p.id!=='dozlo.give_back');
+  const give = scene.performances.find(p=>p.action==='give')!;
+  give.support = {pickup:{ms:1281,x:670,y:498,rotation:0},setDown:{ms:7345,x:512,y:498,rotation:0}};
+  return {scene,give};
+}
+
+test('off-grid world rests bracket a give in manifest, results and displayed samples',()=>{
+  const {scene,give} = supported();
+  const {manifest:m,diagnostics} = plan(scene,{fps:30,hz:12,adapters:adapters(),mode:'plan'});
+  assert.ok(m,JSON.stringify(diagnostics));
+  for (const actor of ['duck','koala'] as const) for(const t of Object.values(give.support!))
+    assert.ok(m.actors[actor]!.samples.some(s=>s.ms===t.ms));
+  const v=validateResults(m,mockResults(m,scene.propOwners!),{allowMock:true}).results!;
+  for(const [frame,owner] of [[0,'world'],[38,'world'],[39,'duck'],[153,'koala'],[220,'koala'],[221,'world']] as const){
+    const p=propPose(v,m.handoffs[0],frame,()=>({x:0,y:0}),()=>0,()=> 'gripR');
+    assert.equal(p.owner,owner);
+    if(owner==='world'){
+      assert.deepEqual(p.contact,[]);
+      assert.equal(p.pose.x,frame<40?670:512);
+    }
+    for(const actor of ['duck','koala'] as const)assert.equal(ownershipAt(v,actor,'leaf',frame),owner===actor);
+  }
+});
+
+test('supported gives reject conflicting initial ownership, bad timing and malformed world poses',()=>{
+  for(const change of ['owned','late','early','nan','production']){
+    const {scene,give}=supported();
+    if(change==='owned')scene.propOwners!.leaf='duck';
+    if(change==='late')give.support!.pickup.ms=3901;
+    if(change==='early')give.support!.setDown.ms=5100;
+    if(change==='nan')give.support!.pickup.x=NaN;
+    const result=plan(scene,{fps:30,hz:12,adapters:adapters(),mode:change==='production'?'production':'plan'});
+    assert.ok(result.diagnostics.some(d=>d.field==='support'),change);
+  }
+});

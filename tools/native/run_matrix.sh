@@ -3,10 +3,12 @@
 set -euo pipefail
 mkdir -p docs/native/matrix
 (cd remotion-studio && npm run build:rig && npm run typecheck)
+python3 tools/native/grip_check.py
 python3 tools/native/matrix.py
+python3 tools/native/reach_check.py
 cd remotion-studio
 node scripts/matrix-capture.cjs
-node_modules/.bin/tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .rig src/lib/transfer-frame.ts
+node_modules/.bin/tsc --resolveJsonModule --esModuleInterop --strict --skipLibCheck --target es2022 --module commonjs --outDir .rig src/lib/transfer-frame.ts
 node scripts/matrix-check.cjs
 browser=()
 if [[ -n "${BROWSER_PATH:-}" ]]; then browser+=("--browser-executable=$BROWSER_PATH"); fi

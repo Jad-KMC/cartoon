@@ -39,8 +39,12 @@ function probe(root,name){
         assert.equal(s.ms,Math.round(i*1000/m.hz));
         const expected=actor==='duck'?['locomotionState','presentRad','beakPhoneme']:['locomotionState','reachRX','reachRY','reachRWeight'];
         if(name){
-          expected.push('closedGrip','openGrip');
-          assert.ok([0,1].includes(trace[i].closedGrip) && trace[i].closedGrip+trace[i].openGrip===1);
+          expected.splice(0,expected.length,'locomotionState','reachRX','reachRY','reachRWeight');
+          if(actor==='duck')expected.push('presentRad','wingScale','beakPhoneme');
+          const keys=Array.from({length:9},(_,k)=>'gripKey'+k);
+          expected.push(...keys);
+          assert.equal(keys.filter(k=>trace[i][k]===1).length,1);
+          assert.ok(keys.every(k=>[0,1].includes(trace[i][k])));
         }
         assert.deepEqual(Object.keys(trace[i]),expected);
         s.data=Object.fromEntries(Object.entries(trace[i]).map(([k,v])=>{
@@ -54,7 +58,7 @@ function probe(root,name){
     m.planId=E.planIdOf(m);
     return m;
   }
-  function socket(file){
+  function socket(file,scale=1){
     const {width,height,data}=PNG.sync.read(fs.readFileSync(file));
     assert.equal(width,720);assert.equal(height,720);
     const marks=[[0,0,0],[0,0,0]];
@@ -64,9 +68,9 @@ function probe(root,name){
       a[0]+=px%width+.5;a[1]+=Math.floor(px/width)+.5;a[2]++;
     }
     const [[x,y],[u,v]]=marks.map(([x,y,n])=>{
-      assert.ok(n>=20&&n<=65,'Missing or ambiguous marker '+file);return [x/n,y/n];
+      assert.ok(n>=20*scale*scale&&n<=70*scale*scale,'Missing or ambiguous marker '+file);return [x/n,y/n];
     });
-    assert.ok(Math.abs(Math.hypot(u-x,v-y)-24)<1.4,'Invalid marker spacing');
+    assert.ok(Math.abs(Math.hypot(u-x,v-y)-24*scale)<1.4,'Invalid marker spacing');
     return {x,y,rotation:Math.atan2(v-y,u-x)};
   }
   function measure(m,pass,dir){
@@ -76,9 +80,17 @@ function probe(root,name){
     fs.writeFileSync(path.join(cwd,'commands.txt'),batch);
     const p=spawnSync('rive',['.','--commands=commands.txt'],{cwd,encoding:'utf8'});
     if(p.status!==0||/^err /m.test(p.stdout))throw p.error??Error(p.stdout+p.stderr);
-    const {prop,transferMs,from}=m.handoffs[0];
-    return s=>({ownership:{[prop]:(s.ms<transferMs)===(pass.actor===from)},
-      visible:{[prop]:false},sockets:{gripR:socket(path.join(cwd,s.file))}});
+    const h=m.handoffs[0],{prop}=h;
+    return s=>{
+      const gripR=socket(path.join(cwd,s.file),s.data.wingScale);
+      if(matrix && pass.actor===h.from){
+        const [x,y,angle]=matrix.donor[Math.round(s.ms*m.hz/1000)];
+        const a=require('./matrix-fixture.cjs').fixture(name).scenes[0].characters[h.from][0];
+        const p=E.gripWorld(gripR,a,require('../.rig/lib/rig').ground[h.from]);
+        assert.ok(Math.hypot(p.x-x,p.y-y)<.01 && Math.abs(p.rotation-angle)<.001,'Stale donor replay at '+s.ms);
+      }
+      return {ownership:{[prop]:E.transferOwner(h,s.ms)===pass.actor},visible:{[prop]:false},sockets:{gripR}};
+    };
   }
   return {prepare,project,measure};
 }

@@ -9,7 +9,7 @@ def mark(p,x,y):
         add(q,'Rectangle',width=7,height=7)
         add(add(q,'Fill'),'SolidColor',colorValue=col)
         p.remove(q);p.insert(0,q)
-def socket(file):
+def socket(file,scale=1):
     a=np.asarray(Image.open(file))
     pts=[]
     for c in [[255,0,255],[0,255,255]]:
@@ -17,7 +17,7 @@ def socket(file):
         if len(x)<20:raise ValueError((file,c,len(x)))
         pts.append(complex(x.mean()+.5,y.mean()+.5))
     v=pts[1]-pts[0]
-    assert abs(abs(v)-24)<1.4
+    assert abs(abs(v)-24*scale)<1.4
     return pts[0],math.atan2(v.imag,v.real)
 def configure(actor,markers):
     d=actor=='duck'
