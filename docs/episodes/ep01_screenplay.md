@@ -1,42 +1,48 @@
-# Where’s Yellow? | Episode 1 | Screenplay 1
+# Where’s Yellow? | Episode 1 | Screenplay 2
 
-[Final beat sheet](ep01_beat_sheet.md) · [Production decisions](ep01_wheres_yellow_notes.md)
+[Story outline](ep01_beat_sheet.md) · [Production decisions](ep01_wheres_yellow_notes.md)
 
-Target 9:10. Times are cue starts in minutes and seconds. Each action plays until the next cue. Unspoken time belongs to movement, reactions and natural sound. V marks the eight invitations. Let each response happen before revealing the answer. Play the laughs quietly. Dozlo sounds like a slightly older child. Dippa’s excitement comes from quick changes of thought. Use the working names DOZE-lo and DIP-uh.
+Dozlo (DOZE-lo) and Dippa (DIP-uh) at Wattle Creek. Provisional runtime 9:17. Cue times mark starts. V1–V6 are the six invitations to the visiting friend. Give pointing, speech and silence equal room. Let Dozlo take his time. Dippa can change her mind in the middle of a breath.
 
 ## 01 · The knock | 0:00–0:25 | S1, A
 
-**0:00** Morning at the round green door. One bird calls. Dippa enters, doubles back to the lens and smiles.
+**0:00** Morning. Dippa patters past the round green door, doubles back and smiles at the viewer.
 
 **DIPPA** Oh! You’re here!
 
-**0:04** She points to the mail slot. A soft snore rattles it.
+**0:03** A little snore rattles the mail slot.
 
-**DIPPA** Dozlo’s still sleeping. Will you help me wake him up?
+**DIPPA, whispering** Dozlo’s still sleeping. Will you help me wake him up?
 
-**0:09 · V1** She raises a wing to the wood. Leave space above the slot for the eye in both frames.
+**0:08 · V1 · DIPPA** Ready?
 
-**DIPPA** Ready? Knock. Knock. Knock.
+**0:09–0:12** Dippa lifts a wing. Three gentle wooden taps, a second apart, with room to join in.
 
-**0:10–0:13** One gentle wooden tap per word. Let the viewer knock along. The slot squeaks up. One enormous, sleepy eye.
+**DIPPA** Knock. Knock. Knock.
 
-**0:14 · DOZLO** Is it tomorrow already?
+**0:12** Wait one beat.
 
-**0:16 · DIPPA** It’s today!
+**0:13** Squeak. One enormous sleepy eye.
 
-**0:17 · DOZLO** Oh, good.
+**DOZLO** Is it tomorrow already?
 
-**0:18** Click. Hold the shut door in silence for two full seconds.
+**0:15 · DIPPA** It’s today!
+
+**0:16** His eyelid sinks shut as she finishes.
+
+**DOZLO** Oh, good.
+
+**0:18–0:20** Click. Hold the closed slot in complete silence for two seconds.
 
 **0:20 · DIPPA** …Dozlo.
 
-**0:22** Squeak. The eye reappears, a little lower.
+**0:22** Squeak. The eye reappears a little lower.
 
 **DOZLO** I’m getting up.
 
 ## 02 · Theme | 0:25–0:40 | A
 
-**0:25** The three wooden notes return. Soft plucked strings. The door opens into sunlight. Four short sung phrases over a continuous walk. Keep both faces together in portrait by curving the path toward camera.
+**0:25** The three knocks return on soft wooden notes. The door opens into sunlight.
 
 **0:26 · DIPPA, singing** Knock, knock, knock, come take a peek.
 
@@ -50,408 +56,468 @@ Target 9:10. Times are cue starts in minutes and seconds. Each action plays unti
 
 ## 03 · Hold still | 0:40–1:40 | S2, S3, A, B
 
-**0:40** Inside the hollow. A drawing on a light, stiff board, a loop of string, a glue pot and a stubby pencil. Dozlo sights along the pencil. Dippa poses on a floor cushion.
+**0:40** Inside the hollow, Dozlo sights along a stubby pencil. Dippa poses on a cushion beside the low table.
 
-**0:45 · DOZLO** Just there, Dippa. Hold still.
+**DOZLO** A little to the left.
 
-**0:48 · DIPPA** Like this?
+**0:43** She shuffles halfway across the cushion.
 
-**DOZLO** Just like—
+**DOZLO** Half a little.
 
-**0:51** His pencil touches down. She bends to check her feet. The line curls the wrong way.
+**0:46** One tiny shuffle back.
 
-**DOZLO** Nearly.
+**DOZLO** Perfect. Hold still.
 
-**0:56 · DIPPA** Try again. I’m being very still.
+**0:49 · DIPPA** Even my feet?
 
-**1:00** Tight on his pencil lowering. Tiny feet patter offscreen. He looks up at the empty cushion. In portrait, follow his gaze across the room.
+**0:51** She bends to check. His pencil curls off to one side.
 
-**1:05 · DIPPA, from the window** Have you finished?
+**DOZLO** Especially your feet.
 
-**1:08 · DOZLO** Nearly.
+**0:55 · DIPPA** Try again. I’m being very still.
 
-**1:10** He smiles, puts down the pencil and goes to the pantry.
+**0:59** He lowers the pencil. Tiny feet patter away. He looks up at the empty cushion.
+
+**1:04 · DIPPA, from across the room** Have you finished?
+
+**1:07 · DOZLO** Nearly.
+
+**1:09** He puts down the pencil and heads to the pantry.
 
 **DOZLO** I’ll get a leaf for breakfast.
 
-**1:14** Dippa inspects the tree, hollow, creek and Dozlo. Beside him, one stray curved line. She looks out the window.
+**1:13** Dippa finds a picture on a light, stiff board. Their hollow, the gum tree, the creek and Dozlo. She touches the little curl in the empty space beside him.
 
-**1:18 · DIPPA** Red leaves. Blue sky. Yellow flowers!
+**DIPPA, to herself** Who’s that?
 
-**1:22** Window to drawing, holding the same angle.
+**1:17** A moving shadow draws her to the round window.
+
+**DIPPA** Red leaves. Blue sky. Yellow flowers!
+
+**1:21** She looks from the window to the pencil lines.
 
 **DIPPA** Dozlo’s picture needs some colors. I’ll find all three!
 
-**1:27 · V2 · DIPPA, to viewer** It’s a surprise. Shhh.
+**1:26 · DIPPA, under her breath** It’s a surprise.
 
-**1:29–1:32** Wing to beak. A leaf crunches behind her.
+**1:28** Wing to beak. A rustle. She hides the board behind her back. Both ends stick out.
 
-**1:32** She hides the board behind her. Both ends stick out. Dozlo leans away, then studies the ceiling. She slides the whole board into her tiny bag. A soft wooden thunk.
+**1:31** Dozlo glances at the viewer, then turns with great interest to two almost identical gum leaves. He sniffs one. A tiny shake of the head. Dippa slips the board behind the cushion.
+
+**1:35** He sniffs the second.
+
+**DOZLO** Ah. This one.
 
 **1:37 · DIPPA** Walk?
 
-**DOZLO** …Slowly.
+**DOZLO, taking a bite** …Slowly.
 
 ## 04 · The runaway leaf | 1:40–2:35 | S4, B
 
-**1:40** Creek Trail. Dozlo steps over a log. Dippa’s feet hurry behind him.
+**1:40** On the trail Dippa trots after Dozlo.
 
 **DIPPA** Wait for me!
 
-**1:45** He’s already waiting. She hops down beside him and immediately races ahead.
+**1:43** He waits by a fallen log. He steps over a stone. She steps exactly where he stepped. He scratches his ear. She scratches the side of her head. He stops. A soft bump against his back.
 
-**DOZLO** I’ll wait here, then.
+**1:50 · DOZLO** You know you can walk beside me.
 
-**1:51** A breeze loosens a brilliant red leaf. Isolate it against the green canopy.
+**1:53 · DIPPA** I like it back here.
 
-**DIPPA** A red one! I’ll catch it.
+**1:55** A red gum leaf drifts past his ear. Dippa shoots past him.
 
-**1:56** The leaf drifts left. Dippa slides under it, wings cupped. It sails right. She follows, tiptoeing.
+**DIPPA** Ooh! A red one!
 
-**2:02 · DIPPA** Easy… easy…
+**1:59** She cups her wings under it. A breeze nudges it left, then right. She follows.
 
-**2:05** She hops. Empty wings. The leaf settles on her crown with a faint papery tick. Keep it in the vertical frame.
+**DIPPA** This way… that way… stay!
 
-**2:10 · V3 · DIPPA** Where did the red leaf go?
+**2:05 · DIPPA** Got you!
 
-**2:12–2:15** Hold her face and the leaf. She peers under one wing.
+A hop. Empty wings. The leaf settles on her head with a little tick.
 
-**2:15 · DOZLO, glancing at viewer** A little higher.
+**2:10 · V2 · DIPPA, to viewer** Where did the red leaf go?
 
-**2:18** She checks a branch. The leaf tilts as she tips her head.
+**2:12–2:15** She waits, then checks under a wing.
+
+**2:15 · DOZLO** A little higher.
+
+**2:18** She peers up at the branch.
 
 **DIPPA** Here?
 
-**DOZLO** Closer.
+**DOZLO** A little closer.
 
-**2:23** She turns a full circle in little steps. The leaf slips down between her eyes and lands across her beak.
+**2:22** She turns in a circle. The leaf slips down between her eyes and lands across her beak.
 
-**2:27 · DIPPA, muffled** Found it!
+**DIPPA** It’s tickling my nose!
 
-**2:29** She lifts it off.
+**2:26 · DIPPA, muffled** Found it!
+
+**2:28** She lifts it off.
 
 **DIPPA** One red leaf. In you go.
 
-**2:32** Satchel rustle. Dozlo holds a prickly branch aside. Running water comes forward.
+**2:31** She tucks it into her satchel. Dozlo lifts a prickly branch out of her path. The creek comes into earshot.
 
-## 05 · A very careful plan | 2:35–3:10 | C
+## 05 · A very careful plan | 2:35–3:15 | C
 
-Keep the next three scenes intact through the timed animatic. In portrait cut from bank to water along the same eyeline. Keep the net’s eventual path clear.
+Preserve scenes 5–7 in full through the timed animatic.
 
-**2:35** At a shallow bend, a thin flat blue pebble gleams among brown stones. The creek bed is visible.
+**2:35** By the bank, the blue sky ripples in the creek. A cloud passes across the reflection. One bright patch of blue stays put.
 
-**DIPPA** I think I see blue.
+**DIPPA** Look! A little piece of blue. Just like the sky!
 
-**2:39 · V4 · DIPPA** Can you point to the blue pebble?
+**2:41** She leans closer. A thin flat pebble among brown stones.
 
-**2:42–2:45** Hold on the stones. A ripple passes. Her wing enters from the bank.
+**DIPPA** It’s a pebble!
 
-**2:45 · DIPPA** There! Got it—
+**2:45** She pinches it between her wing tips.
 
-**2:48** The wet stone squirts out of her grip and skates farther into the shallows.
+**DIPPA** Got it—
+
+**2:48** It slips free and skates into the shallows.
 
 **DIPPA** Oop. Slippery.
 
-**2:51** Dozlo moves one bare toe just clear of the water. He lays a broad leaf on the bank and balances a twig on it.
+**2:51** In she goes. Tail up, beak down. She gets it almost to the surface. Plop. It slides right out of her beak.
+
+**DIPPA** I can move it. I can’t hold it!
+
+**2:56** Dozlo pulls one bare toe clear of the water. He sets a curved piece of bark on the bank and balances a twig across it.
 
 **DOZLO** Hmm. Let me think. We could make a little boat.
 
-**2:57** He slides the leaf into the creek, steering with the twig.
+**3:02** He slides the bark into the creek, steering with the twig.
 
 **DOZLO** I’ll push it out. You roll the pebble on.
 
-**3:02** The current swings the leaf around. He carefully changes sides.
+**3:07** The current swings the boat around. He carefully changes sides.
 
 **DOZLO** Then we bring it all the way back—
 
-**3:06** The empty leaf sails past him. Both heads track it.
+**3:11** The empty boat sails past him. Both heads track it.
 
 **DIPPA** Bye, boat.
 
 **DOZLO** We need a scoop.
 
-## 06 · Dippa’s Treasure Satchel | 3:10–4:05 | S5, C
+## 06 · Dippa’s Treasure Satchel | 3:15–4:12 | S5, C
 
-**3:10 · DOZLO** Have you got anything in your bag?
+**3:15 · DOZLO** Have you got anything in your bag?
 
-**3:13** Dippa turns to the viewer. The bag wiggles before she touches it.
+**3:18** Dippa turns to the viewer. The bag wiggles before she touches it.
 
 **DIPPA** Let’s have a peep!
 
-**3:16** Four plucked notes, low–high–low–higher. Two gentle shakes on the words.
+**3:21** Four plucked notes, low–high–low–higher. Give the chant ten seconds. Shake on “once” and “twice.”
 
 **BOTH, chanting** Shake it once, shake it twice. What’s inside? Let’s take a peep!
 
-**3:24** A long-handled net slides out. A pinecone rolls into the hoop. A wooden spoon rises and keeps rising. Dippa steps back to see the top.
+**3:31** A long-handled net slides out. A small cup rolls into the hoop. A wooden spoon rises and keeps rising. Dippa steps back to see the top.
 
-**3:31 · DOZLO** Why do you have a spoon?
+**DIPPA** Oh, there it is!
 
-**3:34 · DIPPA** Just in case.
+**3:38 · DOZLO** Why do you have a spoon?
 
-**3:37 · DOZLO** In case of what?
+**3:41 · DIPPA** Just in case.
 
-**3:40 · DIPPA** Soup.
+**3:44 · DOZLO** In case of what?
 
-**3:42** Dozlo accepts this with a small nod. Overhead, arrange the three tools in a fan. The spoon has a huge bowl and a short handle. Only the net spans the gap.
+**3:47 · DIPPA** Soup.
 
-**3:46 · V5 · DIPPA** Which one can reach out and scoop up our pebble?
+**3:49** Dozlo accepts this with a small nod. Overhead, arrange the three tools in a fan. The spoon has a huge bowl and a short handle. Only the net spans the gap.
 
-**3:50–3:53** Hold all three. Dozlo traces the gap with a paw.
+**3:53 · V3 · DIPPA** Which one can Dozlo use from the bank?
 
-**3:53 · DOZLO** Look how far this handle goes.
+**3:57–4:00** Hold all three. Dozlo traces the gap with a paw.
+
+**4:00 · DOZLO** Look how far this handle goes.
 
 **DIPPA** The net!
 
-**3:57** Dozlo lifts the net. Dippa drops the cone into her bag. The spoon springs halfway out. One foot presses it down. A tiny pop. The bag shrinks back.
+**4:04** Dozlo lifts the net. Dippa drops the cup into her bag. The spoon springs halfway out. One foot presses it down. A tiny pop. The bag shrinks back.
 
-## 07 · Staying dry | 4:05–4:45 | S6, C
+## 07 · Staying dry | 4:12–4:52 | S6, C
 
-**4:05** Dozlo extends the net from the bank. Its rim nudges the stone away.
+**4:12** Dozlo extends the net from the bank. Its rim nudges the stone away.
 
 **DOZLO** Slowly… oh. It keeps sliding.
 
-**4:11 · DIPPA** You hold it there. I’ll go round!
+**4:18 · DIPPA** You hold it there. I’ll go round!
 
-**4:15** She hops into ankle-deep water on the far side. He steadies the rim flat against the creek bed.
+**4:22** She waddles around the stone in ankle-deep water. He steadies the rim flat against the creek bed.
 
-**DOZLO** Ready.
+**DOZLO** Right down on the bottom. Ready.
 
-**4:20** Tail up, beak down. She nudges the flat stone over the rim. Keep the stone, beak and net in one clear shot.
+**4:27** Tail up, beak down. She nudges the flat stone over the rim. Keep the stone, beak and net in one clear shot.
 
-**4:25 · DIPPA** Lift!
+**DIPPA** In you go… just a little push…
 
-**4:27** They lift the dripping net together. The blue stone rests inside.
+**4:32 · DIPPA** Lift!
+
+**4:34** They lift the dripping net together. The blue stone rests inside.
 
 **DIPPA** One blue pebble!
 
-**4:31** He tips it into the outside pocket of her bag. Dippa shakes herself dry. The spray travels up his cardigan to his ears.
+**4:38** He tips it into her satchel. Water beads on her wings.
 
-**4:36 · DOZLO** I was trying to stay dry.
+**DIPPA** My feathers keep me dry!
 
-**4:39 · DIPPA** You did!
+**4:41** One mighty shake. Spray travels up his cardigan to his ears.
 
-**4:41** A single drop falls from his nose. Plip.
+**4:43 · DOZLO** I was trying to stay dry.
 
-**4:43 · DIPPA** For a little while.
+**4:46 · DIPPA** You did!
 
-**4:45** Cut on the completed laugh. Optional break here.
+**4:48** A single drop falls from his nose. Plip.
 
-## 08 · Where’s yellow? | 4:45–5:30 | D
+**4:50 · DIPPA** For a little while.
 
-**4:45** Dozlo faces away, squeezing water from his ears. Behind the log, Dippa peeks at the board inside her dry bag. She checks the two pockets.
+**4:52** Cut on the completed laugh. Optional break here.
 
-**DIPPA, quietly to viewer** Red leaf. Blue pebble. Now… yellow!
+## 08 · Where’s yellow? | 4:52–5:37 | D
 
-**4:53** The board disappears before he turns. Beyond the log a cluster of golden wattle bobs.
+**4:52** Dozlo squeezes water from his ears and wraps both arms around a gum tree. A long breath. A slow blink.
 
-**DIPPA** Just like the flowers at home!
+**DOZLO** Ah. Nice dry tree.
 
-**4:58** She reaches. A bee buries its face in the bloom. Its dusty little legs stick out. Soft buzz.
+**4:56** Dippa checks her treasures behind the log.
 
-**5:02 · DIPPA** Oh. Breakfast.
+**DIPPA, quietly** Red leaf. Blue pebble. Now… yellow!
 
-**5:05** She lets the branch settle.
+**5:00** Golden wattle bobs just beyond the log.
 
-**DIPPA** You can have those.
+**DIPPA** Yellow flowers! Just like at home!
 
-**5:08** Follow them under a green canopy. A leaf on the ground catches her eye.
+**5:04** She reaches. A bee buries its face in a bloom. Its dusty legs stick out.
+
+**5:07 · DIPPA** The bee is having breakfast.
+
+**5:10** She releases the branch.
+
+**DIPPA** I’ll leave these for you.
+
+**5:13** Under a green canopy, she picks up a leaf.
 
 **DIPPA** Maybe it’s yellow on the other side.
 
-**5:12** Flip.
+**5:17** Flip.
 
 **DOZLO** Still green.
 
-**5:14** Flip.
+**5:19** Flip.
 
 **DOZLO** I don’t think it’s going to change.
 
-**5:17 · DIPPA** Give it a minute.
+**5:22 · DIPPA** Give it a minute.
 
-**5:19** She waits beside it. Dozlo waits too. No other yellow in frame.
+**5:24** They both wait. Dippa is the only yellow thing in sight.
 
-**5:21 · V6 · DIPPA, to viewer** Can you see anything yellow?
+**5:25 · V4 · DIPPA, to viewer** Can you see anything yellow?
 
-**5:23–5:26** She looks past her shoulder.
+**5:27–5:30** Wait for the answer.
 
-**DIPPA** Somewhere near me?
+**5:30 · DIPPA** Behind me?
 
-**5:28** One little turn.
+**5:32** She looks over one shoulder.
 
-**DIPPA** Very sneaky.
+**DIPPA** Over here?
 
-## 09 · First flight | 5:30–6:25 | S7, D
+**5:34** She looks over the other.
 
-**5:30** A yellow butterfly settles on the end of a fallen log. Dippa goes still. Two light flute notes.
+**DIPPA** It keeps moving when I move!
+
+## 09 · First flight | 5:37–6:32 | S7, D
+
+**5:37** A yellow butterfly settles on the end of a fallen log. Dippa goes still. Two light flute notes.
 
 **DIPPA, softly** Yellow.
 
-**5:36** It opens and closes its wings. She copies it. The butterfly moves two steps down the log. She moves two steps alongside.
+**DIPPA** Oh, you’ve got wings too!
 
-**5:43 · DIPPA** Can you do this?
+**5:43** It opens and closes its wings. She copies it. The butterfly moves two steps down the log. She moves two steps alongside.
 
-**5:46** Three tiny flutters from Dippa. The butterfly takes off and circles her. She giggles.
+**DIPPA** You do it. I’ll do it.
 
-**5:51** Dozlo crouches beside the low end of the log to watch. Dippa hops onto the raised end, level with his head. Show both in profile before following her up.
+**5:50 · DIPPA** Can you do this?
 
-**5:58 · DIPPA** Wait for me!
+**5:53** Three tiny flutters from Dippa. The butterfly takes off and circles her. She giggles.
 
-**6:01** She hops after the butterfly. Track her rise against the sky. Her feet settle into two soft tufts at the lower edge of frame. Dozlo straightens, carrying her upward. She keeps flapping.
+**5:58** Dozlo crouches beside the low end of the log to watch. Dippa hops onto the raised end, level with his head. He looks up at her spread wings, gives the viewer a tiny knowing smile and lowers his head to make a step.
 
-**6:06 · DIPPA, delighted** Dozlo! I’m flying!
+**DOZLO** Up you go.
 
-**6:10 · DOZLO, below frame** Dippa.
+**6:05 · DIPPA** Wait for me!
 
-**6:12 · DIPPA** I’m flying!
+**6:08** She hops after the butterfly. Track her rise against the sky. Her feet settle into two soft tufts at the lower edge of frame. Feeling her weight, Dozlo deliberately rises to his full height, carrying her upward. She keeps flapping.
 
-**6:14** Pull back and down to reveal his face beneath her feet. Hold both faces in the portrait frame.
+**6:13 · DIPPA, delighted** Dozlo! I’m flying!
+
+**6:17 · DOZLO, below frame** Dippa.
+
+**6:19 · DIPPA** I’m flying!
+
+**6:21** Pull back and down to reveal his face beneath her feet. Hold both faces in the portrait frame.
 
 **DOZLO** You’re standing on my head.
 
-**6:19** She peers down, genuinely puzzled.
+**6:26** She peers down, genuinely puzzled.
 
 **DIPPA** How did you get up here?
 
-**6:22** His ears lift. The butterfly sails across the creek.
+**6:29** His ears lift. The butterfly sails across the creek.
 
-**6:25** End all promotional selects before the following reaction.
+**6:32** End all promotional selects before the following reaction.
 
-## 10 · A little disappointment | 6:25–6:50 | Full episode only
+## 10 · A little disappointment | 6:32–6:57 | Full episode only
 
-**6:25** The flutter dies away. Dozlo bends to let her slide onto the log. She watches the far bank.
+**6:32** The flutter dies away. Dozlo bends to let her slide onto the log. She watches the far bank.
 
 **DIPPA** Bye, yellow.
 
-**6:31** Dozlo steps down to the path. Dippa opens her empty wing toward the viewer.
+**6:38** Dozlo has gone along the path to sniff a low spray of leaves. With him out of earshot beyond the bend, Dippa opens her empty wing toward the viewer.
 
 **DIPPA, confiding** I just wanted to make him something nice.
 
-**6:37** She sits by a shallow puddle. The satchel settles beside her. No score. Leave the creek in the distance.
+**6:44** She sits by a shallow puddle. The satchel settles beside her. No score. Leave the creek in the distance.
 
-**6:40 · DIPPA** Peep-peep…
+**6:47 · DIPPA** Peep-peep…
 
-**6:43** Dozlo sits down beside her, leaving room for the bag.
+**6:50** At the familiar call Dozlo comes back around the bend and sits beside her, leaving room for the bag.
 
-**6:46 · DOZLO, humming** Hmm-hmm.
+**6:53 · DOZLO, humming** Hmm-hmm.
 
-**6:48** She leans against his arm. He waits.
+**6:55** She leans against his arm. He waits.
 
-## 11 · Someone in the water | 6:50–7:45 | Full episode only
+## 11 · Someone in the water | 6:57–7:52 | Full episode only
 
-**6:50 · DOZLO** I know something yellow.
+**6:57 · DOZLO** I know something yellow.
 
-**6:53 · DIPPA** You do?
+**7:00 · DIPPA** You do?
 
-**6:55 · DOZLO** Something little.
+**7:02 · DOZLO** Something little.
 
-**6:58 · DIPPA** A little something?
+**7:05 · DIPPA** A little something?
 
-**7:00** She searches between two blades of grass. Dozlo looks past them at the water.
+**7:07** She searches between two blades of grass. Dozlo looks past them at the water.
 
 **DOZLO** Something fluffy.
 
-**7:05** A ring on the puddle spreads and fades.
+**DIPPA** How fluffy?
+
+**DOZLO** Very.
+
+**7:12** A ring on the puddle spreads and fades.
 
 **DOZLO** Something that wakes me up very early.
 
-**7:10** Follow his gaze. She leans over. A yellow face with a red bandana meets hers. Keep the real beak and its reflection visible together.
+**7:17** Follow his gaze. She leans over. A yellow face with a red bandana meets hers. Keep the real beak and its reflection visible together.
 
-**7:13 · V7 · DIPPA, to viewer** Who’s that?
+**7:20 · V5 · DIPPA, to viewer** Who’s that?
 
-**7:15–7:18** Still water. Let the viewer discover her. She lifts one wing. The reflection moves in perfect time.
+**7:22–7:25** Still water. Let the viewer discover her. She lifts one wing. The reflection moves in perfect time.
 
-**7:20 · DIPPA** …Me?
+**7:27 · DIPPA** …Me?
 
-**7:22** She ducks left. The reflection follows. She looks from the water to Dozlo.
+**7:29** She ducks left. The reflection follows. She looks from the water to Dozlo.
 
 **DIPPA** Dozlo!
 
 **DOZLO** Hmm?
 
-**7:26 · DIPPA** I’ve been carrying yellow this whole time!
+**7:33 · DIPPA** I’ve been carrying yellow this whole time!
 
-**7:30 · DIPPA, to viewer** That’s what you were trying to tell me!
+**7:37 · DIPPA, to viewer** That’s what you were trying to tell me!
 
-**7:33** A delighted flutter. One tiny loose yellow feather rises, turns and drifts into her cupped wings. A soft reprise of the theme.
+**7:40** A delighted flutter. One tiny loose yellow feather rises, turns and drifts into her cupped wings. A soft reprise of the theme.
 
-**7:38 · DIPPA, very softly** I know where you go.
+**7:45 · DIPPA, very softly** You go in the picture!
 
-**7:41** On the path, Dozlo takes a step, pauses and makes room. They walk side by side toward the hollow.
+**7:48** On the path, Dozlo takes a step, pauses and makes room. They walk side by side toward the hollow.
 
-## 12 · Now it’s home | 7:45–8:45 | Full episode only
+## 12 · Now it’s home | 7:52–8:52 | Full episode only
 
-**7:45** Back at the table. Dippa slides the board out of the bag and lifts it between them, just as she did that morning.
+**7:52** Back at the table. Dippa retrieves the board from behind the cushion and lifts it between them, just as she did that morning.
 
 **DIPPA** You can look now.
 
-**7:49** Dozlo deliberately looks at the ceiling.
+**7:56** Dozlo deliberately looks at the ceiling.
 
 **DIPPA, giggling** Down here!
 
-**7:52** He looks down. She opens her pockets.
+**7:59** He looks down. She opens her satchel.
 
 **DIPPA** I brought outside… inside!
 
-**7:56** Overhead. A dab of glue and the red leaf fills the crown of the gum tree. She presses the thin blue stone onto a wide bend in the pencil creek.
+**8:03** The red leaf fills the crown of the gum tree. She presses the thin blue stone onto a wide bend in the pencil creek.
 
-**DOZLO** There’s our creek.
+**DIPPA** A red leaf for our tree…
 
-**8:02** Dippa offers the yellow feather. She touches the curled line beside him in the drawing.
+**DOZLO** And there’s our creek.
+
+**8:09** Dippa offers the yellow feather. She touches the curled line beside him in the drawing.
 
 **DIPPA** Is this where I go?
 
-**8:06 · DOZLO** I’ve been saving you a spot.
+**8:13 · DOZLO** I’ve been saving you a spot.
 
-**8:09** He picks up the pencil.
+**8:16** He picks up the pencil.
 
 **DOZLO** Can you hold still?
 
 **DIPPA** I can.
 
-**8:12** Mirror the opening shot. A foot taps. She parks her other foot on it. Her beak twitches. One wing rises. Dozlo draws the raised wing exactly that way. Pencil scratches follow the curve. He fixes the feather to her tummy with a dot of glue.
+**8:19** Mirror the opening shot. A foot taps. She parks her other foot on it.
 
-**8:22 · DOZLO** There.
+**DIPPA, whispering** My feet are trying really hard.
+
+**DOZLO** I can see that.
+
+Her beak twitches. One wing rises. Dozlo draws the raised wing exactly that way. Pencil scratches follow the curve. He presses the feather onto her drawn tummy.
+
+**8:29 · DOZLO** There.
 
 **DIPPA** Can I move now?
 
 **DOZLO** Yes.
 
-**8:25** A burst of fluttering. He steadies the board. The loop goes over a peg above the cushion.
+**8:32** A burst of fluttering. He steadies the board. They hang it above the cushion.
 
-**8:28 · V8 · DIPPA** What colors did we find?
+**8:35 · V6 · DIPPA** What colors did we find?
 
-**8:30–8:33** She points to the leaf. Hold.
+**8:37–8:40** She points to the leaf. Hold.
 
 **DIPPA** Red leaf.
 
-**8:34–8:37** A paw points to the creek. Hold.
+**8:41–8:44** A paw points to the creek. Hold.
 
 **DOZLO** Blue pebble.
 
-**8:38 · DIPPA** Yellow…
+**8:45 · DIPPA** Yellow…
 
-**8:39–8:41** She points at the feather in the drawing.
+**8:46–8:48** She points at the feather in the drawing.
 
 **DOZLO** Dippa.
 
-**8:42 · DIPPA** Now it’s finished!
+**8:49 · DIPPA** Now it’s finished!
 
-**8:44 · DOZLO, quietly** Now it’s home.
+**8:51 · DOZLO, quietly** Now it’s home.
 
-## 13 · Come knock again | 8:45–9:10 | Full episode only
+## 13 · Come knock again | 8:52–9:17 | Full episode only
 
-**8:45** Hold the two of them beside their picture for four quiet seconds. Warm light on the paper. Two soft notes resolve.
+**8:52** Hold the two of them beside their picture for four quiet seconds. Warm light on the paper. Two soft notes resolve.
 
-**8:49 · DOZLO** Time for a little rest.
+**8:56 · DOZLO, yawning** Time for a little rest.
 
-**8:52 · DIPPA** I’m not tired.
+**8:59 · DIPPA** I’m not tired.
 
-**8:54** Her eyes close on the last word. She stays upright, swaying. Dozlo eases an arm alongside her. Her cheek settles against it.
+**9:01** Her eyes close on the last word. She stays upright, swaying. Dozlo eases an arm alongside her. Her cheek settles against it.
 
-**8:59 · DOZLO, fondly** Of course.
+**9:06 · DOZLO, fondly** Of course.
 
-**9:01** He turns to the viewer and gives a tiny wave with his free paw.
+**9:08** He turns to the viewer and gives a tiny wave with his free paw.
 
 **DOZLO, whispering** Bye-bye, friend. Come knock again soon.
 
-**9:06** Drift to the picture. One sleepy peep, an answering hum. Fade to silence at 9:10.
+**9:13** Drift to the picture. One sleepy peep, an answering hum. Fade to silence at 9:17.
