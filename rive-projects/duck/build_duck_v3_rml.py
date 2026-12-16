@@ -601,6 +601,25 @@ def build_rml():
         solo_anim("0:526", "beak_blow", "0:340", "0:347"),
     ])
 
+    # beakPhoneme 0..6 retains every legacy gesture. The next 85 states
+    # select one complete registered drawing, without mixing the two outlines.
+    speech_assets, speech_images, speech_states = [], [], []
+    for rounding, limit in [(0, 36), (50, 23), (100, 23)]:
+        for jaw in range(limit + 1):
+            n = 7 + len(speech_states)
+            name = f"jaw{jaw:02d}_r{rounding:03d}"
+            asset, image = f"0:{40000+n}", f"0:{40100+n}"
+            clip, state = f"0:{40200+n}", f"0:{40300+n}"
+            speech_assets.append(
+                f'    <ImageAsset file="assets/speech_{name}.png" name="{name}" id="{asset}"/>')
+            speech_images.append(
+                f'                <Image x="-35.423" y="14.808" scaleX="0.75819" scaleY="0.75819" '
+                f'rotation="0" assetId="{asset}" name="{name}" id="{image}"/>')
+            anims_beak += "\n" + solo_anim(clip, name, "0:340", image)
+            speech_states.append((n, state, clip))
+    speech_assets = "\n".join(speech_assets)
+    speech_images = "\n".join(speech_images)
+
     # Outfit timelines toggling BandanaFront/Back (0:410 / 0:412) & SatchelFront/Back (0:411 / 0:413) opacities!
     def outfit_anim(anim_id, name, band_op, sat_op):
         return "\n".join([
@@ -666,6 +685,7 @@ def build_rml():
         (4, "0:734", "0:524"),
         (5, "0:735", "0:525"),
         (6, "0:736", "0:526"),
+        *speech_states,
     ])
     sm_outfit = make_sm_layer("OutfitLayer", "0:45", [
         (0, "0:740", "0:530"),
@@ -711,6 +731,7 @@ def build_rml():
     <ImageAsset file="assets/beak_worried.png" name="beak_worried" id="0:125"/>
     <ImageAsset file="assets/beak_blow.png" name="beak_blow" id="0:126"/>
 
+{speech_assets}
     <ViewModel defaultInstanceId="0:41" name="DuckRigVM" id="0:40">
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
         <ViewModelPropertyNumber name="emotionState" id="0:43"/>
@@ -824,6 +845,7 @@ def build_rml():
                 <Image x="-48" y="5"  scaleX="0.82" scaleY="0.82" assetId="0:124" name="Beak_Grin" id="0:345">{bills[4]}</Image>
                 <Image x="-48" y="5" scaleX="0.82" scaleY="0.82" assetId="0:125" name="Beak_Worried" id="0:346">{bills[5]}</Image>
                 <Image x="-50" y="4" scaleX="0.82" scaleY="0.82" assetId="0:126" name="Beak_Blow" id="0:347">{bills[6]}</Image>
+{speech_images}
             </Solo>
 
             </Node>
@@ -985,4 +1007,3 @@ def build_rml():
 
 if __name__ == "__main__":
     build_rml()
-

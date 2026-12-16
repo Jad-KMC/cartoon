@@ -25,14 +25,24 @@ assert all(Path(i.attrib['file']).read_bytes().startswith(b'\x89PNG') for i in r
 assert not root.findall(".//*[@name='StudioBg']")
 for layer, size, start, prop in [
     ('LocomotionLayer',10,500,42), ('EmotionLayer',5,510,43),
-    ('BeakLipSyncLayer',7,520,44), ('OutfitLayer',3,530,45)
+    ('BeakLipSyncLayer',92,520,44), ('OutfitLayer',3,530,45)
 ]:
     ts = root.findall(f".//StateMachineLayer[@name='{layer}']/AnyState/StateTransition")
     assert len(ts) == size
     for n,t in enumerate(ts):
         assert t.find('.//DataBindContext').get('sourcePathIds') == f'0:40-0:{prop}'
         assert int(t.find('.//TransitionValueNumberComparator').get('value')) == n
-        assert ids[t.attrib['stateToId']].get('animationId') == f'0:{start+n}'
+        speech = prop == 44 and n >= 7
+        clip = f'0:{40200+n if speech else start+n}'
+        assert ids[t.attrib['stateToId']].get('animationId') == clip
+        if speech:
+            image = ids[f'0:{40100+n}']
+            assert ids[clip].find(".//KeyedObject[@objectId='0:340']/KeyedProperty/*").get('value') == image.get('id')
+            assert [float(image.get(k)) for k in ('x','y','scaleX','scaleY','rotation')] == [-35.423,14.808,.75819,.75819,0]
+            offset, rounding = (7, 0) if n < 44 else (44, 50) if n < 68 else (68, 100)
+            name = f'jaw{n-offset:02d}_r{rounding:03d}'
+            assert image.get('name') == name
+            assert ids[image.get('assetId')].get('file') == f'assets/speech_{name}.png'
 
 def keys(anim, node, prop=296):
     path = f"./KeyedObject[@objectId='0:{node}']/KeyedProperty[@propertyKey='{prop}']"

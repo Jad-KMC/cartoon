@@ -886,10 +886,10 @@
    "status": "partial",
    "scenes": [],
    "where": "native/approved-art · docs/native/README.md and tools/native",
-   "next": "Todd reviews native speech and gaze. Claude refits textured lids, checks sleepy/down and gets Todd’s approval before Rive.",
-   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill.",
+   "next": "Todd reviews Dozlo viewer gaze and painted blink preview. Astra checks painted blink, head turn and speech in Rive. Check sleepy/down and gaze during speech.",
+   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill. Todd approved Dippa’s Samantha speech only. Dozlo attention remains open.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Astra",
    "depends": [
     "ART-EYES"
@@ -1098,7 +1098,7 @@
    "title": "Continuous face controls (brow height, lids, cheeks, pupils, mouth curve)",
    "who": "Both",
    "priority": "P1",
-   "status": "in_progress",
+   "status": "partial",
    "scenes": [
     1,
     4,
@@ -1107,10 +1107,10 @@
     10,
     11
    ],
-   "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) · tools/native/speech_render.py · docs/native/speech/ · docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md",
-   "next": "Promote the approved Samantha mouth to production and compare both cue tracks.",
-   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet. Dec 16: Todd picked the 34 px jaw cap (16/22 too small, 50 too big; tongue shows past ~28 px). Winner preview with gaze, blinks and head tilt on two lines in docs/native/speech/winner (stand-in espeak voice for line 2). Dec 16 native review supersedes 34 px. Todd chose 36 px on speech-curve-2. The control matches all 432 staged samples. Opt-in --hold-rest keeps the jaw closed in silence on both voices. No promotion.",
-   "owner": "Astra · astra/dippa-production-mouth",
+   "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) · tools/native/speech_render.py · docs/native/speech/ · docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md · rive-projects/duck/build_duck_v3_rml.py · remotion-studio/src/lib/dippa-speech.ts · docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md",
+   "next": "Use dippaSpeech=speech-curve-2 at 30 fps in the test scene after integration. Check speech with head motion and attention in the rig batch. Dozlo speech and reaction presets remain open.",
+   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet. Dec 16: Todd picked the 34 px jaw cap (16/22 too small, 50 too big; tongue shows past ~28 px). Winner preview with gaze, blinks and head tilt on two lines in docs/native/speech/winner (stand-in espeak voice for line 2). Dec 16 native review supersedes 34 px. Todd chose 36 px on speech-curve-2. The control matches all 432 staged samples. Opt-in --hold-rest keeps the jaw closed in silence on both voices. No promotion. Todd approved the Samantha exact-rest clip. PR #22 merged. Separate production change on astra/dippa-production-mouth adds 36 px speech via beakPhoneme 7–91. All 852 selections match the two approved-timing references. Legacy indices 0–6, gaze and bill rotation preserved. Broader face work remains partial.",
+   "owner": "",
    "updated": "2026-12-16",
    "lead": "Claude + Astra",
    "depends": [
@@ -2468,6 +2468,12 @@
    "who": "Astra · astra/dippa-36-native",
    "did": "Rendered Dippa at 36 px with speech-curve-2 in disposable Rive projects. Compared the original timing with exact rest in pauses for espeak and Samantha. Both probes remain partial. See docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md.",
    "next": "Todd reviews the Samantha clip for timing and jaw travel. Claude refreshes the dashboard from tracker.json and records feedback. Keep production unchanged pending approval."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Astra · astra/dippa-production-mouth",
+   "did": "Merged #22 after Todd approved Samantha. Staged the production/pip duck at bacda74 and added the 36 px exact-rest speech path. Both speech tracks matched 852/852 selections, both cold replays matched and all 197 legacy captures were unchanged. See docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md.",
+   "next": "Review the production PR. Preserve its duck project during later branch integration. Todd still decides Dozlo viewer gaze, painted lids, transfer and mixer release. ENG-TEST remains the gate."
   }
  ]
 }
