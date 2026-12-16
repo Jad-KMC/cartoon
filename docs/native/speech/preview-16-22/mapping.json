@@ -1,0 +1,34 @@
+{
+ "note": "Unique (jaw px, round) drawings used by the 16 and 22 px tracks, stable order (round, jaw).",
+ "curveVersion": "speech-curve-1",
+ "artHash": "9f43597a67c6b5aa",
+ "sampleRate": 30,
+ "overrides": [
+  {
+   "start": 0.03,
+   "end": 0.17,
+   "jaw": 0.75,
+   "round": 1.0,
+   "note": "Ooh (Rhubarb D, held rounded vowel)"
+  }
+ ],
+ "index": {
+  "jaw00_r000": 0,
+  "jaw02_r000": 1,
+  "jaw03_r000": 2,
+  "jaw04_r000": 3,
+  "jaw05_r000": 4,
+  "jaw06_r000": 5,
+  "jaw07_r000": 6,
+  "jaw08_r000": 7,
+  "jaw09_r000": 8,
+  "jaw10_r000": 9,
+  "jaw07_r050": 10,
+  "jaw09_r050": 11,
+  "jaw10_r050": 12,
+  "jaw11_r050": 13,
+  "jaw10_r100": 14,
+  "jaw12_r100": 15,
+  "jaw14_r100": 16
+ }
+}

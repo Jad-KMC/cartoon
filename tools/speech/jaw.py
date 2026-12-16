@@ -7,12 +7,13 @@ thickness kept), the painted cavity from the approved open pose is revealed behi
 it, and a copy of the painted mouth line marks the lower lip's top edge.
 
 Two independent values pick a drawing:
-  jaw   integer source-pixel drop at the deepest column (0 = rest exactly)
+  jaw   integer source-pixel drop at the deepest column (0 = rest exactly, up to 34;
+        the painted tongue starts to show past about 26)
   round 0..1: narrows the opening about its centre; the upper bill never changes
 
 Needs only NumPy and Pillow, so it runs the same on the Mac.
 
-    python3 -I tools/speech/jaw.py OUT_DIR [--max 22] [--rounds 0,0.5,1]
+    python3 -I tools/speech/jaw.py OUT_DIR [--max 34] [--rounds 0,0.5,1]
 """
 import hashlib
 import json
@@ -176,7 +177,7 @@ def art_hash():
 
 def main(argv):
     out = Path(argv[1])
-    top = int(argv[argv.index('--max') + 1]) if '--max' in argv else 22
+    top = int(argv[argv.index('--max') + 1]) if '--max' in argv else 34
     rounds = [float(v) for v in argv[argv.index('--rounds') + 1].split(',')] if '--rounds' in argv else [0, .5, 1]
     out.mkdir(parents=True, exist_ok=True)
     fam = Family()

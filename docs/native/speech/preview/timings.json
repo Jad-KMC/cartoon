@@ -1,10 +1,10 @@
 {
- "setup_s": 0.16,
- "frames_s": 21.03,
- "encode_s": 5.04,
- "unique_drawings": 21,
+ "setup_s": 0.41,
+ "frames_s": 17.19,
+ "encode_s": 4.42,
+ "unique_drawings": 26,
  "bytes": {
-  "compare.mp4": 293609,
-  "compare-half.mp4": 347484
+  "compare.mp4": 303897,
+  "compare-half.mp4": 362440
  }
 }

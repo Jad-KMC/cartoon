@@ -78,20 +78,23 @@ class Curves(unittest.TestCase):
 
     def test_bounded_and_round_in_range(self):
         for name, cues in CASES.items():
-            for cap in (16, 22):
+            for cap in (16, 22, 28, 34):
                 for j, r in samples(self.compiled(cues, cap), 400, 100):
                     self.assertGreaterEqual(j, 0, name)
                     self.assertLessEqual(j, cap * K.FRACTION['D'] + 1e-9, name)
                     self.assertTrue(0 <= r <= 1)
 
     def test_rounded_cap(self):
-        c = self.compiled(OOH, 22, [dict(start=0.03, end=0.17, jaw=0.9, round=1.0)])
-        for j, r in samples(c, 400, 100):
-            if r > 0.999:
-                self.assertLessEqual(j, K.ROUND_CAP + 1e-9)
-        for row in K.sample(c, FPS, 120):
-            if row['pick'][1] > 0:
-                self.assertLessEqual(row['pick'][0], 14)
+        self.assertEqual([K.round_cap_for(c) for c in (16, 22, 28, 34)], [10, 14, 18, 22])
+        for cap in (22, 28, 34):
+            c = self.compiled(OOH, cap, [dict(start=0.03, end=0.17, jaw=0.9, round=1.0)])
+            rc = K.round_cap_for(cap)
+            for j, r in samples(c, 400, 100):
+                if r > 0.999:
+                    self.assertLessEqual(j, rc + 1e-9)
+            for row in K.sample(c, FPS, 120):
+                if row['pick'][1] > 0:
+                    self.assertLessEqual(row['pick'][0], rc)
 
     def test_closed_at_every_representable_contact(self):
         for name, cues in CASES.items():
@@ -113,7 +116,7 @@ class Curves(unittest.TestCase):
 
     def test_no_jump_from_rest_to_maximum(self):
         for name, cues in CASES.items():
-            for cap in (16, 22):
+            for cap in (16, 22, 28, 34):
                 s = samples(self.compiled(cues, cap))
                 for a, b in zip(s, s[1:]):
                     self.assertLess(abs(b[0] - a[0]), 0.62 * cap, name)
@@ -212,7 +215,7 @@ class Drawings(unittest.TestCase):
 
     def test_upper_bill_locked(self):
         m = self.fam.upper_mask & (self.fam.rest[..., 3] > 0)
-        for j in (1, 5, 10, 14, 16, 18, 22):
+        for j in (1, 5, 10, 14, 16, 18, 22, 28, 34):
             for r in K.ROUND_LEVELS:
                 d = np.rint(self.fam.draw(j, r))
                 self.assertLessEqual(np.abs(d[m] - self.fam.rest[m]).max(), 1.0, (j, r))
@@ -221,16 +224,22 @@ class Drawings(unittest.TestCase):
         bottom = lambda a: np.nonzero((a[..., 3] >= 128).any(1))[0].max()
         base = bottom(self.fam.rest)
         prev = base
-        for j in range(0, 23):
+        for j in range(0, 35):
             b = bottom(self.fam.draw(j, 0))
             self.assertLessEqual(b - base, j + 1)
             self.assertGreaterEqual(b, prev)
             prev = b
         self.assertLessEqual(bottom(self.fam.draw(14, 1.0)) - base, 15)
 
+    def test_tongue_only_when_wide(self):
+        tongue = lambda a: ((a[..., 0] > 200) & (a[..., 1] < 190) & (a[..., 2] > 85)
+                            & (a[..., 3] > 200) & ~self.fam.upper_mask).sum()
+        self.assertLess(tongue(self.fam.draw(16, 0)), 10)
+        self.assertGreater(tongue(self.fam.draw(34, 0)), 80)
+
     def test_corners_anchored(self):
         l, r = self.fam.corners
-        for j in (10, 22):
+        for j in (10, 22, 34):
             d = self.fam.draw(j, 0)
             for c in (l, l + 1, r - 1, r):
                 self.assertLessEqual(np.abs(d[:, c, 3] - self.fam.rest[:, c, 3]).max(), 32, (j, c))

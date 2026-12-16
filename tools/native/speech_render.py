@@ -4,16 +4,16 @@ Leaves the 12 Hz probes, body and handoff fixtures alone (Rig.capture and compos
 default to 12). Disposable projects only; the production rig is never edited.
 
   original  approved four drawings, studio cue table (remotion-studio/src/lib/rhubarb.ts)
-  cap16     shallow jaw family, curve capped at 16 px (rounded vowels 14 px)
-  cap22     same, capped at 22 px
+  cap28     jaw family, curve capped at 28 px (rounded vowels 18 px)
+  cap34     same, capped at 34 px (rounded 22 px). Pass --caps 16,22 for the first round.
 
-For cap16/cap22 the BeakSolo slots are emptied and one SpeechBill node (placement.json,
+For the capped variants the BeakSolo slots are emptied and one SpeechBill node (placement.json,
 rotation 0) holds only the unique (jaw, round) drawings the clip uses, in the stable
 order of speech-mapping-<variant>.json. One speechPoseNN opacity per drawing; exactly one
 is 1 at each sample. The cache key covers sample rate, mapping, art hash, overrides and
 curve version, so a changed input never reuses old frames.
 
-    python3 tools/native/speech_render.py [cues.json] [voice.wav]
+    python3 tools/native/speech_render.py [cues.json] [voice.wav] [--caps 28,34]
 (defaults: build/native/bench/out/duck.json and build/native/bench/public/duck.wav)
 """
 import hashlib
@@ -102,15 +102,18 @@ def run_variant(name, cap, cues, wav, fam, timings):
 
 
 def main(argv):
-    cues_path = Path(argv[1]) if len(argv) > 1 else bench / 'out/duck.json'
-    wav = Path(argv[2]) if len(argv) > 2 else bench / 'public/duck.wav'
+    caps = tuple(int(c) for c in argv[argv.index('--caps') + 1].split(',')) if '--caps' in argv else preview.CAPS
+    pos = [a for i, a in enumerate(argv[1:], 1) if not a.startswith('--') and argv[i - 1] != '--caps']
+    cues_path = Path(pos[0]) if pos else bench / 'out/duck.json'
+    wav = Path(pos[1]) if len(pos) > 1 else bench / 'public/duck.wav'
+    vs = preview.variants(caps)
     cues = json.loads(cues_path.read_text())['mouthCues']
     dest = out / 'speech'
     dest.mkdir(parents=True, exist_ok=True)
     fam = jaw.Family()
     timings = {}
     results = {}
-    for name, _, cap in preview.VARIANTS:
+    for name, _, cap in vs:
         rig, rows, used, keyhash = run_variant(name, cap, cues, wav, fam, timings)
         results[name] = rig
         (dest / f'speech-mapping-{name}.json').write_text(json.dumps(dict(
@@ -122,10 +125,10 @@ def main(argv):
     # side by side, same framing as the deterministic preview
     side = root / 'speech-compare'
     side.mkdir(exist_ok=True)
-    labels = [lab for _, lab, _ in preview.VARIANTS]
+    labels = [lab for _, lab, _ in vs]
     t0 = time.time()
     for i in range(FRAMES):
-        frames = [preview.Image.open(results[n].path / f'f{i:03}.png').convert('RGB') for n, _, _ in preview.VARIANTS]
+        frames = [preview.Image.open(results[n].path / f'f{i:03}.png').convert('RGB') for n, _, _ in vs]
         preview.panel_frame(frames, labels, f'native Rive 1.14.1 · sample {i + 1}/{FRAMES} at {FPS}/s').save(
             side / f'f{i:03}.png')
     movie(side, 'speech/native-compare.mp4', wav, fps=FPS)

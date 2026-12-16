@@ -1,4 +1,16 @@
-# Dippa speech pass · first comparison (opt-in diagnostic)
+# Dippa speech pass · jaw comparison (opt-in diagnostic)
+
+**Round 2 (Dec 15, evening):** Todd found 16 and 22 px too small (the original open drop is about 50 px).
+`preview/` now compares the original, a **28 px** cap and a **34 px** cap. Rounded vowels keep the same
+ratio (14/22): 18 px and 22 px. The painted tongue starts to show past about 28 px of drop. In this line the widest moment is the rounded "Ooh" (18 / 22 px), so the tongue
+shows on the face sheet's 28 and 34 px columns, not in the clip. Round 1 (16 vs 22 px) is kept in `preview-16-22/`.
+
+| Track | Unique drawings | Peak jaw | Largest step between samples |
+| --- | --- | --- | --- |
+| cap 28 | 15 | 18 px ("Ooh", rounded) | 11 px |
+| cap 34 | 15 | 22 px ("Ooh", rounded) | 15 px |
+
+## Round 1
 
 Dec 15, 2026. Records against `ENG-FACE` and `ART-EYES`; both probes stay partial. No production rig
 change, no capability promotion. The 12 Hz body, attention and handoff fixtures are untouched.
@@ -19,7 +31,7 @@ dry-run against a stub `rive`, but has not run on Rive 1.14.1 yet.
   mandible lowered column by column along the painted wide-open profile, corners anchored, rim
   thickness kept. The painted cavity from the approved open pose shows through at its own depth, so
   the tongue stays hidden in ordinary speech. Rounding narrows the opening about its centre; the upper
-  bill never changes. 0–22 px at 1 px steps × round 0, 0.5, 1 (round capped at 14 px). Same
+  bill never changes. 0–22 px at 1 px steps × round 0, 0.5, 1 (round capped at 14 px; the family now runs to 34 px). Same
   142 × 141 canvas and `placement.json` (−35.423, 14.808, 0.75819, rotation 0).
 - **Curve compiler** (`tools/speech/curve.py`, `speech-curve-1`). Compiles the whole cue list once in
   absolute time into two curves, jaw and round. Targets are fractions of the cap: X/A 0, B 0.18,
@@ -37,9 +49,9 @@ dry-run against a stub `rive`, but has not run on Rive 1.14.1 yet.
 
 | File | What |
 | --- | --- |
-| `preview/compare.mp4` | Original (four drawings, studio table) vs cap 16 vs cap 22, face crop + normal shot, same audio |
+| `preview/compare.mp4` | Original (four drawings, studio table) vs cap 28 vs cap 34 (round 1: `preview-16-22/`), face crop + normal shot, same audio |
 | `preview/compare-half.mp4` | Same 120 samples, each held 2 frames, audio at half speed |
-| `preview/face-sheet.png` | Registered face sheet: jaw 0/5/10/14/18/22 × round 0/0.5/1, plus the original four |
+| `preview/face-sheet.png` | Registered face sheet: jaw 0/6/12/18/22/28/34 × round 0/0.5/1, plus the original four |
 | `preview/trace-*.json` | Targets, anchors, sampled curve and picked drawing per sample |
 | `baseline/bill-talk-pr16-12hz.mp4` | The PR 16 native clip (12 Hz, A/B swapped), kept as the baseline |
 
@@ -62,7 +74,7 @@ both clips, 290 KB and 350 KB.
 
 ## Tests
 
-    python3 -m unittest discover -s tools/speech -p 'test_*.py'   # 22 tests, incl. node vs rhubarb.ts
+    python3 -m unittest discover -s tools/speech -p 'test_*.py'   # 23 tests, incl. node vs rhubarb.ts
     (cd performance-engine && npm test)                            # 87
     (cd remotion-studio && npm run test:rig && npm run typecheck)
 
@@ -74,16 +86,16 @@ From the repository root of this branch, after the PR 16 bench setup in `docs/na
 ```sh
 set -e
 python3 -m unittest discover -s tools/speech -p 'test_*.py'
-python3 tools/native/speech_render.py build/native/bench/out/duck.json build/native/bench/public/duck.wav
+python3 tools/native/speech_render.py build/native/bench/out/duck.json build/native/bench/public/duck.wav --caps 28,34
 python3 tools/native/bill_render.py            # 12 Hz four-drawing clip, now with the studio table
 python3 tools/native/bill_render.py --legacy   # optional: rebuilds the PR 16 baseline
 ```
 
-`speech_render.py` writes `docs/native/speech/native-{original,cap16,cap22}.mp4`,
+`speech_render.py` writes `docs/native/speech/native-{original,cap28,cap34}.mp4`,
 `native-compare.mp4` (the preview's framing), `speech-mapping-*.json` (cache key, mapping, samples) and
 `native-timings.json` (build/capture seconds, PNG bytes, peak RSS). Each variant is a disposable
 project at `build/native/duck-speech-<variant>-<key>`; the key covers sample rate, mapping, art hash,
-overrides and curve version. For cap16/cap22 the BeakSolo slots are emptied, and a `SpeechBill` node
+overrides and curve version. For the capped variants the BeakSolo slots are emptied, and a `SpeechBill` node
 at the placement holds only the drawings used, each with its own `speechPoseNN` opacity. Exactly one is 1 per sample.
 To use Astra's own cues instead of the re-derived ones, pass `build/native/bench/out/duck.json`, as above.
 Please check: every frame matches the preview at the same sample, exact rest at silence, no double

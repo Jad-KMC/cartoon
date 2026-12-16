@@ -8,7 +8,8 @@ Model (all times absolute, in seconds of the clip):
   1. Cues are placed at line start + cue time. Gaps and the space around the line are X.
   2. Line overrides replace a recorded time range with a cue, or an explicit target.
   3. Each segment gets a target: jaw = fraction[cue] x cap x strength (short vowels
-     peak lower), round = ROUND[cue]. Rounded targets are capped at ROUND_CAP px.
+     peak lower), round = ROUND[cue]. Rounded targets are capped at round_cap_for(cap) px
+     (14 px at the 22 px cap, same ratio at other caps).
   4. Equal neighbouring targets merge.
   5. Every segment gets an anchor interval inside it. Opening ramps start LEAD_OPEN
      before the boundary, releases ease out over LEAD_CLOSE + LAG_CLOSE. Lip contacts
@@ -23,7 +24,12 @@ CURVE_VERSION = 'speech-curve-1'
 FRACTION = {'X': 0.0, 'A': 0.0, 'B': 0.18, 'C': 0.52, 'D': 0.85, 'E': 0.45, 'F': 0.30, 'G': 0.16, 'H': 0.26}
 ROUND = {'E': 0.5, 'F': 1.0}
 VOWELS = set('CDEFH')
-ROUND_CAP = 14.0
+ROUND_CAP = 14.0          # rounded vowels at the 22 px cap
+ROUND_SHARE = ROUND_CAP / 22  # other caps keep the same rounded-to-wide ratio (28 -> 18, 34 -> 22)
+
+
+def round_cap_for(cap):
+    return round(cap * ROUND_SHARE)
 SHORT = 0.10              # vowels shorter than this peak lower
 SHORT_FLOOR = 0.6         # peak scale for a vanishingly short vowel
 LEAD_OPEN, LAG_OPEN = 0.050, 0.020
@@ -79,20 +85,21 @@ class Curve:
                      anchor=[round(x.a0, 4), round(x.a1, 4)], source=x.source) for x in self.segments]
 
 
-def _target(cue, cap, strength=1.0, dur=1.0, jaw=None, rnd=None):
+def _target(cue, cap, strength=1.0, dur=1.0, jaw=None, rnd=None, rcap=ROUND_CAP):
     frac = FRACTION[cue] if jaw is None else jaw
     r = ROUND.get(cue, 0.0) if rnd is None else rnd
     if cue in VOWELS and jaw is None and dur < SHORT:
         frac *= SHORT_FLOOR + (1 - SHORT_FLOOR) * dur / SHORT
     j = frac * cap * strength
     if r > 0:
-        j = min(j, ROUND_CAP)
+        j = min(j, rcap)
     return j, r
 
 
-def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0)):
+def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=None):
     """cues: Rhubarb mouthCues (line-local). overrides: dicts with line-local start/end and
     either value (a cue symbol) or jaw (fraction of cap) / round, optional strength and note."""
+    rcap = round_cap_for(cap) if round_cap is None else round_cap
     # 1. absolute, gap-filled cue list
     raw = []
     t = clip[0]
@@ -121,7 +128,7 @@ def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0)):
         raw = sorted(cut, key=lambda r: r[0])
     for r in raw:
         o = r[4] if len(r) > 4 else {}
-        j, rd = _target(r[2], cap, o.get('strength', 1.0), r[1] - r[0], o.get('jaw'), o.get('round'))
+        j, rd = _target(r[2], cap, o.get('strength', 1.0), r[1] - r[0], o.get('jaw'), o.get('round'), rcap)
         src = 'override:' + o.get('note', '') if o else r[3]
         segs.append(Segment(r[0], r[1], r[2], j, rd, src))
     # 4. merge equal neighbours (contacts never merge, so each stays a recorded closure)
@@ -156,7 +163,7 @@ def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0)):
             k = dur * 0.9 / (head + tail)
             head, tail = head * k, tail * k
         s.a0, s.a1 = s.t0 + head, s.t1 - tail
-    return Curve(merged, cap, dict(version=CURVE_VERSION, fraction=FRACTION, round=ROUND, roundCap=ROUND_CAP,
+    return Curve(merged, cap, dict(version=CURVE_VERSION, fraction=FRACTION, round=ROUND, roundCap=rcap,
                                    leadOpen=LEAD_OPEN, lagOpen=LAG_OPEN, leadClose=LEAD_CLOSE,
                                    lagClose=LAG_CLOSE, contactRamp=CONTACT_RAMP, short=SHORT))
 
@@ -164,12 +171,12 @@ def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0)):
 ROUND_LEVELS = (0.0, 0.5, 1.0)
 
 
-def select(jaw, rnd, cap):
+def select(jaw, rnd, cap, round_cap=None):
     """Nearest registered drawing for a sampled (jaw, round)."""
     r = min(ROUND_LEVELS, key=lambda v: (abs(v - rnd), v))
     j = int(math.floor(min(max(jaw, 0.0), cap) + 0.5))
     if r > 0:
-        j = min(j, int(ROUND_CAP))
+        j = min(j, int(round_cap_for(cap) if round_cap is None else round_cap))
     return j, r
 
 
@@ -178,6 +185,6 @@ def sample(curve, fps=30, frames=120):
     for i in range(frames):
         t = i / fps
         jaw, rnd = curve.value(t)
-        j, r = select(jaw, rnd, curve.cap)
+        j, r = select(jaw, rnd, curve.cap, curve.settings.get('roundCap'))
         rows.append(dict(i=i, t=round(t, 6), jaw=round(jaw, 4), round=round(rnd, 4), pick=[j, r]))
     return rows

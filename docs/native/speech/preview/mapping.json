@@ -1,7 +1,7 @@
 {
- "note": "Unique (jaw px, round) drawings used by the 16 and 22 px tracks, stable order (round, jaw).",
+ "note": "Unique (jaw px, round) drawings used by the capped tracks, stable order (round, jaw).",
  "curveVersion": "speech-curve-1",
- "artHash": "9f43597a67c6b5aa",
+ "artHash": "289e4d6c86fc52d2",
  "sampleRate": 30,
  "overrides": [
   {
@@ -14,21 +14,26 @@
  ],
  "index": {
   "jaw00_r000": 0,
-  "jaw02_r000": 1,
-  "jaw03_r000": 2,
-  "jaw04_r000": 3,
-  "jaw05_r000": 4,
-  "jaw06_r000": 5,
-  "jaw07_r000": 6,
-  "jaw08_r000": 7,
-  "jaw09_r000": 8,
-  "jaw10_r000": 9,
-  "jaw07_r050": 10,
-  "jaw09_r050": 11,
-  "jaw10_r050": 12,
-  "jaw11_r050": 13,
-  "jaw10_r100": 14,
-  "jaw12_r100": 15,
-  "jaw14_r100": 16
+  "jaw04_r000": 1,
+  "jaw05_r000": 2,
+  "jaw06_r000": 3,
+  "jaw07_r000": 4,
+  "jaw08_r000": 5,
+  "jaw09_r000": 6,
+  "jaw10_r000": 7,
+  "jaw11_r000": 8,
+  "jaw12_r000": 9,
+  "jaw13_r000": 10,
+  "jaw14_r000": 11,
+  "jaw16_r000": 12,
+  "jaw12_r050": 13,
+  "jaw13_r050": 14,
+  "jaw14_r050": 15,
+  "jaw15_r050": 16,
+  "jaw18_r050": 17,
+  "jaw15_r100": 18,
+  "jaw18_r100": 19,
+  "jaw19_r100": 20,
+  "jaw22_r100": 21
  }
 }

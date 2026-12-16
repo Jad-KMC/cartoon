@@ -2,9 +2,9 @@
 
 Composites the bill drawings onto the native Dippa rest frame from PR 16
 (docs/native/bill-rest.png, bill located there by a least-squares fit) and renders
-original vs 16 px vs 22 px with identical audio and framing, at normal and half speed.
+original vs two jaw caps (default 28 and 34 px; the first round was 16 and 22) with identical audio and framing, at normal and half speed.
 
-    python3 -I tools/speech/preview.py CUES.json AUDIO.wav OUT_DIR [--line NAME]
+    python3 -I tools/speech/preview.py CUES.json AUDIO.wav OUT_DIR [--line NAME] [--caps 28,34]
 
 Writes OUT_DIR/{compare.mp4, compare-half.mp4, face-sheet.png, trace-<variant>.json,
 mapping.json, timings.json}. Audio starts at 1 s, 30 samples/s, 120 samples.
@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cues as cuelib  # noqa: E402
-from curve import compile_line, sample, CURVE_VERSION  # noqa: E402
+from curve import compile_line, sample, round_cap_for, CURVE_VERSION  # noqa: E402
 from jaw import Family, key, art_hash  # noqa: E402
 
 REPO = cuelib.REPO
@@ -31,7 +31,14 @@ FIT = dict(scale=0.755, x=267.0, y=251.5)
 FPS, FRAMES, ONSET = 30, 120, 1.0
 LEGACY = ('part', 'rest', 'open', 'round', 'part', 'rest', 'round')  # tools/native/bill.py slots
 OOH = dict(start=0.03, end=0.17, jaw=0.75, round=1.0, note='Ooh (Rhubarb D, held rounded vowel)')
-VARIANTS = [('original', 'Original (4 drawings)', None), ('cap16', 'Jaw cap 16 px', 16), ('cap22', 'Jaw cap 22 px', 22)]
+CAPS = (28, 34)  # Todd, Dec 15: 16 and 22 px were too small, the original 50 px too big
+
+
+def variants(caps=CAPS):
+    return [('original', 'Original (4 drawings)', None)] + [(f'cap{c}', f'Jaw cap {c} px', c) for c in caps]
+
+
+VARIANTS = variants()
 FACE = (232, 195, 412, 365)   # crop of the 720 frame around the bill and eyes
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
@@ -88,10 +95,10 @@ class Renderer:
         return self.cache[pick]
 
 
-def tracks(cues, overrides):
+def tracks(cues, overrides, variants=VARIANTS):
     out = {}
     table = cuelib.STUDIO['duck']
-    for name, _, cap in VARIANTS:
+    for name, _, cap in variants:
         if cap is None:
             rows = []
             for i in range(FRAMES):
@@ -140,17 +147,19 @@ def main(argv):
     out = Path(argv[3])
     line = argv[argv.index('--line') + 1] if '--line' in argv else 'ooh-a-treasure'
     overrides = [OOH] if line == 'ooh-a-treasure' else []
+    caps = tuple(int(c) for c in argv[argv.index('--caps') + 1].split(',')) if '--caps' in argv else CAPS
+    vs = variants(caps)
     out.mkdir(parents=True, exist_ok=True)
     timings = {}
     t0 = time.time()
     rend = Renderer()
     timings['setup_s'] = round(time.time() - t0, 2)
-    tr = tracks(cues, overrides)
+    tr = tracks(cues, overrides, vs)
     used = sorted({r['pick'] for v in tr.values() if v['targets'] is not None for r in v['rows']},
                   key=lambda p: (p[1], p[0]))
     mapping = {key(*p): i for i, p in enumerate(used)}
     (out / 'mapping.json').write_text(json.dumps(dict(
-        note='Unique (jaw px, round) drawings used by the 16 and 22 px tracks, stable order (round, jaw).',
+        note='Unique (jaw px, round) drawings used by the capped tracks, stable order (round, jaw).',
         curveVersion=CURVE_VERSION, artHash=art_hash(), sampleRate=FPS, overrides=overrides,
         index=mapping), indent=1))
     for name, v in tr.items():
@@ -158,13 +167,13 @@ def main(argv):
         (out / f'trace-{name}.json').write_text(json.dumps(dict(line=line, variant=name, sampleRate=FPS,
                                                                onset=ONSET, targets=v['targets'],
                                                                settings=v.get('settings'), samples=rows), indent=0))
-    labels = [lab for _, lab, _ in VARIANTS]
+    labels = [lab for _, lab, _ in vs]
     frames = out / 'frames'
     frames.mkdir(exist_ok=True)
     t1 = time.time()
     for i in range(FRAMES):
-        picks = [tr[name]['rows'][i]['pick'] for name, _, _ in VARIANTS]
-        sub = (f'{line}  ·  sample {i + 1}/{FRAMES} at {FPS}/s  ·  t={i / FPS:.3f}s  ·  cue {tr["cap16"]["rows"][i]["cue"]}'
+        picks = [tr[name]['rows'][i]['pick'] for name, _, _ in vs]
+        sub = (f'{line}  ·  sample {i + 1}/{FRAMES} at {FPS}/s  ·  t={i / FPS:.3f}s  ·  cue {tr[vs[1][0]]["rows"][i]["cue"]}'
                f'  ·  deterministic preview, not native Rive')
         panel_frame([rend.drawing(p) for p in picks], labels, sub).save(frames / f'f{i:04d}.png')
     timings['frames_s'] = round(time.time() - t1, 2)
@@ -187,7 +196,7 @@ def main(argv):
     print(json.dumps(timings))
 
 
-def face_sheet(out_png, drops=(0, 5, 10, 14, 18, 22), rounds=(0.0, 0.5, 1.0)):
+def face_sheet(out_png, drops=(0, 6, 12, 18, 22, 28, 34), rounds=(0.0, 0.5, 1.0)):
     rend = Renderer()
     cw, ch = 300, 283
     img = Image.new('RGB', (80 + cw * len(drops), 40 + (ch + 6) * (len(rounds) + 1)), (255, 255, 255))
@@ -197,8 +206,8 @@ def face_sheet(out_png, drops=(0, 5, 10, 14, 18, 22), rounds=(0.0, 0.5, 1.0)):
     for r, rnd in enumerate(rounds):
         d.text((6, 40 + r * (ch + 6) + ch // 2), f'round {rnd:g}', fill=(30, 30, 30), font=font(15))
         for c, j in enumerate(drops):
-            if rnd > 0 and j > 14:
-                continue  # rounded vowels are capped at 14 px
+            if rnd > 0 and j > round_cap_for(max(CAPS)):
+                continue  # rounded vowels stop at the round cap
             img.paste(rend.drawing((j, rnd)).crop(FACE).resize((cw, ch), Image.Resampling.LANCZOS),
                       (80 + c * cw, 40 + r * (ch + 6)))
     y = 40 + len(rounds) * (ch + 6)

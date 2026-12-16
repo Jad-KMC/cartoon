@@ -1,0 +1,10 @@
+{
+ "setup_s": 0.16,
+ "frames_s": 21.03,
+ "encode_s": 5.04,
+ "unique_drawings": 21,
+ "bytes": {
+  "compare.mp4": 293609,
+  "compare-half.mp4": 347484
+ }
+}
