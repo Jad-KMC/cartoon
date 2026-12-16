@@ -3,7 +3,7 @@ import {lowerDippa} from './dippa-attention';
 import {DozloView, lowerDozlo, swapLid} from './dozlo-attention';
 import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
 import {getPhonemeAtTime} from './rhubarb';
-import {format, isError, plan, sampleAt} from '@wattle/performance-engine';
+import {format, hasPerformances, isError, plan, sampleAt} from '@wattle/performance-engine';
 import type {Adapters, FrameManifest, Mode, PerformanceScene} from '@wattle/performance-engine';
 
 export const ground = {koala:644, duck:669};
@@ -57,6 +57,15 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
     const speech = dippaSpeech(scene.dialogue);
     sceneAdapters = {...adapters, phonemeAt: (d,id,sec) =>
       id === 'duck' ? speech(sec) : adapters.phonemeAt(d,id,sec)};
+  } else if (hasPerformances(scene as PerformanceScene)) {
+    // Performance scenes use Dippa's approved bill (PR #27): BillView shows the legacy sideways
+    // drawing for phonemes below 7. Silent scenes rest at 7; speaking ones need speech-curve-2.
+    // Legacy scenes keep the old Rhubarb mapping byte for byte.
+    if (scene.dialogue?.some(line => line.speaker === 'duck'))
+      throw Error('Dippa speaks in performance scene ' + scene.id + ': set dippaSpeech to speech-curve-2 (30 fps)');
+    const rest = dippaSpeech([])(0);
+    sceneAdapters = {...adapters, phonemeAt: (d,id,sec) =>
+      id === 'duck' ? rest : adapters.phonemeAt(d,id,sec)};
   }
   const dozlo = dozloViews(scene, hz);
   if (dozlo.usesFront) {
