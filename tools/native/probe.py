@@ -2,6 +2,8 @@
 import sys,math,json,shutil,subprocess,hashlib
 import xml.etree.ElementTree as E
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'speech'))
+from cues import STUDIO,cue_at
 root=Path('build/native')
 kit=Path('art/eye_kit/duck')
 pins={'duck':'c214db2524b245544069ba2f28b8a00a31d4e6c1','koala':'0795ce1ad829ec120603ed6c20d71fb21eac468b'}
@@ -115,10 +117,10 @@ class Rig:
         if res.returncode or any(l.startswith('err ') for l in res.stdout.splitlines()):
             raise RuntimeError((res.stdout+res.stderr)[-1600:])
         return res.stdout
-    def capture(self,frames,prefix='f'):
+    def capture(self,frames,prefix='f',fps=12):
         log=[];last=0;prev={}
         for i,d in enumerate(frames):
-            ms=round(i*1000/12)
+            ms=round(i*1000/fps)
             if ms!=last: log.append(f'advance {ms-last}ms')
             last=ms
             for k,v in d.items():
@@ -138,13 +140,13 @@ def attention(qa,actor):
     kit=Path('art/eye_kit')/actor
     manifest=json.loads((kit/'manifest.json').read_text())['expressions']
     cues=json.loads((qa/'out'/f'{actor}.json').read_text())['mouthCues']
-    phon=dict(zip('XABCDEFGH',[1,0,1,2,2,3,3,4,4] if duck else [0,0,3,1,1,2,2,3,3]))
+    phon=STUDIO[actor]  # shared with remotion-studio/src/lib/rhubarb.ts (PR 16 had A/B swapped for duck)
     frames=[]
     for i in range(48):
         t=i/12
         wave=1 if 9<=i<26 else 0
         emotion=2 if 25<=i<35 else 0
-        v=next((phon[c['value']] for c in cues if c['start']<=t-1<c['end']),phon['X'])
+        v=phon[cue_at(cues,t-1)]
         turn=curve(i,5,11)*-.64+curve(i,16,22)*1.22-curve(i,29,36)*.58
         data=dict(locomotionState=wave*(7 if duck else 3),emotionState=emotion,headTiltRad=.18*turn)
         data['beakPhoneme' if duck else 'mouthPhoneme']=v
