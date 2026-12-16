@@ -85,8 +85,14 @@ class Curve:
                      anchor=[round(x.a0, 4), round(x.a1, 4)], source=x.source) for x in self.segments]
 
 
-def _target(cue, cap, strength=1.0, dur=1.0, jaw=None, rnd=None, rcap=ROUND_CAP):
-    frac = FRACTION[cue] if jaw is None else jaw
+# speech-curve-2 (Dec 16, opt-in): open vowels reach the cap. In curve 1 the widest cue that
+# real lines produce (C, E) sat near half the cap, so a 34 px cap peaked at ~16 px in speech.
+FRACTION_V2 = {'X': 0.0, 'A': 0.0, 'B': 0.22, 'C': 0.72, 'D': 1.0, 'E': 0.55, 'F': 0.35, 'G': 0.12, 'H': 0.45}
+TABLES = {'speech-curve-1': FRACTION, 'speech-curve-2': FRACTION_V2}
+
+
+def _target(cue, cap, strength=1.0, dur=1.0, jaw=None, rnd=None, rcap=ROUND_CAP, table=FRACTION):
+    frac = table[cue] if jaw is None else jaw
     r = ROUND.get(cue, 0.0) if rnd is None else rnd
     if cue in VOWELS and jaw is None and dur < SHORT:
         frac *= SHORT_FLOOR + (1 - SHORT_FLOOR) * dur / SHORT
@@ -96,10 +102,11 @@ def _target(cue, cap, strength=1.0, dur=1.0, jaw=None, rnd=None, rcap=ROUND_CAP)
     return j, r
 
 
-def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=None):
+def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=None, version=CURVE_VERSION):
     """cues: Rhubarb mouthCues (line-local). overrides: dicts with line-local start/end and
     either value (a cue symbol) or jaw (fraction of cap) / round, optional strength and note."""
     rcap = round_cap_for(cap) if round_cap is None else round_cap
+    table = TABLES[version]
     # 1. absolute, gap-filled cue list
     raw = []
     t = clip[0]
@@ -128,7 +135,7 @@ def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=
         raw = sorted(cut, key=lambda r: r[0])
     for r in raw:
         o = r[4] if len(r) > 4 else {}
-        j, rd = _target(r[2], cap, o.get('strength', 1.0), r[1] - r[0], o.get('jaw'), o.get('round'), rcap)
+        j, rd = _target(r[2], cap, o.get('strength', 1.0), r[1] - r[0], o.get('jaw'), o.get('round'), rcap, table)
         src = 'override:' + o.get('note', '') if o else r[3]
         segs.append(Segment(r[0], r[1], r[2], j, rd, src))
     # 4. merge equal neighbours (contacts never merge, so each stays a recorded closure)
@@ -163,7 +170,7 @@ def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=
             k = dur * 0.9 / (head + tail)
             head, tail = head * k, tail * k
         s.a0, s.a1 = s.t0 + head, s.t1 - tail
-    return Curve(merged, cap, dict(version=CURVE_VERSION, fraction=FRACTION, round=ROUND, roundCap=rcap,
+    return Curve(merged, cap, dict(version=version, fraction=table, round=ROUND, roundCap=rcap,
                                    leadOpen=LEAD_OPEN, lagOpen=LAG_OPEN, leadClose=LEAD_CLOSE,
                                    lagClose=LAG_CLOSE, contactRamp=CONTACT_RAMP, short=SHORT))
 

@@ -270,5 +270,23 @@ class Attention(unittest.TestCase):
         self.assertTrue(max(abs(x['tilt']) for x in a) <= 0.1 + 1e-9)
 
 
+class CurveTwoAndSounds(unittest.TestCase):
+    def test_curve2_open_vowels_reach_cap_and_contacts_close(self):
+        from curve import compile_line
+        cues = [dict(start=0, end=.3, value='D'), dict(start=.3, end=.5, value='A'), dict(start=.5, end=.8, value='C')]
+        c = compile_line(cues, 38, start=0, clip=(0, 1), version='speech-curve-2')
+        self.assertAlmostEqual(c.value(.15)[0], 38)
+        self.assertEqual(c.value(.4)[0], 0)
+        self.assertAlmostEqual(c.value(.65)[0], .72 * 38)
+        self.assertEqual(compile_line(cues, 38, start=0, clip=(0, 1)).settings['version'], 'speech-curve-1')
+
+    def test_sound_table(self):
+        import phonemes as P
+        self.assertEqual([P.shape_of(p) for p in ("'A:", 'm', 'f', 'l', 'u:', "'a", 'a', 'i:', '_:')],
+                         ['D', 'A', 'G', 'H', 'F', 'D', 'C', 'B', 'X'])
+        cues = P.cues_from_events([[0, 0, 'h'], [50, 0, "'A:"], [200, 0, 'm'], [260, 0, '_']], 400)
+        self.assertEqual([c['value'] for c in cues], ['D', 'A', 'X'])
+
+
 if __name__ == '__main__':
     unittest.main()
