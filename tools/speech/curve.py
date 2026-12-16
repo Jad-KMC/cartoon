@@ -102,9 +102,11 @@ def _target(cue, cap, strength=1.0, dur=1.0, jaw=None, rnd=None, rcap=ROUND_CAP,
     return j, r
 
 
-def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=None, version=CURVE_VERSION):
+def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=None, version=CURVE_VERSION,
+                 hold_rest=False):
     """cues: Rhubarb mouthCues (line-local). overrides: dicts with line-local start/end and
-    either value (a cue symbol) or jaw (fraction of cap) / round, optional strength and note."""
+    either value (a cue symbol) or jaw (fraction of cap) / round, optional strength and note.
+    hold_rest keeps both ramps inside speech, leaving every X and gap at exact rest."""
     rcap = round_cap_for(cap) if round_cap is None else round_cap
     table = TABLES[version]
     # 1. absolute, gap-filled cue list
@@ -150,11 +152,12 @@ def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=
     n = len(merged)
     lead = [0.0] * n   # ramp before this segment's start, taken from the previous one
     lag = [0.0] * n    # ramp after this segment's start, taken from this one
+    locked = {"A", "X"} if hold_rest else {"A"}
     for i in range(1, n):
         p, s = merged[i - 1], merged[i]
-        if s.cue == 'A':
+        if s.cue in locked:
             lead[i], lag[i] = CONTACT_RAMP, 0.0
-        elif p.cue == 'A':
+        elif p.cue in locked:
             lead[i], lag[i] = 0.0, CONTACT_RAMP
         elif s.jaw > p.jaw:
             lead[i], lag[i] = LEAD_OPEN, LAG_OPEN
@@ -164,7 +167,7 @@ def compile_line(cues, cap, start=1.0, overrides=(), clip=(0.0, 4.0), round_cap=
         head = lag[i] if i else 0.0
         tail = lead[i + 1] if i + 1 < n else 0.0
         dur = s.t1 - s.t0
-        if s.cue == 'A':
+        if s.cue in locked:
             head = tail = 0.0
         if head + tail > dur * 0.9:  # neighbours do not allow full ramps: keep a point anchor inside
             k = dur * 0.9 / (head + tail)

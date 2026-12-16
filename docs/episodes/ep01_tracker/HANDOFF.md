@@ -7,6 +7,13 @@ Every agent working on Episode 1 animation or prep starts and ends here.
 - **Visual tracker (Todd's view):** https://claude.ai/artifact/QpEqabGj89FLgszZWkBAz9 — a dashboard that reads an uploaded copy of `tracker.json`.
 - **Script it tracks:** [`../ep01_screenplay.md`](../ep01_screenplay.md) (Screenplay 2, 13 scenes, 9:17).
 
+## Dippa speech review · December 16, 2026
+
+Start with [Samantha](../../native/speech/native-dippa-range-say-rest-winner.mp4), then [the stand-in](../../native/speech/native-dippa-range-rest-winner.mp4).
+Todd chose 36 px on speech-curve-2 for testing. The [native handoff](../../native/speech/CLAUDE_HANDOFF_2026-12-16.md) covers the timing comparison and replay checks.
+ENG-FACE and ART-EYES remain partial. Todd still needs to judge the native motion before any production change.
+Claude should refresh the visual tracker from the merged JSON.
+
 ## Statuses
 
 | Status | Meaning |
