@@ -13,10 +13,10 @@ if not __debug__:
 scene = Path('scene.rml')
 original = scene.read_bytes()
 with tempfile.TemporaryDirectory() as d:
-    generator = Path('build_duck_v3_rml.py')
-    copy = Path(d) / generator.name
-    copy.write_bytes(generator.read_bytes())
-    subprocess.run([sys.executable, str(copy)], check=True)
+    from build_duck_v3_rml import build_rml
+    build_rml(Path(d) / 'scene.rml')
+    for art in (Path(d) / 'assets').glob('eye_*.png'):
+        assert art.read_bytes() == (Path('assets') / art.name).read_bytes(), art.name
     assert original == (Path(d) / 'scene.rml').read_bytes(), 'Rebuild scene.rml'
 root = ET.fromstring(original)
 ids = {e.attrib['id']:e for e in root.iter() if 'id' in e.attrib}
@@ -44,9 +44,19 @@ for layer, size, start, prop in [
             assert image.get('name') == name
             assert ids[image.get('assetId')].get('file') == f'assets/speech_{name}.png'
 
+            frontal = ids[f'0:{40600+n}']
+            assert ids[clip].find(".//KeyedObject[@objectId='0:40700']/KeyedProperty/*").get('value') == frontal.get('id')
+            assert ids[frontal.get('assetId')].get('file') == f'assets/front_{name}.png'
+
 def keys(anim, node, prop=296):
     path = f"./KeyedObject[@objectId='0:{node}']/KeyedProperty[@propertyKey='{prop}']"
     return [(int(k.attrib['frame']),k.attrib['value']) for k in ids[f'0:{anim}'].find(path)]
+
+# Every speech drawing moves as one unit. The neutral three-quarter
+# registration must survive the correction at frontal yaw.
+for slot in range(7, 92):
+    for animation, x in [(801, -35.423), (802, -52.423), (803, -35.423)]:
+        assert keys(animation, 40100+slot, 13) == [(0, str(x))], (slot, animation)
 
 for i in range(341,348):
     bill = ids[f'0:{i}']

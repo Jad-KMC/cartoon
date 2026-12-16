@@ -7,12 +7,16 @@ Every agent working on Episode 1 animation or prep starts and ends here.
 - **Visual tracker (Todd's view):** https://claude.ai/artifact/QpEqabGj89FLgszZWkBAz9 — a dashboard that reads an uploaded copy of `tracker.json`.
 - **Script it tracks:** [`../ep01_screenplay.md`](../ep01_screenplay.md) (Screenplay 2, 13 scenes, 9:17).
 
+## Dippa production attention · December 16, 2026
+
+[PR #27](https://github.com/Jad-KMC/cartoon/pull/27) completes Astra section 2. Todd approved the gaze, blinks, lowered brows and frontal bill. Preserve the production duck generator and both speech libraries on main. Claude’s next step is PIPE-BIND using the [approved handoff](../../native/dippa-attention/CLAUDE_HANDOFF.md) and [nine native controls](../../native/dippa-attention/controls.json). Set `browDrop=16` throughout the shot. The five shared items still include Dozlo or integration work. ENG-TEST remains gated.
+
 ## Dippa production speech · December 16, 2026
 
 Todd approved [Samantha with exact rest](../../native/speech/native-dippa-range-say-rest-winner.mp4). PR #22 merged.
 The [production handoff](../../native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md) covers the separate rig PR, [production render](../../native/speech/production-dippa-samantha.mp4) and the remaining decisions.
 Preserve this duck generator and its speech assets when bringing in later rig work. ENG-FACE and ART-EYES remain partial.
-PR #23 records the transfer, viewer gaze, painted blink preview and mixer release decisions. Reconcile both tracker logs and refresh the visual tracker after merge.
+PR #23 records the transfer, viewer gaze, painted blink preview and mixer release decisions. Refresh the visual tracker from the merged tracker.json.
 
 ## Dozlo drawn-head candidate · December 16, 2026
 
