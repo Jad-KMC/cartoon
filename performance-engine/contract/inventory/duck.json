@@ -1,8 +1,8 @@
 {
  "inventoryVersion": 1,
  "rig": "duck",
- "revision": "c214db2524b245544069ba2f28b8a00a31d4e6c1",
- "source": "c214db2524b245544069ba2f28b8a00a31d4e6c1:rive-projects/duck/scene.rml",
+ "revision": "87bc9816c6298eb33fd2a211af1acbeca940eb97",
+ "source": "87bc9816c6298eb33fd2a211af1acbeca940eb97:rive-projects/duck/scene.rml",
  "artboard": {
   "name": "DuckRig",
   "width": 720,
@@ -21,11 +21,120 @@
     "3": "beak_oh",
     "4": "beak_grin",
     "5": "beak_worried",
-    "6": "beak_blow"
+    "6": "beak_blow",
+    "7": "billView_1",
+    "8": "jaw01_r000",
+    "9": "jaw02_r000",
+    "10": "jaw03_r000",
+    "11": "jaw04_r000",
+    "12": "jaw05_r000",
+    "13": "jaw06_r000",
+    "14": "jaw07_r000",
+    "15": "jaw08_r000",
+    "16": "jaw09_r000",
+    "17": "jaw10_r000",
+    "18": "jaw11_r000",
+    "19": "jaw12_r000",
+    "20": "jaw13_r000",
+    "21": "jaw14_r000",
+    "22": "jaw15_r000",
+    "23": "jaw16_r000",
+    "24": "jaw17_r000",
+    "25": "jaw18_r000",
+    "26": "jaw19_r000",
+    "27": "jaw20_r000",
+    "28": "jaw21_r000",
+    "29": "jaw22_r000",
+    "30": "jaw23_r000",
+    "31": "jaw24_r000",
+    "32": "jaw25_r000",
+    "33": "jaw26_r000",
+    "34": "jaw27_r000",
+    "35": "jaw28_r000",
+    "36": "jaw29_r000",
+    "37": "jaw30_r000",
+    "38": "jaw31_r000",
+    "39": "jaw32_r000",
+    "40": "jaw33_r000",
+    "41": "jaw34_r000",
+    "42": "jaw35_r000",
+    "43": "jaw36_r000",
+    "44": "jaw00_r050",
+    "45": "jaw01_r050",
+    "46": "jaw02_r050",
+    "47": "jaw03_r050",
+    "48": "jaw04_r050",
+    "49": "jaw05_r050",
+    "50": "jaw06_r050",
+    "51": "jaw07_r050",
+    "52": "jaw08_r050",
+    "53": "jaw09_r050",
+    "54": "jaw10_r050",
+    "55": "jaw11_r050",
+    "56": "jaw12_r050",
+    "57": "jaw13_r050",
+    "58": "jaw14_r050",
+    "59": "jaw15_r050",
+    "60": "jaw16_r050",
+    "61": "jaw17_r050",
+    "62": "jaw18_r050",
+    "63": "jaw19_r050",
+    "64": "jaw20_r050",
+    "65": "jaw21_r050",
+    "66": "jaw22_r050",
+    "67": "jaw23_r050",
+    "68": "jaw00_r100",
+    "69": "jaw01_r100",
+    "70": "jaw02_r100",
+    "71": "jaw03_r100",
+    "72": "jaw04_r100",
+    "73": "jaw05_r100",
+    "74": "jaw06_r100",
+    "75": "jaw07_r100",
+    "76": "jaw08_r100",
+    "77": "jaw09_r100",
+    "78": "jaw10_r100",
+    "79": "jaw11_r100",
+    "80": "jaw12_r100",
+    "81": "jaw13_r100",
+    "82": "jaw14_r100",
+    "83": "jaw15_r100",
+    "84": "jaw16_r100",
+    "85": "jaw17_r100",
+    "86": "jaw18_r100",
+    "87": "jaw19_r100",
+    "88": "jaw20_r100",
+    "89": "jaw21_r100",
+    "90": "jaw22_r100",
+    "91": "jaw23_r100"
    },
    "transitionMs": [
     0
    ]
+  },
+  "browDrop": {
+   "property": "0:58",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "browL": {
+   "property": "0:57",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "browR": {
+   "property": "0:56",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
   },
   "emotionState": {
    "property": "0:43",
@@ -34,10 +143,119 @@
    "layer": "EmotionLayer",
    "values": {
     "0": "emo_open",
-    "1": "emo_giggle",
+    "1": "attention_1",
     "2": "emo_worried",
     "3": "emo_sleepy",
-    "4": "blink"
+    "4": "attention_0"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "farPupilX": {
+   "property": "0:50",
+   "type": "number",
+   "default": 0.0,
+   "layer": "EyeSource",
+   "values": {
+    "0": "attention_0"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "farPupilY": {
+   "property": "0:51",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "headTilt": {
+   "property": "0:47",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PortraitSampling",
+   "values": {
+    "0": "portrait_1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "headYaw": {
+   "property": "0:46",
+   "type": "number",
+   "default": -1.0,
+   "layer": "PortraitSampling",
+   "values": {
+    "-1": "portrait_1",
+    "0": "billView_0"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "lidL": {
+   "property": "0:55",
+   "type": "number",
+   "default": 0.0,
+   "layer": "lidL",
+   "values": {
+    "0": "lidL_0",
+    "1": "lidL_1",
+    "2": "lidL_2",
+    "3": "lidL_3",
+    "4": "lidL_4",
+    "5": "lidL_5",
+    "6": "lidL_6",
+    "7": "lidL_7",
+    "8": "lidL_8",
+    "9": "lidL_9",
+    "10": "lidL_10",
+    "11": "lidL_11",
+    "12": "lidL_12",
+    "13": "lidL_13",
+    "14": "lidL_14",
+    "15": "lidL_15",
+    "16": "lidL_16",
+    "17": "lidL_17",
+    "18": "lidL_18",
+    "19": "lidL_19",
+    "20": "lidL_20"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "lidR": {
+   "property": "0:54",
+   "type": "number",
+   "default": 0.0,
+   "layer": "lidR",
+   "values": {
+    "0": "lidR_0",
+    "1": "lidR_1",
+    "2": "lidR_2",
+    "3": "lidR_3",
+    "4": "lidR_4",
+    "5": "lidR_5",
+    "6": "lidR_6",
+    "7": "lidR_7",
+    "8": "lidR_8",
+    "9": "lidR_9",
+    "10": "lidR_10",
+    "11": "lidR_11",
+    "12": "lidR_12",
+    "13": "lidR_13",
+    "14": "lidR_14",
+    "15": "lidR_15",
+    "16": "lidR_16",
+    "17": "lidR_17",
+    "18": "lidR_18",
+    "19": "lidR_19",
+    "20": "lidR_20"
    },
    "transitionMs": [
     0
@@ -64,6 +282,22 @@
     100
    ]
   },
+  "nearPupilX": {
+   "property": "0:52",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "nearPupilY": {
+   "property": "0:53",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
   "outfitId": {
    "property": "0:45",
    "type": "number",
@@ -79,8 +313,225 @@
    ]
   }
  },
- "dataBindings": [],
+ "dataBindings": [
+  {
+   "property": "browDrop",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "farBrowBaseline"
+  },
+  {
+   "property": "farPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "eye_open_far_pupil"
+  },
+  {
+   "property": "farPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "eye_open_far_pupil"
+  },
+  {
+   "property": "browDrop",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "nearBrowBaseline"
+  },
+  {
+   "property": "nearPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "eye_open_near_pupil"
+  },
+  {
+   "property": "nearPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "eye_open_near_pupil"
+  },
+  {
+   "property": "browDrop",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "farBrowBaseline"
+  },
+  {
+   "property": "farPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "eye_worried_far_pupil"
+  },
+  {
+   "property": "farPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "eye_worried_far_pupil"
+  },
+  {
+   "property": "browDrop",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "nearBrowBaseline"
+  },
+  {
+   "property": "nearPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "eye_worried_near_pupil"
+  },
+  {
+   "property": "nearPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "eye_worried_near_pupil"
+  },
+  {
+   "property": "browDrop",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "farBrowBaseline"
+  },
+  {
+   "property": "farPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "eye_sleepy_far_pupil"
+  },
+  {
+   "property": "farPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "eye_sleepy_far_pupil"
+  },
+  {
+   "property": "browDrop",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "nearBrowBaseline"
+  },
+  {
+   "property": "nearPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "eye_sleepy_near_pupil"
+  },
+  {
+   "property": "nearPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "eye_sleepy_near_pupil"
+  },
+  {
+   "property": "headYaw",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "headYaw"
+  },
+  {
+   "property": "headTilt",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "headTilt"
+  },
+  {
+   "property": "headYaw",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "PuckerDirection"
+  },
+  {
+   "property": "browR",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "browR"
+  },
+  {
+   "property": "browL",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "browL"
+  }
+ ],
  "animations": [
+  {
+   "name": "PuckerDirection_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Beak_Blow": [
+     "opacity"
+    ],
+    "PuckerRight": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "PuckerDirection_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Beak_Blow": [
+     "opacity"
+    ],
+    "PuckerRight": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "PuckerDirection_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Beak_Blow": [
+     "opacity"
+    ],
+    "PuckerRight": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "PuckerDirection_3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Beak_Blow": [
+     "opacity"
+    ],
+    "PuckerRight": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "attention_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyeSource": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "attention_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyeSource": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
   {
    "name": "beak_ah",
    "fps": 60,
@@ -89,6 +540,9 @@
    "keys": {
     "BeakSolo": [
      "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
     ]
    }
   },
@@ -100,6 +554,9 @@
    "keys": {
     "BeakSolo": [
      "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
     ]
    }
   },
@@ -111,6 +568,9 @@
    "keys": {
     "BeakSolo": [
      "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
     ]
    }
   },
@@ -122,6 +582,9 @@
    "keys": {
     "BeakSolo": [
      "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
     ]
    }
   },
@@ -133,6 +596,9 @@
    "keys": {
     "BeakSolo": [
      "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
     ]
    }
   },
@@ -144,6 +610,9 @@
    "keys": {
     "BeakSolo": [
      "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
     ]
    }
   },
@@ -155,6 +624,31 @@
    "keys": {
     "BeakSolo": [
      "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "billView_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BillView": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "billView_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BillView": [
+     "soloActiveComponentId"
     ]
    }
   },
@@ -165,6 +659,9 @@
    "loop": "oneShot",
    "keys": {
     "EyesSolo": [
+     "soloActiveComponentId"
+    ],
+    "TurnEyesSolo": [
      "soloActiveComponentId"
     ]
    }
@@ -246,6 +743,78 @@
     ],
     "WingTargetR": [
      "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browL_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "nearBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browL_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "nearBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browL_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "nearBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browR_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "farBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browR_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "farBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browR_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "farBrow": [
+     "rotation",
      "y"
     ]
    }
@@ -339,6 +908,9 @@
    "keys": {
     "EyesSolo": [
      "soloActiveComponentId"
+    ],
+    "TurnEyesSolo": [
+     "soloActiveComponentId"
     ]
    }
   },
@@ -348,7 +920,13 @@
    "frames": 1,
    "loop": "oneShot",
    "keys": {
+    "AttentionEyes": [
+     "soloActiveComponentId"
+    ],
     "EyesSolo": [
+     "soloActiveComponentId"
+    ],
+    "TurnEyesSolo": [
      "soloActiveComponentId"
     ]
    }
@@ -359,7 +937,13 @@
    "frames": 1,
    "loop": "oneShot",
    "keys": {
+    "AttentionEyes": [
+     "soloActiveComponentId"
+    ],
     "EyesSolo": [
+     "soloActiveComponentId"
+    ],
+    "TurnEyesSolo": [
      "soloActiveComponentId"
     ]
    }
@@ -370,7 +954,13 @@
    "frames": 1,
    "loop": "oneShot",
    "keys": {
+    "AttentionEyes": [
+     "soloActiveComponentId"
+    ],
     "EyesSolo": [
+     "soloActiveComponentId"
+    ],
+    "TurnEyesSolo": [
      "soloActiveComponentId"
     ]
    }
@@ -619,6 +1209,966 @@
    }
   },
   {
+   "name": "headTilt_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "y"
+    ],
+    "BandanaFrontImg": [
+     "y"
+    ],
+    "BillProjection": [
+     "scaleY",
+     "y"
+    ],
+    "ContourMeshVertex": [
+     "25"
+    ],
+    "Node": [
+     "y"
+    ],
+    "far": [
+     "y"
+    ],
+    "near": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "headTilt_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "y"
+    ],
+    "BandanaFrontImg": [
+     "y"
+    ],
+    "BillProjection": [
+     "scaleY",
+     "y"
+    ],
+    "ContourMeshVertex": [
+     "25"
+    ],
+    "Node": [
+     "y"
+    ],
+    "far": [
+     "y"
+    ],
+    "near": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "headTilt_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "y"
+    ],
+    "BandanaFrontImg": [
+     "y"
+    ],
+    "BillProjection": [
+     "scaleY",
+     "y"
+    ],
+    "ContourMeshVertex": [
+     "25"
+    ],
+    "Node": [
+     "y"
+    ],
+    "far": [
+     "y"
+    ],
+    "near": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "headYaw_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "x"
+    ],
+    "BandanaFrontImg": [
+     "x"
+    ],
+    "BillProjection": [
+     "x"
+    ],
+    "ContourMeshVertex": [
+     "24",
+     "25"
+    ],
+    "FrontBeakSolo": [
+     "x"
+    ],
+    "Node": [
+     "x"
+    ],
+    "far": [
+     "scaleX",
+     "x"
+    ],
+    "jaw00_r000": [
+     "x"
+    ],
+    "jaw00_r050": [
+     "x"
+    ],
+    "jaw00_r100": [
+     "x"
+    ],
+    "jaw01_r000": [
+     "x"
+    ],
+    "jaw01_r050": [
+     "x"
+    ],
+    "jaw01_r100": [
+     "x"
+    ],
+    "jaw02_r000": [
+     "x"
+    ],
+    "jaw02_r050": [
+     "x"
+    ],
+    "jaw02_r100": [
+     "x"
+    ],
+    "jaw03_r000": [
+     "x"
+    ],
+    "jaw03_r050": [
+     "x"
+    ],
+    "jaw03_r100": [
+     "x"
+    ],
+    "jaw04_r000": [
+     "x"
+    ],
+    "jaw04_r050": [
+     "x"
+    ],
+    "jaw04_r100": [
+     "x"
+    ],
+    "jaw05_r000": [
+     "x"
+    ],
+    "jaw05_r050": [
+     "x"
+    ],
+    "jaw05_r100": [
+     "x"
+    ],
+    "jaw06_r000": [
+     "x"
+    ],
+    "jaw06_r050": [
+     "x"
+    ],
+    "jaw06_r100": [
+     "x"
+    ],
+    "jaw07_r000": [
+     "x"
+    ],
+    "jaw07_r050": [
+     "x"
+    ],
+    "jaw07_r100": [
+     "x"
+    ],
+    "jaw08_r000": [
+     "x"
+    ],
+    "jaw08_r050": [
+     "x"
+    ],
+    "jaw08_r100": [
+     "x"
+    ],
+    "jaw09_r000": [
+     "x"
+    ],
+    "jaw09_r050": [
+     "x"
+    ],
+    "jaw09_r100": [
+     "x"
+    ],
+    "jaw10_r000": [
+     "x"
+    ],
+    "jaw10_r050": [
+     "x"
+    ],
+    "jaw10_r100": [
+     "x"
+    ],
+    "jaw11_r000": [
+     "x"
+    ],
+    "jaw11_r050": [
+     "x"
+    ],
+    "jaw11_r100": [
+     "x"
+    ],
+    "jaw12_r000": [
+     "x"
+    ],
+    "jaw12_r050": [
+     "x"
+    ],
+    "jaw12_r100": [
+     "x"
+    ],
+    "jaw13_r000": [
+     "x"
+    ],
+    "jaw13_r050": [
+     "x"
+    ],
+    "jaw13_r100": [
+     "x"
+    ],
+    "jaw14_r000": [
+     "x"
+    ],
+    "jaw14_r050": [
+     "x"
+    ],
+    "jaw14_r100": [
+     "x"
+    ],
+    "jaw15_r000": [
+     "x"
+    ],
+    "jaw15_r050": [
+     "x"
+    ],
+    "jaw15_r100": [
+     "x"
+    ],
+    "jaw16_r000": [
+     "x"
+    ],
+    "jaw16_r050": [
+     "x"
+    ],
+    "jaw16_r100": [
+     "x"
+    ],
+    "jaw17_r000": [
+     "x"
+    ],
+    "jaw17_r050": [
+     "x"
+    ],
+    "jaw17_r100": [
+     "x"
+    ],
+    "jaw18_r000": [
+     "x"
+    ],
+    "jaw18_r050": [
+     "x"
+    ],
+    "jaw18_r100": [
+     "x"
+    ],
+    "jaw19_r000": [
+     "x"
+    ],
+    "jaw19_r050": [
+     "x"
+    ],
+    "jaw19_r100": [
+     "x"
+    ],
+    "jaw20_r000": [
+     "x"
+    ],
+    "jaw20_r050": [
+     "x"
+    ],
+    "jaw20_r100": [
+     "x"
+    ],
+    "jaw21_r000": [
+     "x"
+    ],
+    "jaw21_r050": [
+     "x"
+    ],
+    "jaw21_r100": [
+     "x"
+    ],
+    "jaw22_r000": [
+     "x"
+    ],
+    "jaw22_r050": [
+     "x"
+    ],
+    "jaw22_r100": [
+     "x"
+    ],
+    "jaw23_r000": [
+     "x"
+    ],
+    "jaw23_r050": [
+     "x"
+    ],
+    "jaw23_r100": [
+     "x"
+    ],
+    "jaw24_r000": [
+     "x"
+    ],
+    "jaw25_r000": [
+     "x"
+    ],
+    "jaw26_r000": [
+     "x"
+    ],
+    "jaw27_r000": [
+     "x"
+    ],
+    "jaw28_r000": [
+     "x"
+    ],
+    "jaw29_r000": [
+     "x"
+    ],
+    "jaw30_r000": [
+     "x"
+    ],
+    "jaw31_r000": [
+     "x"
+    ],
+    "jaw32_r000": [
+     "x"
+    ],
+    "jaw33_r000": [
+     "x"
+    ],
+    "jaw34_r000": [
+     "x"
+    ],
+    "jaw35_r000": [
+     "x"
+    ],
+    "jaw36_r000": [
+     "x"
+    ],
+    "near": [
+     "scaleX",
+     "x"
+    ]
+   }
+  },
+  {
+   "name": "headYaw_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "x"
+    ],
+    "BandanaFrontImg": [
+     "x"
+    ],
+    "BillProjection": [
+     "x"
+    ],
+    "ContourMeshVertex": [
+     "24",
+     "25"
+    ],
+    "FrontBeakSolo": [
+     "x"
+    ],
+    "Node": [
+     "x"
+    ],
+    "far": [
+     "scaleX",
+     "x"
+    ],
+    "jaw00_r000": [
+     "x"
+    ],
+    "jaw00_r050": [
+     "x"
+    ],
+    "jaw00_r100": [
+     "x"
+    ],
+    "jaw01_r000": [
+     "x"
+    ],
+    "jaw01_r050": [
+     "x"
+    ],
+    "jaw01_r100": [
+     "x"
+    ],
+    "jaw02_r000": [
+     "x"
+    ],
+    "jaw02_r050": [
+     "x"
+    ],
+    "jaw02_r100": [
+     "x"
+    ],
+    "jaw03_r000": [
+     "x"
+    ],
+    "jaw03_r050": [
+     "x"
+    ],
+    "jaw03_r100": [
+     "x"
+    ],
+    "jaw04_r000": [
+     "x"
+    ],
+    "jaw04_r050": [
+     "x"
+    ],
+    "jaw04_r100": [
+     "x"
+    ],
+    "jaw05_r000": [
+     "x"
+    ],
+    "jaw05_r050": [
+     "x"
+    ],
+    "jaw05_r100": [
+     "x"
+    ],
+    "jaw06_r000": [
+     "x"
+    ],
+    "jaw06_r050": [
+     "x"
+    ],
+    "jaw06_r100": [
+     "x"
+    ],
+    "jaw07_r000": [
+     "x"
+    ],
+    "jaw07_r050": [
+     "x"
+    ],
+    "jaw07_r100": [
+     "x"
+    ],
+    "jaw08_r000": [
+     "x"
+    ],
+    "jaw08_r050": [
+     "x"
+    ],
+    "jaw08_r100": [
+     "x"
+    ],
+    "jaw09_r000": [
+     "x"
+    ],
+    "jaw09_r050": [
+     "x"
+    ],
+    "jaw09_r100": [
+     "x"
+    ],
+    "jaw10_r000": [
+     "x"
+    ],
+    "jaw10_r050": [
+     "x"
+    ],
+    "jaw10_r100": [
+     "x"
+    ],
+    "jaw11_r000": [
+     "x"
+    ],
+    "jaw11_r050": [
+     "x"
+    ],
+    "jaw11_r100": [
+     "x"
+    ],
+    "jaw12_r000": [
+     "x"
+    ],
+    "jaw12_r050": [
+     "x"
+    ],
+    "jaw12_r100": [
+     "x"
+    ],
+    "jaw13_r000": [
+     "x"
+    ],
+    "jaw13_r050": [
+     "x"
+    ],
+    "jaw13_r100": [
+     "x"
+    ],
+    "jaw14_r000": [
+     "x"
+    ],
+    "jaw14_r050": [
+     "x"
+    ],
+    "jaw14_r100": [
+     "x"
+    ],
+    "jaw15_r000": [
+     "x"
+    ],
+    "jaw15_r050": [
+     "x"
+    ],
+    "jaw15_r100": [
+     "x"
+    ],
+    "jaw16_r000": [
+     "x"
+    ],
+    "jaw16_r050": [
+     "x"
+    ],
+    "jaw16_r100": [
+     "x"
+    ],
+    "jaw17_r000": [
+     "x"
+    ],
+    "jaw17_r050": [
+     "x"
+    ],
+    "jaw17_r100": [
+     "x"
+    ],
+    "jaw18_r000": [
+     "x"
+    ],
+    "jaw18_r050": [
+     "x"
+    ],
+    "jaw18_r100": [
+     "x"
+    ],
+    "jaw19_r000": [
+     "x"
+    ],
+    "jaw19_r050": [
+     "x"
+    ],
+    "jaw19_r100": [
+     "x"
+    ],
+    "jaw20_r000": [
+     "x"
+    ],
+    "jaw20_r050": [
+     "x"
+    ],
+    "jaw20_r100": [
+     "x"
+    ],
+    "jaw21_r000": [
+     "x"
+    ],
+    "jaw21_r050": [
+     "x"
+    ],
+    "jaw21_r100": [
+     "x"
+    ],
+    "jaw22_r000": [
+     "x"
+    ],
+    "jaw22_r050": [
+     "x"
+    ],
+    "jaw22_r100": [
+     "x"
+    ],
+    "jaw23_r000": [
+     "x"
+    ],
+    "jaw23_r050": [
+     "x"
+    ],
+    "jaw23_r100": [
+     "x"
+    ],
+    "jaw24_r000": [
+     "x"
+    ],
+    "jaw25_r000": [
+     "x"
+    ],
+    "jaw26_r000": [
+     "x"
+    ],
+    "jaw27_r000": [
+     "x"
+    ],
+    "jaw28_r000": [
+     "x"
+    ],
+    "jaw29_r000": [
+     "x"
+    ],
+    "jaw30_r000": [
+     "x"
+    ],
+    "jaw31_r000": [
+     "x"
+    ],
+    "jaw32_r000": [
+     "x"
+    ],
+    "jaw33_r000": [
+     "x"
+    ],
+    "jaw34_r000": [
+     "x"
+    ],
+    "jaw35_r000": [
+     "x"
+    ],
+    "jaw36_r000": [
+     "x"
+    ],
+    "near": [
+     "scaleX",
+     "x"
+    ]
+   }
+  },
+  {
+   "name": "headYaw_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BandanaBackImg": [
+     "x"
+    ],
+    "BandanaFrontImg": [
+     "x"
+    ],
+    "BillProjection": [
+     "x"
+    ],
+    "ContourMeshVertex": [
+     "24",
+     "25"
+    ],
+    "FrontBeakSolo": [
+     "x"
+    ],
+    "Node": [
+     "x"
+    ],
+    "far": [
+     "scaleX",
+     "x"
+    ],
+    "jaw00_r000": [
+     "x"
+    ],
+    "jaw00_r050": [
+     "x"
+    ],
+    "jaw00_r100": [
+     "x"
+    ],
+    "jaw01_r000": [
+     "x"
+    ],
+    "jaw01_r050": [
+     "x"
+    ],
+    "jaw01_r100": [
+     "x"
+    ],
+    "jaw02_r000": [
+     "x"
+    ],
+    "jaw02_r050": [
+     "x"
+    ],
+    "jaw02_r100": [
+     "x"
+    ],
+    "jaw03_r000": [
+     "x"
+    ],
+    "jaw03_r050": [
+     "x"
+    ],
+    "jaw03_r100": [
+     "x"
+    ],
+    "jaw04_r000": [
+     "x"
+    ],
+    "jaw04_r050": [
+     "x"
+    ],
+    "jaw04_r100": [
+     "x"
+    ],
+    "jaw05_r000": [
+     "x"
+    ],
+    "jaw05_r050": [
+     "x"
+    ],
+    "jaw05_r100": [
+     "x"
+    ],
+    "jaw06_r000": [
+     "x"
+    ],
+    "jaw06_r050": [
+     "x"
+    ],
+    "jaw06_r100": [
+     "x"
+    ],
+    "jaw07_r000": [
+     "x"
+    ],
+    "jaw07_r050": [
+     "x"
+    ],
+    "jaw07_r100": [
+     "x"
+    ],
+    "jaw08_r000": [
+     "x"
+    ],
+    "jaw08_r050": [
+     "x"
+    ],
+    "jaw08_r100": [
+     "x"
+    ],
+    "jaw09_r000": [
+     "x"
+    ],
+    "jaw09_r050": [
+     "x"
+    ],
+    "jaw09_r100": [
+     "x"
+    ],
+    "jaw10_r000": [
+     "x"
+    ],
+    "jaw10_r050": [
+     "x"
+    ],
+    "jaw10_r100": [
+     "x"
+    ],
+    "jaw11_r000": [
+     "x"
+    ],
+    "jaw11_r050": [
+     "x"
+    ],
+    "jaw11_r100": [
+     "x"
+    ],
+    "jaw12_r000": [
+     "x"
+    ],
+    "jaw12_r050": [
+     "x"
+    ],
+    "jaw12_r100": [
+     "x"
+    ],
+    "jaw13_r000": [
+     "x"
+    ],
+    "jaw13_r050": [
+     "x"
+    ],
+    "jaw13_r100": [
+     "x"
+    ],
+    "jaw14_r000": [
+     "x"
+    ],
+    "jaw14_r050": [
+     "x"
+    ],
+    "jaw14_r100": [
+     "x"
+    ],
+    "jaw15_r000": [
+     "x"
+    ],
+    "jaw15_r050": [
+     "x"
+    ],
+    "jaw15_r100": [
+     "x"
+    ],
+    "jaw16_r000": [
+     "x"
+    ],
+    "jaw16_r050": [
+     "x"
+    ],
+    "jaw16_r100": [
+     "x"
+    ],
+    "jaw17_r000": [
+     "x"
+    ],
+    "jaw17_r050": [
+     "x"
+    ],
+    "jaw17_r100": [
+     "x"
+    ],
+    "jaw18_r000": [
+     "x"
+    ],
+    "jaw18_r050": [
+     "x"
+    ],
+    "jaw18_r100": [
+     "x"
+    ],
+    "jaw19_r000": [
+     "x"
+    ],
+    "jaw19_r050": [
+     "x"
+    ],
+    "jaw19_r100": [
+     "x"
+    ],
+    "jaw20_r000": [
+     "x"
+    ],
+    "jaw20_r050": [
+     "x"
+    ],
+    "jaw20_r100": [
+     "x"
+    ],
+    "jaw21_r000": [
+     "x"
+    ],
+    "jaw21_r050": [
+     "x"
+    ],
+    "jaw21_r100": [
+     "x"
+    ],
+    "jaw22_r000": [
+     "x"
+    ],
+    "jaw22_r050": [
+     "x"
+    ],
+    "jaw22_r100": [
+     "x"
+    ],
+    "jaw23_r000": [
+     "x"
+    ],
+    "jaw23_r050": [
+     "x"
+    ],
+    "jaw23_r100": [
+     "x"
+    ],
+    "jaw24_r000": [
+     "x"
+    ],
+    "jaw25_r000": [
+     "x"
+    ],
+    "jaw26_r000": [
+     "x"
+    ],
+    "jaw27_r000": [
+     "x"
+    ],
+    "jaw28_r000": [
+     "x"
+    ],
+    "jaw29_r000": [
+     "x"
+    ],
+    "jaw30_r000": [
+     "x"
+    ],
+    "jaw31_r000": [
+     "x"
+    ],
+    "jaw32_r000": [
+     "x"
+    ],
+    "jaw33_r000": [
+     "x"
+    ],
+    "jaw34_r000": [
+     "x"
+    ],
+    "jaw35_r000": [
+     "x"
+    ],
+    "jaw36_r000": [
+     "x"
+    ],
+    "near": [
+     "scaleX",
+     "x"
+    ]
+   }
+  },
+  {
    "name": "idle_talk",
    "fps": 24,
    "frames": 48,
@@ -700,6 +2250,1913 @@
    }
   },
   {
+   "name": "jaw00_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw00_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw00_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw01_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw01_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw01_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw02_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw02_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw02_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw03_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw03_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw03_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw04_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw04_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw04_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw05_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw05_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw05_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw06_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw06_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw06_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw07_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw07_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw07_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw08_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw08_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw08_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw09_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw09_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw09_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw10_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw10_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw10_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw11_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw11_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw11_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw12_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw12_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw12_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw13_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw13_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw13_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw14_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw14_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw14_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw15_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw15_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw15_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw16_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw16_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw16_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw17_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw17_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw17_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw18_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw18_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw18_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw19_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw19_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw19_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw20_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw20_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw20_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw21_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw21_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw21_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw22_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw22_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw22_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw23_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw23_r050",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw23_r100",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw24_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw25_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw26_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw27_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw28_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw29_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw30_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw31_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw32_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw33_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw34_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw35_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "jaw36_r000",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "BeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "FrontBeakSolo": [
+     "soloActiveComponentId"
+    ],
+    "PuckerOverlay": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_10",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_11",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_12",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_13",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_14",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_15",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_16",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_17",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_18",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_19",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_20",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidL_9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_10",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_11",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_12",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_13",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_14",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_15",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_16",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_17",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_18",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_19",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_20",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "lidR_9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
    "name": "outfit_bandana",
    "fps": 60,
    "frames": 1,
@@ -715,6 +4172,12 @@
      "opacity"
     ],
     "SatchelFrontImg": [
+     "opacity"
+    ],
+    "TurnSatchelBackImg": [
+     "opacity"
+    ],
+    "TurnSatchelFrontImg": [
      "opacity"
     ]
    }
@@ -736,6 +4199,12 @@
     ],
     "SatchelFrontImg": [
      "opacity"
+    ],
+    "TurnSatchelBackImg": [
+     "opacity"
+    ],
+    "TurnSatchelFrontImg": [
+     "opacity"
     ]
    }
   },
@@ -755,6 +4224,12 @@
      "opacity"
     ],
     "SatchelFrontImg": [
+     "opacity"
+    ],
+    "TurnSatchelBackImg": [
+     "opacity"
+    ],
+    "TurnSatchelFrontImg": [
      "opacity"
     ]
    }
@@ -837,6 +4312,34 @@
     "WingTargetR": [
      "x",
      "y"
+    ]
+   }
+  },
+  {
+   "name": "portrait_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyeSampling": [
+     "soloActiveComponentId"
+    ],
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "portrait_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyeSampling": [
+     "soloActiveComponentId"
+    ],
+    "Solo": [
+     "soloActiveComponentId"
     ]
    }
   },
@@ -1653,6 +5156,201 @@
    ]
   },
   {
+   "name": "BillView",
+   "id": "0:40701",
+   "active": "BeakSolo",
+   "children": [
+    "FrontBeakSolo",
+    "BeakSolo"
+   ],
+   "keyedBy": [
+    "billView_0",
+    "billView_1"
+   ]
+  },
+  {
+   "name": "FrontBeakSolo",
+   "id": "0:40700",
+   "active": "front_jaw00_r000",
+   "children": [
+    "front_jaw00_r000",
+    "front_jaw01_r000",
+    "front_jaw02_r000",
+    "front_jaw03_r000",
+    "front_jaw04_r000",
+    "front_jaw05_r000",
+    "front_jaw06_r000",
+    "front_jaw07_r000",
+    "front_jaw08_r000",
+    "front_jaw09_r000",
+    "front_jaw10_r000",
+    "front_jaw11_r000",
+    "front_jaw12_r000",
+    "front_jaw13_r000",
+    "front_jaw14_r000",
+    "front_jaw15_r000",
+    "front_jaw16_r000",
+    "front_jaw17_r000",
+    "front_jaw18_r000",
+    "front_jaw19_r000",
+    "front_jaw20_r000",
+    "front_jaw21_r000",
+    "front_jaw22_r000",
+    "front_jaw23_r000",
+    "front_jaw24_r000",
+    "front_jaw25_r000",
+    "front_jaw26_r000",
+    "front_jaw27_r000",
+    "front_jaw28_r000",
+    "front_jaw29_r000",
+    "front_jaw30_r000",
+    "front_jaw31_r000",
+    "front_jaw32_r000",
+    "front_jaw33_r000",
+    "front_jaw34_r000",
+    "front_jaw35_r000",
+    "front_jaw36_r000",
+    "front_jaw00_r050",
+    "front_jaw01_r050",
+    "front_jaw02_r050",
+    "front_jaw03_r050",
+    "front_jaw04_r050",
+    "front_jaw05_r050",
+    "front_jaw06_r050",
+    "front_jaw07_r050",
+    "front_jaw08_r050",
+    "front_jaw09_r050",
+    "front_jaw10_r050",
+    "front_jaw11_r050",
+    "front_jaw12_r050",
+    "front_jaw13_r050",
+    "front_jaw14_r050",
+    "front_jaw15_r050",
+    "front_jaw16_r050",
+    "front_jaw17_r050",
+    "front_jaw18_r050",
+    "front_jaw19_r050",
+    "front_jaw20_r050",
+    "front_jaw21_r050",
+    "front_jaw22_r050",
+    "front_jaw23_r050",
+    "front_jaw00_r100",
+    "front_jaw01_r100",
+    "front_jaw02_r100",
+    "front_jaw03_r100",
+    "front_jaw04_r100",
+    "front_jaw05_r100",
+    "front_jaw06_r100",
+    "front_jaw07_r100",
+    "front_jaw08_r100",
+    "front_jaw09_r100",
+    "front_jaw10_r100",
+    "front_jaw11_r100",
+    "front_jaw12_r100",
+    "front_jaw13_r100",
+    "front_jaw14_r100",
+    "front_jaw15_r100",
+    "front_jaw16_r100",
+    "front_jaw17_r100",
+    "front_jaw18_r100",
+    "front_jaw19_r100",
+    "front_jaw20_r100",
+    "front_jaw21_r100",
+    "front_jaw22_r100",
+    "front_jaw23_r100"
+   ],
+   "keyedBy": [
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2",
+    "jaw00_r000",
+    "jaw00_r050",
+    "jaw00_r100",
+    "jaw01_r000",
+    "jaw01_r050",
+    "jaw01_r100",
+    "jaw02_r000",
+    "jaw02_r050",
+    "jaw02_r100",
+    "jaw03_r000",
+    "jaw03_r050",
+    "jaw03_r100",
+    "jaw04_r000",
+    "jaw04_r050",
+    "jaw04_r100",
+    "jaw05_r000",
+    "jaw05_r050",
+    "jaw05_r100",
+    "jaw06_r000",
+    "jaw06_r050",
+    "jaw06_r100",
+    "jaw07_r000",
+    "jaw07_r050",
+    "jaw07_r100",
+    "jaw08_r000",
+    "jaw08_r050",
+    "jaw08_r100",
+    "jaw09_r000",
+    "jaw09_r050",
+    "jaw09_r100",
+    "jaw10_r000",
+    "jaw10_r050",
+    "jaw10_r100",
+    "jaw11_r000",
+    "jaw11_r050",
+    "jaw11_r100",
+    "jaw12_r000",
+    "jaw12_r050",
+    "jaw12_r100",
+    "jaw13_r000",
+    "jaw13_r050",
+    "jaw13_r100",
+    "jaw14_r000",
+    "jaw14_r050",
+    "jaw14_r100",
+    "jaw15_r000",
+    "jaw15_r050",
+    "jaw15_r100",
+    "jaw16_r000",
+    "jaw16_r050",
+    "jaw16_r100",
+    "jaw17_r000",
+    "jaw17_r050",
+    "jaw17_r100",
+    "jaw18_r000",
+    "jaw18_r050",
+    "jaw18_r100",
+    "jaw19_r000",
+    "jaw19_r050",
+    "jaw19_r100",
+    "jaw20_r000",
+    "jaw20_r050",
+    "jaw20_r100",
+    "jaw21_r000",
+    "jaw21_r050",
+    "jaw21_r100",
+    "jaw22_r000",
+    "jaw22_r050",
+    "jaw22_r100",
+    "jaw23_r000",
+    "jaw23_r050",
+    "jaw23_r100",
+    "jaw24_r000",
+    "jaw25_r000",
+    "jaw26_r000",
+    "jaw27_r000",
+    "jaw28_r000",
+    "jaw29_r000",
+    "jaw30_r000",
+    "jaw31_r000",
+    "jaw32_r000",
+    "jaw33_r000",
+    "jaw34_r000",
+    "jaw35_r000",
+    "jaw36_r000"
+   ]
+  },
+  {
    "name": "BeakSolo",
    "id": "0:340",
    "active": "Beak_Quack",
@@ -1663,7 +5361,92 @@
     "Beak_Oh",
     "Beak_Grin",
     "Beak_Worried",
-    "Beak_Blow"
+    "Beak_Blow",
+    "jaw00_r000",
+    "jaw01_r000",
+    "jaw02_r000",
+    "jaw03_r000",
+    "jaw04_r000",
+    "jaw05_r000",
+    "jaw06_r000",
+    "jaw07_r000",
+    "jaw08_r000",
+    "jaw09_r000",
+    "jaw10_r000",
+    "jaw11_r000",
+    "jaw12_r000",
+    "jaw13_r000",
+    "jaw14_r000",
+    "jaw15_r000",
+    "jaw16_r000",
+    "jaw17_r000",
+    "jaw18_r000",
+    "jaw19_r000",
+    "jaw20_r000",
+    "jaw21_r000",
+    "jaw22_r000",
+    "jaw23_r000",
+    "jaw24_r000",
+    "jaw25_r000",
+    "jaw26_r000",
+    "jaw27_r000",
+    "jaw28_r000",
+    "jaw29_r000",
+    "jaw30_r000",
+    "jaw31_r000",
+    "jaw32_r000",
+    "jaw33_r000",
+    "jaw34_r000",
+    "jaw35_r000",
+    "jaw36_r000",
+    "jaw00_r050",
+    "jaw01_r050",
+    "jaw02_r050",
+    "jaw03_r050",
+    "jaw04_r050",
+    "jaw05_r050",
+    "jaw06_r050",
+    "jaw07_r050",
+    "jaw08_r050",
+    "jaw09_r050",
+    "jaw10_r050",
+    "jaw11_r050",
+    "jaw12_r050",
+    "jaw13_r050",
+    "jaw14_r050",
+    "jaw15_r050",
+    "jaw16_r050",
+    "jaw17_r050",
+    "jaw18_r050",
+    "jaw19_r050",
+    "jaw20_r050",
+    "jaw21_r050",
+    "jaw22_r050",
+    "jaw23_r050",
+    "jaw00_r100",
+    "jaw01_r100",
+    "jaw02_r100",
+    "jaw03_r100",
+    "jaw04_r100",
+    "jaw05_r100",
+    "jaw06_r100",
+    "jaw07_r100",
+    "jaw08_r100",
+    "jaw09_r100",
+    "jaw10_r100",
+    "jaw11_r100",
+    "jaw12_r100",
+    "jaw13_r100",
+    "jaw14_r100",
+    "jaw15_r100",
+    "jaw16_r100",
+    "jaw17_r100",
+    "jaw18_r100",
+    "jaw19_r100",
+    "jaw20_r100",
+    "jaw21_r100",
+    "jaw22_r100",
+    "jaw23_r100"
    ],
    "keyedBy": [
     "beak_ah",
@@ -1672,7 +5455,361 @@
     "beak_oh",
     "beak_quack",
     "beak_smile",
-    "beak_worried"
+    "beak_worried",
+    "jaw00_r000",
+    "jaw00_r050",
+    "jaw00_r100",
+    "jaw01_r000",
+    "jaw01_r050",
+    "jaw01_r100",
+    "jaw02_r000",
+    "jaw02_r050",
+    "jaw02_r100",
+    "jaw03_r000",
+    "jaw03_r050",
+    "jaw03_r100",
+    "jaw04_r000",
+    "jaw04_r050",
+    "jaw04_r100",
+    "jaw05_r000",
+    "jaw05_r050",
+    "jaw05_r100",
+    "jaw06_r000",
+    "jaw06_r050",
+    "jaw06_r100",
+    "jaw07_r000",
+    "jaw07_r050",
+    "jaw07_r100",
+    "jaw08_r000",
+    "jaw08_r050",
+    "jaw08_r100",
+    "jaw09_r000",
+    "jaw09_r050",
+    "jaw09_r100",
+    "jaw10_r000",
+    "jaw10_r050",
+    "jaw10_r100",
+    "jaw11_r000",
+    "jaw11_r050",
+    "jaw11_r100",
+    "jaw12_r000",
+    "jaw12_r050",
+    "jaw12_r100",
+    "jaw13_r000",
+    "jaw13_r050",
+    "jaw13_r100",
+    "jaw14_r000",
+    "jaw14_r050",
+    "jaw14_r100",
+    "jaw15_r000",
+    "jaw15_r050",
+    "jaw15_r100",
+    "jaw16_r000",
+    "jaw16_r050",
+    "jaw16_r100",
+    "jaw17_r000",
+    "jaw17_r050",
+    "jaw17_r100",
+    "jaw18_r000",
+    "jaw18_r050",
+    "jaw18_r100",
+    "jaw19_r000",
+    "jaw19_r050",
+    "jaw19_r100",
+    "jaw20_r000",
+    "jaw20_r050",
+    "jaw20_r100",
+    "jaw21_r000",
+    "jaw21_r050",
+    "jaw21_r100",
+    "jaw22_r000",
+    "jaw22_r050",
+    "jaw22_r100",
+    "jaw23_r000",
+    "jaw23_r050",
+    "jaw23_r100",
+    "jaw24_r000",
+    "jaw25_r000",
+    "jaw26_r000",
+    "jaw27_r000",
+    "jaw28_r000",
+    "jaw29_r000",
+    "jaw30_r000",
+    "jaw31_r000",
+    "jaw32_r000",
+    "jaw33_r000",
+    "jaw34_r000",
+    "jaw35_r000",
+    "jaw36_r000"
+   ]
+  },
+  {
+   "name": "EyeSource",
+   "id": "0:50011",
+   "active": "LegacyEyes",
+   "children": [
+    "AttentionEyes",
+    "LegacyEyes"
+   ],
+   "keyedBy": [
+    "attention_0",
+    "attention_1"
+   ]
+  },
+  {
+   "name": "AttentionEyes",
+   "id": "0:50000",
+   "active": "open",
+   "children": [
+    "open",
+    "worried",
+    "sleepy"
+   ],
+   "keyedBy": [
+    "emo_open",
+    "emo_sleepy",
+    "emo_worried"
+   ]
+  },
+  {
+   "name": null,
+   "id": "0:51107",
+   "active": "farVisible",
+   "children": [
+    "farClosed",
+    "farVisible"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51103",
+   "active": "Open",
+   "children": [
+    "Open",
+    "eye_open_far_lid_005",
+    "eye_open_far_lid_010",
+    "eye_open_far_lid_015",
+    "eye_open_far_lid_020",
+    "eye_open_far_lid_025",
+    "eye_open_far_lid_030",
+    "eye_open_far_lid_035",
+    "eye_open_far_lid_040",
+    "eye_open_far_lid_045",
+    "eye_open_far_lid_050",
+    "eye_open_far_lid_055",
+    "eye_open_far_lid_060",
+    "eye_open_far_lid_065",
+    "eye_open_far_lid_070",
+    "eye_open_far_lid_075",
+    "eye_open_far_lid_080",
+    "eye_open_far_lid_085",
+    "eye_open_far_lid_090",
+    "eye_open_far_lid_095"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51157",
+   "active": "nearVisible",
+   "children": [
+    "nearClosed",
+    "nearVisible"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51153",
+   "active": "Open",
+   "children": [
+    "Open",
+    "eye_open_near_lid_005",
+    "eye_open_near_lid_010",
+    "eye_open_near_lid_015",
+    "eye_open_near_lid_020",
+    "eye_open_near_lid_025",
+    "eye_open_near_lid_030",
+    "eye_open_near_lid_035",
+    "eye_open_near_lid_040",
+    "eye_open_near_lid_045",
+    "eye_open_near_lid_050",
+    "eye_open_near_lid_055",
+    "eye_open_near_lid_060",
+    "eye_open_near_lid_065",
+    "eye_open_near_lid_070",
+    "eye_open_near_lid_075",
+    "eye_open_near_lid_080",
+    "eye_open_near_lid_085",
+    "eye_open_near_lid_090",
+    "eye_open_near_lid_095"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51307",
+   "active": "farVisible",
+   "children": [
+    "farClosed",
+    "farVisible"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51303",
+   "active": "Open",
+   "children": [
+    "Open",
+    "eye_worried_far_lid_005",
+    "eye_worried_far_lid_010",
+    "eye_worried_far_lid_015",
+    "eye_worried_far_lid_020",
+    "eye_worried_far_lid_025",
+    "eye_worried_far_lid_030",
+    "eye_worried_far_lid_035",
+    "eye_worried_far_lid_040",
+    "eye_worried_far_lid_045",
+    "eye_worried_far_lid_050",
+    "eye_worried_far_lid_055",
+    "eye_worried_far_lid_060",
+    "eye_worried_far_lid_065",
+    "eye_worried_far_lid_070",
+    "eye_worried_far_lid_075",
+    "eye_worried_far_lid_080",
+    "eye_worried_far_lid_085",
+    "eye_worried_far_lid_090",
+    "eye_worried_far_lid_095"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51357",
+   "active": "nearVisible",
+   "children": [
+    "nearClosed",
+    "nearVisible"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51353",
+   "active": "Open",
+   "children": [
+    "Open",
+    "eye_worried_near_lid_005",
+    "eye_worried_near_lid_010",
+    "eye_worried_near_lid_015",
+    "eye_worried_near_lid_020",
+    "eye_worried_near_lid_025",
+    "eye_worried_near_lid_030",
+    "eye_worried_near_lid_035",
+    "eye_worried_near_lid_040",
+    "eye_worried_near_lid_045",
+    "eye_worried_near_lid_050",
+    "eye_worried_near_lid_055",
+    "eye_worried_near_lid_060",
+    "eye_worried_near_lid_065",
+    "eye_worried_near_lid_070",
+    "eye_worried_near_lid_075",
+    "eye_worried_near_lid_080",
+    "eye_worried_near_lid_085",
+    "eye_worried_near_lid_090",
+    "eye_worried_near_lid_095"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51407",
+   "active": "farVisible",
+   "children": [
+    "farClosed",
+    "farVisible"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51403",
+   "active": "Open",
+   "children": [
+    "Open",
+    "eye_sleepy_far_lid_005",
+    "eye_sleepy_far_lid_010",
+    "eye_sleepy_far_lid_015",
+    "eye_sleepy_far_lid_020",
+    "eye_sleepy_far_lid_025",
+    "eye_sleepy_far_lid_030",
+    "eye_sleepy_far_lid_035",
+    "eye_sleepy_far_lid_040",
+    "eye_sleepy_far_lid_045",
+    "eye_sleepy_far_lid_050",
+    "eye_sleepy_far_lid_055",
+    "eye_sleepy_far_lid_060",
+    "eye_sleepy_far_lid_065",
+    "eye_sleepy_far_lid_070",
+    "eye_sleepy_far_lid_075",
+    "eye_sleepy_far_lid_080",
+    "eye_sleepy_far_lid_085",
+    "eye_sleepy_far_lid_090",
+    "eye_sleepy_far_lid_095"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51457",
+   "active": "nearVisible",
+   "children": [
+    "nearClosed",
+    "nearVisible"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:51453",
+   "active": "Open",
+   "children": [
+    "Open",
+    "eye_sleepy_near_lid_005",
+    "eye_sleepy_near_lid_010",
+    "eye_sleepy_near_lid_015",
+    "eye_sleepy_near_lid_020",
+    "eye_sleepy_near_lid_025",
+    "eye_sleepy_near_lid_030",
+    "eye_sleepy_near_lid_035",
+    "eye_sleepy_near_lid_040",
+    "eye_sleepy_near_lid_045",
+    "eye_sleepy_near_lid_050",
+    "eye_sleepy_near_lid_055",
+    "eye_sleepy_near_lid_060",
+    "eye_sleepy_near_lid_065",
+    "eye_sleepy_near_lid_070",
+    "eye_sleepy_near_lid_075",
+    "eye_sleepy_near_lid_080",
+    "eye_sleepy_near_lid_085",
+    "eye_sleepy_near_lid_090",
+    "eye_sleepy_near_lid_095"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": "EyeSampling",
+   "id": "0:830",
+   "active": "EyesSolo",
+   "children": [
+    "EyesSolo",
+    "TurnEyesSolo"
+   ],
+   "keyedBy": [
+    "portrait_0",
+    "portrait_1"
    ]
   },
   {
@@ -1692,6 +5829,54 @@
     "emo_sleepy",
     "emo_worried"
    ]
+  },
+  {
+   "name": "TurnEyesSolo",
+   "id": "0:930",
+   "active": "TurnEyes_Open",
+   "children": [
+    "TurnEyes_Open",
+    "TurnEyes_Giggle",
+    "TurnEyes_Worried",
+    "TurnEyes_Sleepy"
+   ],
+   "keyedBy": [
+    "blink",
+    "emo_giggle",
+    "emo_open",
+    "emo_sleepy",
+    "emo_worried"
+   ]
+  },
+  {
+   "name": null,
+   "id": "0:831",
+   "active": "DuckHeadBlank",
+   "children": [
+    "DuckHeadBlank",
+    "TurnDuckHeadBlank"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:832",
+   "active": "SatchelFrontImg",
+   "children": [
+    "SatchelFrontImg",
+    "TurnSatchelFrontImg"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:833",
+   "active": "SatchelBackImg",
+   "children": [
+    "SatchelBackImg",
+    "TurnSatchelBackImg"
+   ],
+   "keyedBy": []
   },
   {
    "name": "FootRShapeSolo",
@@ -1881,6 +6066,146 @@
   "beak_smile_34",
   "beak_worried",
   "duck_tail",
+  "eye_open_brow_far",
+  "eye_open_brow_near",
+  "eye_open_far_lid_005",
+  "eye_open_far_lid_010",
+  "eye_open_far_lid_015",
+  "eye_open_far_lid_020",
+  "eye_open_far_lid_025",
+  "eye_open_far_lid_030",
+  "eye_open_far_lid_035",
+  "eye_open_far_lid_040",
+  "eye_open_far_lid_045",
+  "eye_open_far_lid_050",
+  "eye_open_far_lid_055",
+  "eye_open_far_lid_060",
+  "eye_open_far_lid_065",
+  "eye_open_far_lid_070",
+  "eye_open_far_lid_075",
+  "eye_open_far_lid_080",
+  "eye_open_far_lid_085",
+  "eye_open_far_lid_090",
+  "eye_open_far_lid_095",
+  "eye_open_far_pupil",
+  "eye_open_far_rim",
+  "eye_open_far_white",
+  "eye_open_near_lid_005",
+  "eye_open_near_lid_010",
+  "eye_open_near_lid_015",
+  "eye_open_near_lid_020",
+  "eye_open_near_lid_025",
+  "eye_open_near_lid_030",
+  "eye_open_near_lid_035",
+  "eye_open_near_lid_040",
+  "eye_open_near_lid_045",
+  "eye_open_near_lid_050",
+  "eye_open_near_lid_055",
+  "eye_open_near_lid_060",
+  "eye_open_near_lid_065",
+  "eye_open_near_lid_070",
+  "eye_open_near_lid_075",
+  "eye_open_near_lid_080",
+  "eye_open_near_lid_085",
+  "eye_open_near_lid_090",
+  "eye_open_near_lid_095",
+  "eye_open_near_pupil",
+  "eye_open_near_rim",
+  "eye_open_near_white",
+  "eye_sleepy_brow_far",
+  "eye_sleepy_brow_near",
+  "eye_sleepy_far_lid_005",
+  "eye_sleepy_far_lid_010",
+  "eye_sleepy_far_lid_015",
+  "eye_sleepy_far_lid_020",
+  "eye_sleepy_far_lid_025",
+  "eye_sleepy_far_lid_030",
+  "eye_sleepy_far_lid_035",
+  "eye_sleepy_far_lid_040",
+  "eye_sleepy_far_lid_045",
+  "eye_sleepy_far_lid_050",
+  "eye_sleepy_far_lid_055",
+  "eye_sleepy_far_lid_060",
+  "eye_sleepy_far_lid_065",
+  "eye_sleepy_far_lid_070",
+  "eye_sleepy_far_lid_075",
+  "eye_sleepy_far_lid_080",
+  "eye_sleepy_far_lid_085",
+  "eye_sleepy_far_lid_090",
+  "eye_sleepy_far_lid_095",
+  "eye_sleepy_far_lidfix",
+  "eye_sleepy_far_pupil",
+  "eye_sleepy_far_rim",
+  "eye_sleepy_far_white",
+  "eye_sleepy_near_lid_005",
+  "eye_sleepy_near_lid_010",
+  "eye_sleepy_near_lid_015",
+  "eye_sleepy_near_lid_020",
+  "eye_sleepy_near_lid_025",
+  "eye_sleepy_near_lid_030",
+  "eye_sleepy_near_lid_035",
+  "eye_sleepy_near_lid_040",
+  "eye_sleepy_near_lid_045",
+  "eye_sleepy_near_lid_050",
+  "eye_sleepy_near_lid_055",
+  "eye_sleepy_near_lid_060",
+  "eye_sleepy_near_lid_065",
+  "eye_sleepy_near_lid_070",
+  "eye_sleepy_near_lid_075",
+  "eye_sleepy_near_lid_080",
+  "eye_sleepy_near_lid_085",
+  "eye_sleepy_near_lid_090",
+  "eye_sleepy_near_lid_095",
+  "eye_sleepy_near_lidfix",
+  "eye_sleepy_near_pupil",
+  "eye_sleepy_near_rim",
+  "eye_sleepy_near_white",
+  "eye_worried_brow_far",
+  "eye_worried_brow_near",
+  "eye_worried_far_lid_005",
+  "eye_worried_far_lid_010",
+  "eye_worried_far_lid_015",
+  "eye_worried_far_lid_020",
+  "eye_worried_far_lid_025",
+  "eye_worried_far_lid_030",
+  "eye_worried_far_lid_035",
+  "eye_worried_far_lid_040",
+  "eye_worried_far_lid_045",
+  "eye_worried_far_lid_050",
+  "eye_worried_far_lid_055",
+  "eye_worried_far_lid_060",
+  "eye_worried_far_lid_065",
+  "eye_worried_far_lid_070",
+  "eye_worried_far_lid_075",
+  "eye_worried_far_lid_080",
+  "eye_worried_far_lid_085",
+  "eye_worried_far_lid_090",
+  "eye_worried_far_lid_095",
+  "eye_worried_far_pupil",
+  "eye_worried_far_rim",
+  "eye_worried_far_white",
+  "eye_worried_near_lid_005",
+  "eye_worried_near_lid_010",
+  "eye_worried_near_lid_015",
+  "eye_worried_near_lid_020",
+  "eye_worried_near_lid_025",
+  "eye_worried_near_lid_030",
+  "eye_worried_near_lid_035",
+  "eye_worried_near_lid_040",
+  "eye_worried_near_lid_045",
+  "eye_worried_near_lid_050",
+  "eye_worried_near_lid_055",
+  "eye_worried_near_lid_060",
+  "eye_worried_near_lid_065",
+  "eye_worried_near_lid_070",
+  "eye_worried_near_lid_075",
+  "eye_worried_near_lid_080",
+  "eye_worried_near_lid_085",
+  "eye_worried_near_lid_090",
+  "eye_worried_near_lid_095",
+  "eye_worried_near_pupil",
+  "eye_worried_near_rim",
+  "eye_worried_near_white",
   "eyes_giggle",
   "eyes_open",
   "eyes_sleepy",
@@ -1891,7 +6216,177 @@
   "foot_flat_v4",
   "foot_lifted_v4",
   "foot_tiptoe_v4",
+  "front_jaw00_r000",
+  "front_jaw00_r050",
+  "front_jaw00_r100",
+  "front_jaw01_r000",
+  "front_jaw01_r050",
+  "front_jaw01_r100",
+  "front_jaw02_r000",
+  "front_jaw02_r050",
+  "front_jaw02_r100",
+  "front_jaw03_r000",
+  "front_jaw03_r050",
+  "front_jaw03_r100",
+  "front_jaw04_r000",
+  "front_jaw04_r050",
+  "front_jaw04_r100",
+  "front_jaw05_r000",
+  "front_jaw05_r050",
+  "front_jaw05_r100",
+  "front_jaw06_r000",
+  "front_jaw06_r050",
+  "front_jaw06_r100",
+  "front_jaw07_r000",
+  "front_jaw07_r050",
+  "front_jaw07_r100",
+  "front_jaw08_r000",
+  "front_jaw08_r050",
+  "front_jaw08_r100",
+  "front_jaw09_r000",
+  "front_jaw09_r050",
+  "front_jaw09_r100",
+  "front_jaw10_r000",
+  "front_jaw10_r050",
+  "front_jaw10_r100",
+  "front_jaw11_r000",
+  "front_jaw11_r050",
+  "front_jaw11_r100",
+  "front_jaw12_r000",
+  "front_jaw12_r050",
+  "front_jaw12_r100",
+  "front_jaw13_r000",
+  "front_jaw13_r050",
+  "front_jaw13_r100",
+  "front_jaw14_r000",
+  "front_jaw14_r050",
+  "front_jaw14_r100",
+  "front_jaw15_r000",
+  "front_jaw15_r050",
+  "front_jaw15_r100",
+  "front_jaw16_r000",
+  "front_jaw16_r050",
+  "front_jaw16_r100",
+  "front_jaw17_r000",
+  "front_jaw17_r050",
+  "front_jaw17_r100",
+  "front_jaw18_r000",
+  "front_jaw18_r050",
+  "front_jaw18_r100",
+  "front_jaw19_r000",
+  "front_jaw19_r050",
+  "front_jaw19_r100",
+  "front_jaw20_r000",
+  "front_jaw20_r050",
+  "front_jaw20_r100",
+  "front_jaw21_r000",
+  "front_jaw21_r050",
+  "front_jaw21_r100",
+  "front_jaw22_r000",
+  "front_jaw22_r050",
+  "front_jaw22_r100",
+  "front_jaw23_r000",
+  "front_jaw23_r050",
+  "front_jaw23_r100",
+  "front_jaw24_r000",
+  "front_jaw25_r000",
+  "front_jaw26_r000",
+  "front_jaw27_r000",
+  "front_jaw28_r000",
+  "front_jaw29_r000",
+  "front_jaw30_r000",
+  "front_jaw31_r000",
+  "front_jaw32_r000",
+  "front_jaw33_r000",
+  "front_jaw34_r000",
+  "front_jaw35_r000",
+  "front_jaw36_r000",
   "head_blank_34",
+  "jaw00_r000",
+  "jaw00_r050",
+  "jaw00_r100",
+  "jaw01_r000",
+  "jaw01_r050",
+  "jaw01_r100",
+  "jaw02_r000",
+  "jaw02_r050",
+  "jaw02_r100",
+  "jaw03_r000",
+  "jaw03_r050",
+  "jaw03_r100",
+  "jaw04_r000",
+  "jaw04_r050",
+  "jaw04_r100",
+  "jaw05_r000",
+  "jaw05_r050",
+  "jaw05_r100",
+  "jaw06_r000",
+  "jaw06_r050",
+  "jaw06_r100",
+  "jaw07_r000",
+  "jaw07_r050",
+  "jaw07_r100",
+  "jaw08_r000",
+  "jaw08_r050",
+  "jaw08_r100",
+  "jaw09_r000",
+  "jaw09_r050",
+  "jaw09_r100",
+  "jaw10_r000",
+  "jaw10_r050",
+  "jaw10_r100",
+  "jaw11_r000",
+  "jaw11_r050",
+  "jaw11_r100",
+  "jaw12_r000",
+  "jaw12_r050",
+  "jaw12_r100",
+  "jaw13_r000",
+  "jaw13_r050",
+  "jaw13_r100",
+  "jaw14_r000",
+  "jaw14_r050",
+  "jaw14_r100",
+  "jaw15_r000",
+  "jaw15_r050",
+  "jaw15_r100",
+  "jaw16_r000",
+  "jaw16_r050",
+  "jaw16_r100",
+  "jaw17_r000",
+  "jaw17_r050",
+  "jaw17_r100",
+  "jaw18_r000",
+  "jaw18_r050",
+  "jaw18_r100",
+  "jaw19_r000",
+  "jaw19_r050",
+  "jaw19_r100",
+  "jaw20_r000",
+  "jaw20_r050",
+  "jaw20_r100",
+  "jaw21_r000",
+  "jaw21_r050",
+  "jaw21_r100",
+  "jaw22_r000",
+  "jaw22_r050",
+  "jaw22_r100",
+  "jaw23_r000",
+  "jaw23_r050",
+  "jaw23_r100",
+  "jaw24_r000",
+  "jaw25_r000",
+  "jaw26_r000",
+  "jaw27_r000",
+  "jaw28_r000",
+  "jaw29_r000",
+  "jaw30_r000",
+  "jaw31_r000",
+  "jaw32_r000",
+  "jaw33_r000",
+  "jaw34_r000",
+  "jaw35_r000",
+  "jaw36_r000",
   "leg_left_v4",
   "leg_right_v4",
   "prop_blue_triangle",
@@ -1905,5 +6400,5 @@
   "wing_right",
   "wing_wave"
  ],
- "clippingShapes": 0
+ "clippingShapes": 12
 }

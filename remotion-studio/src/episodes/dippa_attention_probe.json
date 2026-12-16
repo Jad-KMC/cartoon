@@ -1,0 +1,29 @@
+{
+ "episodeNumber": 0,
+ "title": "PIPE-BIND probe: Dippa attention through the engine",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "steppedCharacterFps": 12,
+ "scenes": [
+  {
+   "id": "dippa_attention_probe",
+   "title": "Dippa looks at the viewer, then at Dozlo, with automatic blinks",
+   "durationSec": 6,
+   "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+   "mixer": true,
+   "performanceVersion": 1,
+   "seed": 3,
+   "characters": {
+    "koala": [{"sec": 0, "x": 400, "y": 660, "locomotion": "idle_stand"}],
+    "duck": [{"sec": 0, "x": 900, "y": 660, "locomotion": "idle_stand"}]
+   },
+   "props": [],
+   "dialogue": [],
+   "performances": [
+    {"id": "d.viewer", "actor": "duck", "start": {"atMs": 500}, "durationMs": 2500, "action": "hold_focus", "target": {"kind": "viewer"}},
+    {"id": "d.look", "actor": "duck", "start": {"atMs": 3500}, "durationMs": 2000, "action": "hold_focus", "target": {"kind": "actor", "id": "koala", "anchor": "eyes"}}
+   ]
+  }
+ ]
+}

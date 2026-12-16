@@ -1,4 +1,5 @@
 import {dippaSpeech} from './dippa-speech';
+import {lowerDippa} from './dippa-attention';
 import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
 import {getPhonemeAtTime} from './rhubarb';
 import {format, isError, plan, sampleAt} from '@wattle/performance-engine';
@@ -32,7 +33,10 @@ export function bind(id:CharacterId, key:CharacterKeyframe, phoneme:number) {
 // what each sample sets, which pass captures it, and the native command bytes.
 // Capture, RivePuppet, PropTransfer and the ownership probe all read it.
 // The legacy route (no performance fields) is byte-identical to the accepted pipeline.
-export const adapters: Adapters = {bind, phonemeAt: (d, id, sec) => getPhonemeAtTime(d as never, id, sec).phoneme};
+// PIPE-BIND: Dippa's semantic attention (gaze, lids, brows) becomes her native pupil, lid and
+// brow data with browDrop=16 on the performance route only; Dozlo passes through until section 3.
+export const adapters: Adapters = {bind, phonemeAt: (d, id, sec) => getPhonemeAtTime(d as never, id, sec).phoneme,
+  lower: (id, data, {flipX}) => id === 'duck' ? lowerDippa(data, flipX) : data};
 
 const plans = new WeakMap<object, Map<string, FrameManifest>>();
 export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='production'): FrameManifest {
@@ -49,7 +53,7 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
     sceneAdapters = {...adapters, phonemeAt: (d,id,sec) =>
       id === 'duck' ? speech(sec) : adapters.phonemeAt(d,id,sec)};
   }
-  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode});
+  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:scene.mixer === true});
   if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');
   byOpts.set(key, manifest);
   return manifest;

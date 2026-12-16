@@ -90,6 +90,8 @@ export interface CameraKeyframe {
 
 export interface EpisodeScene {
   dippaSpeech?: 'speech-curve-2'; // 36 px, exact rest, 30 fps native capture
+  /** Opt in to the performance engine's layer mixer (idle, eyes-head-body timing, blinks, faces). */
+  mixer?: true;
   id: string;
   title: string;
   durationSec: number;

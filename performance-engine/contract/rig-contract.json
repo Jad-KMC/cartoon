@@ -588,7 +588,7 @@
   "duck": {
    "rig": "duck",
    "displayName": "Dippa",
-   "revision": "c214db2524b245544069ba2f28b8a00a31d4e6c1",
+   "revision": "87bc9816c6298eb33fd2a211af1acbeca940eb97",
    "artboard": {
     "width": 720,
     "height": 720
@@ -682,7 +682,7 @@
     {
      "channel": "gazeX",
      "kind": "continuous",
-     "status": "proposed",
+     "status": "wired",
      "nativeProperty": null,
      "type": "number",
      "neutral": 0,
@@ -691,7 +691,7 @@
       1
      ],
      "units": "normalized",
-     "sign": "positive = screen right",
+     "sign": "positive screen right",
      "space": "screen, before mirroring",
      "affects": [
       "gazeY"
@@ -701,13 +701,19 @@
       "three_quarter"
      ],
      "calibration": "ART-EYES Dippa kit: art/eye_kit/duck/manifest.json gazeEnvelope (per eye, 24 directions, 80% of the pupil inside the aperture)",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Adapter-owned (remotion-studio src/lib/dippa-attention.ts): gazeX and gazeY together become farPupilX/Y and nearPupilX/Y in source px through the active expression's kit envelope, sleepy upward limit 8 px, mirrored once for flipX. Viewer (+0.35, 0). Giggle and legacy blink bypass (pupils 0). Parity with tools/native/dippa_attention.py make_frame is tested.",
+     "nativeProperties": [
+      "farPupilX",
+      "farPupilY",
+      "nearPupilX",
+      "nearPupilY"
+     ]
     },
     {
      "channel": "gazeY",
      "kind": "continuous",
-     "status": "proposed",
+     "status": "wired",
      "nativeProperty": null,
      "type": "number",
      "neutral": 0,
@@ -716,7 +722,7 @@
       1
      ],
      "units": "normalized",
-     "sign": "positive = screen down",
+     "sign": "positive down",
      "space": "screen, before mirroring",
      "affects": [
       "gazeX"
@@ -726,8 +732,14 @@
       "three_quarter"
      ],
      "calibration": "ART-EYES Dippa kit: art/eye_kit/duck/manifest.json gazeEnvelope (per eye, 24 directions, 80% of the pupil inside the aperture)",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Lowered together with gazeX (see gazeX).",
+     "nativeProperties": [
+      "farPupilX",
+      "farPupilY",
+      "nearPupilX",
+      "nearPupilY"
+     ]
     },
     {
      "channel": "headTurn",
@@ -849,8 +861,8 @@
     {
      "channel": "lidL",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "lidL",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -858,7 +870,7 @@
       1
      ],
      "units": "closure",
-     "sign": "1 = closed",
+     "sign": "positive closes",
      "space": "anatomical left",
      "affects": [],
      "incompatibleActions": [
@@ -868,14 +880,14 @@
       "three_quarter"
      ],
      "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical L = near eye. The adapter rounds closure x 20 to the native integer step (1-19 painted kit lids, 20 masked closed arc). 0 on giggle and legacy blink."
     },
     {
      "channel": "lidR",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "lidR",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -883,7 +895,7 @@
       1
      ],
      "units": "closure",
-     "sign": "1 = closed",
+     "sign": "positive closes",
      "space": "anatomical right",
      "affects": [],
      "incompatibleActions": [
@@ -893,22 +905,22 @@
       "three_quarter"
      ],
      "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical R = far eye. See lidL."
     },
     {
      "channel": "browL",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "browL",
      "type": "number",
      "neutral": 0,
      "range": [
       -1,
       1
      ],
-     "units": "normalized",
-     "sign": "positive = lift",
+     "units": "normalized lift",
+     "sign": "positive lifts",
      "space": "anatomical left",
      "affects": [],
      "incompatibleActions": [],
@@ -916,22 +928,22 @@
       "three_quarter"
      ],
      "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical L = near. 1:1 with native browL (-6v source px, -6v deg about the inner tip). The adapter sets browDrop=16 (approved production brow height) on every performance-route sample."
     },
     {
      "channel": "browR",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "browR",
      "type": "number",
      "neutral": 0,
      "range": [
       -1,
       1
      ],
-     "units": "normalized",
-     "sign": "positive = lift",
+     "units": "normalized lift",
+     "sign": "positive lifts",
      "space": "anatomical right",
      "affects": [],
      "incompatibleActions": [],
@@ -939,8 +951,8 @@
       "three_quarter"
      ],
      "calibration": "art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical R = far. 1:1 with native browR (+6v deg). See browL."
     },
     {
      "channel": "mouthCurve",

@@ -2098,11 +2098,11 @@
    "title": "Allow gaze, head, view angle and hand pose in rig.ts bind()",
    "who": "—",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [],
-   "where": "remotion-studio/ · docs/native/dippa-attention/CLAUDE_HANDOFF.md",
-   "next": "Claude wires all nine Dippa controls in bind() using docs/native/dippa-attention/CLAUDE_HANDOFF.md and browDrop=16. Validate the adapter against the approved native captures. Continue with the controls.json file for each later section.",
-   "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan). Dec 16: Todd approved Dippa section 2 creative work (gaze, blinks, lower brows and new frontal bill; PR #27 @ 87bc981), so the Dippa attention controls are ready to wire.",
+   "where": "remotion-studio/src/lib/dippa-attention.ts (lowerDippa) · remotion-studio/src/lib/rig.ts adapters.lower · performance-engine Adapters.lower hook (src/manifest.ts) · performance-engine/contract/rig-contract.json (duck @87bc981) · remotion-studio/scripts/dippa-attention.test.cjs · tools/native/export_dippa_attention.py · docs/native/dippa-attention/CLAUDE_HANDOFF.md",
+   "next": "Astra: natively render one engine-planned Dippa shot (scene with mixer:true, planScene mode probe) and compare with the reviewed attention clips; after Todd's look, Claude marks Dippa gaze/lids/brows verified. Dozlo: after PR #31 merges, wire its controls.json the same way (same shape; add the yaw-crossing blink hold of 3 frames at 24 fps) and map headTurn to headYaw for both rigs.",
+   "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan). Dec 16: Todd approved Dippa section 2 creative work (gaze, blinks, lower brows and new frontal bill; PR #27 @ 87bc981), so the Dippa attention controls are ready to wire. Dec 16 (Claude, PIPE-BIND Dippa): engine Adapters gets an optional lower() step called only on the performance route (legacy bytes unchanged: 4 legacy scenes still match fb18c1a). rig.ts lowerDippa turns gazeX/gazeY (screen space, mirrored once for flipX) into farPupilX/Y and nearPupilX/Y through the active expression's kit envelope with the sleepy 8 px upward limit, lids 0..1 to integer steps 0..20, brows 1:1, browDrop=16 on every performance-route sample; giggle and legacy blink bypass. 576 parity cases match tools/native/dippa_attention.py make_frame within 5e-7 (viewer gives farPupilX 3.325, nearPupilX 8.05). Contract duck revision moved to 87bc981 with a regenerated inventory; gazeX/gazeY (adapter-owned, nativeProperties listed), lidL/R and browL/R are wired, not verified, so production mode refuses them and probe mode lowers them. Scenes opt into the mixer with mixer:true. headTurn/headYaw not mapped yet.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Claude",
@@ -2529,6 +2529,12 @@
    "who": "Astra · astra/dozlo-drawn-turn (section 1)",
    "did": "Recorded Todd's rejection of both large warp sweeps; prior blink.mp4, talk.mp4 and original head.jpg approvals stand. New Dozlo candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. P1-HEAD, ART-EYES, ENG-FACE and ENG-PROBE-ATTN stay partial.",
    "next": "Todd reviews docs/native/dozlo-drawn-turn/ turn.mp4, comparison.mp4 and views.jpg. Dippa next: Astra section 2 (docs/handoffs/astra/2-dippa-production-attention.md). Claude refreshes the dashboard."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Claude · thread \"Merge Astra's section 1 and 2 PRs\"",
+   "did": "PIPE-BIND for Dippa: engine lower() hook (performance route only), lowerDippa adapter (gaze -> pupil offsets via kit envelopes, integer lids, brows, browDrop=16), contract duck @87bc981 with gaze/lids/brows wired (not verified), opt-in mixer:true per scene. 576 make_frame parity cases, engine 110 tests, test:rig incl. legacy fb18c1a identity all pass.",
+   "next": "Astra renders one engine-planned Dippa shot natively; Todd looks; Claude marks verified. Dozlo wiring after PR #31 merges."
   }
  ]
 }

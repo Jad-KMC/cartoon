@@ -9,6 +9,8 @@ export interface Capability {
   kind: 'continuous' | 'discrete';
   status: CapabilityStatus;
   nativeProperty: string | null;
+  /** Adapter-owned channel (nativeProperty null): the native properties the PIPE-BIND adapter writes for it. */
+  nativeProperties?: string[];
   type: string;
   neutral: number | null;
   range?: [number, number];

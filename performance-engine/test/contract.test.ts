@@ -21,8 +21,17 @@ for (const rig of ['koala', 'duck'] as const) test(`${rig}: contract agrees with
       assert.ok(!(cap.nativeProperty && i.inputs[cap.nativeProperty]?.layer), `${cap.channel} is wired but marked proposed`);
       continue;
     }
+    const bound = (prop: string) => i.dataBindings?.some((b: {property: string}) => b.property === prop);
+    if (cap.nativeProperty === null) {
+      // Adapter-owned (e.g. Dippa gaze -> four pupil offsets): every property it writes must exist and be bound.
+      assert.ok(cap.status !== 'verified' || cap.nativeProperties?.length, `${cap.channel}: verified without native properties`);
+      assert.ok(cap.nativeProperties?.length, `${cap.channel}: ${cap.status} but names no native properties`);
+      for (const prop of cap.nativeProperties!) assert.ok(i.inputs[prop] && (i.inputs[prop].layer || bound(prop)), `${cap.channel}: ${prop} is not driven`);
+      continue;
+    }
     const input = i.inputs[cap.nativeProperty!];
-    assert.ok(input && input.layer, `${cap.channel}: ${cap.nativeProperty} is not driven by a state machine layer`);
+    assert.ok(input && (input.layer || (cap.kind === 'continuous' && bound(cap.nativeProperty!))),
+      `${cap.channel}: ${cap.nativeProperty} is not driven by a state machine layer or data binding`);
     if (cap.kind === 'discrete' && cap.channel !== 'mouth')
       for (const [name, v] of Object.entries(cap.values!)) assert.ok(String(v) in input.values, `${cap.channel}.${name}=${v} has no state`);
   }
