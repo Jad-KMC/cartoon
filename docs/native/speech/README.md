@@ -1,5 +1,27 @@
 # Dippa speech pass · jaw comparison (opt-in diagnostic)
 
+**Round 4 (Dec 16, new thread): why 34 px "barely moves", and staged opening. Todd picked 36 px on `speech-curve-2`.** Review `stages/stages.mp4`
+(half speed: `stages-half.mp4`) and `stages/shape-sheet.png`.
+
+- **Cause:** the 34 px cap was never reached in speech. `speech-curve-1` sends only the "ah" shape (D) to
+  the full cap; everything else sits at 16-52 % of it (C "eh/a/uh" 0.52, E 0.45), and the stand-in voice
+  produced no D at all, so speech peaked at 16 px.
+- **`speech-curve-2`** (opt-in, `compile_line(..., version='speech-curve-2')`; curve 1 stays the default):
+  X/A 0 · G 0.12 · B 0.22 · F 0.35 (round) · H 0.45 · E 0.55 (half round) · C 0.72 · D 1.0.
+  Wide + tongue: "ah" (father, Dozlo, wants, the open start of "wow" and "five", stressed "a" in apple/that).
+  Open, tongue edge at 36-38: "eh", "a", "uh". Medium: "aw", "er", look, L. Small and round: "oo", W, "oh" end.
+  Small: "ee", most consonants. Closed: M, B, P. Lip on teeth: F, V.
+- **Anatomical limit:** at 38 px the jaw's lowest edge reaches the chin line; from about 42 px it crosses
+  onto the neck (the rejected 50 px look). So the stages are 34, 36 and 38 px, all on curve 2, next to
+  what Todd reviewed (34 px, curve 1).
+- **Test line** (`tools/speech/fixtures/dippa-range.*`): "Ha ha! Dozlo, look at that apple! / Oh, wow. Who wants
+  a blue balloon? / Me, me! Please, please, pick me! / Five fluffy yellow feathers, all for you."
+  Stand-in voice: espeak-ng through `espeakng-loader` (`tools/speech/tts/espeak_tts.py`). Rhubarb misread this
+  robotic voice (most M/P contacts lost), so the test cues come from espeak's own phoneme timing mapped by
+  `tools/speech/phonemes.py`. Production keeps Rhubarb on real recordings.
+- Render: `python3 -I tools/speech/stages.py tools/speech/fixtures/dippa-range.json tools/speech/fixtures/dippa-range.wav OUT`
+  (about 70 s on 2 cores). Peaks: before 29 px (this line has real "ah"s), curve 2: 34 / 36 / 38 px.
+
 **Round 3 (Dec 16): Todd picked the 34 px cap.** Winner pass in `winner/` (deterministic preview, not native):
 
 - `winner-ooh.mp4`, `winner-pip.mp4`: 34 px jaw with gaze (viewer +0.35 home, look left, look up-right),
@@ -96,6 +118,9 @@ both clips, 290 KB and 350 KB.
     (cd remotion-studio && npm run test:rig && npm run typecheck)
 
 ## For Astra: native run (Apple Silicon, Rive 1.14.1)
+
+> **Superseded (Dec 16):** these are the round 1-3 commands (34 px, speech-curve-1). For Todd's current pick
+> (36 px, speech-curve-2) use `ASTRA_HANDOFF_36px.md` in this folder.
 
 From the repository root of this branch, after the PR 16 bench setup in `docs/native/README.md`
 (`build/native/bench` with `out/duck.json` and `public/duck.wav`):

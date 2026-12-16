@@ -14,6 +14,7 @@ is 1 at each sample. The cache key covers sample rate, mapping, art hash, overri
 curve version, so a changed input never reuses old frames.
 
     python3 tools/native/speech_render.py [cues.json] [voice.wav] [--caps 28,34]
+    Todd's pick (Dec 16): --winner --winner-cap 36 --curve speech-curve-2
 (defaults: build/native/bench/out/duck.json and build/native/bench/public/duck.wav)
 """
 import hashlib
@@ -32,6 +33,7 @@ import preview  # noqa: E402
 import attention as att  # noqa: E402
 
 FPS, FRAMES, ONSET = 30, 120, 1.0
+CURVE = CURVE_VERSION  # --curve speech-curve-2 for Todd's Dec 16 pick (36 px)
 LEGACY_SLOTS = preview.LEGACY
 
 
@@ -45,13 +47,14 @@ def picks_for(name, cap, cues, line='ooh-a-treasure'):
         for r in rows:
             r['beakPhoneme'] = STUDIO['duck'][r['cue']]
         return rows, None
-    curve = compile_line(cues, cap, start=ONSET, overrides=overrides_for(line), clip=(0.0, FRAMES / FPS))
+    curve = compile_line(cues, cap, start=ONSET, overrides=overrides_for(line), clip=(0.0, FRAMES / FPS),
+                         version=CURVE)
     rows = sample(curve, FPS, FRAMES)
     return rows, curve
 
 
 def cache_key(name, cap, used, line='ooh-a-treasure'):
-    blob = json.dumps(dict(variant=name, cap=cap, fps=FPS, frames=FRAMES, onset=ONSET, curve=CURVE_VERSION,
+    blob = json.dumps(dict(variant=name, cap=cap, fps=FPS, frames=FRAMES, onset=ONSET, curve=CURVE,
                            art=jaw.art_hash(), overrides=overrides_for(line), mapping=used, line=line,
                            studio=STUDIO['duck']), sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
@@ -126,16 +129,18 @@ def run_variant(name, cap, cues, wav, fam, timings, line='ooh-a-treasure', atten
 
 
 def main(argv):
-    global FRAMES
+    global FRAMES, CURVE
     opt = lambda k, d: argv[argv.index(k) + 1] if k in argv else d
     caps = tuple(int(c) for c in opt('--caps', ','.join(map(str, preview.CAPS))).split(','))
     FRAMES = int(opt('--frames', FRAMES))
     line = opt('--line', 'ooh-a-treasure')
     winner = '--winner' in argv
-    pos = [a for i, a in enumerate(argv[1:], 1) if not a.startswith('--') and argv[i - 1] not in ('--caps', '--frames', '--line')]
+    CURVE = opt('--curve', CURVE_VERSION)
+    wcap = int(opt('--winner-cap', preview.WINNER))
+    pos = [a for i, a in enumerate(argv[1:], 1) if not a.startswith('--') and argv[i - 1] not in ('--caps', '--frames', '--line', '--curve', '--winner-cap')]
     cues_path = Path(pos[0]) if pos else bench / 'out/duck.json'
     wav = Path(pos[1]) if len(pos) > 1 else bench / 'public/duck.wav'
-    vs = [('winner', f'Jaw cap {preview.WINNER} px + gaze, blink, tilt', preview.WINNER)] if winner else preview.variants(caps)
+    vs = [('winner', f'Jaw cap {wcap} px ({CURVE}) + gaze, blink, tilt', wcap)] if winner else preview.variants(caps)
     cues = json.loads(cues_path.read_text())['mouthCues']
     dest = out / 'speech'
     dest.mkdir(parents=True, exist_ok=True)
@@ -147,7 +152,7 @@ def main(argv):
         results[name] = rig
         tag = f'{line}-{name}'
         (dest / f'speech-mapping-{tag}.json').write_text(json.dumps(dict(
-            line=line, variant=name, cap=cap, cacheKey=keyhash, sampleRate=FPS, curveVersion=CURVE_VERSION,
+            line=line, variant=name, cap=cap, cacheKey=keyhash, sampleRate=FPS, curveVersion=CURVE,
             artHash=jaw.art_hash(), overrides=overrides_for(line) if cap else [],
             attention=dict(gaze=att.GAZE, tilt=att.TILT, blinks=att.BLINKS) if winner else None,
             index={jaw.key(*p): k for k, p in enumerate(used)},
