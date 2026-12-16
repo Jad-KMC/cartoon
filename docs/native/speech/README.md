@@ -119,6 +119,9 @@ both clips, 290 KB and 350 KB.
 
 ## For Astra: native run (Apple Silicon, Rive 1.14.1)
 
+> **Superseded (Dec 16):** these are the round 1-3 commands (34 px, speech-curve-1). For Todd's current pick
+> (36 px, speech-curve-2) use `ASTRA_HANDOFF_36px.md` in this folder.
+
 From the repository root of this branch, after the PR 16 bench setup in `docs/native/README.md`
 (`build/native/bench` with `out/duck.json` and `public/duck.wav`):
 

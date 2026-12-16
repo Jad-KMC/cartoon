@@ -31,7 +31,7 @@ Sound table (fraction of the cap, `tools/speech/curve.py` → `FRACTION_V2`):
 
 | Path | Why |
 | --- | --- |
-| `docs/native/speech/README.md` | Round 4 section at the top, then the existing native command block |
+| `docs/native/speech/README.md` | Round 4 section at the top only. **Ignore its older "For Astra: native run" block**: those are the superseded 34 px / curve-1 commands (`--winner` alone still means 34 px) |
 | `docs/native/speech/stages/` | What Todd reviewed: `stages.mp4`, `shape-sheet.png`, `trace-v2-36.json` (the per-sample truth) |
 | `tools/speech/curve.py` | `speech-curve-2` table and `compile_line(..., version=)` |
 | `tools/speech/jaw.py` | The jaw drawing family (any jaw 0–38, round 0/0.5/1) |
@@ -47,8 +47,8 @@ Do not touch: `rive-projects/duck` (no production rig change in this step), `rem
 
 ## What to do
 
-Branch: PR 21 (`claude/project-thread-bfenh0`), which is stacked on PR 19 (`claude/project-thread-kra8ph`).
-Check it out, then from the repository root:
+Branch: PR 21 (`claude/project-thread-bfenh0`, based on `main`; PR 19 is already merged into main).
+Check it out, then from the repository root. Always pass `--winner-cap 36 --curve speech-curve-2`:
 
 ```sh
 set -e
