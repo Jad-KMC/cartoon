@@ -36,3 +36,14 @@ python3 scripts/ep01_tracker.py status
 ```
 
 [Evidence](evidence.json) records 884 identical cold replay frames, six untimed warmups per pass and the sample indices. The additional matrix covers 27 gaze poses, 21 opposing lid positions and four matched-time comparisons with changed gaze under full closure or giggle. The driver retains commands, traces and raw PNGs under build/dippa-attention.
+
+## Wired in the pipeline (Claude, PIPE-BIND) · December 16, 2026
+
+The nine controls are wired; they are **not verified**. Production mode still refuses them until one engine-planned shot is rendered natively and Todd looks at it.
+
+- `performance-engine` `Adapters.lower()` runs only on the performance route, so legacy scenes keep their bytes (the four fb18c1a scenes still match).
+- `remotion-studio/src/lib/dippa-attention.ts` (`lowerDippa`) ports `make_frame`: screen gaze is mirrored once for `flipX`, then turned into `farPupilX/Y` and `nearPupilX/Y` through the active expression's kit envelope (sleepy upward limit 8 px). Lids 0..1 become steps 0..20, brows pass through, and `browDrop=16` is set on every performance-route sample. Giggle and legacy blink bypass attention (zeros).
+- Parity: 576 cases match `make_frame` within 5e-7 (`scripts/dippa-attention.test.cjs`, fixture from `tools/native/export_dippa_attention.py`).
+- Contract: duck revision 87bc981 with a regenerated inventory; `gazeX/gazeY` (adapter-owned), `lidL/R`, `browL/R` are `wired`. Scenes opt into the mixer with `"mixer": true`.
+
+**Astra, native check:** `node remotion-studio/scripts/capture.cjs remotion-studio/src/episodes/dippa_attention_probe.json --mode=probe` (6 s: viewer look, look at Dozlo, automatic blinks). Compare against `gaze.mp4` and `blink.mp4` here, then report. Not wired yet: `headTurn` to `headYaw`.

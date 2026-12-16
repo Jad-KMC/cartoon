@@ -102,7 +102,7 @@ class Track {
   }
 }
 
-function placementAt(keys: CharacterKeyframe[], ms: number): Placement {
+export function placementAt(keys: CharacterKeyframe[], ms: number): Placement {
   const t = ms / 1000;
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].sec <= t) i++;

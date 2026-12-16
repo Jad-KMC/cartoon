@@ -14,7 +14,7 @@ import {Diagnostic} from './diagnostics';
 import {Pass, planPasses} from './passes';
 import {Handoff, Resolved, hasPerformances, validate} from './schema';
 import {digest} from './hash';
-import {MixResult, MixerOptions, mix} from './mixer';
+import {MixResult, MixerOptions, mix, placementAt} from './mixer';
 import {ACTORS, ActorId, CharacterKeyframe, DialogueLine, PerformanceScene} from './types';
 
 export const MANIFEST_VERSION = 1;
@@ -23,6 +23,12 @@ export const MANIFEST_VERSION = 1;
 export interface Adapters {
   bind(actor: ActorId, key: CharacterKeyframe, phoneme: number): Record<string, number>;
   phonemeAt(dialogue: DialogueLine[] | undefined, actor: ActorId, sec: number): number;
+  /**
+   * Optional PIPE-BIND step on the performance route: turns semantic channels that have no 1:1
+   * native property (e.g. gazeX/gazeY -> per-eye pupil offsets) into rig data. Never called on the
+   * legacy route, so accepted renders stay byte-identical. flipX is the placement at ms.
+   */
+  lower?(actor: ActorId, data: Record<string, number>, at: {ms: number; flipX: boolean}): Record<string, number>;
 }
 
 export interface Sample {
@@ -222,7 +228,9 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
       }
       if (ms !== last) {
         if (!reasons.length) reasons.push(Math.abs(sec - Math.floor(frame * hz / fps) / hz) < 1e-12 ? 'grid' : 'key');
-        const data = {...adapters.bind(actor, key, adapters.phonemeAt(scene.dialogue, actor, atSec)), ...(resolved ? valueAt(ms) : {})};
+        const bound = {...adapters.bind(actor, key, adapters.phonemeAt(scene.dialogue, actor, atSec)), ...(resolved ? valueAt(ms) : {})};
+        const data = resolved && adapters.lower
+          ? adapters.lower(actor, bound, {ms, flipX: !!placementAt(keys, ms).flipX}) : bound;
         const prev = samples.at(-1)?.data ?? {};
         samples.push({id: `${actor}@${ms}`, ms, file: `${ms}.png`, pass: '', data,
           changed: Object.keys(data).filter(k => prev[k] !== data[k]), reasons});

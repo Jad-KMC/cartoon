@@ -32,3 +32,13 @@ python3 scripts/ep01_tracker.py status
 ```
 
 Claude should refresh the dashboard from tracker.json because the artifact tools were unavailable here. Update the contract after Todd reviews these clips. The engine and Remotion are unchanged.
+
+## Wired in the pipeline (Claude, PIPE-BIND) · December 16, 2026
+
+Dozlo's controls are wired, **not verified**. Production mode refuses them until one engine-planned shot is rendered natively and Todd looks at it.
+
+- `remotion-studio/src/lib/dozlo-attention.ts` (`lowerDozlo`) ports `pose()`. Screen gaze is mirrored once for `flipX` and goes through the open or worried envelope to the four pupil offsets. Lids 0..1 become steps 0..20 and brows pass 1:1. Sleepy and laugh get zeros. Parity: 384 cases match `pose()` within 5e-7 (`scripts/dozlo-attention.test.cjs`, fixture from `tools/native/export_dozlo_attention.py`).
+- **Drawn turn:** a scene picks the view per keyframe with `"viewAngle": "front"` or `"three_quarter"` (performance route only). The adapter sets `headYaw` 0 or 1 and closes both lids (20) on every sample within max(one native sample + 1 ms, 63 ms) of each swap, easing over 150 ms either side. The test checks at 12 and 30 Hz that the last old and the first new displayed frame are fully closed. A swap under sleepy or laugh is refused.
+- Contract: koala revision 72b2c32 with a regenerated inventory. `gazeX/gazeY` (adapter-owned), `lidL/R` and `browL/R` are `wired`. `headTurn` is not mapped (the drawn view is a keyframe choice, not a continuous turn).
+
+**Astra, native check:** `node remotion-studio/scripts/capture.cjs remotion-studio/src/episodes/dozlo_attention_probe.json --mode=probe` (8 s: viewer look, front at 2 s, back to three-quarter at 4.5 s, look at Dippa). Compare against `gaze.mp4` and `blink.mp4` here, then report.

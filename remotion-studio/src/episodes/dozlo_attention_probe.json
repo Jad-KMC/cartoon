@@ -1,0 +1,33 @@
+{
+ "episodeNumber": 0,
+ "title": "PIPE-BIND probe: Dozlo attention and drawn turn through the engine",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "steppedCharacterFps": 12,
+ "scenes": [
+  {
+   "id": "dozlo_attention_probe",
+   "title": "Dozlo looks at the viewer, turns to front and back under blinks, then looks at Dippa",
+   "durationSec": 8,
+   "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+   "mixer": true,
+   "performanceVersion": 1,
+   "seed": 5,
+   "characters": {
+    "koala": [
+     {"sec": 0, "x": 400, "y": 660, "locomotion": "idle_stand", "viewAngle": "three_quarter"},
+     {"sec": 2, "x": 400, "y": 660, "locomotion": "idle_stand", "viewAngle": "front"},
+     {"sec": 4.5, "x": 400, "y": 660, "locomotion": "idle_stand", "viewAngle": "three_quarter", "emotion": "worried"}
+    ],
+    "duck": [{"sec": 0, "x": 1000, "y": 660, "locomotion": "idle_stand"}]
+   },
+   "props": [],
+   "dialogue": [],
+   "performances": [
+    {"id": "k.viewer", "actor": "koala", "start": {"atMs": 300}, "durationMs": 5200, "action": "hold_focus", "target": {"kind": "viewer"}},
+    {"id": "k.dippa", "actor": "koala", "start": {"atMs": 6000}, "durationMs": 1800, "action": "hold_focus", "target": {"kind": "actor", "id": "duck", "anchor": "eyes"}}
+   ]
+  }
+ ]
+}
