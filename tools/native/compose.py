@@ -5,8 +5,8 @@ root=Path('build/native')
 out=Path('docs/native')
 bench=root/'bench'
 ff=(bench/'node_modules/@remotion/compositor-darwin-arm64').resolve()
-def movie(folder,name,audio=None):
-    args=['./ffmpeg','-loglevel','error','-y','-framerate','12','-i',str(folder.resolve()/'f%03d.png')]
+def movie(folder,name,audio=None,fps=12):
+    args=['./ffmpeg','-loglevel','error','-y','-framerate',str(fps),'-i',str(folder.resolve()/'f%03d.png')]
     if audio:args+=['-itsoffset','1','-i',str(audio.resolve()),'-c:a','aac','-af','apad','-shortest']
     subprocess.run(args+['-c:v','libx264','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart',str((out/name).resolve())],cwd=ff,check=True)
 def sprite(canvas,image,anchor,pos,r,sx,sy):
