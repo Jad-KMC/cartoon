@@ -14,6 +14,7 @@ import {Diagnostic} from './diagnostics';
 import {Pass, planPasses} from './passes';
 import {Handoff, Resolved, hasPerformances, validate} from './schema';
 import {digest} from './hash';
+import {MixResult, MixerOptions, mix} from './mixer';
 import {ACTORS, ActorId, CharacterKeyframe, DialogueLine, PerformanceScene} from './types';
 
 export const MANIFEST_VERSION = 1;
@@ -60,11 +61,21 @@ export interface FrameManifest {
   /** Shared rounding policy for performance boundaries. */
   rounding: 'boundary shows from the first display frame at or after it';
   handoffs: Handoff[];
+  /** Present only when the layer mixer ran: versions and settings behind the continuous channels. */
+  acting?: MixResult['acting'] & {skipped: Partial<Record<ActorId, string[]>>};
   passes: Pass[];
   actors: Partial<Record<ActorId, ActorTrack>>;
 }
 
-export interface PlanOptions {fps: number; hz: number; adapters: Adapters; mode?: Mode; contract?: Contract}
+export interface PlanOptions {
+  fps: number; hz: number; adapters: Adapters; mode?: Mode; contract?: Contract;
+  /**
+   * Run the layer mixer (idle, eyes-head-body timing, blinks, face presets, overrides) for
+   * continuous channels. Off by default until PIPE-BIND forwards the new controls; without it
+   * only explicit overrides are lowered, exactly as before.
+   */
+  mixer?: boolean | Pick<MixerOptions, 'personas' | 'variation'>;
+}
 
 const smooth = (t: number) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 
@@ -107,11 +118,18 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
     if (!v.resolved) return {diagnostics};
     resolved = v.resolved;
   }
+  let mixed: MixResult | undefined;
+  if (resolved && opts.mixer) {
+    mixed = mix(scene, resolved, {mode: opts.mode ?? 'production', contract, ...(typeof opts.mixer === 'object' ? opts.mixer : {})});
+    diagnostics.push(...mixed.diagnostics);
+    if (mixed.diagnostics.some(d => d.code.startsWith('E_'))) return {diagnostics};
+  }
   const manifest: FrameManifest = {
     manifestVersion: MANIFEST_VERSION, planId: '', sceneDigest: sceneDigest(scene, fps, hz), scene: scene.id, route, mode: opts.mode ?? 'production', fps, hz,
     durationMs, durationFrames, rounding: 'boundary shows from the first display frame at or after it',
     handoffs: resolved?.handoffs ?? [], passes: [], actors: {},
   };
+  if (mixed) manifest.acting = {...mixed.acting, skipped: Object.fromEntries(Object.entries(mixed.actors).map(([a, c]) => [a, c!.skipped]))};
 
   for (const actor of actors) {
     const keys = scene.characters[actor];
@@ -146,6 +164,7 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
         add(Math.round(line.endSec * 1000), `speech-end:${line.id}`);
         for (const c of line.rhubarb?.mouthCues ?? []) add(s + Math.round(c.start * 1000), `cue:${line.id}`);
       }
+      for (const m of mixed?.actors[actor]?.marks ?? []) add(m.ms, m.why);
     }
     const sortedBounds = [...bounds.keys()].sort((a, b) => a - b);
 
@@ -156,9 +175,11 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
       channels.set(o.channel, {prop: cap.nativeProperty ?? o.channel, neutral: cap.neutral ?? 0});
     }
     const emotionCap = capability(actor, 'emotion', contract);
+    const curves = mixed?.actors[actor];
     const valueAt = (ms: number) => {
-      const out: Record<string, number> = {};
+      const out: Record<string, number> = curves ? curves.lower(ms) : {};
       for (const [ch, {prop, neutral}] of channels) {
+        if (curves?.channels.includes(ch as never)) continue;
         let v = neutral;
         for (const e of events) {
           const o = e.overrides?.find(x => x.channel === ch);

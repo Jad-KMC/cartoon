@@ -591,10 +591,10 @@
     13
    ],
    "where": "",
-   "next": "Build on P1-GAZE + P1-HEAD as a named pose.",
-   "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists.",
+   "next": "Astra: keep (-0.35, 0) for Dozlo in the native attention clips; the engine uses both presets (performance-engine/src/persona.ts).",
+   "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists. Dec 16: Todd approved Dozlo viewer gaze (-0.35, 0), the native value in docs/native/koala.mp4. Both viewer poses are now approved (Dippa +0.35, 0).",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Astra",
    "depends": [
     "P1-GAZE",
@@ -886,10 +886,10 @@
    "status": "partial",
    "scenes": [],
    "where": "native/approved-art · docs/native/README.md and tools/native",
-   "next": "Todd reviews native speech and gaze. Claude refits textured lids, checks sleepy/down and gets Todd’s approval before Rive.",
+   "next": "Astra: docs/native/ASTRA_HANDOFF_dozlo_attention.md (Dozlo painted blink in Rive, Dozlo head turn, Dozlo talking check). Todd reviews the clips.",
    "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Astra",
    "depends": [
     "ART-EYES"
@@ -942,7 +942,7 @@
    "title": "Layer mixer: body, posture, head, eyes, brows, mouth, each paw/wing, ears, breathing, emotion running together",
    "who": "Both",
    "priority": "P1",
-   "status": "blocked",
+   "status": "partial",
    "scenes": [
     1,
     2,
@@ -958,14 +958,13 @@
     12,
     13
    ],
-   "where": "",
-   "next": "Define layer priorities and blend rules (e.g. lip sync owns the mouth, gesture owns one paw), output per-frame rig inputs.",
-   "notes": "Can only drive inputs that exist in the rigs, so it grows as P1 inputs land. BLOCKED (Todd, Dec 15): the full mixer waits for native probes A and B. Per-channel ownership trace, no array-order tie breaking (final plan section 2).",
+   "where": "performance-engine/src/mixer.ts (PR on claude/project-thread-i43xn2)",
+   "next": "PIPE-BIND forwards the channels; then compare native looks against the curve preview (docs/performance_engine/preview/curves.html).",
+   "notes": "Can only drive inputs that exist in the rigs, so it grows as P1 inputs land. BLOCKED (Todd, Dec 15): the full mixer waits for native probes A and B. Per-channel ownership trace, no array-order tie breaking (final plan section 2). Dec 16: Todd lifted the hold. Built in the cloud: rest < idle < acting < override layers, per-channel owner trace, speech owns mouthCurve, viewer holds protected from blinks and eye wander, overrides ease against the live value, attention conflicts rejected (E_ATTENTION_CONFLICT), saturation reported (W_SATURATED). Opt-in (PlanOptions.mixer) until PIPE-BIND forwards the controls. Plan mode only; no native evidence.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Claude",
    "depends": [
-    "ENG-PROBE-ATTN",
     "ENG-PROBE-XFER"
    ]
   },
@@ -975,7 +974,7 @@
    "title": "Lead-and-follow timing: eyes, then head, then body, then settle",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     1,
     2,
@@ -991,11 +990,11 @@
     12,
     13
    ],
-   "where": "",
-   "next": "Implement offsets + easing for look/inspect/react; test on P1-GAZE + P1-HEAD once built.",
-   "notes": "Final plan PR C: completed after the native probes.",
+   "where": "performance-engine/src/mixer.ts",
+   "next": "Native check of one look per character once P1-HEAD (both) and gaze are in the production rigs.",
+   "notes": "Final plan PR C: completed after the native probes. Dec 16: eyes lead, head follows (lag + own duration, optional overshoot), body last; intensity gates head and body (low intensity = eye-only glance); release back to rest; tracking or snapshot targets through world anchors (persona.ts ANCHORS, proposed, measured from native clips).",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Claude",
    "depends": [
     "ENG-PROBE-ATTN"
@@ -1007,7 +1006,7 @@
    "title": "Seeded variation: small idle/gesture differences, same seed = identical render",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     1,
     2,
@@ -1023,11 +1022,11 @@
     12,
     13
    ],
-   "where": "",
-   "next": "Add a seeded RNG to the engine; check two renders with the same seed are frame-identical.",
-   "notes": "",
+   "where": "performance-engine/src/random.ts",
+   "next": "Frame-identical native check (two renders, same seed) during ENG-TEST.",
+   "notes": " Dec 16: sha256-mulberry32/v1 streams keyed by seed, scene, actor, stream, occurrence. Tests: same seed identical, new seed changes only idle, variation 0 ignores the seed, reordering performances or adding the other actor's events never rerolls, curves independent of native sample rate.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Claude",
    "depends": [
     "ENG-SCHEMA"
@@ -1039,7 +1038,7 @@
    "title": "Personality profiles: Dozlo slow and deliberate, Dippa quick and bouncy (reused every episode)",
    "who": "Both",
    "priority": "P1",
-   "status": "blocked",
+   "status": "partial",
    "scenes": [
     1,
     2,
@@ -1055,14 +1054,13 @@
     12,
     13
    ],
-   "where": "",
-   "next": "Write one config per character (look speed, reaction delay, idle restlessness, walk bounce) and apply it in ENG-TIMING.",
-   "notes": "Dozlo: deliberate, delayed surprise, never boring or sleepy. Dippa: eager, immediate bounce, restless idle. BLOCKED (Todd, Dec 15): personality expansion waits for native probes A and B.",
+   "where": "performance-engine/src/persona.ts",
+   "next": "Todd judges personality from native motion (with and without sound) once the controls are wired.",
+   "notes": "Dozlo: deliberate, delayed surprise, never boring or sleepy. Dippa: eager, immediate bounce, restless idle. BLOCKED (Todd, Dec 15): personality expansion waits for native probes A and B. Dec 16: versioned profiles. Dozlo: 220 ms reaction, slow head (620 ms), no overshoot, slower blinks/breath, smaller face. Dippa: 80 ms reaction, fast head (260 ms) with overshoot, frequent blinks and eye darts, bigger face. Face presets (happy, curious, surprised, thinking, disappointed, worried, sleepy, giggle) as sliders, proposed.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Claude",
    "depends": [
-    "ENG-PROBE-ATTN",
     "ENG-PROBE-XFER"
    ]
   },
@@ -2468,6 +2466,12 @@
    "who": "Claude · thread \"Plan finishing the character performance engine\"",
    "did": "Todd approved the native transfer matrix (docs/native/matrix/transfers.mp4).",
    "next": "Todd: Dozlo viewer gaze; lift the mixer hold. Astra: Dozlo native blink, head turn and speech check. Claude: engine core and PIPE-PROPS."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Claude · thread \"Plan finishing the character performance engine\"",
+   "did": "Todd approved Dozlo viewer gaze (-0.35, 0) and lifted the mixer hold. Built the layer mixer, eyes-head-body timing, seeded variation and personality profiles in performance-engine (opt-in, plan mode, 17 new tests, 106 total) plus a curve preview. Wrote Astra's Dozlo attention handoff.",
+   "next": "Astra: docs/native/ASTRA_HANDOFF_dozlo_attention.md. Claude: PIPE-PROPS. Then promote verified controls and PIPE-BIND."
   }
  ]
 }

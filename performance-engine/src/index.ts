@@ -7,3 +7,6 @@ export * from './transform';
 export * from './manifest';
 export * from './results';
 export * from './mock';
+export * from './random';
+export * from './persona';
+export * from './mixer';

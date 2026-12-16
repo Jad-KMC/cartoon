@@ -1,0 +1,414 @@
+// Layer mixer (ENG-LAYERS) with lead-and-follow timing (ENG-TIMING), seeded variation
+// (ENG-SEED) and personality profiles (ENG-PERSONA).
+//
+// Output is a pure function of time per actor: continuous channel values in screen space
+// (gazeX/headTurn positive = screen right; the PIPE-BIND adapter mirrors once into rig space)
+// plus, per channel, which source owns it. Nothing depends on the sample rate, the order
+// performances are written in, or the other actor's events.
+//
+// Layers, lowest to highest precedence:
+//   rest      neutral values
+//   idle      breathing, small eye wander, automatic blinks (seeded; zero with variation 0)
+//   acting    looks (eyes, then head, then body), focus holds, blinks, face presets
+//   override  authored per-channel overrides, eased against the live value underneath
+// Protected: dialogue owns the mouth (mouthCurve eases to 0 while the actor speaks);
+// viewer-contact holds get no automatic blinks or eye wander.
+
+import {CONTRACT, Contract, Mode, capability, foot, meets} from './contract';
+import {Diagnostic} from './diagnostics';
+import {canonical, digest} from './hash';
+import {ANCHORS, FACE_PRESETS, FaceChannel, PERSONAS, Persona, personaDigest} from './persona';
+import {RANDOM_ALGORITHM, stream} from './random';
+import type {Resolved, Target} from './schema';
+import {Placement, Point, localToWorld} from './transform';
+import {ActorId, CharacterKeyframe, PerformanceScene} from './types';
+
+export const MIXER_VERSION = 1;
+
+export const MIXER_CHANNELS = ['gazeX', 'gazeY', 'headTurn', 'headTilt', 'headPitch', 'bodyLean', 'breath',
+  'lidL', 'lidR', 'browL', 'browR', 'mouthCurve'] as const;
+export type MixerChannel = typeof MIXER_CHANNELS[number];
+
+export interface MixerOptions {
+  mode?: Mode;
+  contract?: Contract;
+  personas?: Record<ActorId, Persona>;
+  /** 0 = no idle randomness (blinks at the mean interval, no eye wander); 1 = full. */
+  variation?: number;
+}
+
+export interface Mark {ms: number; why: string}
+
+export interface ActorCurves {
+  actor: ActorId;
+  /** Channels this actor's rig has. */
+  channels: MixerChannel[];
+  /** Channels computed but not lowered, because the rig control does not meet the mode yet. */
+  skipped: MixerChannel[];
+  /** Semantic values (screen space, clamped to the contract range). */
+  valueAt(ms: number): Record<string, number>;
+  /** Source owning each channel at ms: rest, idle, blink, speech, an event id, or override:<id>. */
+  ownerAt(ms: number): Record<string, string>;
+  /** Native data for the lowered channels (nativeProperty -> value), rounded to 1e-6. */
+  lower(ms: number): Record<string, number>;
+  /** Times the manifest must sample (motion starts, arrivals, blink peaks). */
+  marks: Mark[];
+}
+
+export interface MixResult {
+  actors: Partial<Record<ActorId, ActorCurves>>;
+  diagnostics: Diagnostic[];
+  /** What the manifest records so a render can be traced to its acting settings. */
+  acting: {mixerVersion: number; personaDigest: string; randomAlgorithm: string; variation: number};
+}
+
+const smooth = (p: number) => p <= 0 ? 0 : p >= 1 ? 1 : p * p * (3 - 2 * p);
+const clamp = (v: number, lo: number, hi: number) => v < lo ? lo : v > hi ? hi : v;
+const ATTENTION = new Set(['look_at', 'hold_focus', 'draw_stroke']);
+
+/** A channel built from segments; each eases from wherever the channel was to its target. */
+class Track {
+  private segs: Array<{t0: number; dur: number; to: (t: number) => number; overshoot: number; src: string}> = [];
+  private from = new Map<number, number>();
+  constructor(readonly rest = 0) {}
+  add(t0: number, dur: number, to: number | ((t: number) => number), src: string, overshoot = 0) {
+    this.segs.push({t0, dur: Math.max(1, dur), to: typeof to === 'number' ? () => to : to, overshoot, src});
+    this.segs.sort((a, b) => a.t0 - b.t0 || a.src.localeCompare(b.src));
+    this.from.clear();
+  }
+  private index(t: number) {
+    let i = -1;
+    for (let k = 0; k < this.segs.length; k++) if (this.segs[k].t0 <= t) i = k; else break;
+    return i;
+  }
+  private start(i: number): number {
+    if (!this.from.has(i)) this.from.set(i, i === 0 ? this.rest : this.eval(this.segs[i].t0, i - 1));
+    return this.from.get(i)!;
+  }
+  private eval(t: number, i: number): number {
+    if (i < 0) return this.rest;
+    const s = this.segs[i];
+    const p = (t - s.t0) / s.dur;
+    const e = p >= 1 ? 1 : smooth(p) + s.overshoot * Math.sin(Math.PI * clamp(p, 0, 1)) * clamp(p, 0, 1);
+    const from = this.start(i);
+    return from + (s.to(t) - from) * e;
+  }
+  value(t: number) {
+    return this.eval(t, this.index(t));
+  }
+  source(t: number) {
+    const i = this.index(t);
+    return i < 0 ? 'rest' : this.segs[i].src;
+  }
+}
+
+function placementAt(keys: CharacterKeyframe[], ms: number): Placement {
+  const t = ms / 1000;
+  let i = 0;
+  while (i + 1 < keys.length && keys[i + 1].sec <= t) i++;
+  const a = keys[i], b = keys[i + 1];
+  if (!b || t <= a.sec) return {x: a.x, y: a.y, scale: a.scale, flipX: a.flipX};
+  const p = (t - a.sec) / (b.sec - a.sec);
+  const lerp = (u: number, v: number) => u + (v - u) * p;
+  return {x: lerp(a.x, b.x), y: lerp(a.y, b.y), scale: lerp(a.scale ?? 1, b.scale ?? 1), flipX: a.flipX};
+}
+
+function propAt(scene: PerformanceScene, id: string, ms: number): Point | undefined {
+  const keys = scene.props?.find(p => p.id === id)?.keyframes;
+  if (!keys?.length) return undefined;
+  const t = ms / 1000;
+  let i = 0;
+  while (i + 1 < keys.length && keys[i + 1].sec <= t) i++;
+  const a = keys[i], b = keys[i + 1];
+  if (!b || t <= a.sec) return {x: a.x, y: a.y};
+  const p = (t - a.sec) / (b.sec - a.sec);
+  return {x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p};
+}
+
+export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOptions = {}): MixResult {
+  const contract = opts.contract ?? CONTRACT;
+  const mode = opts.mode ?? 'production';
+  const personas = opts.personas ?? PERSONAS;
+  const variation = clamp(opts.variation ?? 1, 0, 1);
+  const diagnostics: Diagnostic[] = [];
+  const actors: Partial<Record<ActorId, ActorCurves>> = {};
+  const durationMs = resolved.durationMs;
+
+  const anchorWorld = (actor: ActorId, anchor: keyof typeof ANCHORS['koala'], ms: number) =>
+    localToWorld(ANCHORS[actor][anchor], placementAt(scene.characters[actor], ms), foot(actor, contract));
+  const targetWorld = (t: Target, ms: number): Point | undefined => {
+    if (t.kind === 'point') return {x: t.x, y: t.y};
+    if (t.kind === 'actor') return anchorWorld(t.id, t.anchor, ms);
+    if (t.kind === 'prop') return propAt(scene, t.id, ms);
+    return undefined;
+  };
+
+  for (const actor of (['koala', 'duck'] as ActorId[]).filter(a => scene.characters?.[a]?.length)) {
+    const P = personas[actor];
+    const rng = (name: string, occurrence: number) => stream({seed: resolved.seed, scene: resolved.scene, actor, stream: name, occurrence});
+    const events = resolved.events.filter(e => e.actor === actor).sort((a, b) => a.startMs - b.startMs || a.id.localeCompare(b.id));
+    const marks: Mark[] = [];
+    const mark = (ms: number, why: string) => {
+      const r = Math.round(ms);
+      if (r >= 0 && r <= durationMs) marks.push({ms: r, why});
+    };
+    const channels = MIXER_CHANNELS.filter(c => capability(actor, c, contract)?.kind === 'continuous');
+
+    // --- Attention: group overlapping looks at the same target; different targets conflict.
+    const looks = events.filter(e => ATTENTION.has(e.action) && e.target);
+    const groups: Array<{ids: string[]; start: number; end: number; target: Target; kind: string; intensity: number}> = [];
+    for (const e of looks) {
+      const g = groups.at(-1);
+      const same = g && canonical({...g.target, mode: undefined}) === canonical({...e.target!, mode: undefined});
+      if (g && e.startMs < g.end) {
+        if (!same) {
+          diagnostics.push({scene: resolved.scene, actor, event: e.id, timeMs: e.startMs, code: 'E_ATTENTION_CONFLICT', field: 'target',
+            message: `"${g.ids.at(-1)}" and "${e.id}" ask ${actor} to look at different things between ${e.startMs} and ${Math.min(g.end, e.endMs)} ms.`,
+            fix: 'Let one end before the other starts, or give both the same target.'});
+          continue;
+        }
+        g.ids.push(e.id);
+        g.end = Math.max(g.end, e.endMs);
+        g.intensity = Math.max(g.intensity, e.intensity ?? 0.5);
+        continue;
+      }
+      groups.push({ids: [e.id], start: e.startMs, end: e.endMs, target: e.target!, kind: e.action, intensity: e.intensity ?? 0.5});
+    }
+
+    const eyeX = new Track(), eyeY = new Track(), head = new Track(), pitch = new Track(), lean = new Track();
+    const viewerSpans: Array<[number, number]> = [];
+    const turnBlinks: number[] = [];
+    let prevAim = {x: 0, y: 0};
+    for (const g of groups) {
+      const id = g.ids[0];
+      const viewer = g.target.kind === 'viewer';
+      const snapshot = !viewer && (g.target as {mode?: string}).mode === 'snapshot';
+      const eyes = (ms: number) => anchorWorld(actor, 'eyes', ms);
+      const aim = (ms: number) => {
+        if (viewer) return {x: P.viewer.gazeX + P.viewer.headTurn, y: P.viewer.gazeY};
+        const at = snapshot ? g.start : ms;
+        const w = targetWorld(g.target, at);
+        if (!w) return {x: 0, y: 0};
+        const e = eyes(at);
+        return {x: (w.x - e.x) / P.gazeRangePx[0], y: (w.y - e.y) / P.gazeRangePx[1]};
+      };
+      const headIn = viewer ? 0 : smooth((g.intensity - P.headThreshold) / 0.15 + 0.5);
+      const bodyIn = viewer ? 0 : smooth((g.intensity - P.bodyThreshold) / 0.15 + 0.5);
+      const facing = (ms: number) => P.facing * (placementAt(scene.characters[actor], ms).flipX ? -1 : 1);
+      const delay = g.kind === 'look_at' ? P.reactionDelayMs : 0;
+      const tE = g.start + delay;
+      const tH = tE + P.headLagMs, tB = tE + P.bodyLagMs;
+      const headTo = (ms: number) => viewer ? P.viewer.headTurn : clamp(P.headShare * headIn * aim(ms).x, -1, 1);
+      eyeX.add(tE, P.eyeMs, ms => aim(ms).x, id);
+      eyeY.add(tE, P.eyeMs, ms => aim(ms).y, id);
+      head.add(tH, P.headMs, headTo, id, P.overshoot);
+      pitch.add(tH, P.headMs, ms => viewer ? 0 : clamp(P.pitchShare * headIn * aim(ms).y, -1, 1), id, P.overshoot);
+      lean.add(tB, P.bodyMs, ms => P.bodyShare * bodyIn * clamp(aim(ms).x * facing(ms) * 2, -0.5, 1), id);
+      // Release back to rest after the look ends.
+      const rel = g.end;
+      eyeX.add(rel, P.releaseMs * 0.5, 0, 'release:' + id);
+      eyeY.add(rel, P.releaseMs * 0.5, 0, 'release:' + id);
+      head.add(rel, P.releaseMs, 0, 'release:' + id);
+      pitch.add(rel, P.releaseMs, 0, 'release:' + id);
+      lean.add(rel, P.releaseMs * 1.2, 0, 'release:' + id);
+      for (const [t, why] of [[g.start, 'start'], [tE, 'eyes'], [tE + P.eyeMs, 'eyes-arrive'], [tH, 'head'], [tH + P.headMs, 'head-arrive'],
+        [tB, 'body'], [rel, 'release'], [rel + P.releaseMs, 'rest']] as Array<[number, string]>) mark(t, `${why}:${id}`);
+      if (viewer) viewerSpans.push([g.start, g.end]);
+      const a = aim(g.start);
+      if (!viewer && g.kind === 'look_at' && Math.hypot(a.x - prevAim.x, a.y - prevAim.y) > P.blink.turnThreshold
+          && (variation === 0 ? P.blink.turnChance >= 0.5 : rng('turn-blink:' + id, 0)() < P.blink.turnChance))
+        turnBlinks.push(tE);
+      prevAim = viewer ? {x: P.viewer.gazeX, y: P.viewer.gazeY} : a;
+    }
+    // Rest windows (no look active or releasing) get idle eye wander, ramped over 120 ms.
+    const busy = groups.map(g => [g.start, g.end + P.releaseMs] as [number, number]);
+    const restGate = (ms: number) => {
+      let gate = 1;
+      for (const [s, e] of busy) {
+        if (ms >= s && ms < e) return 0;
+        if (ms < s) gate = Math.min(gate, clamp((s - ms) / 120, 0, 1));
+        else gate = Math.min(gate, clamp((ms - e) / 120, 0, 1));
+      }
+      return gate;
+    };
+
+    // --- Idle eye wander (seeded saccades).
+    const saccades: Array<{t: number; x: number; y: number}> = [];
+    if (variation > 0) {
+      let t = 0;
+      for (let k = 0; ; k++) {
+        const r = rng('saccade', k);
+        t += P.idle.saccadeMeanMs + P.idle.saccadeJitterMs * (2 * r() - 1);
+        if (t >= durationMs) break;
+        const amp = P.idle.saccadeAmplitude * variation;
+        saccades.push({t, x: amp * (2 * r() - 1), y: 0.6 * amp * (2 * r() - 1)});
+        mark(t, 'saccade');
+        mark(t + P.idle.saccadeMs, 'saccade-arrive');
+      }
+    }
+    const saccadeAt = (ms: number) => {
+      let px = 0, py = 0, cur: {t: number; x: number; y: number} | undefined;
+      for (const s of saccades) {
+        if (s.t > ms) break;
+        if (cur) { px = cur.x; py = cur.y; }
+        cur = s;
+      }
+      if (!cur) return {x: 0, y: 0};
+      const p = smooth((ms - cur.t) / P.idle.saccadeMs);
+      return {x: px + (cur.x - px) * p, y: py + (cur.y - py) * p};
+    };
+
+    // --- Blinks: explicit events, turn blinks, then automatic ones that avoid both and viewer holds.
+    type Blink = {t: number; close: number; hold: number; open: number; src: string};
+    const blinks: Blink[] = [];
+    const shape = (t: number, src: string): Blink => ({t, close: P.blink.closeMs, hold: P.blink.holdMs, open: P.blink.openMs, src});
+    for (const e of events.filter(x => x.action === 'blink')) {
+      const d = e.durationMs;
+      blinks.push({t: e.startMs, close: Math.round(d * 0.3), hold: Math.round(d * 0.2), open: d - Math.round(d * 0.3) - Math.round(d * 0.2), src: e.id});
+    }
+    for (const t of turnBlinks) blinks.push(shape(t, 'blink:turn'));
+    const fixed = [...blinks];
+    const clear = (t: number) => fixed.every(b => Math.abs(b.t - t) > 600) && viewerSpans.every(([s, e]) => t + 400 < s || t > e);
+    {
+      let t = P.blink.meanIntervalMs * 0.5;
+      for (let k = 0; t < durationMs; k++) {
+        const jitter = variation * P.blink.jitterMs * (2 * rng('blink', k)() - 1);
+        const at = Math.round(t + jitter);
+        if (at >= 0 && at < durationMs && clear(at)) blinks.push(shape(at, 'blink:auto'));
+        t += P.blink.meanIntervalMs;
+      }
+    }
+    blinks.sort((a, b) => a.t - b.t);
+    for (const b of blinks) {
+      mark(b.t, 'blink');
+      mark(b.t + b.close, 'blink-closed');
+      mark(b.t + b.close + b.hold, 'blink-open');
+      mark(b.t + b.close + b.hold + b.open, 'blink-done');
+    }
+    const blinkAt = (ms: number): [number, string] => {
+      let v = 0, src = '';
+      for (const b of blinks) {
+        const d = ms - b.t;
+        if (d < 0 || d >= b.close + b.hold + b.open) continue;
+        const lid = d < b.close ? smooth(d / b.close) : d < b.close + b.hold ? 1 : 1 - smooth((d - b.close - b.hold) / b.open);
+        if (lid > v) { v = lid; src = b.src; }
+      }
+      return [v, src];
+    };
+
+    // --- Face presets from emotion fields and react events.
+    const face = new Map<FaceChannel, Track>();
+    const faceEvents = events.filter(e => (e.emotion && FACE_PRESETS[e.emotion]) || e.action === 'react');
+    for (const e of faceEvents) {
+      const preset = FACE_PRESETS[e.emotion ?? 'surprised'] ?? {};
+      const amp = P.faceScale * (0.6 + 0.4 * (e.intensity ?? 0.7));
+      const keys = Object.keys(FACE_PRESETS).flatMap(k => Object.keys(FACE_PRESETS[k])) as FaceChannel[];
+      for (const ch of new Set(keys)) {
+        if (!face.has(ch)) face.set(ch, new Track());
+        face.get(ch)!.add(e.startMs, P.faceAttackMs, (preset[ch] ?? 0) * amp, e.id);
+      }
+      const covered = faceEvents.some(o => o !== e && o.startMs <= e.endMs && o.endMs > e.endMs);
+      if (!covered) for (const t of face.values()) t.add(e.endMs, P.faceReleaseMs, 0, 'release:' + e.id);
+      mark(e.startMs, 'face:' + e.id);
+      mark(e.startMs + P.faceAttackMs, 'face-set:' + e.id);
+      if (!covered) mark(e.endMs + P.faceReleaseMs, 'face-rest:' + e.id);
+    }
+    const faceAt = (ch: FaceChannel, ms: number) => face.get(ch)?.value(ms) ?? 0;
+    const faceSrc = (ch: FaceChannel, ms: number) => face.get(ch)?.source(ms) ?? 'rest';
+
+    // --- Speech owns the mouth.
+    const lines = (scene.dialogue ?? []).filter(l => l.speaker === actor).map(l => [Math.round(l.startSec * 1000), Math.round(l.endSec * 1000)]);
+    const speechGate = (ms: number) => {
+      let g = 0;
+      for (const [s, e] of lines) g = Math.max(g, ms >= s && ms < e ? 1 : ms < s ? 1 - clamp((s - ms) / 80, 0, 1) : 1 - clamp((ms - e) / 80, 0, 1));
+      return g;
+    };
+
+    const breathPhase = variation * P.idle.breathPeriodMs * rng('breath', 0)();
+
+    const raw = (ms: number) => {
+      const v: Record<string, number> = {}, own: Record<string, string> = {};
+      const rest = restGate(ms);
+      const sac = saccadeAt(ms);
+      const h = head.value(ms);
+      v.headTurn = h; own.headTurn = head.source(ms);
+      v.gazeX = eyeX.value(ms) - h + rest * sac.x;
+      v.gazeY = eyeY.value(ms) - pitch.value(ms) + rest * sac.y;
+      const eyeSrc = eyeX.source(ms);
+      own.gazeX = own.gazeY = (eyeSrc === 'rest' || eyeSrc.startsWith('release:')) && rest > 0 && saccades.length ? 'idle' : eyeSrc;
+      v.headPitch = pitch.value(ms) + faceAt('headPitch', ms);
+      own.headPitch = faceAt('headPitch', ms) ? faceSrc('headPitch', ms) : pitch.source(ms);
+      v.headTilt = faceAt('headTilt', ms); own.headTilt = faceSrc('headTilt', ms);
+      v.bodyLean = lean.value(ms) + faceAt('bodyLean', ms);
+      own.bodyLean = faceAt('bodyLean', ms) ? faceSrc('bodyLean', ms) : lean.source(ms);
+      v.breath = P.idle.breathDepth * (0.5 - 0.5 * Math.cos(2 * Math.PI * (ms + breathPhase) / P.idle.breathPeriodMs));
+      own.breath = 'idle';
+      const [blink, bsrc] = blinkAt(ms);
+      for (const ch of ['lidL', 'lidR'] as const) {
+        const f = faceAt(ch, ms);
+        v[ch] = Math.max(blink, f);
+        own[ch] = blink >= f && blink > 0 ? bsrc : f > 0 ? faceSrc(ch, ms) : 'rest';
+      }
+      for (const ch of ['browL', 'browR'] as const) { v[ch] = faceAt(ch, ms); own[ch] = faceSrc(ch, ms); }
+      const sg = speechGate(ms);
+      v.mouthCurve = faceAt('mouthCurve', ms) * (1 - sg);
+      own.mouthCurve = sg > 0 ? 'speech' : faceSrc('mouthCurve', ms);
+
+      // Authored overrides on top, eased against the live value underneath.
+      for (const e of events) for (const o of e.overrides ?? []) {
+        if (!(o.channel in v) || ms < e.startMs || ms >= e.endMs) continue;
+        const up = o.easeInMs ? smooth((ms - e.startMs) / o.easeInMs) : 1;
+        const down = o.easeOutMs ? smooth((e.endMs - ms) / o.easeOutMs) : 1;
+        const w = Math.min(up, down);
+        v[o.channel] = v[o.channel] + (o.value - v[o.channel]) * w;
+        if (w > 0) own[o.channel] = 'override:' + e.id;
+      }
+      return {v, own};
+    };
+
+    const saturated = new Set<string>();
+    const valueAt = (ms: number) => {
+      const {v, own} = raw(ms);
+      const out: Record<string, number> = {};
+      for (const ch of channels) {
+        const cap = capability(actor, ch, contract)!;
+        const [lo, hi] = cap.range ?? [-Infinity, Infinity];
+        const x = clamp(v[ch], lo, hi);
+        if (x !== v[ch] && Math.abs(x - v[ch]) > 1e-9 && !saturated.has(ch)) {
+          saturated.add(ch);
+          diagnostics.push({scene: resolved.scene, actor, timeMs: ms, field: ch, code: 'W_SATURATED',
+            message: `${ch} wanted ${v[ch].toFixed(3)} (owner ${own[ch]}) and was held at ${x}.`,
+            fix: 'Move the target closer, lower intensity, or stage the actor so the look is within range.'});
+        }
+        out[ch] = x;
+      }
+      return out;
+    };
+    const lowered = channels.filter(c => meets(capability(actor, c, contract)!.status, mode));
+    const curves: ActorCurves = {
+      actor, channels: [...channels], skipped: channels.filter(c => !lowered.includes(c)),
+      valueAt,
+      ownerAt: ms => {
+        const {own} = raw(ms);
+        return Object.fromEntries(channels.map(c => [c, own[c]]));
+      },
+      lower: ms => {
+        const v = valueAt(ms);
+        return Object.fromEntries(lowered.map(c => [capability(actor, c, contract)!.nativeProperty ?? c, Math.round(v[c] * 1e6) / 1e6]));
+      },
+      marks: marks.sort((a, b) => a.ms - b.ms || a.why.localeCompare(b.why)),
+    };
+    // Evaluate once over the scene so saturation is reported at plan time, not first use.
+    for (let ms = 0; ms < durationMs; ms += 10) valueAt(ms);
+    actors[actor] = curves;
+  }
+  return {actors, diagnostics, acting: {mixerVersion: MIXER_VERSION, personaDigest: personaDigest(personas), randomAlgorithm: RANDOM_ALGORITHM, variation}};
+}
+
+/** Digest of a whole curve set sampled every `stepMs`, for determinism checks. */
+export function curveDigest(m: MixResult, durationMs: number, stepMs = 10) {
+  const rows: unknown[] = [];
+  for (const [a, c] of Object.entries(m.actors)) for (let ms = 0; ms < durationMs; ms += stepMs) rows.push([a, ms, c!.valueAt(ms)]);
+  return digest(rows);
+}
+
