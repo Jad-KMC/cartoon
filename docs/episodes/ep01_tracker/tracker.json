@@ -737,7 +737,7 @@
    "title": "General grip and release (any prop)",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     4,
@@ -747,9 +747,9 @@
     8,
     12
    ],
-   "where": "",
-   "next": "Generalise the feather/block grips into a prop-agnostic grip pose per hand/wing.",
-   "notes": "Current grips are tied to the feather and the triangle block. Evidence via ENG-PROBE-XFER (grip position measured at the native sample, not just the requested target).",
+   "where": "native/transfer-matrix · docs/native/matrix/README.md",
+   "next": "Review the feather and daisy overlap, then add left grips and generator bindings.",
+   "notes": "Nine registered opaque right-grip keys per actor. Reversible native closure and foreground digits verified in the probe.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -782,7 +782,7 @@
    "title": "Character and prop attachment points",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     4,
@@ -791,9 +791,9 @@
     9,
     12
    ],
-   "where": "",
-   "next": "Name sockets (paws, wings, head top, satchel) and expose positions for the compositor.",
-   "notes": "Covers the leaf on Dippa's head and beak, and Dippa standing on Dozlo's head. Evidence via ENG-PROBE-XFER (grip position measured at the native sample, not just the requested target).",
+   "where": "native/transfer-matrix · docs/native/matrix/README.md",
+   "next": "Expose calibrated production sockets including left grips, head and satchel.",
+   "notes": "Measured right-grip position and rotation with registered feather and daisy anchors in the diagnostic.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -901,11 +901,11 @@
    "title": "Native probe B: Dippa grips and presents a prop, Dozlo takes it, 3-5 s",
    "who": "Both",
    "priority": "P1",
-   "status": "partial",
+   "status": "built",
    "scenes": [],
-   "where": "native/approved-art · docs/native/README.md and tools/native",
-   "next": "Test opening and release, two props at low/middle/high positions, rotation and reversed transfer in the production adapter.",
-   "notes": "Final plan section 1B. Matrix: 2 props x low/mid/high = 6 transfers, proposed contact tolerance 4 px at 1280x720, plus unreachable/competing-owner/missing-socket/duplicate-sprite negatives. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Capture ordering for either transfer direction is in ENG-MANIFEST (passes.ts). Measured one donor-first feather transfer. Max grip mismatch 1.18 px over 6 contact samples. Fixed grip drawings and diagnostic compositor. Three real native records passed validateResults. Reader switches at frame 65. Calibrated feather fixture only.",
+   "where": "native/transfer-matrix · docs/native/matrix/README.md",
+   "next": "Todd reviews docs/native/matrix/transfers.mp4 and the slow details. Integrate after review. ENG-TEST remains a separate approval.",
+   "notes": "Native diagnostic passed 864 samples, two props at three heights, supported pickup and return, moving donors in both directions, perturbations and mirrored replay. Peak contact 0.69 px and switch movement 0.73 px at 1280×720. Production controls remain gated.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra",
@@ -1082,9 +1082,9 @@
     8,
     12
    ],
-   "where": "Astra's Mac: Performance-Engine-handoff/reach-evidence (diagnostic patch only, not committed)",
-   "next": "Astra: ENG-PROBE-XFER dynamic reach; then generator support for a bound TranslationConstraint on HandTarget/WingTarget L/R. Claude: reach adapter in the engine.",
-   "notes": "Rig work on production/milo + production/pip, plus engine code. Pairs with P1-GRIP and P1-ATTACH. Evidence (Astra, Dec 15): Rive 1.14.1 binds TranslationConstraint.strength via property key 172. Fixed target on Dippa WingTargetR, weights 0/0.5/1/0 moved the wing and 0 restored the neutral pose pixel-for-pixel. Dynamic reach and transfers not yet verified. Both rigs already have limb IK.",
+   "where": "native/transfer-matrix · docs/native/matrix/README.md",
+   "next": "Astra adds generator bindings and walking and left-side tests. Claude retains the production adapter.",
+   "notes": "Both right chains followed moving donors in the probe. Measured 0, 0.5, 1 and release against live idle with independent left influence.",
    "owner": "",
    "updated": "2026-12-15",
    "lead": "Astra + Claude",
@@ -2435,12 +2435,24 @@
   },
   {
    "date": "2026-12-15",
+   "who": "Astra · native/transfer-matrix",
+   "did": "Rendered two props at three heights, reverse ownership and mirrored staging in a dedicated Remotion review. Recorded native contact and failure tests. ENG-PROBE-XFER stays partial.",
+   "next": "Todd reviews docs/native/matrix/transfers.mp4. Astra follows up on pickup, grasp and release. Claude refreshes dashboard after integration. Speech and eye work unchanged."
+  },
+  {
+   "date": "2026-12-15",
    "who": "Claude · thread \"Add Dozlo's eyelid blink\"",
    "did": "Imported Astra's six painted Dozlo lid keys into the koala eye kit, built every blink step from the same paint, and made a face-level blink preview (slow scrub, real-time blinks, extreme gaze). ART-EYES stays partial.",
    "next": "Todd approves the blink; then Astra wires it natively and checks both attention clips."
   },
   {
    "date": "2026-12-15",
+   "who": "Astra · native/transfer-matrix",
+   "did": "Verified nine-key grips, supported pickup and set-down, and moving transfers in both directions. ENG-PROBE-XFER built in the diagnostic. See docs/native/matrix/report.json and transfers.mp4.",
+   "next": "Todd reviews grip and support. Astra continues generator and left-side checks. Claude retains PIPE-PROPS and the production adapter. The separate ENG-TEST approval remains required."
+   },
+   {
+    "date": "2026-12-15",
    "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
    "did": "Dippa speech pass, first deliverable: fixed the probe A/B cue swap (shared table read from rhubarb.ts), shallow jaw family with a locked upper bill, absolute-time jaw/round curve compiler, 30 Hz opt-in native route, deterministic original vs 16 vs 22 px preview at normal and half speed. 22 speech tests; engine 87/87, test:rig and typecheck pass. Probes stay partial.",
    "next": "Todd picks 16 or 22 px from docs/native/speech/preview. Astra runs tools/native/speech_render.py on the Mac (command in docs/native/speech/README.md)."
