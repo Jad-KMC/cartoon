@@ -12,7 +12,7 @@ Every agent working on Episode 1 animation or prep starts and ends here.
 Todd approved [Samantha with exact rest](../../native/speech/native-dippa-range-say-rest-winner.mp4). PR #22 merged.
 The [production handoff](../../native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md) covers the separate rig PR, [production render](../../native/speech/production-dippa-samantha.mp4) and the remaining decisions.
 Preserve this duck generator and its speech assets when bringing in later rig work. ENG-FACE and ART-EYES remain partial.
-Claude should refresh the visual tracker after merge.
+PR #23 records the transfer, viewer gaze, painted blink preview and mixer release decisions. Reconcile both tracker logs and refresh the visual tracker after merge.
 
 ## Statuses
 
@@ -44,7 +44,7 @@ The acceptance criteria live in [`../../performance_engine/FINAL_PLAN.md`](../..
 - **Claude (cloud):** compiler, adapters, frame manifest (`ENG-MANIFEST`), QA harness and candidate mode (`ENG-QA`), schema (`ENG-SCHEMA`), and the layered eye art (`ART-EYES`, Dippa first, then Dozlo).
 - **Astra (Mac, Rive):** RML, generators and all native evidence, starting with the two probes `ENG-PROBE-ATTN` (attention) and `ENG-PROBE-XFER` (prop transfer).
 - **Todd:** creative calls, including the 3/4 viewer pose, and the `ENG-TEST` verdict.
-- The full mixer (`ENG-LAYERS`) and personality profiles (`ENG-PERSONA`) stay `blocked` until both probes report. Native checks that can't run in the cloud are marked pending, never replaced by preview output.
+- Todd released the mixer hold on December 16 per PR #23. Its mixer and personality tracker updates are on that branch. Native checks that can't run in the cloud are marked pending, never replaced by preview output.
 
 ## When you start
 

@@ -1,6 +1,6 @@
 # Claude handoff · Dippa production speech · 16 December 2026
 
-Todd approved the [Samantha exact-rest render](native-dippa-range-say-rest-winner.mp4). Astra merged [#22](https://github.com/Jad-KMC/cartoon/pull/22) as 49d013a. This supersedes the pending decision in the [earlier handoff](CLAUDE_HANDOFF_2026-12-16.md). The separate production change is on `astra/dippa-production-mouth` against main. It still needs integration.
+Todd approved the [Samantha exact-rest render](native-dippa-range-say-rest-winner.mp4). Astra merged [#22](https://github.com/Jad-KMC/cartoon/pull/22) as 49d013a. This supersedes the pending decision in the [earlier handoff](CLAUDE_HANDOFF_2026-12-16.md). The separate [production PR #24](https://github.com/Jad-KMC/cartoon/pull/24) is on `astra/dippa-production-mouth` against main. It still needs integration.
 
 [Production Samantha, 14 seconds](production-dippa-samantha.mp4) · [48 production poses](production-dippa-36.png) · [Episode 1 tracker](../../episodes/ep01_tracker/tracker.json)
 
@@ -24,8 +24,10 @@ The production clip uses the production eyes and idle motion. The approved probe
 
 Keep the two Mac batches and the 40-second ENG-TEST gate. Two sequencing details matter.
 
-1. ENG-PROBE-XFER is built, with 864 diagnostic samples. Todd still needs to review [the transfer](../matrix/transfers.mp4). ENG-PROBE-ATTN is partial. Include the [painted blink preview](../dozlo_painted_lids.md) with Dozlo's viewer gaze decision before the first Mac batch. If Todd explicitly releases the mixer now, Claude can run it in parallel. Otherwise proceed with schema and fixtures while Astra finishes Dozlo. Samantha approval alone does not release the mixer or personality work.
+1. [PR #23](https://github.com/Jad-KMC/cartoon/pull/23) at 577d45b supersedes the earlier plan. Todd approved the transfer matrix, Dozlo viewer (−0.35, 0), painted blink preview and mixer release. No repeat approvals. The mixer, timing, seeded variation and personas are in review. Claude can continue PIPE-PROPS while Astra follows [the Dozlo batch](https://github.com/Jad-KMC/cartoon/blob/577d45b/docs/native/ASTRA_HANDOFF_dozlo_attention.md) for native painted blink, turn and speech. Dippa remains (+0.35, 0).
 2. For the second batch, stage the candidate rigs with the actual adapters before Todd's review. Check speaking during turns, eye contact, seated drawing and handoff in combination. Keep unsupported controls gated until those checks pass. Retain the head and speech work above. Merge accepted components and render the 40-second test for Todd before full episode animation.
+
+**Merge coordination.** A local merge check of #23 and #24 found conflicts only in tracker.json and generated STATUS.md. #23 branched before #22 merged. Keep #24’s ENG-FACE and ART-EYES rows, #23’s viewer, transfer, mixer, timing, seed and persona rows, and the current Dozlo next step. Preserve both Astra log entries and both Claude entries. Regenerate STATUS.md with the tracker command below. Do not select one entire tracker over the other.
 
 ENG-FACE and ART-EYES stay partial. Refresh the Claude dashboard from tracker.json after merge. Claude artifact tools were unavailable here.
 
