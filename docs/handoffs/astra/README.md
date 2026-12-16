@@ -13,7 +13,7 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 - **On main after PRs #23 and #24:** production Dippa rig (`rive-projects/duck`, production/pip bacda74 head yaw/tilt + the
   approved 36 px `speech-curve-2` mouth via `beakPhoneme` 7–91); performance-engine with the layer mixer, personas,
   seeded variation and many-props ownership; Dippa and Dozlo eye kits (`art/eye_kit/duck`, `art/eye_kit/koala`, incl.
-  Dozlo's painted lids). **Dozlo's production rig is still only on `origin/production/milo` (0795ce1)**; main has the starter koala.
+  Dozlo's painted lids). **Dozlo's production rig is still only on `origin/production/milo` (0795ce1)**; main has the starter koala until PR #28 (drawn two-view head turn) merges.
 - **Approved by Todd (do not ask again):** Dippa production gaze, blinks, lowered brows (browDrop=16), frontal bill and viewer gaze (+0.35, 0); Dozlo viewer gaze (−0.35, 0); Dippa bill art
   (`art/bill/dippa`, zero rotation) and 36 px mouth on speech-curve-2; Dozlo painted blink (2D preview); headTurn
   parallax with independent gaze; native transfer matrix (`docs/native/matrix/transfers.mp4`); the mixer.
@@ -30,9 +30,9 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 
 | # | Section | Can start | Status |
 | --- | --- | --- | --- |
-| 1 | [Dozlo attention: painted blink, head turn, talking check](1-dozlo-attention.md) | now | waiting for Astra |
+| 1 | [Dozlo attention: painted blink, head turn, talking check](1-dozlo-attention.md) | — | Blink, talk and still sheet approved; warp sweeps rejected; drawn two-view turn in PR #28 awaits Todd |
 | 2 | [Dippa production attention: gaze, blink, viewer, brows in the production duck rig](2-dippa-production-attention.md) | — | [Approved and merged in #27](../../native/dippa-attention/CLAUDE_HANDOFF.md) |
-| 3 | [Dozlo production rig on main, with attention](3-dozlo-production-rig.md) | after Todd reviews 1 | not started |
+| 3 | [Dozlo production rig on main, with attention](3-dozlo-production-rig.md) | after Todd approves PR #28 and #26/#28 merge | not started |
 | 4 | [Production grips and sockets (left grips, calibrated gripR/gripL)](4-grips-and-sockets.md) | after 2 and 3 merge | not started |
 | 5 | [Sit, seated idle, lean, pencil grip](5-sit-lean-draw.md) | after 3 merges | not started |
 | 6 | ENG-TEST native render (Claude writes this file when 1–5 pass) | after 5 | not started |
