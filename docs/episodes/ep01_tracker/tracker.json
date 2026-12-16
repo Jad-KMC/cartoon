@@ -1098,7 +1098,7 @@
    "title": "Continuous face controls (brow height, lids, cheeks, pupils, mouth curve)",
    "who": "Both",
    "priority": "P1",
-   "status": "partial",
+   "status": "in_progress",
    "scenes": [
     1,
     4,
@@ -1108,9 +1108,9 @@
     11
    ],
    "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) · tools/native/speech_render.py · docs/native/speech/ · docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md",
-   "next": "Todd reviews native-dippa-range-say-rest-winner.mp4 at normal speed, then compares the stand-in. Wait for explicit approval before any production work.",
+   "next": "Promote the approved Samantha mouth to production and compare both cue tracks.",
    "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet. Dec 16: Todd picked the 34 px jaw cap (16/22 too small, 50 too big; tongue shows past ~28 px). Winner preview with gaze, blinks and head tilt on two lines in docs/native/speech/winner (stand-in espeak voice for line 2). Dec 16 native review supersedes 34 px. Todd chose 36 px on speech-curve-2. The control matches all 432 staged samples. Opt-in --hold-rest keeps the jaw closed in silence on both voices. No promotion.",
-   "owner": "",
+   "owner": "Astra · astra/dippa-production-mouth",
    "updated": "2026-12-16",
    "lead": "Claude + Astra",
    "depends": [
