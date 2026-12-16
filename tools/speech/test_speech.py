@@ -280,6 +280,16 @@ class CurveTwoAndSounds(unittest.TestCase):
         self.assertAlmostEqual(c.value(.65)[0], .72 * 38)
         self.assertEqual(compile_line(cues, 38, start=0, clip=(0, 1)).settings['version'], 'speech-curve-1')
 
+    def test_hold_rest_keeps_ramps_inside_speech(self):
+        cues = [dict(start=0, end=.2, value='D'), dict(start=.2, end=.3, value='X'),
+                dict(start=.3, end=.5, value='F')]
+        curve = K.compile_line(cues, 36, version='speech-curve-2', hold_rest=True)
+        for t in (.99, 1.2, 1.29, 1.51):
+            self.assertEqual(curve.value(t), (0, 0))
+        self.assertEqual(curve.value(1.1), (36, 0))
+        self.assertTrue(0 < curve.value(1.02)[0] < 36)
+        self.assertGreater(K.compile_line(cues, 36).value(.99)[0], 0)
+
     def test_sound_table(self):
         import phonemes as P
         self.assertEqual([P.shape_of(p) for p in ("'A:", 'm', 'f', 'l', 'u:', "'a", 'a', 'i:', '_:')],
