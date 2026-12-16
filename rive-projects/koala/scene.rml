@@ -53,6 +53,8 @@
 
     <!-- ==================== VIEW MODEL (MODERN RIVE DATA CONTRACT) ==================== -->
     <ViewModel defaultInstanceId="0:41" name="KoalaRigVM" id="0:40">
+        <ViewModelPropertyNumber name="headYaw" id="0:47"/>
+        <ViewModelPropertyNumber name="headTilt" id="0:48"/>
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
         <ViewModelPropertyNumber name="emotionState" id="0:43"/>
         <ViewModelPropertyNumber name="mouthPhoneme" id="0:44"/>
@@ -60,6 +62,8 @@
         <ViewModelPropertyNumber name="outfitId" id="0:46"/>
 
         <ViewModelInstance exports="true" name="Default" id="0:41">
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:47"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:48"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:44"/>
@@ -351,6 +355,45 @@
                 </Solo>
                 <!-- Single Locked Blank Head (IN BETWEEN RainHatFront and RainHatBack!) -->
                 <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:106" name="KoalaHeadBlank" id="0:351"/>
+                <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:106" opacity="0" name="HeadTurnSurface" id="0:88204">
+                <Mesh triangleIndexBytes="AAEIAAgHAQIJAQkIAgMKAgoJAwQLAwsKBAUMBAwLBQYNBQ0MBwgPBw8OCAkQCBAPCQoRCREQCgsSChIRCwwTCxMSDA0UDBQTDg8WDhYVDxAXDxcWEBEYEBgXERIZERkYEhMaEhoZExQbExsaFRYdFR0cFhceFh4dFxgfFx8eGBkgGCAfGRohGSEgGhsiGiIh" name="DozloTurn">
+                    <MeshVertex id="0:88000" x="-207" y="-142" u="0" v="0"/>
+                    <MeshVertex id="0:88001" x="-115" y="-142" u="0.2222222" v="0"/>
+                    <MeshVertex id="0:88002" x="-53" y="-142" u="0.3719807" v="0"/>
+                    <MeshVertex id="0:88003" x="20" y="-142" u="0.5483092" v="0"/>
+                    <MeshVertex id="0:88004" x="90" y="-142" u="0.7173913" v="0"/>
+                    <MeshVertex id="0:88005" x="148" y="-142" u="0.8574879" v="0"/>
+                    <MeshVertex id="0:88006" x="207" y="-142" u="1" v="0"/>
+                    <MeshVertex id="0:88007" x="-207" y="-60" u="0" v="0.2887324"/>
+                    <MeshVertex id="0:88008" x="-115" y="-60" u="0.2222222" v="0.2887324"/>
+                    <MeshVertex id="0:88009" x="-53" y="-60" u="0.3719807" v="0.2887324"/>
+                    <MeshVertex id="0:88010" x="20" y="-60" u="0.5483092" v="0.2887324"/>
+                    <MeshVertex id="0:88011" x="90" y="-60" u="0.7173913" v="0.2887324"/>
+                    <MeshVertex id="0:88012" x="148" y="-60" u="0.8574879" v="0.2887324"/>
+                    <MeshVertex id="0:88013" x="207" y="-60" u="1" v="0.2887324"/>
+                    <MeshVertex id="0:88014" x="-207" y="0" u="0" v="0.5"/>
+                    <MeshVertex id="0:88015" x="-115" y="0" u="0.2222222" v="0.5"/>
+                    <MeshVertex id="0:88016" x="-53" y="0" u="0.3719807" v="0.5"/>
+                    <MeshVertex id="0:88017" x="20" y="0" u="0.5483092" v="0.5"/>
+                    <MeshVertex id="0:88018" x="90" y="0" u="0.7173913" v="0.5"/>
+                    <MeshVertex id="0:88019" x="148" y="0" u="0.8574879" v="0.5"/>
+                    <MeshVertex id="0:88020" x="207" y="0" u="1" v="0.5"/>
+                    <MeshVertex id="0:88021" x="-207" y="85" u="0" v="0.7992958"/>
+                    <MeshVertex id="0:88022" x="-115" y="85" u="0.2222222" v="0.7992958"/>
+                    <MeshVertex id="0:88023" x="-53" y="85" u="0.3719807" v="0.7992958"/>
+                    <MeshVertex id="0:88024" x="20" y="85" u="0.5483092" v="0.7992958"/>
+                    <MeshVertex id="0:88025" x="90" y="85" u="0.7173913" v="0.7992958"/>
+                    <MeshVertex id="0:88026" x="148" y="85" u="0.8574879" v="0.7992958"/>
+                    <MeshVertex id="0:88027" x="207" y="85" u="1" v="0.7992958"/>
+                    <MeshVertex id="0:88028" x="-207" y="142" u="0" v="1"/>
+                    <MeshVertex id="0:88029" x="-115" y="142" u="0.2222222" v="1"/>
+                    <MeshVertex id="0:88030" x="-53" y="142" u="0.3719807" v="1"/>
+                    <MeshVertex id="0:88031" x="20" y="142" u="0.5483092" v="1"/>
+                    <MeshVertex id="0:88032" x="90" y="142" u="0.7173913" v="1"/>
+                    <MeshVertex id="0:88033" x="148" y="142" u="0.8574879" v="1"/>
+                    <MeshVertex id="0:88034" x="207" y="142" u="1" v="1"/>
+                </Mesh>
+                </Image>
                 <!-- Rain Hat BACK Shaded Underside Brim (BEHIND Koala's head & fuzzy ears!) -->
                 <Image x="4" y="-154" rotation="-0.08" scaleX="0.96" scaleY="0.92" opacity="0" assetId="0:149" name="KoalaRainHatBack" id="0:353"/>
             </Node>
@@ -919,6 +962,170 @@
         <!-- ====================================================================== -->
         <!-- 3. MULTI-LAYER STATE MACHINE: MainRig (DRIVEN BY KoalaRigVM!)          -->
         <!-- ====================================================================== -->
+        <LinearAnimation duration="1" name="headYaw_0" id="0:88101">
+            <KeyedObject objectId="0:88001"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-124"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88002"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-68"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88003"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88004"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="71"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88005"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="139"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88008"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-150"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88009"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-119"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88010"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-63"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88011"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="12"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88012"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="110"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88015"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-163"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88016"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-140"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88017"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-92"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88018"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-22"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88019"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="86"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88022"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-162"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88023"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-138"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88024"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-92"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88025"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-22"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88026"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="84"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88029"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-141"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88030"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-108"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88031"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-54"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88032"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="12"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88033"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="97"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:360"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-44"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:370"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-49"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:352"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-10"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:353"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-10"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="headYaw_1" id="0:88102">
+            <KeyedObject objectId="0:88001"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-116.44"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88002"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-57.08"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88003"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="13.28"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88004"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="83.28"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88005"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="145.12"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88008"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-121.96"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88009"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-72.72"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88010"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-12.48"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88011"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="57.52"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88012"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="134.08"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88015"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-127"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88016"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-87"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88017"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-36"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88018"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="34"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88019"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="124"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88022"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-127"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88023"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-87"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88024"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-36"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88025"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="34"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88026"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="124"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88029"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-120.4"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88030"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-68.3"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88031"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-5.2"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88032"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="64.8"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88033"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="137.2"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:360"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-2"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:370"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-3"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:352"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-3"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:353"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-3"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="headYaw_2" id="0:88103">
+            <KeyedObject objectId="0:88001"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-115"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88002"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-53"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88003"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="20"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88004"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="90"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88005"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="148"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88008"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-115"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88009"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-53"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88010"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="20"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88011"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="90"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88012"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="148"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88015"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-115"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88016"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-53"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88017"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="20"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88018"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="90"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88019"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="148"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88022"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-115"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88023"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-53"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88024"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="20"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88025"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="90"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88026"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="148"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88029"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-115"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88030"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="-53"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88031"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="20"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88032"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="90"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88033"><KeyedProperty propertyKey="24"><KeyFrameDouble frame="0" interpolationType="hold" value="148"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:360"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="42"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:370"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="43"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:352"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="4"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:353"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="4"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="headTilt_0" id="0:88111">
+            <KeyedObject objectId="0:88008"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-63.25"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88009"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-68.45"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88010"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-69.75"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88011"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-69.75"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88012"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-63.9"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88015"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-5"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88016"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-13"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88017"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-15"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88018"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-15"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88019"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-6"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88022"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="80"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88023"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="72"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88024"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="70"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88025"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="70"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88026"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="79"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:360"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-74"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:370"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-10"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:352"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-160"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:353"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-160"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="headTilt_1" id="0:88112">
+            <KeyedObject objectId="0:88008"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88009"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88010"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88011"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88012"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-60"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88015"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88016"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88017"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88018"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88019"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88022"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="85"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88023"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="85"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88024"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="85"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88025"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="85"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88026"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="85"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:360"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-62"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:370"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="2"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:352"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-154"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:353"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-154"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="headTilt_2" id="0:88113">
+            <KeyedObject objectId="0:88008"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-56.75"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88009"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-51.55"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88010"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-50.25"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88011"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-50.25"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88012"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-56.1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88015"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="5"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88016"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="13"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88017"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="15"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88018"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="15"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88019"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="6"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88022"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="90"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88023"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="98"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88024"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="100"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88025"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="100"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88026"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="91"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:360"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-50"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:370"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="14"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:352"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-148"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:353"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-148"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="headSurface_0" id="0:88202">
+            <KeyedObject objectId="0:351"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88204"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="headSurface_1" id="0:88203">
+            <KeyedObject objectId="0:351"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:88204"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
         <StateMachine name="MainRig" id="0:700">
             <!-- LAYER 1: LOCOMOTION & ACTIONS (0=Idle, 1=Walk, 2=Grab Feather, 3=Wave) -->
             <StateMachineLayer name="LocomotionLayer" id="0:701">
@@ -1050,6 +1257,33 @@
                 <AnimationState x="160" y="0" animationId="0:840" id="0:741"/>
                 <AnimationState x="320" y="0" animationId="0:841" id="0:742"/>
                 <AnimationState x="480" y="0" animationId="0:842" id="0:743"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="headYaw">
+                <AnyState y="-140"/><ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:88100"/></EntryState>
+                <BlendState1DViewModel x="180" id="0:88100">
+                    <BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:47" propertyKey="636"/></BindablePropertyNumber>
+                    <BlendAnimation1D value="-1" animationId="0:88101"/><BlendAnimation1D value="0" animationId="0:88102"/>
+                    <BlendAnimation1D value="1" animationId="0:88103"/>
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="headTilt">
+                <AnyState y="-140"/><ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:88110"/></EntryState>
+                <BlendState1DViewModel x="180" id="0:88110">
+                    <BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:48" propertyKey="636"/></BindablePropertyNumber>
+                    <BlendAnimation1D value="-1" animationId="0:88111"/>
+                    <BlendAnimation1D value="0" animationId="0:88112"/>
+                    <BlendAnimation1D value="1" animationId="0:88113"/>
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="HeadSurface">
+                <AnyState y="-140"/><ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:88200"/></EntryState>
+                <AnimationState x="40" y="100" animationId="0:88202" id="0:88200">
+                    <StateTransition stateToId="0:88201"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:47" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:88201"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:48" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
+                <AnimationState x="240" animationId="0:88203" id="0:88201">
+                    <StateTransition stateToId="0:88200"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:47" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:48" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition></StateTransition>
+                </AnimationState>
             </StateMachineLayer>
         </StateMachine>
 

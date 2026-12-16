@@ -36,7 +36,7 @@ require(all('opacity' not in el.attrib for el in grip.iter()), 'Grip opacity ove
 for ob in r.findall('.//KeyedObject'):
     require(ob.get('objectId') not in ('0:296','0:297'), 'Unexpected independent feather/thumb animation')
 clips = {a.get('id'):a for a in r.findall('.//LinearAnimation')}
-require(len(clips) == 24, 'Expected 24 unique animations')
+require(len(clips) == 32, "Expected 24 original and 8 head animations")
 actions = ['idle_stand','walk_calm','reach_grab','wave_happy','hold_feather',
            'release_feather','point','crouch','hug']
 layer = r.find('.//StateMachineLayer[@name="LocomotionLayer"]')
