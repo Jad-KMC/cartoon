@@ -34,6 +34,8 @@ import attention as att  # noqa: E402
 
 FPS, FRAMES, ONSET = 30, 120, 1.0
 CURVE = CURVE_VERSION  # --curve speech-curve-2 for Todd's Dec 16 pick (36 px)
+HOLD_REST = False  # --hold-rest keeps ramps out of silence
+WARMUP = 6
 LEGACY_SLOTS = preview.LEGACY
 
 
@@ -48,14 +50,14 @@ def picks_for(name, cap, cues, line='ooh-a-treasure'):
             r['beakPhoneme'] = STUDIO['duck'][r['cue']]
         return rows, None
     curve = compile_line(cues, cap, start=ONSET, overrides=overrides_for(line), clip=(0.0, FRAMES / FPS),
-                         version=CURVE)
+                         version=CURVE, hold_rest=HOLD_REST)
     rows = sample(curve, FPS, FRAMES)
     return rows, curve
 
 
-def cache_key(name, cap, used, line='ooh-a-treasure'):
-    blob = json.dumps(dict(variant=name, cap=cap, fps=FPS, frames=FRAMES, onset=ONSET, curve=CURVE,
-                           art=jaw.art_hash(), overrides=overrides_for(line), mapping=used, line=line,
+def cache_key(name, cap, rows, line='ooh-a-treasure'):
+    blob = json.dumps(dict(variant=name, warmup=WARMUP, cap=cap, fps=FPS, frames=FRAMES, onset=ONSET, curve=CURVE,
+                           art=jaw.art_hash(), overrides=overrides_for(line), mapping=rows, line=line,
                            studio=STUDIO['duck']), sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
@@ -78,7 +80,7 @@ def attention_data(t):
 def run_variant(name, cap, cues, wav, fam, timings, line='ooh-a-treasure', attend=False):
     rows, curve = picks_for(name, cap, cues, line)
     used = sorted({tuple(r['pick']) for r in rows}, key=lambda p: (p[1], p[0])) if curve else []
-    keyhash = cache_key(name + ('+attention' if attend else ''), cap, [list(p) for p in used], line)
+    keyhash = cache_key(name + ('+attention' if attend else ''), cap, rows, line)
     folder = root / f'duck-speech-{name}-{keyhash}'
     if (folder / f'f{FRAMES - 1:03}.png').exists() and (folder / 'cache-key.txt').exists():
         # checked before Rig(), which re-extracts the pinned project over the folder
@@ -119,7 +121,7 @@ def run_variant(name, cap, cues, wav, fam, timings, line='ooh-a-treasure', atten
             frames.append(d)
     rig.save()
     t1 = time.time()
-    rig.capture(frames, fps=FPS)
+    rig.capture(frames, fps=FPS, warmup=WARMUP)
     t2 = time.time()
     (rig.path / 'cache-key.txt').write_text(keyhash + '\n')
     pngs = list(rig.path.glob('f*.png'))
@@ -129,7 +131,8 @@ def run_variant(name, cap, cues, wav, fam, timings, line='ooh-a-treasure', atten
 
 
 def main(argv):
-    global FRAMES, CURVE
+    global FRAMES, CURVE, HOLD_REST
+    HOLD_REST = '--hold-rest' in argv
     opt = lambda k, d: argv[argv.index(k) + 1] if k in argv else d
     caps = tuple(int(c) for c in opt('--caps', ','.join(map(str, preview.CAPS))).split(','))
     FRAMES = int(opt('--frames', FRAMES))
@@ -153,7 +156,7 @@ def main(argv):
         tag = f'{line}-{name}'
         (dest / f'speech-mapping-{tag}.json').write_text(json.dumps(dict(
             line=line, variant=name, cap=cap, cacheKey=keyhash, sampleRate=FPS, curveVersion=CURVE,
-            artHash=jaw.art_hash(), overrides=overrides_for(line) if cap else [],
+            holdRest=HOLD_REST, artHash=jaw.art_hash(), overrides=overrides_for(line) if cap else [],
             attention=dict(gaze=att.GAZE, tilt=att.TILT, blinks=att.BLINKS) if winner else None,
             index={jaw.key(*p): k for k, p in enumerate(used)},
             samples=[dict(r, pick=list(r['pick'])) if 'pick' in r else r for r in rows]), indent=0))

@@ -117,7 +117,7 @@ class Rig:
         if res.returncode or any(l.startswith('err ') for l in res.stdout.splitlines()):
             raise RuntimeError((res.stdout+res.stderr)[-1600:])
         return res.stdout
-    def capture(self,frames,prefix='f',fps=12):
+    def capture(self,frames,prefix='f',fps=12,warmup=0):
         log=[];last=0;prev={}
         for i,d in enumerate(frames):
             ms=round(i*1000/fps)
@@ -127,6 +127,9 @@ class Rig:
                 if prev.get(k)!=v:log.append(f'data {k}={v:.6f}')
             if d!=prev:log.append('advance 0ms')
             prev=d.copy()
+            if i == 0:
+                # Prime the renderer without advancing Rive time.
+                log.extend(f'screenshot warmup{j}.png' for j in range(warmup))
             log.append(f'screenshot {prefix}{i:03}.png')
         (self.path/'commands.txt').write_text('\n'.join(log)+'\n')
         (self.path/'trace.json').write_text(json.dumps(frames,indent=1))

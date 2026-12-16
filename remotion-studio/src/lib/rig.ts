@@ -1,3 +1,4 @@
+import {dippaSpeech} from './dippa-speech';
 import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
 import {getPhonemeAtTime} from './rhubarb';
 import {format, isError, plan, sampleAt} from '@wattle/performance-engine';
@@ -40,7 +41,15 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
   plans.set(scene, byOpts);
   const hit = byOpts.get(key);
   if (hit) return hit;
-  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters, mode});
+  let sceneAdapters = adapters;
+  if (scene.dippaSpeech !== undefined) {
+    if (scene.dippaSpeech !== 'speech-curve-2' || fps !== 30 || hz !== 30)
+      throw Error('Dippa speech-curve-2 requires fps and steppedCharacterFps of 30');
+    const speech = dippaSpeech(scene.dialogue);
+    sceneAdapters = {...adapters, phonemeAt: (d,id,sec) =>
+      id === 'duck' ? speech(sec) : adapters.phonemeAt(d,id,sec)};
+  }
+  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode});
   if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');
   byOpts.set(key, manifest);
   return manifest;
