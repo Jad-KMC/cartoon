@@ -1,5 +1,9 @@
 # Section 2 · Dippa production attention: gaze, blink, viewer, brows in the production duck rig
 
+**Complete · December 16, 2026.** Todd approved the production gaze, blinks, lower brows and new frontal bill in [PR #27](https://github.com/Jad-KMC/cartoon/pull/27). See the [final handoff](../../native/dippa-attention/CLAUDE_HANDOFF.md) for the approved implementation and Claude’s next steps. The original brief below predates the requested frontal bill revision.
+
+## Original brief
+
 Read [README.md](README.md) first (shared context). Branch: `astra/dippa-attention` from `main` (after #23/#24 merge).
 Output folder: `docs/native/dippa-attention/`. Tracker items: `P1-GAZE` (Dippa half), `P1-VIEWER`, `ART-EYES`, `ENG-PROBE-ATTN`, `ENG-FACE` (brows).
 

@@ -1,13 +1,13 @@
 # Dippa production attention · Astra section 2
 
-## Todd’s review
+## Approved · December 16, 2026
 
-Todd approved the gaze and blinks on PR #27. Review the [lower brows and centered bill](brows-comparison.png) against the earlier frames. The rows show the original, the centered three-quarter drawing and the new frontal drawing. Review the last row.
+Todd approved Dippa’s gaze, blinks, lowered eyebrows and new frontal bill in [PR #27](https://github.com/Jad-KMC/cartoon/pull/27). The [comparison](brows-comparison.png) shows the original, the centered three-quarter drawing and the approved front view in the bottom row.
 
 - [Brows](brows.mp4) shows raised, lowered and curious poses. The three frontal samples are frames 116, 144 and 172.
 - [Gaze and speech](gaze.mp4) shows the corrected bill during the speaking turn from 13.8 seconds. [Blinks](blink.mp4) retains the approved timing with the new brow height. [Full contact sheet](sheet.png).
 
-The new brow height and frontal artwork await review. The five shared tracker items remain partial.
+Astra section 2 is complete. The five shared tracker items remain partial for Dozlo and engine integration.
 
 ## Claude’s next step
 
@@ -19,7 +19,7 @@ Read [controls.json](controls.json) and mirror [make_frame](../../../tools/nativ
 
 Use the anatomical right eye for far and left for near. Drive integer lids independently. Steps 1–19 use the painted kit. Step 20 uses the probe’s masked giggle arc because the kit’s 100% overlay left an eye outline. The brows stay separate. Giggle and legacy blink bypass attention. Neutral values retain the original quads and turn meshes. Active eyes use a local approximation of the mesh at each eye and brow.
 
-Keep speech-curve-2 at 30 fps with the 36 px maximum. The original three-quarter bill art, engine, Remotion and Dozlo are unchanged. Wait for Todd’s review before promoting controls. Refresh the Claude dashboard from the merged tracker because this session lacked dashboard access. ENG-TEST remains gated.
+Keep speech-curve-2 at 30 fps with the 36 px maximum. The original three-quarter bill art, engine, Remotion and Dozlo are unchanged. Claude can now wire the approved controls in PIPE-BIND and validate the adapter against the native captures before updating the rig contract. Refresh the Claude dashboard from the merged tracker because this session lacked dashboard access. ENG-TEST remains gated.
 
 ## Native evidence
 
