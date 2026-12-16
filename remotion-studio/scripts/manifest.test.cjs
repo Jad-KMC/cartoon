@@ -8,7 +8,7 @@ const path = require('node:path');
 const {PNG} = require('pngjs');
 const {captureFile, captures, planScene, tick, ownsProp} = require('../.rig/lib/rig');
 const {loadCapture} = require('../.rig/lib/capture-load');
-const {sampleAt, ownershipAt, validateResults} = require('@wattle/performance-engine');
+const {sampleAt, ownershipAt, validateResults, ownerAtMs} = require('@wattle/performance-engine');
 const {render} = require('./capture.cjs');
 
 const ENGINE = path.resolve(__dirname, '../../performance-engine');
@@ -122,13 +122,31 @@ try {
   for (let f = 0; f < hl.manifest.durationFrames; f++) for (const id of ['koala','duck'])
     assert.ok(fs.existsSync(path.join('public', captureFile(hl.manifest, id, f))), `handoff frame ${f} ${id}`);
   assert.equal(sampleAt(hl.manifest,'koala',102).ms, 3400);   // approach boundary, off the 12 Hz grid
+
+  // 3e. Many props per character (PIPE-PROPS): independently drawn props are tracked logically in
+  // every pass's results, through every handoff, and Dippa can hold two at once.
+  fs.writeFileSync(log, '');
+  const two = JSON.parse(JSON.stringify(handoff));
+  two.id = 'fixture_two_props';
+  two.props.push({id:'pebble',spritePath:'feather.png',keyframes:[{sec:0,x:540,y:560}]});
+  two.propOwners = {leaf:'duck', pebble:'koala'};
+  two.performances.push({id:'dozlo.give_pebble',actor:'koala',start:{atMs:6000},durationMs:1000,action:'give',side:'L',prop:'pebble',to:'duck',approachStartMs:5600});
+  render({fps:FPS, scenes:[two]}, {mode:'plan'});
+  const tl = loadSync(two);
+  for (let f = 0; f < tl.manifest.durationFrames; f++) for (const id of ['koala','duck']) for (const prop of ['leaf','pebble'])
+    assert.equal(ownershipAt(tl.results,id,prop,f), ownerAtMs(tl.manifest,prop,sampleAt(tl.manifest,id,f).ms)===id, `${prop} ${id} frame ${f}`);
+  const last = tl.manifest.durationFrames - 1;
+  assert.ok(ownershipAt(tl.results,'duck','leaf',last) && ownershipAt(tl.results,'duck','pebble',last));
+  // The pixel-measured heldBy route keeps one built-in prop per rig, and says why.
+  const twoHeld = {...withProp, id:'two_held', props:[...withProp.props, {id:'stick',spritePath:'feather.png',heldBy:'koala',keyframes:[{sec:0,x:0,y:0}]}]};
+  assert.throws(() => render({fps:FPS, scenes:[twoHeld]}), /one built-in prop sprite/);
   // Optional: keep the fake captures for a browser render check (remotion still --public-dir).
   if (process.env.KEEP_CAPTURES) fs.cpSync('public', process.env.KEEP_CAPTURES, {recursive:true});
 } finally {
   process.chdir(original);
   fs.rmSync(tmp, {recursive:true, force:true});
 }
-console.log(`Manifest wiring matches pipeline fb18c1a on ${legacyScenes.length} legacy scenes (${checks} actor-frames); off-grid boundary, stale-capture refusal and two-way transfer capture passed`);
+console.log(`Manifest wiring matches pipeline fb18c1a on ${legacyScenes.length} legacy scenes (${checks} actor-frames); off-grid boundary, stale-capture refusal, two-way transfer capture and two-prop ownership passed`);
 
 function readPublic(file) { return Promise.resolve(JSON.parse(fs.readFileSync(path.join('public', file), 'utf8'))); }
 function loadSync(scene) {

@@ -1,10 +1,10 @@
 {
  "resultsVersion": 1,
- "planId": "sha256:67d97b9bd2bebfa01d4c7016259b0713a6178bdb834ebd6e04248c7a7786af1f",
+ "planId": "sha256:882c97db6c43e3f0e49829d082a9c91e6601acaada57bf81fd03253d4a51d406",
  "scene": "fixture_handoff",
  "actor": "duck",
  "pass": "duck#0",
- "inputDigest": "sha256:406ce85b1ee0ae3f19dfe4494ee15e13db9f350e08759451326ff3d579c642d6",
+ "inputDigest": "sha256:885d8e15cf25597995d9ada6c0ef5772a21d1e14f5900e3693516754c0cb9283",
  "calibration": {
   "revision": "MOCK-not-a-rig-revision",
   "method": "mock"

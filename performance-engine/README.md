@@ -30,6 +30,7 @@ git (`git fetch origin production/pipeline production/milo production/pip`).
 | Fixtures: drawing, interruption, handoff + 19 failing variants | `fixtures/` | Done |
 | Layer mixer, eyes→head→body timing, seeded variation | `src/mixer.ts`, `src/random.ts` | Built, plan mode, opt-in (`plan(..., {mixer: true})`); no native evidence yet |
 | Personality profiles, face presets, gaze anchors | `src/persona.ts` | Proposed defaults (Dozlo slow/deliberate, Dippa quick/bouncy); viewer poses approved |
+| Many props per character: logical ownership through any number of handoffs, `heldPropPose` | `src/props.ts` (+ `remotion-studio/scripts/capture.cjs` records it per pass) | Built; drawing held props waits on measured production sockets (Astra section 4) |
 | Curve preview | `scripts/curves.ts` → `../docs/performance_engine/preview/curves.html` (`npm run curves`) | Diagnostics only |
 
 ## How it fits the pipeline

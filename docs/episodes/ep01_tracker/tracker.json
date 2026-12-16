@@ -539,10 +539,10 @@
     12
    ],
    "where": "",
-   "next": "Add gaze inputs to both rigs, then allow gazeX/gazeY in rig.ts bind().",
+   "next": "Astra sections 2 (Dippa) and 3 (Dozlo) put gaze in the production rigs; Claude forwards it in bind() (PIPE-BIND).",
    "notes": "rig.ts bind() throws on gazeX/gazeY today. Top technical priority. Art from ART-EYES; Astra adds the rig inputs; evidence via ENG-PROBE-ATTN; Claude allows them in bind() (PIPE-BIND).",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Astra",
    "depends": [
     "ART-EYES"
@@ -635,10 +635,11 @@
     13
    ],
    "where": "",
-   "next": "New action in both rigs.",
+   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first.",
    "notes": "Dippa poses on the cushion; both sit by the puddle.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16",
+   "lead": "Astra"
   },
   {
    "id": "P1-SEATED",
@@ -654,10 +655,11 @@
     13
    ],
    "where": "",
-   "next": "New loop after P1-SIT.",
+   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first.",
    "notes": "",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16",
+   "lead": "Astra"
   },
   {
    "id": "P1-LEAN",
@@ -673,10 +675,11 @@
     11
    ],
    "where": "",
-   "next": "New action in both rigs.",
+   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first.",
    "notes": "Dippa leans over the creek and puddle; Dozlo extends the net.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16",
+   "lead": "Astra"
   },
   {
    "id": "P1-SURPRISE",
@@ -748,10 +751,10 @@
     12
    ],
    "where": "native/transfer-matrix · docs/native/matrix/README.md",
-   "next": "Review the feather and daisy overlap, then add left grips and generator bindings.",
+   "next": "Astra section 4 (docs/handoffs/astra/4-grips-and-sockets.md): production reach, left grips, measured gripR/gripL sockets.",
    "notes": "Nine registered opaque right-grip keys per actor. Reversible native closure and foreground digits verified in the probe.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Astra",
    "depends": [
     "ENG-PROBE-XFER"
@@ -792,10 +795,10 @@
     12
    ],
    "where": "native/transfer-matrix · docs/native/matrix/README.md",
-   "next": "Expose calibrated production sockets including left grips, head and satchel.",
+   "next": "Astra section 4 (docs/handoffs/astra/4-grips-and-sockets.md): production reach, left grips, measured gripR/gripL sockets.",
    "notes": "Measured right-grip position and rotation with registered feather and daisy anchors in the diagnostic.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Astra",
    "depends": [
     "ENG-PROBE-XFER"
@@ -886,7 +889,7 @@
    "status": "partial",
    "scenes": [],
    "where": "native/approved-art · docs/native/README.md and tools/native",
-   "next": "Astra: docs/native/ASTRA_HANDOFF_dozlo_attention.md (Dozlo painted blink in Rive, Dozlo head turn, Dozlo talking check). Todd reviews the clips.",
+   "next": "Astra section 1 (docs/handoffs/astra/1-dozlo-attention.md) and section 2 (docs/handoffs/astra/2-dippa-production-attention.md), in parallel. Todd reviews the clips.",
    "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill. Todd approved Dippa’s Samantha speech. PR #23 records approval of Dozlo’s viewer gaze and painted blink preview. Native Dozlo attention remains open.",
    "owner": "",
    "updated": "2026-12-16",
@@ -2084,10 +2087,10 @@
    "status": "todo",
    "scenes": [],
    "where": "remotion-studio/",
-   "next": "Open a PR from production/master-qa to main after Todd's OK.",
-   "notes": "Every other rig item builds on this.",
+   "next": "Astra section 3 stages production/milo koala on main.",
+   "notes": "Every other rig item builds on this. Dec 16: Dippa half done by PR 24 (production duck bacda74 + 36 px mouth on main). Dozlo half = Astra section 3 (docs/handoffs/astra/3-dozlo-production-rig.md).",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   {
    "id": "PIPE-BIND",
@@ -2098,10 +2101,10 @@
    "status": "todo",
    "scenes": [],
    "where": "remotion-studio/",
-   "next": "Extend bind() as each P1/P3 input lands.",
+   "next": "Claude, as each Astra section lands: read docs/native/<section>/controls.json, forward the controls through bind(), mark them wired; verified after Todd reviews.",
    "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan).",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Claude",
    "depends": [
     "P1-GAZE",
@@ -2114,7 +2117,7 @@
    "title": "Many props per character (heldBy is pinned to one feather/one block)",
    "who": "—",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     4,
@@ -2124,11 +2127,11 @@
     8,
     12
    ],
-   "where": "remotion-studio/",
-   "next": "Generalise ownership.json and the prop pass.",
-   "notes": "Logical ownership per prop, separate from visibility and layer order; legacy feather/triangle keep their route.",
+   "where": "performance-engine/src/props.ts · remotion-studio/scripts/capture.cjs (PR 23)",
+   "next": "Astra section 4 (docs/handoffs/astra/4-grips-and-sockets.md) supplies measured production sockets; then Claude draws held props with heldPropPose in the compositor.",
+   "notes": "Logical ownership per prop, separate from visibility and layer order; legacy feather/triangle keep their route. Dec 16: logical ownership per prop through any number of handoffs (ownerAtMs, logicalOwnership), recorded in every pass's results by capture; heldPropPose gives the owner, contact and grip pose for any prop on any frame. Two props on one character tested end to end with the fake rive. The pixel-measured heldBy route keeps one built-in sprite per rig and refuses a second with a clear error.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Claude",
    "depends": [
     "ENG-PROBE-XFER",
@@ -2484,6 +2487,12 @@
    "who": "Claude · thread \"Plan finishing the character performance engine\"",
    "did": "Todd approved Dozlo viewer gaze (-0.35, 0) and lifted the mixer hold. Built the layer mixer, eyes-head-body timing, seeded variation and personality profiles in performance-engine (opt-in, plan mode, 17 new tests, 106 total) plus a curve preview. Wrote Astra's Dozlo attention handoff.",
    "next": "Astra: docs/native/ASTRA_HANDOFF_dozlo_attention.md. Claude: PIPE-PROPS. Then promote verified controls and PIPE-BIND."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Claude · thread \"Plan finishing the character performance engine\"",
+   "did": "Merged Astra's production Dippa mouth (#24) into #23 keeping both tracker sides. PIPE-PROPS cloud part: logical ownership for many props through any number of handoffs, in every pass's results, plus heldPropPose (110 engine tests, test:rig with a two-prop capture). Wrote self-contained Astra sections 1-5 in docs/handoffs/astra/.",
+   "next": "Todd merges #23 (it contains #24). Astra: sections 1 and 2 in parallel fresh chats. Claude: PIPE-BIND as controls land, props compositor after section 4, test assets."
   }
  ]
 }

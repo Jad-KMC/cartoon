@@ -61,6 +61,8 @@ export interface FrameManifest {
   /** Shared rounding policy for performance boundaries. */
   rounding: 'boundary shows from the first display frame at or after it';
   handoffs: Handoff[];
+  /** Logical owner of each independently drawn prop at 0 ms (performance route; null = the world). */
+  propOwners?: Record<string, ActorId | null>;
   /** Present only when the layer mixer ran: versions and settings behind the continuous channels. */
   acting?: MixResult['acting'] & {skipped: Partial<Record<ActorId, string[]>>};
   passes: Pass[];
@@ -129,6 +131,7 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
     durationMs, durationFrames, rounding: 'boundary shows from the first display frame at or after it',
     handoffs: resolved?.handoffs ?? [], passes: [], actors: {},
   };
+  if (resolved && scene.propOwners) manifest.propOwners = {...scene.propOwners};
   if (mixed) manifest.acting = {...mixed.acting, skipped: Object.fromEntries(Object.entries(mixed.actors).map(([a, c]) => [a, c!.skipped]))};
 
   for (const actor of actors) {
