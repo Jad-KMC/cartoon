@@ -16,7 +16,7 @@ production generator so it survives regeneration.
 | `art/eye_kit/duck/manifest.json`, `apertures.json` | Layers, registrations, pupil centres, gaze envelopes, lid steps (20 per eye) |
 | `rive-projects/duck/build_duck_v3_rml.py` | The production generator (already has `headYaw`/`headTilt` and `beakPhoneme` 0–91); add the eye layers here |
 | `docs/native/README.md` (Dippa parts) and `docs/native/duck.mp4` | What Todd approved natively |
-| `docs/production-qa/dippa.md` | Regression method (197 PNGs) |
+| `git show origin/production/pip:docs/production-qa/dippa.md` (not on main) | Regression method (197 PNGs vs `docs/production-qa/sha256.txt`) |
 
 Do not touch: the bill/mouth (`beakPhoneme`, `art/bill/dippa`), `performance-engine/`, `remotion-studio/`, Dozlo.
 

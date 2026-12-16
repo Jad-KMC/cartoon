@@ -44,8 +44,11 @@ and writes the ENG-TEST scene.
 ## Every section ends the same way
 
 1. `rive rive-projects/koala --verify` and `rive rive-projects/duck --verify`: zero errors and warnings.
-2. Default regression byte for byte against the accepted PNGs (method in `docs/production-qa/dippa.md`, 197 Dippa PNGs;
-   use the same idea for Dozlo).
+2. Default regression byte for byte against the accepted PNGs. The guide is **not on main**: read it with
+   `git show origin/production/pip:docs/production-qa/dippa.md` ("For default regression" paragraph). In short: replay the
+   197 screenshot commands from `rive-projects/duck/check_pip.py` through the two-matte capture helper
+   (`remotion-studio/scripts/matte.cjs`) and compare PNGs by basename with `docs/production-qa/sha256.txt` (on main).
+   Use separate sequential runs. Same idea for Dozlo with his check script.
 3. Cold replay identical.
 4. Short review clips + one contact sheet for Todd, committed under `docs/native/<section-name>/`.
 5. A JSON of every new native control: `{name, property id, type, neutral, range, units, sign, notes}` in
