@@ -251,7 +251,7 @@ def attention(horizontal, vertical, make_layer, output):
     apertures = json.loads((kit / 'apertures.json').read_text())['expressions']
     (output / 'assets').mkdir(exist_ok=True)
     props = ['farPupilX', 'farPupilY', 'nearPupilX', 'nearPupilY',
-             'lidR', 'lidL', 'browR', 'browL']
+             'lidR', 'lidL', 'browR', 'browL', 'browDrop']
     assets, clips, layers = [], [], []
     eyes = ET.Element('Solo', name='AttentionEyes', id='0:50000', activeComponentId='0:50001')
     # Inner tips in the kit canvases, far (R) then near (L).
@@ -288,7 +288,11 @@ def attention(horizontal, vertical, make_layer, output):
                 tracks[base+5] = {13: -4.5*(a+1)/tracks[base][16]}
             for p, tracks in vertical.items():
                 tracks[base+5] = {14: -16*p}
-            brow = ET.SubElement(anchor, 'Node', id=f'0:{base+1}', x=str(x), y=str(y), name=side+'Brow')
+            # Production brow baseline is independent of expression lift.
+            # Zero retains the approved legacy sampling path.
+            baseline = ET.SubElement(anchor, 'Node', name=side+'BrowBaseline')
+            ET.SubElement(baseline, 'DataBindContext', propertyKey='14', sourcePathIds='0:40-0:58')
+            brow = ET.SubElement(baseline, 'Node', id=f'0:{base+1}', x=str(x), y=str(y), name=side+'Brow')
             image(brow, 'brow_'+side, x=str(-x), y=str(-y))
             # As in the native probe, 100% replaces the entire interior.
             # Mask the giggle sprite below its brows, one half per eye.
@@ -347,11 +351,11 @@ def attention(horizontal, vertical, make_layer, output):
     for n, child in enumerate((50010, 50000)):
         clips.extend([f'<LinearAnimation duration="1" name="attention_{n}" id="0:{54100+n}">',
                       keyed_obj('0:50011', [(296, [kf_id(0, f'0:{child}')])]), '</LinearAnimation>'])
-    neutral = ''.join(condition(p, 0, 'equal') for p in range(50, 58))
+    neutral = ''.join(condition(p, 0, 'equal') for p in range(50, 50 + len(props)))
     transitions = [f'<StateTransition stateToId="0:54102">{neutral}</StateTransition>']
     for e in (1, 4):
         transitions.append(f'<StateTransition stateToId="0:54102">{condition(43,e,"equal")}</StateTransition>')
-    for p in range(50, 58):
+    for p in range(50, 50 + len(props)):
         terms = ''.join(condition(k, v, 'notEqual') for k, v in [(43,1), (43,4), (p,0)])
         transitions.append(f'<StateTransition stateToId="0:54103">{terms}</StateTransition>')
     layers.append(f"""<StateMachineLayer name="EyeSource">
@@ -365,7 +369,7 @@ def attention(horizontal, vertical, make_layer, output):
             '\n'.join(layers), '\n'.join(f'<ViewModelPropertyNumber name="{name}" id="0:{p}"/>'
                                        for p, name in enumerate(props, 50)),
             '\n'.join(f'<ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:{p}"/>'
-                      for p in range(50, 58)))
+                      for p in range(50, 50 + len(props))))
 
 
 def build_rml(output=OUT_RML):
@@ -692,10 +696,11 @@ def build_rml(output=OUT_RML):
         (235,15):[(0,TAIL_LROT),(6,TAIL_LROT+0.16),(12,TAIL_LROT)]
     },loop=True)
 
-    def solo_anim(anim_id, name, solo_id, target_id):
+    def solo_anim(anim_id, name, solo_id, target_id, front=None):
         return "\n".join([
             f'        <LinearAnimation duration="1" name="{name}" id="{anim_id}">',
             keyed_obj(solo_id, [("296", [kf_id(0, target_id)])]),
+            *([keyed_obj("0:40700", [(296, [kf_id(0, front)])])] if front else []),
             keyed_obj("0:3490", [(18, [kf_double(0, int(target_id == "0:347"), False)])]),
             '        </LinearAnimation>',
         ])
@@ -728,22 +733,58 @@ def build_rml(output=OUT_RML):
 
     # beakPhoneme 0..6 retains every legacy gesture. The next 85 states
     # select one complete registered drawing, without mixing the two outlines.
-    speech_assets, speech_images, speech_states = [], [], []
+    speech_assets, speech_images, speech_states, front_images = [], [], [], []
+    # One discrete drawing at a time. The two views share the same jaw slot.
+    for angle, tracks in horizontal.items():
+        tracks[40700] = {13: -17*(1-abs(angle))}
     for rounding, limit in [(0, 36), (50, 23), (100, 23)]:
         for jaw in range(limit + 1):
             n = 7 + len(speech_states)
             name = f"jaw{jaw:02d}_r{rounding:03d}"
             asset, image = f"0:{40000+n}", f"0:{40100+n}"
             clip, state = f"0:{40200+n}", f"0:{40300+n}"
+            # At frontal yaw the shared legacy projection overshoots the
+            # eye midpoint by 17 px for the painted speech canvas. Translate
+            # each whole drawing identically, retaining its three-quarter rest.
+            for angle, tracks in horizontal.items():
+                tracks[40100+n] = {13: -35.423 - 17*(1-abs(angle))}
             speech_assets.append(
                 f'    <ImageAsset file="assets/speech_{name}.png" name="{name}" id="{asset}"/>')
             speech_images.append(
                 f'                <Image x="-35.423" y="14.808" scaleX="0.75819" scaleY="0.75819" '
                 f'rotation="0" assetId="{asset}" name="{name}" id="{image}"/>')
-            anims_beak += "\n" + solo_anim(clip, name, "0:340", image)
+            front = f"0:{40600+n}"
+            speech_assets.append(
+                f'    <ImageAsset file="assets/front_{name}.png" name="front_{name}" id="0:{40500+n}"/>')
+            front_images.append(
+                f'                <Image x="-35.423" y="16" scaleX="0.75819" scaleY="0.80" '
+                f'rotation="0" assetId="0:{40500+n}" name="front_{name}" id="{front}"/>')
+            anims_beak += "\n" + solo_anim(clip, name, "0:340", image, front)
             speech_states.append((n, state, clip))
     speech_assets = "\n".join(speech_assets)
     speech_images = "\n".join(speech_images)
+    front_images = "\n".join(front_images)
+    cutoff = 0.44
+    for i, target in enumerate((340, 40700)):
+        anims_beak += f"""
+        <LinearAnimation duration="1" name="billView_{i}" id="0:{40702+i}">
+{keyed_obj('0:40701', [(296, [kf_id(0, f'0:{target}')])])}
+        </LinearAnimation>"""
+    bill_layer = f"""<StateMachineLayer name="BillView">
+        <AnyState y="-140">
+            <StateTransition stateToId="0:40704">{condition(44,7,'lessThan')}</StateTransition>
+            <StateTransition stateToId="0:40704">{condition(46,-cutoff,'lessThan')}</StateTransition>
+            <StateTransition stateToId="0:40704">{condition(46,cutoff,'greaterThan')}</StateTransition>
+            <StateTransition stateToId="0:40705">
+                {condition(44,7,'greaterThanOrEqual')}
+                {condition(46,-cutoff,'greaterThanOrEqual')}
+                {condition(46,cutoff,'lessThanOrEqual')}
+            </StateTransition>
+        </AnyState>
+        <ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:40704"/></EntryState>
+        <AnimationState x="180" animationId="0:40702" id="0:40704"/>
+        <AnimationState x="360" animationId="0:40703" id="0:40705"/>
+    </StateMachineLayer>"""
 
     # Outfit timelines toggling BandanaFront/Back (0:410 / 0:412) & SatchelFront/Back (0:411 / 0:413) opacities!
     def outfit_anim(anim_id, name, band_op, sat_op):
@@ -964,11 +1005,15 @@ def build_rml(output=OUT_RML):
             <TranslationConstraint targetId="0:232" strength="1" name="HeadPos"/>
             <RotationConstraint targetId="0:232" strength="1" copyFactor="1" offset="true" name="HeadRot"/>
 
-            <!-- Left-facing bill projection on every phoneme, with a shared cheek hinge. -->
+            <!-- Both painted views share the same cheek hinge. -->
             <Node name="BillProjection" id="0:3491">
             <Node name="PuckerOverlay" id="0:3490" opacity="0">
                 <Image x="-50" y="4" scaleX="-0.82" scaleY="0.82" assetId="0:126" name="PuckerRight" id="0:348">{pucker_mesh}</Image>
             </Node>
+            <Solo name="BillView" id="0:40701" activeComponentId="0:340">
+            <Solo name="FrontBeakSolo" id="0:40700" activeComponentId="0:40607">
+{front_images}
+            </Solo>
             <Solo activeComponentId="0:341" name="BeakSolo" id="0:340">
                 <Image x="-48" y="4" scaleX="0.82" scaleY="0.82" assetId="0:120" name="Beak_Quack" id="0:341">{bills[0]}</Image>
                 <Image x="-48" y="5" scaleX="0.80" scaleY="0.80" assetId="0:121" name="Beak_Smile" id="0:342">{bills[1]}</Image>
@@ -978,6 +1023,7 @@ def build_rml(output=OUT_RML):
                 <Image x="-48" y="5" scaleX="0.82" scaleY="0.82" assetId="0:125" name="Beak_Worried" id="0:346">{bills[5]}</Image>
                 <Image x="-50" y="4" scaleX="0.82" scaleY="0.82" assetId="0:126" name="Beak_Blow" id="0:347">{bills[6]}</Image>
 {speech_images}
+            </Solo>
             </Solo>
 
             </Node>
@@ -1135,6 +1181,7 @@ def build_rml(output=OUT_RML):
 {rest_layer}
 {pucker_layer}
 {eye_layers}
+{bill_layer}
         </StateMachine>
     </Artboard>
 </Rive>

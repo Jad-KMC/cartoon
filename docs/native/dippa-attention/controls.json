@@ -102,5 +102,18 @@
     "units": "normalized lift",
     "sign": "positive lifts",
     "notes": "near (anatomical L). A value of v translates by -6v source px vertically and rotates by -6v degrees about the inner tip. Independent of lids. Use on open, worried and sleepy only."
+  },
+  {
+    "name": "browDrop",
+    "propertyId": "0:58",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      16
+    ],
+    "units": "source px",
+    "sign": "positive down",
+    "notes": "Set to 16 for the revised production look throughout open, worried and sleepy poses, including blinks. This lowers the common baseline by 13.12 artboard px before independent browL and browR lift. Zero preserves the legacy baseline. Giggle and legacy blink bypass attention."
   }
 ]

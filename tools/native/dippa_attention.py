@@ -51,10 +51,11 @@ TURN_START, TURN_TOP, TURN_DOWN, TURN_END = 288, 330, 366, 408
 KEYS = (
     'locomotionState', 'outfitId', 'emotionState', 'headTilt', 'headYaw', 'beakPhoneme',
     'farPupilX', 'farPupilY', 'nearPupilX', 'nearPupilY', 'lidL', 'lidR', 'browL', 'browR',
+    'browDrop',
 )
 REQUIRED_CONTROLS = {
     'emotionState', 'headYaw', 'beakPhoneme', 'farPupilX', 'farPupilY',
-    'nearPupilX', 'nearPupilY', 'lidL', 'lidR', 'browL', 'browR',
+    'nearPupilX', 'nearPupilY', 'lidL', 'lidR', 'browL', 'browR', 'browDrop',
 }
 
 SHEET_ENTRIES = [
@@ -112,7 +113,7 @@ def production_phoneme(row, index):
 
 
 def make_frame(manifest, gaze, emotion=0, yaw=REST_YAW, phoneme=REST_PHONEME,
-               lid=0, browL=0.0, browR=0.0, tilt=0.0):
+               lid=0, browL=0.0, browR=0.0, tilt=0.0, browDrop=16.0):
     gx, gy = map(float, gaze)
     assert emotion in EMOTION_EXPR, emotion
     assert -1.0 <= gx <= 1.0 and -1.0 <= gy <= 1.0
@@ -120,6 +121,8 @@ def make_frame(manifest, gaze, emotion=0, yaw=REST_YAW, phoneme=REST_PHONEME,
     assert 7 <= phoneme <= 91, phoneme
     assert isinstance(lid, int) and 0 <= lid <= 20, lid
     assert -1.0 <= browL <= 1.0 and -1.0 <= browR <= 1.0
+    assert isinstance(browDrop, (int, float)) and not isinstance(browDrop, bool)
+    assert 0 <= browDrop <= 16, browDrop
     expr = manifest['expressions'][EMOTION_EXPR[emotion]]['eyes']
     frame = {
         'locomotionState': 0,
@@ -132,6 +135,7 @@ def make_frame(manifest, gaze, emotion=0, yaw=REST_YAW, phoneme=REST_PHONEME,
         'lidR': int(lid),
         'browL': float(browL),
         'browR': float(browR),
+        'browDrop': float(browDrop),
     }
     for side in ('far', 'near'):
         x, y = envelope(expr[side]['gazeEnvelope']['radiiPx'], gx, gy)
@@ -424,6 +428,54 @@ def make_sheet(dest, marks_by_clip):
         draw.rectangle((x, y + ch, x + cw, y + ch + label_h), fill=(18, 18, 18))
         draw.text((x + 4, y + ch + 5), label, fill=(240, 240, 240), font=font)
     sheet.save(dest)
+
+
+BROWS_BEFORE = ROOT / 'build/pr27/brows'
+BROWS_AFTER = BUILD / 'brows'
+BROWS_COMPARISON = BUILD / 'brows_comparison.png'
+BROWS_COMPARISON_ENTRIES = (
+    ('frontal raised', 'brows_turned_up'),
+    ('frontal down', 'brows_turned_down'),
+    ('frontal curious', 'brows_turned_curious'),
+)
+
+
+def brows_comparison_plan(marks):
+    return tuple((label, marks[mark]) for label, mark in BROWS_COMPARISON_ENTRIES)
+
+
+def make_brows_comparison(original_dir=BROWS_BEFORE, new_dir=BROWS_AFTER,
+                          dest=BROWS_COMPARISON, marks=None):
+    """Write a frontal comparison of the original, translated and new painted bills."""
+    from PIL import Image, ImageDraw, ImageFont
+    if marks is None:
+        marks = build_brows_clip(load_manifest())['marks']
+    plan = brows_comparison_plan(marks)
+    original_dir, new_dir, dest = map(Path, (original_dir, new_dir, dest))
+    cols, cw, ch, label_h = 3, 360, 300, 28
+    crop_box = (156, 86, 516, 386)
+    views = [('Original', original_dir), ('Centered', BUILD.parent / 'translated/brows'),
+             ('Front view', new_dir)]
+    sheet = Image.new('RGB', (cols * cw, len(views) * (ch + label_h)), (24, 24, 24))
+    draw = ImageDraw.Draw(sheet)
+    try:
+        font = ImageFont.load_default(size=13)
+    except TypeError:
+        font = ImageFont.load_default()
+    for row, (phase, folder) in enumerate(views):
+        for col, (label, frame_idx) in enumerate(plan):
+            path = folder / f'f{frame_idx:03}.png'
+            with Image.open(path) as img:
+                base = Image.new('RGB', img.size, '#f5efe3')
+                base.paste(img, mask=img.getchannel('A'))
+                crop = base.crop(crop_box).resize((cw, ch), Image.Resampling.LANCZOS)
+            x, y = col * cw, row * (ch + label_h)
+            sheet.paste(crop, (x, y))
+            draw.rectangle((x, y + ch, x + cw, y + ch + label_h), fill=(18, 18, 18))
+            draw.text((x + 4, y + ch + 5), f'{phase} · {label}', fill=(240, 240, 240), font=font)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(dest)
+    return dest
 
 
 def check_expression_matrix():
