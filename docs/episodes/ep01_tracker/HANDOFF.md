@@ -18,6 +18,12 @@ The [production handoff](../../native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTIO
 Preserve this duck generator and its speech assets when bringing in later rig work. ENG-FACE and ART-EYES remain partial.
 PR #23 records the transfer, viewer gaze, painted blink preview and mixer release decisions. Refresh the visual tracker from the merged tracker.json.
 
+## Dozlo drawn-head candidate · December 16, 2026
+
+Todd rejected both large warp sweeps. Prior approvals for `blink.mp4`, `talk.mp4` and the original still sheet (`head.jpg`) stand.
+New candidate on `astra/dozlo-drawn-turn` (`rive-projects/koala/scene.rml`): original front and screen-right 3/4 drawings with small local mesh motion, a swap during closed lids and two spoken lines. Evidence: `docs/native/dozlo-drawn-turn/turn.mp4`, `comparison.mp4`, `views.jpg`.
+Todd review pending; no control verified or promoted. `P1-HEAD`, `ART-EYES`, `ENG-FACE` and `ENG-PROBE-ATTN` stay partial. Claude should refresh the dashboard later.
+
 ## Statuses
 
 | Status | Meaning |
