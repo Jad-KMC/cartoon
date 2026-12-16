@@ -36,7 +36,17 @@ require(all('opacity' not in el.attrib for el in grip.iter()), 'Grip opacity ove
 for ob in r.findall('.//KeyedObject'):
     require(ob.get('objectId') not in ('0:296','0:297'), 'Unexpected independent feather/thumb animation')
 clips = {a.get('id'):a for a in r.findall('.//LinearAnimation')}
-require(len(clips) == 35, "Expected 24 original and 11 attention animations")
+require(len(clips) == 83, "Expected 35 body/head, 42 lid and 6 brow animations")
+controls = {p.get('name') for p in r.findall('.//ViewModelPropertyNumber')}
+require(controls == {'locomotionState', 'emotionState', 'mouthPhoneme', 'handPose', 'outfitId',
+                     'headYaw', 'headTilt', 'nearPupilX', 'nearPupilY', 'farPupilX', 'farPupilY',
+                     'lidR', 'lidL', 'browR', 'browL'}, 'Unexpected production controls')
+for side in ('R', 'L'):
+    for n in range(21):
+        clip = r.find(f'.//LinearAnimation[@name="lid{side}_{n}"]')
+        require(len(clip.findall('.//KeyFrameId')) == 2, 'Both expressions require a lid step')
+        require([f.get('value') for f in clip.iter('KeyFrameDouble')] ==
+                [str(int(n < 20))]*4, 'Check white and pupil visibility')
 actions = ['idle_stand','walk_calm','reach_grab','wave_happy','hold_feather',
            'release_feather','point','crouch','hug']
 layer = r.find('.//StateMachineLayer[@name="LocomotionLayer"]')
