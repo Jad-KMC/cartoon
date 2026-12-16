@@ -1,0 +1,119 @@
+[
+  {
+    "name": "farPupilX",
+    "propertyId": "0:50",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -23,
+      13
+    ],
+    "units": "source px",
+    "sign": "positive right",
+    "notes": "far (anatomical R). Viewer (+0.35, 0) gives 3.325 / 3.15 / 3.5 for open / worried / sleepy. Range bounds are conservative. Always derive X and Y together using tools/native/dippa_attention.py make_frame and the per-expression kit envelope. For sleepy upward gaze, scale both offsets by min(1, 8 * min(1, hypot(gx, gy)) / abs(offsetY)). Giggle and legacy blink bypass attention."
+  },
+  {
+    "name": "farPupilY",
+    "propertyId": "0:51",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -24,
+      14
+    ],
+    "units": "source px",
+    "sign": "positive down",
+    "notes": "far (anatomical R). Viewer (+0.35, 0) gives 0 / 0 / 0 for open / worried / sleepy. Range bounds are conservative. Always derive X and Y together using tools/native/dippa_attention.py make_frame and the per-expression kit envelope. For sleepy upward gaze, scale both offsets by min(1, 8 * min(1, hypot(gx, gy)) / abs(offsetY)). Giggle and legacy blink bypass attention."
+  },
+  {
+    "name": "nearPupilX",
+    "propertyId": "0:52",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -16,
+      27
+    ],
+    "units": "source px",
+    "sign": "positive right",
+    "notes": "near (anatomical L). Viewer (+0.35, 0) gives 8.05 / 8.05 / 8.575 for open / worried / sleepy. Range bounds are conservative. Always derive X and Y together using tools/native/dippa_attention.py make_frame and the per-expression kit envelope. For sleepy upward gaze, scale both offsets by min(1, 8 * min(1, hypot(gx, gy)) / abs(offsetY)). Giggle and legacy blink bypass attention."
+  },
+  {
+    "name": "nearPupilY",
+    "propertyId": "0:53",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -23,
+      14
+    ],
+    "units": "source px",
+    "sign": "positive down",
+    "notes": "near (anatomical L). Viewer (+0.35, 0) gives 0 / 0 / 0 for open / worried / sleepy. Range bounds are conservative. Always derive X and Y together using tools/native/dippa_attention.py make_frame and the per-expression kit envelope. For sleepy upward gaze, scale both offsets by min(1, 8 * min(1, hypot(gx, gy)) / abs(offsetY)). Giggle and legacy blink bypass attention."
+  },
+  {
+    "name": "lidR",
+    "propertyId": "0:54",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      20
+    ],
+    "units": "integer step",
+    "sign": "positive closes",
+    "notes": "far (anatomical R). Round normalized closure times 20. Steps 1–19 select 5–95% kit lids. Step 20 hides the entire eye interior and shows the masked closed arc from eyes_giggle.png. Brows remain independent. Use on open, worried and sleepy only."
+  },
+  {
+    "name": "lidL",
+    "propertyId": "0:55",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      20
+    ],
+    "units": "integer step",
+    "sign": "positive closes",
+    "notes": "near (anatomical L). Round normalized closure times 20. Steps 1–19 select 5–95% kit lids. Step 20 hides the entire eye interior and shows the masked closed arc from eyes_giggle.png. Brows remain independent. Use on open, worried and sleepy only."
+  },
+  {
+    "name": "browR",
+    "propertyId": "0:56",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "positive lifts",
+    "notes": "far (anatomical R). A value of v translates by -6v source px vertically and rotates by +6v degrees about the inner tip. Independent of lids. Use on open, worried and sleepy only."
+  },
+  {
+    "name": "browL",
+    "propertyId": "0:57",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "positive lifts",
+    "notes": "near (anatomical L). A value of v translates by -6v source px vertically and rotates by -6v degrees about the inner tip. Independent of lids. Use on open, worried and sleepy only."
+  },
+  {
+    "name": "browDrop",
+    "propertyId": "0:58",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      16
+    ],
+    "units": "source px",
+    "sign": "positive down",
+    "notes": "Set to 16 for the revised production look throughout open, worried and sleepy poses, including blinks. This lowers the common baseline by 13.12 artboard px before independent browL and browR lift. Zero preserves the legacy baseline. Giggle and legacy blink bypass attention."
+  }
+]

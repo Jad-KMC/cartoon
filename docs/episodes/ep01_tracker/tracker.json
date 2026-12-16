@@ -527,7 +527,7 @@
    "title": "Independent eye gaze, left/right and up/down",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     1,
     3,
@@ -538,9 +538,9 @@
     11,
     12
    ],
-   "where": "",
-   "next": "Astra sections 2 (Dippa) and 3 (Dozlo) put gaze in the production rigs; Claude forwards it in bind() (PIPE-BIND).",
-   "notes": "rig.ts bind() throws on gazeX/gazeY today. Top technical priority. Art from ART-EYES; Astra adds the rig inputs; evidence via ENG-PROBE-ATTN; Claude allows them in bind() (PIPE-BIND).",
+   "where": "rive-projects/duck (generator) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention",
+   "next": "Claude forwards farPupilX/farPupilY/nearPupilX/nearPupilY and browDrop=16 in rig.ts bind() (PIPE-BIND; see docs/native/dippa-attention/CLAUDE_HANDOFF.md). Dozlo production gaze remains Astra section 3.",
+   "notes": "rig.ts bind() throws on gazeX/gazeY today. Top technical priority. Art from ART-EYES; Astra adds the rig inputs; evidence via ENG-PROBE-ATTN; Claude allows them in bind() (PIPE-BIND). Dec 16 (astra/dippa-attention): Dippa production generator now exposes native farPupilX/farPupilY/nearPupilX/nearPupilY (0:50..53) source-px pupil offsets using the probe envelope and kit radiiPx; documented in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dippa side partial pending Claude bind(); Dozlo native gaze remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Astra",
@@ -577,7 +577,7 @@
    "title": "Look toward viewer",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     1,
     3,
@@ -590,9 +590,9 @@
     12,
     13
    ],
-   "where": "",
-   "next": "Astra: keep (-0.35, 0) for Dozlo in the native attention clips; the engine uses both presets (performance-engine/src/persona.ts).",
-   "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists. Dec 16: Todd approved Dozlo viewer gaze (-0.35, 0), the native value in docs/native/koala.mp4. Both viewer poses are now approved (Dippa +0.35, 0).",
+   "where": "rive-projects/duck (generator) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention",
+   "next": "Keep the approved Dippa viewer pose (+0.35, 0). Claude maps the approved gaze, lids and brows including browDrop=16 to rig.ts bind() (PIPE-BIND; see docs/native/dippa-attention/CLAUDE_HANDOFF.md). Dozlo production rig remains open.",
+   "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists. Dec 16: Todd approved Dozlo viewer gaze (-0.35, 0), the native value in docs/native/koala.mp4. Both viewer poses are now approved (Dippa +0.35, 0). Dec 16 (astra/dippa-attention): Dippa production layered eyes support approved viewer gaze (+0.35, 0) via pupil offsets; exact per-expression viewer offsets in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dippa side partial pending Claude bind(); Dozlo production rig remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Astra",
@@ -888,9 +888,9 @@
    "priority": "P1",
    "status": "partial",
    "scenes": [],
-   "where": "native/approved-art · docs/native/README.md and tools/native",
-   "next": "Astra section 1 (docs/handoffs/astra/1-dozlo-attention.md) and section 2 (docs/handoffs/astra/2-dippa-production-attention.md), in parallel. Todd reviews the clips.",
-   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill. Todd approved Dippa’s Samantha speech. PR #23 records approval of Dozlo’s viewer gaze and painted blink preview. Native Dozlo attention remains open.",
+   "where": "native/approved-art · docs/native/README.md and tools/native · rive-projects/duck (production attention) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention",
+   "next": "Claude binds the reported Dippa controls including browDrop=16 in rig.ts bind() (PIPE-BIND; see docs/native/dippa-attention/CLAUDE_HANDOFF.md). Native Dozlo attention remains open.",
+   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill. Todd approved Dippa’s Samantha speech. PR #23 records approval of Dozlo’s viewer gaze and painted blink preview. Native Dozlo attention remains open. Dec 16 (astra/dippa-attention): Production Dippa attention built into rive-projects/duck with controls farPupilX/farPupilY/nearPupilX/nearPupilY/lidR/lidL/browR/browL (0:50..57); controls.json records envelope algorithm, viewer (+0.35, 0), giggle/legacy-blink bypass and legacy neutral path. Both rigs verified; 197/197 default PNGs identical to bacda74. All 884 review frames matched cold replay byte for byte. Dozlo native attention remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Astra",
@@ -931,9 +931,9 @@
     11,
     12
    ],
-   "where": "art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE) · art/eye_kit/koala (Dozlo, started) · tools/eye_kit/",
-   "next": "Astra runs Dozlo’s approved painted blink in Rive and checks the closed rim, step 19→20 and sleepy/down per PR #23.",
-   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved). Dec 15: Dozlo kit started with Dippa's conventions: open/worried/sleepy layers, lids, brows, vector apertures (IoU 0.978-0.987) and reference stacks; laugh stays a swap. Parity vs originals: open 3 px over 16 levels, worried 0, sleepy exact. His sleepy lid is cut along its dark lid line and the pupil's hidden top is completed. Dippa's kit rebuilds byte-identical. Later Dec 15 (after Astra's native probes): Dozlo faces screen-right, so his screen-left eye is near (anatomical R); sides named on every eye and brow. Per-expression registrations read from the 0795ce1 RML (EyesSolo 42,-62, image scale 1.00 x 0.96, own canvas each). Closed arcs cut from laugh (exact parity) so a blink keeps the current brows; reference stacks for each pairing. Viewer candidate derived from his own geometry (-0.43, 0), not approved. Dec 15: Astra's painted lid keys (open/worried x quarter/half/closed) imported to art/eye_kit/koala/painted_lids with 20 steps per eye drawn from the same paint field (no crossfade, no sliding); keys reproduced exactly; closed lid covers the widened clip; procedural lids kept as fallback. Not in Rive yet. Dec 15: Dippa bill shallow-jaw family (speech pass, tools/speech/jaw.py) derived from the approved bill art; approved PNGs and placement unchanged. Dec 16 speech review uses existing gaze, blinks and tilt. No eye artwork or gaze changes. Dozlo review remains open.",
+   "where": "art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE) · art/eye_kit/koala (Dozlo, started) · tools/eye_kit/ · rive-projects/duck (production attention generator) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention",
+   "next": "Claude binds Dippa eye controls including browDrop=16 in rig.ts bind() (PIPE-BIND; see docs/native/dippa-attention/CLAUDE_HANDOFF.md). Astra runs Dozlo’s approved painted blink in Rive and checks the closed rim, step 19→20 and sleepy/down per PR #23.",
+   "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved). Dec 15: Dozlo kit started with Dippa's conventions: open/worried/sleepy layers, lids, brows, vector apertures (IoU 0.978-0.987) and reference stacks; laugh stays a swap. Parity vs originals: open 3 px over 16 levels, worried 0, sleepy exact. His sleepy lid is cut along its dark lid line and the pupil's hidden top is completed. Dippa's kit rebuilds byte-identical. Later Dec 15 (after Astra's native probes): Dozlo faces screen-right, so his screen-left eye is near (anatomical R); sides named on every eye and brow. Per-expression registrations read from the 0795ce1 RML (EyesSolo 42,-62, image scale 1.00 x 0.96, own canvas each). Closed arcs cut from laugh (exact parity) so a blink keeps the current brows; reference stacks for each pairing. Viewer candidate derived from his own geometry (-0.43, 0), not approved. Dec 15: Astra's painted lid keys (open/worried x quarter/half/closed) imported to art/eye_kit/koala/painted_lids with 20 steps per eye drawn from the same paint field (no crossfade, no sliding); keys reproduced exactly; closed lid covers the widened clip; procedural lids kept as fallback. Not in Rive yet. Dec 15: Dippa bill shallow-jaw family (speech pass, tools/speech/jaw.py) derived from the approved bill art; approved PNGs and placement unchanged. Dec 16 speech review uses existing gaze, blinks and tilt. No eye artwork or gaze changes. Dozlo review remains open. Dec 16 (astra/dippa-attention): Dippa layered kit eyes, vector apertures, 20-step lids, closed arc and brows are now wired into the production duck generator (rive-projects/duck) with native controls 0:50..57; controls documented in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dippa side partial pending Claude bind(); Dozlo painted blink native check remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Claude",
@@ -1108,9 +1108,9 @@
     10,
     11
    ],
-   "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) · tools/native/speech_render.py · docs/native/speech/ · docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md · rive-projects/duck/build_duck_v3_rml.py · remotion-studio/src/lib/dippa-speech.ts · docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md",
-   "next": "Use dippaSpeech=speech-curve-2 at 30 fps in the test scene after integration. Check speech with head motion and attention in the rig batch. Dozlo speech and reaction presets remain open.",
-   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet. Dec 16: Todd picked the 34 px jaw cap (16/22 too small, 50 too big; tongue shows past ~28 px). Winner preview with gaze, blinks and head tilt on two lines in docs/native/speech/winner (stand-in espeak voice for line 2). Dec 16 native review supersedes 34 px. Todd chose 36 px on speech-curve-2. The control matches all 432 staged samples. Opt-in --hold-rest keeps the jaw closed in silence on both voices. No promotion. Todd approved the Samantha exact-rest clip. PR #22 merged. Separate production change on astra/dippa-production-mouth adds 36 px speech via beakPhoneme 7–91. All 852 selections match the two approved-timing references. Legacy indices 0–6, gaze and bill rotation preserved. Broader face work remains partial.",
+   "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) · tools/native/speech_render.py · docs/native/speech/ · docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md · rive-projects/duck/build_duck_v3_rml.py · remotion-studio/src/lib/dippa-speech.ts · docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention",
+   "next": "Claude wires Dippa lids/brows/pupils including browDrop=16 (production setting 16 source px) in rig.ts bind() (PIPE-BIND; see docs/native/dippa-attention/CLAUDE_HANDOFF.md). Use dippaSpeech=speech-curve-2 at 30 fps in the test scene after integration. Dozlo speech and reaction presets remain open.",
+   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet. Dec 16: Todd picked the 34 px jaw cap (16/22 too small, 50 too big; tongue shows past ~28 px). Winner preview with gaze, blinks and head tilt on two lines in docs/native/speech/winner (stand-in espeak voice for line 2). Dec 16 native review supersedes 34 px. Todd chose 36 px on speech-curve-2. The control matches all 432 staged samples. Opt-in --hold-rest keeps the jaw closed in silence on both voices. No promotion. Todd approved the Samantha exact-rest clip. PR #22 merged. Separate production change on astra/dippa-production-mouth adds 36 px speech via beakPhoneme 7–91. All 852 selections match the two approved-timing references. Legacy indices 0–6, gaze and bill rotation preserved. Broader face work remains partial. Dec 16 (astra/dippa-attention): Production Dippa face controls lidR/lidL (0..20; kit 5% steps 1..19, closed arc 20), browR/browL (-1..1; 6 source px lift plus mirrored 6 degrees about inner tip) and pupil offsets added via 0:50..57; documented in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dozlo speech and reaction presets remain open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Claude + Astra",
@@ -2100,9 +2100,9 @@
    "priority": "P1",
    "status": "todo",
    "scenes": [],
-   "where": "remotion-studio/",
-   "next": "Claude, as each Astra section lands: read docs/native/<section>/controls.json, forward the controls through bind(), mark them wired; verified after Todd reviews.",
-   "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan).",
+   "where": "remotion-studio/ · docs/native/dippa-attention/CLAUDE_HANDOFF.md",
+   "next": "Claude wires all nine Dippa controls in bind() using docs/native/dippa-attention/CLAUDE_HANDOFF.md and browDrop=16. Validate the adapter against the approved native captures. Continue with the controls.json file for each later section.",
+   "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan). Dec 16: Todd approved Dippa section 2 creative work (gaze, blinks, lower brows and new frontal bill; PR #27 @ 87bc981), so the Dippa attention controls are ready to wire.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Claude",
@@ -2493,6 +2493,24 @@
    "who": "Claude · thread \"Plan finishing the character performance engine\"",
    "did": "Merged Astra's production Dippa mouth (#24) into #23 keeping both tracker sides. PIPE-PROPS cloud part: logical ownership for many props through any number of handoffs, in every pass's results, plus heldPropPose (110 engine tests, test:rig with a two-prop capture). Wrote self-contained Astra sections 1-5 in docs/handoffs/astra/.",
    "next": "Todd merges #23 (it contains #24). Astra: sections 1 and 2 in parallel fresh chats. Claude: PIPE-BIND as controls land, props compositor after section 4, test assets."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Astra · astra/dippa-attention",
+   "did": "Wired Dippa production attention into rive-projects/duck: native number properties farPupilX/farPupilY/nearPupilX/nearPupilY/lidR/lidL/browR/browL (0:50..57) driving layered kit eyes, vector apertures, 20-step lids, closed arc and brows. Documented the probe envelope algorithm, gaze domain, viewer (+0.35, 0), giggle/legacy-blink bypass and neutral legacy path in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74; 884/884 review frames identical on cold replay. Closed the five Dippa-side rows as partial pending Todd review and Claude bind().",
+   "next": "Todd reviews Dippa attention clips; Claude wires Dippa attention controls in rig.ts bind() (PIPE-BIND); Astra sections 3+ continue Dozlo production rig/attention. No dashboard access from this run, so Claude refreshes the visual tracker from tracker.json."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Astra · astra/dippa-attention",
+   "did": "Todd approved Dippa gaze and blinks on PR #27. Lowered the production brow baseline by 16 source px and corrected a 17 px frontal offset across all 85 painted bill slots. Kept gaze, blink, speech and expression timing. See docs/native/dippa-attention/brows-comparison.png. Todd identified a remaining perspective issue after centering. Added a separate painted front view with 85 speech drawings, preserving the original three-quarter library.",
+   "next": "Todd reviews the new brow height and new frontal bill artwork. Claude should wire browDrop=16 with the other attention inputs in PIPE-BIND and refresh the dashboard from the merged tracker."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Astra · astra/dippa-attention",
+   "did": "Todd approved Dippa’s lowered brows and new frontal bill at 87bc981 in PR #27, completing section 2 after his gaze and blink approvals. The five shared items still cover Dozlo and engine integration.",
+   "next": "Claude wires the nine Dippa controls in PIPE-BIND with browDrop=16 per docs/native/dippa-attention/CLAUDE_HANDOFF.md and refreshes the dashboard from main. ENG-TEST remains gated."
   }
  ]
 }

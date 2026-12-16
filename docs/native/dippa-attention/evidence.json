@@ -1,0 +1,215 @@
+{
+ "clips": {
+  "gaze": {
+   "warm": "build/dippa-attention/gaze",
+   "cold": "build/dippa-attention/cold/gaze",
+   "frames": 546,
+   "coldReplayIdentical": true,
+   "seconds": 18.2,
+   "marks": {
+    "gaze_viewer": 0,
+    "gaze_up_left": 12,
+    "gaze_up": 24,
+    "gaze_up_right": 36,
+    "gaze_left": 48,
+    "gaze_center": 60,
+    "gaze_right": 72,
+    "gaze_down_left": 84,
+    "gaze_down": 96,
+    "gaze_down_right": 108,
+    "gaze_viewer_return": 120,
+    "gaze_talk_turn_front": 469
+   },
+   "audio_offset": 4.2,
+   "speech_frames": 420,
+   "speech_phoneme_range": [
+    7,
+    83
+   ]
+  },
+  "blink": {
+   "warm": "build/dippa-attention/blink",
+   "cold": "build/dippa-attention/cold/blink",
+   "frames": 134,
+   "coldReplayIdentical": true,
+   "seconds": 4.4667,
+   "marks": {
+    "blink_rest_open": 0,
+    "blink_rest_closed": 12,
+    "blink_viewer_open": 34,
+    "blink_viewer_closed": 46,
+    "blink_extreme_open": 70,
+    "blink_extreme_closed": 82,
+    "blink_worried_open": 106,
+    "blink_worried_closed": 118,
+    "blink_worried_after": 126
+   }
+  },
+  "brows": {
+   "warm": "build/dippa-attention/brows",
+   "cold": "build/dippa-attention/cold/brows",
+   "frames": 204,
+   "coldReplayIdentical": true,
+   "seconds": 6.8,
+   "marks": {
+    "brows_rest_neutral": 0,
+    "brows_rest_up": 14,
+    "brows_rest_down": 42,
+    "brows_rest_curious": 70,
+    "brows_turned_neutral": 102,
+    "brows_turned_up": 116,
+    "brows_turned_down": 144,
+    "brows_turned_curious": 172
+   }
+  }
+ },
+ "controls": [
+  "beakPhoneme",
+  "browDrop",
+  "browL",
+  "browR",
+  "emotionState",
+  "farPupilX",
+  "farPupilY",
+  "headTilt",
+  "headYaw",
+  "lidL",
+  "lidR",
+  "locomotionState",
+  "nearPupilX",
+  "nearPupilY",
+  "outfitId"
+ ],
+ "fps": 30,
+ "warmup": 6,
+ "matrix": {
+  "expressionGrid": 27,
+  "opposingLidSteps": 21,
+  "gazeInvariantClosedAndGiggle": 4
+ },
+ "sheet": [
+  {
+   "label": "gaze viewer (+0.35, 0)",
+   "clip": "gaze",
+   "mark": "gaze_viewer",
+   "frame": 0
+  },
+  {
+   "label": "gaze -1, -1",
+   "clip": "gaze",
+   "mark": "gaze_up_left",
+   "frame": 12
+  },
+  {
+   "label": "gaze +1, -1",
+   "clip": "gaze",
+   "mark": "gaze_up_right",
+   "frame": 36
+  },
+  {
+   "label": "gaze -1, +1",
+   "clip": "gaze",
+   "mark": "gaze_down_left",
+   "frame": 84
+  },
+  {
+   "label": "gaze +1, +1",
+   "clip": "gaze",
+   "mark": "gaze_down_right",
+   "frame": 108
+  },
+  {
+   "label": "gaze turn front",
+   "clip": "gaze",
+   "mark": "gaze_talk_turn_front",
+   "frame": 469
+  },
+  {
+   "label": "blink rest open",
+   "clip": "blink",
+   "mark": "blink_rest_open",
+   "frame": 0
+  },
+  {
+   "label": "blink rest closed",
+   "clip": "blink",
+   "mark": "blink_rest_closed",
+   "frame": 12
+  },
+  {
+   "label": "blink viewer open",
+   "clip": "blink",
+   "mark": "blink_viewer_open",
+   "frame": 34
+  },
+  {
+   "label": "blink viewer closed",
+   "clip": "blink",
+   "mark": "blink_viewer_closed",
+   "frame": 46
+  },
+  {
+   "label": "blink extreme open",
+   "clip": "blink",
+   "mark": "blink_extreme_open",
+   "frame": 70
+  },
+  {
+   "label": "blink extreme closed",
+   "clip": "blink",
+   "mark": "blink_extreme_closed",
+   "frame": 82
+  },
+  {
+   "label": "blink worried open",
+   "clip": "blink",
+   "mark": "blink_worried_open",
+   "frame": 106
+  },
+  {
+   "label": "blink worried closed",
+   "clip": "blink",
+   "mark": "blink_worried_closed",
+   "frame": 118
+  },
+  {
+   "label": "brows rest up",
+   "clip": "brows",
+   "mark": "brows_rest_up",
+   "frame": 14
+  },
+  {
+   "label": "brows rest down",
+   "clip": "brows",
+   "mark": "brows_rest_down",
+   "frame": 42
+  },
+  {
+   "label": "brows rest curious",
+   "clip": "brows",
+   "mark": "brows_rest_curious",
+   "frame": 70
+  },
+  {
+   "label": "brows turned up",
+   "clip": "brows",
+   "mark": "brows_turned_up",
+   "frame": 116
+  },
+  {
+   "label": "brows turned down",
+   "clip": "brows",
+   "mark": "brows_turned_down",
+   "frame": 144
+  },
+  {
+   "label": "brows turned curious",
+   "clip": "brows",
+   "mark": "brows_turned_curious",
+   "frame": 172
+  }
+ ],
+ "speechMapping": "docs/native/speech/speech-mapping-dippa-range-say-rest-winner.json",
+ "speechAudio": "docs/native/speech/production-dippa-samantha.mp4",
+ "roundBinsChecked": true
+}
