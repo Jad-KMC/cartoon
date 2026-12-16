@@ -115,7 +115,10 @@ try {
   const hm = JSON.parse(fs.readFileSync('public/captures/fixture_handoff/manifest.json','utf8'));
   assert.deepEqual(hm.passes.map(p => p.id), ['koala#0','duck#0','koala#1','duck#1']);
   assert.deepEqual(passCalls.map(c => c.actor), hm.passes.map(p => p.actor));
-  passCalls.forEach((c, i) => assert.equal(c.commands, hm.actors[hm.passes[i].actor].commands[hm.passes[i].id]));
+  // Rive receives the manifest commands through matte.cjs, which adds the warmup screenshots
+  // the production bill needs (beakPhoneme >= 7: performance scenes rest Dippa on the approved bill).
+  const {nativeBatch} = require('./matte.cjs');
+  passCalls.forEach((c, i) => assert.equal(c.commands, nativeBatch(hm.actors[hm.passes[i].actor].commands[hm.passes[i].id])));
   for (const c of passCalls) assert.ok(!/^advance -/m.test(c.commands) && c.commands.startsWith('data '), 'replays from 0');
   for (const f of ['koala.0','duck.0','koala.1','duck.1']) assert.ok(fs.existsSync(`public/captures/fixture_handoff/results/${f}.json`));
   const hl = loadSync(handoff);

@@ -54,6 +54,15 @@ for (const s of duck) {
   for (const k of ['lidL','lidR']) assert.ok(Number.isInteger(s.data[k]) && s.data[k] >= 0 && s.data[k] <= 20);
   assert.ok('farPupilX' in s.data && 'nearPupilY' in s.data);
 }
+// Silent performance scenes rest on the approved frontal bill (7), never the legacy sideways one.
+for (const s of duck) assert.equal(s.data.beakPhoneme, 7, 'legacy bill at ' + s.ms);
+for (const file of ['dippa_attention_probe.json','dozlo_attention_probe.json']) {
+  const e = read('remotion-studio/src/episodes/' + file), m = planScene(e.scenes[0], e.fps, e.steppedCharacterFps, 'probe');
+  assert.ok(m.actors.duck.samples.every(s => s.data.beakPhoneme === 7), file);
+}
+for (const s of legacy.actors.duck.samples) assert.equal(s.data.beakPhoneme, 1);   // legacy unchanged
+assert.throws(() => planScene({...perf, id:'attn-talk', dialogue:[{id:'l', speaker:'duck', startSec:1, endSec:2,
+  rhubarb:{mouthCues:[{start:0, end:.5, value:'D'}]}}]}, 30, 12, 'probe'), /speech-curve-2/);
 const viewer = duck.find(s => s.ms >= 2000);
 assert.equal(viewer.data.farPupilX, 3.325);   // approved (+0.35, 0)
 assert.equal(viewer.data.nearPupilX, 8.05);
