@@ -1,6 +1,6 @@
 # Dippa speech pass · jaw comparison (opt-in diagnostic)
 
-**Round 4 (Dec 16, new thread): why 34 px "barely moves", and staged opening.** Review `stages/stages.mp4`
+**Round 4 (Dec 16, new thread): why 34 px "barely moves", and staged opening. Todd picked 36 px on `speech-curve-2`.** Review `stages/stages.mp4`
 (half speed: `stages-half.mp4`) and `stages/shape-sheet.png`.
 
 - **Cause:** the 34 px cap was never reached in speech. `speech-curve-1` sends only the "ah" shape (D) to

@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import preview as pv  # noqa: E402
 from curve import compile_line, sample, FRACTION, FRACTION_V2, round_cap_for  # noqa: E402
 
+PICK = (36, 'speech-curve-2')  # Todd, Dec 16: "36 px is great"
 STAGES = [('before', 'Before: 34 px, old table', 34, 'speech-curve-1'),
           ('v2-34', '34 px, new table', 34, 'speech-curve-2'),
           ('v2-36', '36 px, new table', 36, 'speech-curve-2'),
