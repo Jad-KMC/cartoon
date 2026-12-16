@@ -1,7 +1,7 @@
 {
  "episode": "Episode 1 — Where's Yellow?",
  "source": "docs/episodes/ep01_screenplay.md (Screenplay 2, 9:17)",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "statuses": {
   "done": "Finished and checked",
   "built": "Exists and passed rig QA; still needs an Ep 1 render check",
@@ -904,10 +904,10 @@
    "status": "built",
    "scenes": [],
    "where": "native/transfer-matrix · docs/native/matrix/README.md",
-   "next": "Todd reviews docs/native/matrix/transfers.mp4 and the slow details. Integrate after review. ENG-TEST remains a separate approval.",
-   "notes": "Native diagnostic passed 864 samples, two props at three heights, supported pickup and return, moving donors in both directions, perturbations and mirrored replay. Peak contact 0.69 px and switch movement 0.73 px at 1280×720. Production controls remain gated.",
+   "next": "Astra: left grips and generator bindings when promoting to production rigs. Claude: PIPE-PROPS and the production adapter.",
+   "notes": "Native diagnostic passed 864 samples, two props at three heights, supported pickup and return, moving donors in both directions, perturbations and mirrored replay. Peak contact 0.69 px and switch movement 0.73 px at 1280×720. Production controls remain gated. Dec 16: Todd approved docs/native/matrix/transfers.mp4 (grips, supported pickup, two-way transfers).",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "lead": "Astra",
    "depends": []
   },
@@ -2450,9 +2450,9 @@
    "who": "Astra · native/transfer-matrix",
    "did": "Verified nine-key grips, supported pickup and set-down, and moving transfers in both directions. ENG-PROBE-XFER built in the diagnostic. See docs/native/matrix/report.json and transfers.mp4.",
    "next": "Todd reviews grip and support. Astra continues generator and left-side checks. Claude retains PIPE-PROPS and the production adapter. The separate ENG-TEST approval remains required."
-   },
-   {
-    "date": "2026-12-15",
+  },
+  {
+   "date": "2026-12-15",
    "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
    "did": "Dippa speech pass, first deliverable: fixed the probe A/B cue swap (shared table read from rhubarb.ts), shallow jaw family with a locked upper bill, absolute-time jaw/round curve compiler, 30 Hz opt-in native route, deterministic original vs 16 vs 22 px preview at normal and half speed. 22 speech tests; engine 87/87, test:rig and typecheck pass. Probes stay partial.",
    "next": "Todd picks 16 or 22 px from docs/native/speech/preview. Astra runs tools/native/speech_render.py on the Mac (command in docs/native/speech/README.md)."
@@ -2462,6 +2462,12 @@
    "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
    "did": "Round 2 (28/34 px) and Todd picked 34 px. Winner preview: 34 px jaw + gaze, blinks, head tilt on \"Ooh, a treasure!\" and a second line with contacts, held vowel, fast phrase and silence (all contacts closed). Native --winner route written (attention probe controls + SpeechBill). Probes stay partial.",
    "next": "Astra: native speech_render runs (commands in docs/native/speech/README.md). Todd: review native winner."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Claude · thread \"Plan finishing the character performance engine\"",
+   "did": "Todd approved the native transfer matrix (docs/native/matrix/transfers.mp4).",
+   "next": "Todd: Dozlo viewer gaze; lift the mixer hold. Astra: Dozlo native blink, head turn and speech check. Claude: engine core and PIPE-PROPS."
   }
  ]
 }
