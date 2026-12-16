@@ -1,0 +1,132 @@
+[
+  {
+    "name": "headYaw",
+    "propertyId": "0:47",
+    "type": "number",
+    "neutral": 1,
+    "range": [
+      0,
+      1
+    ],
+    "units": "normalized",
+    "sign": "positive right",
+    "notes": "Clamp to [0,1]. Front below 0.5, right at or above. Hold both lids at 20 for three frames at 24 fps spanning each crossing. No automatic blink or left turn."
+  },
+  {
+    "name": "headTilt",
+    "propertyId": "0:48",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized",
+    "sign": "positive down",
+    "notes": "Small vertical pitch. Zero is level."
+  },
+  {
+    "name": "farPupilX",
+    "propertyId": "0:50",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -7.5,
+      14.5
+    ],
+    "units": "source px",
+    "sign": "positive right",
+    "notes": "Far, screen right, anatomical L. Viewer (-0.35, 0) gives -2.625 / -2.45 for open / worried. Cardinal limits only. Compute both axes together with the expression gazeEnvelope in tools/native/dozlo_production.py pose(). Front registration is internal. Open and worried only. Sleepy and laugh keep their swaps."
+  },
+  {
+    "name": "farPupilY",
+    "propertyId": "0:51",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -15.5,
+      10.5
+    ],
+    "units": "source px",
+    "sign": "positive down",
+    "notes": "Far, screen right, anatomical L. Viewer (-0.35, 0) gives 0 / 0 for open / worried. Cardinal limits only. Compute both axes together with the expression gazeEnvelope in tools/native/dozlo_production.py pose(). Front registration is internal. Open and worried only. Sleepy and laugh keep their swaps."
+  },
+  {
+    "name": "nearPupilX",
+    "propertyId": "0:52",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -17.5,
+      9
+    ],
+    "units": "source px",
+    "sign": "positive right",
+    "notes": "Near, screen left, anatomical R. Viewer (-0.35, 0) gives -6.125 / -5.425 for open / worried. Cardinal limits only. Compute both axes together with the expression gazeEnvelope in tools/native/dozlo_production.py pose(). Front registration is internal. Open and worried only. Sleepy and laugh keep their swaps."
+  },
+  {
+    "name": "nearPupilY",
+    "propertyId": "0:53",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -15.5,
+      11
+    ],
+    "units": "source px",
+    "sign": "positive down",
+    "notes": "Near, screen left, anatomical R. Viewer (-0.35, 0) gives 0 / 0 for open / worried. Cardinal limits only. Compute both axes together with the expression gazeEnvelope in tools/native/dozlo_production.py pose(). Front registration is internal. Open and worried only. Sleepy and laugh keep their swaps."
+  },
+  {
+    "name": "lidR",
+    "propertyId": "0:54",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      20
+    ],
+    "units": "integer step",
+    "sign": "positive closes",
+    "notes": "Near, screen left, anatomical R. Round 20 times normalized closure. Step 0 opens, 1\u201320 select painted lids at 5% intervals. Step 20 hides white and pupil. Open and worried only. Sleepy and laugh keep their swaps."
+  },
+  {
+    "name": "lidL",
+    "propertyId": "0:55",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      20
+    ],
+    "units": "integer step",
+    "sign": "positive closes",
+    "notes": "Far, screen right, anatomical L. Round 20 times normalized closure. Step 0 opens, 1\u201320 select painted lids at 5% intervals. Step 20 hides white and pupil. Open and worried only. Sleepy and laugh keep their swaps."
+  },
+  {
+    "name": "browR",
+    "propertyId": "0:56",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "positive lifts",
+    "notes": "Near, screen left, anatomical R. Lift v translates by -6v source px and rotates by +6v degrees around the inner tip. Open and worried only. Sleepy and laugh keep their swaps."
+  },
+  {
+    "name": "browL",
+    "propertyId": "0:57",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "positive lifts",
+    "notes": "Far, screen right, anatomical L. Lift v translates by -6v source px and rotates by -6v degrees around the inner tip. Open and worried only. Sleepy and laugh keep their swaps."
+  }
+]

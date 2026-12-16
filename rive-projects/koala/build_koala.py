@@ -1,0 +1,146 @@
+"""Build Dozlo from the approved production body and drawn head template plus the eye kit."""
+from pathlib import Path
+import json
+import math
+import shutil
+import xml.etree.ElementTree as ET
+
+project = Path(__file__).resolve().parent
+kit = project.parents[1] / 'art/eye_kit/koala'
+apertures = json.loads((kit / 'apertures.json').read_text())['expressions']
+props = ['farPupilX', 'farPupilY', 'nearPupilX', 'nearPupilY',
+         'lidR', 'lidL', 'browR', 'browL']
+assets, clips, layers = [], [], []
+sub = ET.SubElement
+
+
+def xml(elements, depth):
+    lines = []
+    for element in elements:
+        ET.indent(element, space='    ', level=depth)
+        lines.append('    '*depth + ET.tostring(element, encoding='unicode'))
+    return '\n'.join(lines)
+
+
+def image(parent, expr, stem, **attrs):
+    file = f'assets/{expr}_{stem}.png'
+    src = kit / 'painted_lids' if '_lid_' in stem else kit
+    shutil.copyfile(src / expr / (stem+'.png'), project / file)
+    asset = f'0:{99001+len(assets)}'
+    assets.append(ET.Element('ImageAsset', file=file, name=expr+'_'+stem, id=asset))
+    return sub(parent, 'Image', name=stem, assetId=asset, **attrs)
+
+
+def eye_index(expr, side):
+    return 2*int(expr == 'worried') + side
+
+
+def eye(expr, i):
+    side = ('near', 'far')[i]
+    j = eye_index(expr, i)
+    base = 91000 + 50*j
+    node = ET.Element('Node', name=expr+side, id=f'0:{88510+j}')
+    # Rotate around the inner brow tip in the expression canvas.
+    x, y = pivots[expr][i]
+    brow = sub(node, 'Node', name=side+'Brow', id=f'0:{base}', x=str(x), y=str(y))
+    image(brow, expr, 'brow_'+side, x=str(-x), y=str(-y))
+    image(node, expr, side+'_rim')
+    mask = sub(node, 'Shape', id=f'0:{base+1}', name=side+'Opening')
+    path = sub(mask, 'PointsPath', isClosed='true')
+    for vx, vy in apertures[expr]['eyes'][side]['imageLocal']:
+        sub(path, 'StraightVertex', x=str(vx), y=str(vy))
+    clip = sub(node, 'Node', name=side+'Clipped')
+    sub(clip, 'ClippingShape', sourceId=mask.get('id'))
+    lids = sub(clip, 'Solo', id=f'0:{base+2}', activeComponentId=f'0:{base+10}')
+    sub(lids, 'Node', name='Open', id=f'0:{base+10}')
+    for n in range(1, 21):
+        image(lids, expr, f'{side}_lid_{5*n:03}', id=f'0:{base+10+n}',
+              scaleX='0.25', scaleY='0.25')
+    reg = sub(clip, 'Node', name='PupilRegistration', id=f'0:{88531+j}')
+    pupil = image(reg, expr, side+'_pupil', id=f'0:{base+3}')
+    for k in range(2):
+        sub(pupil, 'DataBindContext', propertyKey=str(13+k),
+            sourcePathIds=f'0:40-0:{52-2*i+k}')
+    image(node, expr, side+'_white', id=f'0:{base+4}')
+    return node
+
+
+def track(anim, target, values):
+    obj = sub(anim, 'KeyedObject', objectId=f'0:{target}')
+    for key, value in values.items():
+        prop = sub(obj, 'KeyedProperty', propertyKey=str(key))
+        if key == 296:
+            sub(prop, 'KeyFrameId', frame='0', value=f'0:{value}')
+        else:
+            sub(prop, 'KeyFrameDouble', frame='0', value=str(value), interpolationType='hold')
+
+
+def layer(name, entry):
+    root = ET.Element('StateMachineLayer', name=name)
+    layers.append(root)
+    any_state = sub(root, 'AnyState', y='-140')
+    sub(root, 'ExitState', x='400', y='-140')
+    sub(sub(root, 'EntryState'), 'StateTransition', stateToId=f'0:{entry}')
+    return root, any_state
+
+
+def condition(transition, prop, value, op='equal'):
+    test = sub(transition, 'TransitionViewModelCondition', opValue=op)
+    comp = sub(test, 'TransitionPropertyViewModelComparator')
+    sub(sub(comp, 'BindablePropertyNumber'), 'DataBindContext',
+        sourcePathIds=f'0:40-0:{prop}', propertyKey='636')
+    sub(test, 'TransitionValueNumberComparator', value=str(value))
+
+
+pivots = {'open': [(-40, -45), (43, -45)], 'worried': [(-32, -48.5), (37, -48.5)]}
+parts = {expr: xml([eye(expr, i) for i in range(2)], 7) for expr in pivots}
+for i in range(2):
+    start = 92000 + i*100
+    name = props[4+i]
+    root, any_state = layer(name, start+50)
+    for n in range(21):
+        aid = start+n
+        anim = ET.Element('LinearAnimation', name=f'{name}_{n}', duration='1', id=f'0:{aid}')
+        clips.append(anim)
+        for expr in pivots:
+            base = 91000 + 50*eye_index(expr, i)
+            track(anim, base+2, {296: base+10+n})
+            for target in (base+3, base+4):
+                track(anim, target, {18: int(n < 20)})
+        condition(sub(any_state, 'StateTransition', stateToId=f'0:{aid+50}'), 54+i, n)
+        sub(root, 'AnimationState', id=f'0:{aid+50}', animationId=f'0:{aid}', x=str(n*160), y='100')
+
+    name = props[6+i]
+    root, _ = layer(name, start+90)
+    blend = sub(root, 'BlendState1DViewModel', id=f'0:{start+90}', x='160', y='100')
+    sub(sub(blend, 'BindablePropertyNumber'), 'DataBindContext',
+        sourcePathIds=f'0:40-0:{56+i}', propertyKey='636')
+    for v in (-1, 0, 1):
+        aid = start+80+v
+        anim = ET.Element('LinearAnimation', name=f'{name}_{v}', duration='1', id=f'0:{aid}')
+        clips.append(anim)
+        for expr in pivots:
+            track(anim, 91000+50*eye_index(expr, i),
+                  {14: pivots[expr][i][1]-6*v, 15: math.radians((6-12*i)*v)})
+        sub(blend, 'BlendAnimation1D', value=str(v), animationId=f'0:{aid}')
+
+# The original textures avoid resampling at exact rest. Every deviation enables
+# the drawn surfaces, including gaze-only shots at the default yaw.
+root, any_state = layer('PreserveRest', 88032)
+rest = sub(any_state, 'StateTransition', stateToId='0:88032')
+for p in [47, 48, *range(50, 58)]:
+    condition(rest, p, int(p == 47))
+    condition(sub(any_state, 'StateTransition', stateToId='0:88033'), p, int(p == 47), 'notEqual')
+for i in range(2):
+    sub(root, 'AnimationState', id=f'0:{88032+i}', animationId=f'0:{88030+i}', x=str(i*160), y='100')
+
+parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(layers, 3),
+             properties=xml([ET.Element('ViewModelPropertyNumber', name=name, id=f'0:{p}')
+                             for p, name in enumerate(props, 50)], 2),
+             defaults=xml([ET.Element('ViewModelInstanceNumber', propertyValue='0',
+                                      viewModelPropertyId=f'0:{p}') for p in range(50, 58)], 3))
+scene = (project / 'production.rml.in').read_text()
+for key, content in parts.items():
+    scene = scene.replace('@'+key+'@', content)
+ET.fromstring(scene)
+(project / 'scene.rml').write_text(scene)

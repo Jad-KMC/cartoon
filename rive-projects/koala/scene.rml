@@ -8,100 +8,100 @@
     <ImageAsset file="assets/dozlo_34_earR.png" name="dozlo_34_earR" id="0:88605"/>
     <ImageAsset file="assets/dozlo_34_earL.png" name="dozlo_34_earL" id="0:88606"/>
     <ImageAsset file="assets/dozlo_34_base.png" name="dozlo_34_base" id="0:88607"/>
-    <ImageAsset file="assets/worried_far_white.png" name="worried_far_white" id="0:99146" />
-    <ImageAsset file="assets/worried_far_pupil.png" name="worried_far_pupil" id="0:99145" />
-    <ImageAsset file="assets/worried_far_lid_100.png" name="worried_far_lid_100" id="0:99144" />
-    <ImageAsset file="assets/worried_far_lid_095.png" name="worried_far_lid_095" id="0:99143" />
-    <ImageAsset file="assets/worried_far_lid_090.png" name="worried_far_lid_090" id="0:99142" />
-    <ImageAsset file="assets/worried_far_lid_085.png" name="worried_far_lid_085" id="0:99141" />
-    <ImageAsset file="assets/worried_far_lid_080.png" name="worried_far_lid_080" id="0:99140" />
-    <ImageAsset file="assets/worried_far_lid_075.png" name="worried_far_lid_075" id="0:99139" />
-    <ImageAsset file="assets/worried_far_lid_070.png" name="worried_far_lid_070" id="0:99138" />
-    <ImageAsset file="assets/worried_far_lid_065.png" name="worried_far_lid_065" id="0:99137" />
-    <ImageAsset file="assets/worried_far_lid_060.png" name="worried_far_lid_060" id="0:99136" />
-    <ImageAsset file="assets/worried_far_lid_055.png" name="worried_far_lid_055" id="0:99135" />
-    <ImageAsset file="assets/worried_far_lid_050.png" name="worried_far_lid_050" id="0:99134" />
-    <ImageAsset file="assets/worried_far_lid_045.png" name="worried_far_lid_045" id="0:99133" />
-    <ImageAsset file="assets/worried_far_lid_040.png" name="worried_far_lid_040" id="0:99132" />
-    <ImageAsset file="assets/worried_far_lid_035.png" name="worried_far_lid_035" id="0:99131" />
-    <ImageAsset file="assets/worried_far_lid_030.png" name="worried_far_lid_030" id="0:99130" />
-    <ImageAsset file="assets/worried_far_lid_025.png" name="worried_far_lid_025" id="0:99129" />
-    <ImageAsset file="assets/worried_far_lid_020.png" name="worried_far_lid_020" id="0:99128" />
-    <ImageAsset file="assets/worried_far_lid_015.png" name="worried_far_lid_015" id="0:99127" />
-    <ImageAsset file="assets/worried_far_lid_010.png" name="worried_far_lid_010" id="0:99126" />
-    <ImageAsset file="assets/worried_far_lid_005.png" name="worried_far_lid_005" id="0:99125" />
-    <ImageAsset file="assets/worried_far_rim.png" name="worried_far_rim" id="0:99123" />
-    <ImageAsset file="assets/worried_brow_far.png" name="worried_brow_far" id="0:99122" />
-    <ImageAsset file="assets/worried_near_white.png" name="worried_near_white" id="0:99121" />
-    <ImageAsset file="assets/worried_near_pupil.png" name="worried_near_pupil" id="0:99120" />
-    <ImageAsset file="assets/worried_near_lid_100.png" name="worried_near_lid_100" id="0:99119" />
-    <ImageAsset file="assets/worried_near_lid_095.png" name="worried_near_lid_095" id="0:99118" />
-    <ImageAsset file="assets/worried_near_lid_090.png" name="worried_near_lid_090" id="0:99117" />
-    <ImageAsset file="assets/worried_near_lid_085.png" name="worried_near_lid_085" id="0:99116" />
-    <ImageAsset file="assets/worried_near_lid_080.png" name="worried_near_lid_080" id="0:99115" />
-    <ImageAsset file="assets/worried_near_lid_075.png" name="worried_near_lid_075" id="0:99114" />
-    <ImageAsset file="assets/worried_near_lid_070.png" name="worried_near_lid_070" id="0:99113" />
-    <ImageAsset file="assets/worried_near_lid_065.png" name="worried_near_lid_065" id="0:99112" />
-    <ImageAsset file="assets/worried_near_lid_060.png" name="worried_near_lid_060" id="0:99111" />
-    <ImageAsset file="assets/worried_near_lid_055.png" name="worried_near_lid_055" id="0:99110" />
-    <ImageAsset file="assets/worried_near_lid_050.png" name="worried_near_lid_050" id="0:99109" />
-    <ImageAsset file="assets/worried_near_lid_045.png" name="worried_near_lid_045" id="0:99108" />
-    <ImageAsset file="assets/worried_near_lid_040.png" name="worried_near_lid_040" id="0:99107" />
-    <ImageAsset file="assets/worried_near_lid_035.png" name="worried_near_lid_035" id="0:99106" />
-    <ImageAsset file="assets/worried_near_lid_030.png" name="worried_near_lid_030" id="0:99105" />
-    <ImageAsset file="assets/worried_near_lid_025.png" name="worried_near_lid_025" id="0:99104" />
-    <ImageAsset file="assets/worried_near_lid_020.png" name="worried_near_lid_020" id="0:99103" />
-    <ImageAsset file="assets/worried_near_lid_015.png" name="worried_near_lid_015" id="0:99102" />
-    <ImageAsset file="assets/worried_near_lid_010.png" name="worried_near_lid_010" id="0:99101" />
-    <ImageAsset file="assets/worried_near_lid_005.png" name="worried_near_lid_005" id="0:99100" />
-    <ImageAsset file="assets/worried_near_rim.png" name="worried_near_rim" id="0:99098" />
-    <ImageAsset file="assets/worried_brow_near.png" name="worried_brow_near" id="0:99097" />
-    <ImageAsset file="assets/open_far_white.png" name="open_far_white" id="0:99095" />
-    <ImageAsset file="assets/open_far_pupil.png" name="open_far_pupil" id="0:99092" />
-    <ImageAsset file="assets/open_far_lid_100.png" name="open_far_lid_100" id="0:99090" />
-    <ImageAsset file="assets/open_far_lid_095.png" name="open_far_lid_095" id="0:99088" />
-    <ImageAsset file="assets/open_far_lid_090.png" name="open_far_lid_090" id="0:99086" />
-    <ImageAsset file="assets/open_far_lid_085.png" name="open_far_lid_085" id="0:99084" />
-    <ImageAsset file="assets/open_far_lid_080.png" name="open_far_lid_080" id="0:99082" />
-    <ImageAsset file="assets/open_far_lid_075.png" name="open_far_lid_075" id="0:99080" />
-    <ImageAsset file="assets/open_far_lid_070.png" name="open_far_lid_070" id="0:99078" />
-    <ImageAsset file="assets/open_far_lid_065.png" name="open_far_lid_065" id="0:99076" />
-    <ImageAsset file="assets/open_far_lid_060.png" name="open_far_lid_060" id="0:99074" />
-    <ImageAsset file="assets/open_far_lid_055.png" name="open_far_lid_055" id="0:99072" />
-    <ImageAsset file="assets/open_far_lid_050.png" name="open_far_lid_050" id="0:99070" />
-    <ImageAsset file="assets/open_far_lid_045.png" name="open_far_lid_045" id="0:99068" />
-    <ImageAsset file="assets/open_far_lid_040.png" name="open_far_lid_040" id="0:99066" />
-    <ImageAsset file="assets/open_far_lid_035.png" name="open_far_lid_035" id="0:99064" />
-    <ImageAsset file="assets/open_far_lid_030.png" name="open_far_lid_030" id="0:99062" />
-    <ImageAsset file="assets/open_far_lid_025.png" name="open_far_lid_025" id="0:99060" />
-    <ImageAsset file="assets/open_far_lid_020.png" name="open_far_lid_020" id="0:99058" />
-    <ImageAsset file="assets/open_far_lid_015.png" name="open_far_lid_015" id="0:99056" />
-    <ImageAsset file="assets/open_far_lid_010.png" name="open_far_lid_010" id="0:99054" />
-    <ImageAsset file="assets/open_far_lid_005.png" name="open_far_lid_005" id="0:99052" />
-    <ImageAsset file="assets/open_far_rim.png" name="open_far_rim" id="0:99050" />
-    <ImageAsset file="assets/open_brow_far.png" name="open_brow_far" id="0:99049" />
-    <ImageAsset file="assets/open_near_white.png" name="open_near_white" id="0:99047" />
-    <ImageAsset file="assets/open_near_pupil.png" name="open_near_pupil" id="0:99044" />
-    <ImageAsset file="assets/open_near_lid_100.png" name="open_near_lid_100" id="0:99042" />
-    <ImageAsset file="assets/open_near_lid_095.png" name="open_near_lid_095" id="0:99040" />
-    <ImageAsset file="assets/open_near_lid_090.png" name="open_near_lid_090" id="0:99038" />
-    <ImageAsset file="assets/open_near_lid_085.png" name="open_near_lid_085" id="0:99036" />
-    <ImageAsset file="assets/open_near_lid_080.png" name="open_near_lid_080" id="0:99034" />
-    <ImageAsset file="assets/open_near_lid_075.png" name="open_near_lid_075" id="0:99032" />
-    <ImageAsset file="assets/open_near_lid_070.png" name="open_near_lid_070" id="0:99030" />
-    <ImageAsset file="assets/open_near_lid_065.png" name="open_near_lid_065" id="0:99028" />
-    <ImageAsset file="assets/open_near_lid_060.png" name="open_near_lid_060" id="0:99026" />
-    <ImageAsset file="assets/open_near_lid_055.png" name="open_near_lid_055" id="0:99024" />
-    <ImageAsset file="assets/open_near_lid_050.png" name="open_near_lid_050" id="0:99022" />
-    <ImageAsset file="assets/open_near_lid_045.png" name="open_near_lid_045" id="0:99020" />
-    <ImageAsset file="assets/open_near_lid_040.png" name="open_near_lid_040" id="0:99018" />
-    <ImageAsset file="assets/open_near_lid_035.png" name="open_near_lid_035" id="0:99016" />
-    <ImageAsset file="assets/open_near_lid_030.png" name="open_near_lid_030" id="0:99014" />
-    <ImageAsset file="assets/open_near_lid_025.png" name="open_near_lid_025" id="0:99012" />
-    <ImageAsset file="assets/open_near_lid_020.png" name="open_near_lid_020" id="0:99010" />
-    <ImageAsset file="assets/open_near_lid_015.png" name="open_near_lid_015" id="0:99008" />
-    <ImageAsset file="assets/open_near_lid_010.png" name="open_near_lid_010" id="0:99006" />
-    <ImageAsset file="assets/open_near_lid_005.png" name="open_near_lid_005" id="0:99004" />
+    <ImageAsset file="assets/worried_far_white.png" name="worried_far_white" id="0:99096" />
+    <ImageAsset file="assets/worried_far_pupil.png" name="worried_far_pupil" id="0:99095" />
+    <ImageAsset file="assets/worried_far_lid_100.png" name="worried_far_lid_100" id="0:99094" />
+    <ImageAsset file="assets/worried_far_lid_095.png" name="worried_far_lid_095" id="0:99093" />
+    <ImageAsset file="assets/worried_far_lid_090.png" name="worried_far_lid_090" id="0:99092" />
+    <ImageAsset file="assets/worried_far_lid_085.png" name="worried_far_lid_085" id="0:99091" />
+    <ImageAsset file="assets/worried_far_lid_080.png" name="worried_far_lid_080" id="0:99090" />
+    <ImageAsset file="assets/worried_far_lid_075.png" name="worried_far_lid_075" id="0:99089" />
+    <ImageAsset file="assets/worried_far_lid_070.png" name="worried_far_lid_070" id="0:99088" />
+    <ImageAsset file="assets/worried_far_lid_065.png" name="worried_far_lid_065" id="0:99087" />
+    <ImageAsset file="assets/worried_far_lid_060.png" name="worried_far_lid_060" id="0:99086" />
+    <ImageAsset file="assets/worried_far_lid_055.png" name="worried_far_lid_055" id="0:99085" />
+    <ImageAsset file="assets/worried_far_lid_050.png" name="worried_far_lid_050" id="0:99084" />
+    <ImageAsset file="assets/worried_far_lid_045.png" name="worried_far_lid_045" id="0:99083" />
+    <ImageAsset file="assets/worried_far_lid_040.png" name="worried_far_lid_040" id="0:99082" />
+    <ImageAsset file="assets/worried_far_lid_035.png" name="worried_far_lid_035" id="0:99081" />
+    <ImageAsset file="assets/worried_far_lid_030.png" name="worried_far_lid_030" id="0:99080" />
+    <ImageAsset file="assets/worried_far_lid_025.png" name="worried_far_lid_025" id="0:99079" />
+    <ImageAsset file="assets/worried_far_lid_020.png" name="worried_far_lid_020" id="0:99078" />
+    <ImageAsset file="assets/worried_far_lid_015.png" name="worried_far_lid_015" id="0:99077" />
+    <ImageAsset file="assets/worried_far_lid_010.png" name="worried_far_lid_010" id="0:99076" />
+    <ImageAsset file="assets/worried_far_lid_005.png" name="worried_far_lid_005" id="0:99075" />
+    <ImageAsset file="assets/worried_far_rim.png" name="worried_far_rim" id="0:99074" />
+    <ImageAsset file="assets/worried_brow_far.png" name="worried_brow_far" id="0:99073" />
+    <ImageAsset file="assets/worried_near_white.png" name="worried_near_white" id="0:99072" />
+    <ImageAsset file="assets/worried_near_pupil.png" name="worried_near_pupil" id="0:99071" />
+    <ImageAsset file="assets/worried_near_lid_100.png" name="worried_near_lid_100" id="0:99070" />
+    <ImageAsset file="assets/worried_near_lid_095.png" name="worried_near_lid_095" id="0:99069" />
+    <ImageAsset file="assets/worried_near_lid_090.png" name="worried_near_lid_090" id="0:99068" />
+    <ImageAsset file="assets/worried_near_lid_085.png" name="worried_near_lid_085" id="0:99067" />
+    <ImageAsset file="assets/worried_near_lid_080.png" name="worried_near_lid_080" id="0:99066" />
+    <ImageAsset file="assets/worried_near_lid_075.png" name="worried_near_lid_075" id="0:99065" />
+    <ImageAsset file="assets/worried_near_lid_070.png" name="worried_near_lid_070" id="0:99064" />
+    <ImageAsset file="assets/worried_near_lid_065.png" name="worried_near_lid_065" id="0:99063" />
+    <ImageAsset file="assets/worried_near_lid_060.png" name="worried_near_lid_060" id="0:99062" />
+    <ImageAsset file="assets/worried_near_lid_055.png" name="worried_near_lid_055" id="0:99061" />
+    <ImageAsset file="assets/worried_near_lid_050.png" name="worried_near_lid_050" id="0:99060" />
+    <ImageAsset file="assets/worried_near_lid_045.png" name="worried_near_lid_045" id="0:99059" />
+    <ImageAsset file="assets/worried_near_lid_040.png" name="worried_near_lid_040" id="0:99058" />
+    <ImageAsset file="assets/worried_near_lid_035.png" name="worried_near_lid_035" id="0:99057" />
+    <ImageAsset file="assets/worried_near_lid_030.png" name="worried_near_lid_030" id="0:99056" />
+    <ImageAsset file="assets/worried_near_lid_025.png" name="worried_near_lid_025" id="0:99055" />
+    <ImageAsset file="assets/worried_near_lid_020.png" name="worried_near_lid_020" id="0:99054" />
+    <ImageAsset file="assets/worried_near_lid_015.png" name="worried_near_lid_015" id="0:99053" />
+    <ImageAsset file="assets/worried_near_lid_010.png" name="worried_near_lid_010" id="0:99052" />
+    <ImageAsset file="assets/worried_near_lid_005.png" name="worried_near_lid_005" id="0:99051" />
+    <ImageAsset file="assets/worried_near_rim.png" name="worried_near_rim" id="0:99050" />
+    <ImageAsset file="assets/worried_brow_near.png" name="worried_brow_near" id="0:99049" />
+    <ImageAsset file="assets/open_far_white.png" name="open_far_white" id="0:99048" />
+    <ImageAsset file="assets/open_far_pupil.png" name="open_far_pupil" id="0:99047" />
+    <ImageAsset file="assets/open_far_lid_100.png" name="open_far_lid_100" id="0:99046" />
+    <ImageAsset file="assets/open_far_lid_095.png" name="open_far_lid_095" id="0:99045" />
+    <ImageAsset file="assets/open_far_lid_090.png" name="open_far_lid_090" id="0:99044" />
+    <ImageAsset file="assets/open_far_lid_085.png" name="open_far_lid_085" id="0:99043" />
+    <ImageAsset file="assets/open_far_lid_080.png" name="open_far_lid_080" id="0:99042" />
+    <ImageAsset file="assets/open_far_lid_075.png" name="open_far_lid_075" id="0:99041" />
+    <ImageAsset file="assets/open_far_lid_070.png" name="open_far_lid_070" id="0:99040" />
+    <ImageAsset file="assets/open_far_lid_065.png" name="open_far_lid_065" id="0:99039" />
+    <ImageAsset file="assets/open_far_lid_060.png" name="open_far_lid_060" id="0:99038" />
+    <ImageAsset file="assets/open_far_lid_055.png" name="open_far_lid_055" id="0:99037" />
+    <ImageAsset file="assets/open_far_lid_050.png" name="open_far_lid_050" id="0:99036" />
+    <ImageAsset file="assets/open_far_lid_045.png" name="open_far_lid_045" id="0:99035" />
+    <ImageAsset file="assets/open_far_lid_040.png" name="open_far_lid_040" id="0:99034" />
+    <ImageAsset file="assets/open_far_lid_035.png" name="open_far_lid_035" id="0:99033" />
+    <ImageAsset file="assets/open_far_lid_030.png" name="open_far_lid_030" id="0:99032" />
+    <ImageAsset file="assets/open_far_lid_025.png" name="open_far_lid_025" id="0:99031" />
+    <ImageAsset file="assets/open_far_lid_020.png" name="open_far_lid_020" id="0:99030" />
+    <ImageAsset file="assets/open_far_lid_015.png" name="open_far_lid_015" id="0:99029" />
+    <ImageAsset file="assets/open_far_lid_010.png" name="open_far_lid_010" id="0:99028" />
+    <ImageAsset file="assets/open_far_lid_005.png" name="open_far_lid_005" id="0:99027" />
+    <ImageAsset file="assets/open_far_rim.png" name="open_far_rim" id="0:99026" />
+    <ImageAsset file="assets/open_brow_far.png" name="open_brow_far" id="0:99025" />
+    <ImageAsset file="assets/open_near_white.png" name="open_near_white" id="0:99024" />
+    <ImageAsset file="assets/open_near_pupil.png" name="open_near_pupil" id="0:99023" />
+    <ImageAsset file="assets/open_near_lid_100.png" name="open_near_lid_100" id="0:99022" />
+    <ImageAsset file="assets/open_near_lid_095.png" name="open_near_lid_095" id="0:99021" />
+    <ImageAsset file="assets/open_near_lid_090.png" name="open_near_lid_090" id="0:99020" />
+    <ImageAsset file="assets/open_near_lid_085.png" name="open_near_lid_085" id="0:99019" />
+    <ImageAsset file="assets/open_near_lid_080.png" name="open_near_lid_080" id="0:99018" />
+    <ImageAsset file="assets/open_near_lid_075.png" name="open_near_lid_075" id="0:99017" />
+    <ImageAsset file="assets/open_near_lid_070.png" name="open_near_lid_070" id="0:99016" />
+    <ImageAsset file="assets/open_near_lid_065.png" name="open_near_lid_065" id="0:99015" />
+    <ImageAsset file="assets/open_near_lid_060.png" name="open_near_lid_060" id="0:99014" />
+    <ImageAsset file="assets/open_near_lid_055.png" name="open_near_lid_055" id="0:99013" />
+    <ImageAsset file="assets/open_near_lid_050.png" name="open_near_lid_050" id="0:99012" />
+    <ImageAsset file="assets/open_near_lid_045.png" name="open_near_lid_045" id="0:99011" />
+    <ImageAsset file="assets/open_near_lid_040.png" name="open_near_lid_040" id="0:99010" />
+    <ImageAsset file="assets/open_near_lid_035.png" name="open_near_lid_035" id="0:99009" />
+    <ImageAsset file="assets/open_near_lid_030.png" name="open_near_lid_030" id="0:99008" />
+    <ImageAsset file="assets/open_near_lid_025.png" name="open_near_lid_025" id="0:99007" />
+    <ImageAsset file="assets/open_near_lid_020.png" name="open_near_lid_020" id="0:99006" />
+    <ImageAsset file="assets/open_near_lid_015.png" name="open_near_lid_015" id="0:99005" />
+    <ImageAsset file="assets/open_near_lid_010.png" name="open_near_lid_010" id="0:99004" />
+    <ImageAsset file="assets/open_near_lid_005.png" name="open_near_lid_005" id="0:99003" />
     <ImageAsset file="assets/open_near_rim.png" name="open_near_rim" id="0:99002" />
     <ImageAsset file="assets/open_brow_near.png" name="open_brow_near" id="0:99001" />
     <ImageAsset file="assets/torso_stand.png" name="torso_stand" id="0:100"/>
@@ -157,53 +157,14 @@
 
     <!-- ==================== VIEW MODEL (MODERN RIVE DATA CONTRACT) ==================== -->
     <ViewModel defaultInstanceId="0:41" name="KoalaRigVM" id="0:40">
-        <ViewModelPropertyNumber name="drawnAttention" id="0:49"/>
-        <ViewModelPropertyNumber name="farVisible" id="0:99096" />
-        <ViewModelPropertyNumber name="farPupilY" id="0:99094" />
-        <ViewModelPropertyNumber name="farPupilX" id="0:99093" />
-        <ViewModelPropertyNumber name="farLid100" id="0:99091" />
-        <ViewModelPropertyNumber name="farLid95" id="0:99089" />
-        <ViewModelPropertyNumber name="farLid90" id="0:99087" />
-        <ViewModelPropertyNumber name="farLid85" id="0:99085" />
-        <ViewModelPropertyNumber name="farLid80" id="0:99083" />
-        <ViewModelPropertyNumber name="farLid75" id="0:99081" />
-        <ViewModelPropertyNumber name="farLid70" id="0:99079" />
-        <ViewModelPropertyNumber name="farLid65" id="0:99077" />
-        <ViewModelPropertyNumber name="farLid60" id="0:99075" />
-        <ViewModelPropertyNumber name="farLid55" id="0:99073" />
-        <ViewModelPropertyNumber name="farLid50" id="0:99071" />
-        <ViewModelPropertyNumber name="farLid45" id="0:99069" />
-        <ViewModelPropertyNumber name="farLid40" id="0:99067" />
-        <ViewModelPropertyNumber name="farLid35" id="0:99065" />
-        <ViewModelPropertyNumber name="farLid30" id="0:99063" />
-        <ViewModelPropertyNumber name="farLid25" id="0:99061" />
-        <ViewModelPropertyNumber name="farLid20" id="0:99059" />
-        <ViewModelPropertyNumber name="farLid15" id="0:99057" />
-        <ViewModelPropertyNumber name="farLid10" id="0:99055" />
-        <ViewModelPropertyNumber name="farLid5" id="0:99053" />
-        <ViewModelPropertyNumber name="nearVisible" id="0:99048" />
-        <ViewModelPropertyNumber name="nearPupilY" id="0:99046" />
-        <ViewModelPropertyNumber name="nearPupilX" id="0:99045" />
-        <ViewModelPropertyNumber name="nearLid100" id="0:99043" />
-        <ViewModelPropertyNumber name="nearLid95" id="0:99041" />
-        <ViewModelPropertyNumber name="nearLid90" id="0:99039" />
-        <ViewModelPropertyNumber name="nearLid85" id="0:99037" />
-        <ViewModelPropertyNumber name="nearLid80" id="0:99035" />
-        <ViewModelPropertyNumber name="nearLid75" id="0:99033" />
-        <ViewModelPropertyNumber name="nearLid70" id="0:99031" />
-        <ViewModelPropertyNumber name="nearLid65" id="0:99029" />
-        <ViewModelPropertyNumber name="nearLid60" id="0:99027" />
-        <ViewModelPropertyNumber name="nearLid55" id="0:99025" />
-        <ViewModelPropertyNumber name="nearLid50" id="0:99023" />
-        <ViewModelPropertyNumber name="nearLid45" id="0:99021" />
-        <ViewModelPropertyNumber name="nearLid40" id="0:99019" />
-        <ViewModelPropertyNumber name="nearLid35" id="0:99017" />
-        <ViewModelPropertyNumber name="nearLid30" id="0:99015" />
-        <ViewModelPropertyNumber name="nearLid25" id="0:99013" />
-        <ViewModelPropertyNumber name="nearLid20" id="0:99011" />
-        <ViewModelPropertyNumber name="nearLid15" id="0:99009" />
-        <ViewModelPropertyNumber name="nearLid10" id="0:99007" />
-        <ViewModelPropertyNumber name="nearLid5" id="0:99005" />
+        <ViewModelPropertyNumber name="farPupilX" id="0:50" />
+        <ViewModelPropertyNumber name="farPupilY" id="0:51" />
+        <ViewModelPropertyNumber name="nearPupilX" id="0:52" />
+        <ViewModelPropertyNumber name="nearPupilY" id="0:53" />
+        <ViewModelPropertyNumber name="lidR" id="0:54" />
+        <ViewModelPropertyNumber name="lidL" id="0:55" />
+        <ViewModelPropertyNumber name="browR" id="0:56" />
+        <ViewModelPropertyNumber name="browL" id="0:57" />
         <ViewModelPropertyNumber name="headYaw" id="0:47" />
         <ViewModelPropertyNumber name="headTilt" id="0:48" />
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
@@ -213,55 +174,16 @@
         <ViewModelPropertyNumber name="outfitId" id="0:46"/>
 
         <ViewModelInstance exports="true" name="Default" id="0:41">
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:49"/>
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:47" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:48" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99005" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99007" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99009" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99011" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99013" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99015" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99017" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99019" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99021" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99023" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99025" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99027" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99029" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99031" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99033" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99035" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99037" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99039" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99041" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99043" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99045" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99046" />
-            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:99048" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99053" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99055" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99057" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99059" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99061" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99063" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99065" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99067" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99069" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99071" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99073" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99075" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99077" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99079" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99081" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99083" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99085" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99087" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99089" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99091" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99093" />
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:99094" />
-            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:99096" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:50" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:51" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:52" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:53" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:54" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:55" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:56" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:57" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:44"/>
@@ -551,9 +473,11 @@
                         <Image id="0:88520" name="Rest_Eyes_Open" assetId="0:110" />
                         <Node id="0:88521" name="Painted_Eyes_Open" opacity="0">
                             <Node name="opennear" id="0:88510">
-                                <Image assetId="0:99001" name="brow_near" />
-                                <Image assetId="0:99002" name="near_rim" />
-                                <Shape name="nearOpening" id="0:99003">
+                                <Node name="nearBrow" id="0:91000" x="-40" y="-45">
+                                    <Image name="brow_near" assetId="0:99001" x="40" y="45" />
+                                </Node>
+                                <Image name="near_rim" assetId="0:99002" />
+                                <Shape id="0:91001" name="nearOpening">
                                     <PointsPath isClosed="true">
                                         <StraightVertex x="-52.062" y="-6.938" />
                                         <StraightVertex x="-53.562" y="-6.062" />
@@ -599,81 +523,45 @@
                                     </PointsPath>
                                 </Shape>
                                 <Node name="nearClipped">
-                                    <ClippingShape sourceId="0:99003" />
-                                    <Image assetId="0:99004" name="near_lid_005" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99005" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99006" name="near_lid_010" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99007" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99008" name="near_lid_015" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99009" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99010" name="near_lid_020" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99011" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99012" name="near_lid_025" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99013" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99014" name="near_lid_030" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99015" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99016" name="near_lid_035" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99017" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99018" name="near_lid_040" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99019" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99020" name="near_lid_045" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99021" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99022" name="near_lid_050" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99023" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99024" name="near_lid_055" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99025" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99026" name="near_lid_060" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99027" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99028" name="near_lid_065" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99029" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99030" name="near_lid_070" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99031" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99032" name="near_lid_075" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99033" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99034" name="near_lid_080" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99035" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99036" name="near_lid_085" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99037" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99038" name="near_lid_090" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99039" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99040" name="near_lid_095" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99041" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99042" name="near_lid_100" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99043" propertyKey="18" />
-                                    </Image>
-                                    <Node name="PupilRegistration" id="0:88531"><Image assetId="0:99044" name="near_pupil">
-                                        <DataBindContext sourcePathIds="0:40-0:99045" propertyKey="13" />
-                                        <DataBindContext sourcePathIds="0:40-0:99046" propertyKey="14" />
-                                        <DataBindContext sourcePathIds="0:40-0:99048" propertyKey="18" />
-                                    </Image></Node>
+                                    <ClippingShape sourceId="0:91001" />
+                                    <Solo id="0:91002" activeComponentId="0:91010">
+                                        <Node name="Open" id="0:91010" />
+                                        <Image name="near_lid_005" assetId="0:99003" id="0:91011" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_010" assetId="0:99004" id="0:91012" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_015" assetId="0:99005" id="0:91013" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_020" assetId="0:99006" id="0:91014" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_025" assetId="0:99007" id="0:91015" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_030" assetId="0:99008" id="0:91016" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_035" assetId="0:99009" id="0:91017" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_040" assetId="0:99010" id="0:91018" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_045" assetId="0:99011" id="0:91019" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_050" assetId="0:99012" id="0:91020" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_055" assetId="0:99013" id="0:91021" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_060" assetId="0:99014" id="0:91022" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_065" assetId="0:99015" id="0:91023" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_070" assetId="0:99016" id="0:91024" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_075" assetId="0:99017" id="0:91025" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_080" assetId="0:99018" id="0:91026" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_085" assetId="0:99019" id="0:91027" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_090" assetId="0:99020" id="0:91028" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_095" assetId="0:99021" id="0:91029" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_100" assetId="0:99022" id="0:91030" scaleX="0.25" scaleY="0.25" />
+                                    </Solo>
+                                    <Node name="PupilRegistration" id="0:88531">
+                                        <Image name="near_pupil" assetId="0:99023" id="0:91003">
+                                            <DataBindContext propertyKey="13" sourcePathIds="0:40-0:52" />
+                                            <DataBindContext propertyKey="14" sourcePathIds="0:40-0:53" />
+                                        </Image>
+                                    </Node>
                                 </Node>
-                                <Image assetId="0:99047" name="near_white">
-                                    <DataBindContext sourcePathIds="0:40-0:99048" propertyKey="18" />
-                                </Image>
+                                <Image name="near_white" assetId="0:99024" id="0:91004" />
                             </Node>
                             <Node name="openfar" id="0:88511">
-                                <Image assetId="0:99049" name="brow_far" />
-                                <Image assetId="0:99050" name="far_rim" />
-                                <Shape name="farOpening" id="0:99051">
+                                <Node name="farBrow" id="0:91050" x="43" y="-45">
+                                    <Image name="brow_far" assetId="0:99025" x="-43" y="45" />
+                                </Node>
+                                <Image name="far_rim" assetId="0:99026" />
+                                <Shape id="0:91051" name="farOpening">
                                     <PointsPath isClosed="true">
                                         <StraightVertex x="47.938" y="-6.938" />
                                         <StraightVertex x="43.312" y="-4.688" />
@@ -723,76 +611,38 @@
                                     </PointsPath>
                                 </Shape>
                                 <Node name="farClipped">
-                                    <ClippingShape sourceId="0:99051" />
-                                    <Image assetId="0:99052" name="far_lid_005" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99053" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99054" name="far_lid_010" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99055" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99056" name="far_lid_015" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99057" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99058" name="far_lid_020" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99059" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99060" name="far_lid_025" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99061" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99062" name="far_lid_030" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99063" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99064" name="far_lid_035" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99065" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99066" name="far_lid_040" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99067" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99068" name="far_lid_045" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99069" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99070" name="far_lid_050" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99071" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99072" name="far_lid_055" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99073" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99074" name="far_lid_060" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99075" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99076" name="far_lid_065" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99077" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99078" name="far_lid_070" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99079" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99080" name="far_lid_075" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99081" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99082" name="far_lid_080" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99083" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99084" name="far_lid_085" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99085" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99086" name="far_lid_090" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99087" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99088" name="far_lid_095" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99089" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99090" name="far_lid_100" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99091" propertyKey="18" />
-                                    </Image>
-                                    <Node name="PupilRegistration" id="0:88532"><Image assetId="0:99092" name="far_pupil">
-                                        <DataBindContext sourcePathIds="0:40-0:99093" propertyKey="13" />
-                                        <DataBindContext sourcePathIds="0:40-0:99094" propertyKey="14" />
-                                        <DataBindContext sourcePathIds="0:40-0:99096" propertyKey="18" />
-                                    </Image></Node>
+                                    <ClippingShape sourceId="0:91051" />
+                                    <Solo id="0:91052" activeComponentId="0:91060">
+                                        <Node name="Open" id="0:91060" />
+                                        <Image name="far_lid_005" assetId="0:99027" id="0:91061" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_010" assetId="0:99028" id="0:91062" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_015" assetId="0:99029" id="0:91063" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_020" assetId="0:99030" id="0:91064" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_025" assetId="0:99031" id="0:91065" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_030" assetId="0:99032" id="0:91066" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_035" assetId="0:99033" id="0:91067" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_040" assetId="0:99034" id="0:91068" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_045" assetId="0:99035" id="0:91069" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_050" assetId="0:99036" id="0:91070" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_055" assetId="0:99037" id="0:91071" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_060" assetId="0:99038" id="0:91072" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_065" assetId="0:99039" id="0:91073" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_070" assetId="0:99040" id="0:91074" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_075" assetId="0:99041" id="0:91075" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_080" assetId="0:99042" id="0:91076" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_085" assetId="0:99043" id="0:91077" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_090" assetId="0:99044" id="0:91078" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_095" assetId="0:99045" id="0:91079" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_100" assetId="0:99046" id="0:91080" scaleX="0.25" scaleY="0.25" />
+                                    </Solo>
+                                    <Node name="PupilRegistration" id="0:88532">
+                                        <Image name="far_pupil" assetId="0:99047" id="0:91053">
+                                            <DataBindContext propertyKey="13" sourcePathIds="0:40-0:50" />
+                                            <DataBindContext propertyKey="14" sourcePathIds="0:40-0:51" />
+                                        </Image>
+                                    </Node>
                                 </Node>
-                                <Image assetId="0:99095" name="far_white">
-                                    <DataBindContext sourcePathIds="0:40-0:99096" propertyKey="18" />
-                                </Image>
+                                <Image name="far_white" assetId="0:99048" id="0:91054" />
                             </Node>
                         </Node>
                     </Node>
@@ -801,9 +651,11 @@
                         <Image id="0:88522" name="Rest_Eyes_Worried" assetId="0:112" />
                         <Node id="0:88523" name="Painted_Eyes_Worried" opacity="0">
                             <Node name="worriednear" id="0:88512">
-                                <Image assetId="0:99097" name="brow_near" />
-                                <Image assetId="0:99098" name="near_rim" />
-                                <Shape name="nearOpening" id="0:99099">
+                                <Node name="nearBrow" id="0:91100" x="-32" y="-48.5">
+                                    <Image name="brow_near" assetId="0:99049" x="32" y="48.5" />
+                                </Node>
+                                <Image name="near_rim" assetId="0:99050" />
+                                <Shape id="0:91101" name="nearOpening">
                                     <PointsPath isClosed="true">
                                         <StraightVertex x="-36.312" y="-4.188" />
                                         <StraightVertex x="-38.938" y="-5.438" />
@@ -848,81 +700,45 @@
                                     </PointsPath>
                                 </Shape>
                                 <Node name="nearClipped">
-                                    <ClippingShape sourceId="0:99099" />
-                                    <Image assetId="0:99100" name="near_lid_005" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99005" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99101" name="near_lid_010" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99007" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99102" name="near_lid_015" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99009" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99103" name="near_lid_020" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99011" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99104" name="near_lid_025" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99013" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99105" name="near_lid_030" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99015" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99106" name="near_lid_035" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99017" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99107" name="near_lid_040" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99019" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99108" name="near_lid_045" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99021" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99109" name="near_lid_050" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99023" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99110" name="near_lid_055" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99025" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99111" name="near_lid_060" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99027" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99112" name="near_lid_065" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99029" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99113" name="near_lid_070" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99031" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99114" name="near_lid_075" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99033" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99115" name="near_lid_080" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99035" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99116" name="near_lid_085" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99037" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99117" name="near_lid_090" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99039" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99118" name="near_lid_095" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99041" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99119" name="near_lid_100" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99043" propertyKey="18" />
-                                    </Image>
-                                    <Node name="PupilRegistration" id="0:88533"><Image assetId="0:99120" name="near_pupil">
-                                        <DataBindContext sourcePathIds="0:40-0:99045" propertyKey="13" />
-                                        <DataBindContext sourcePathIds="0:40-0:99046" propertyKey="14" />
-                                        <DataBindContext sourcePathIds="0:40-0:99048" propertyKey="18" />
-                                    </Image></Node>
+                                    <ClippingShape sourceId="0:91101" />
+                                    <Solo id="0:91102" activeComponentId="0:91110">
+                                        <Node name="Open" id="0:91110" />
+                                        <Image name="near_lid_005" assetId="0:99051" id="0:91111" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_010" assetId="0:99052" id="0:91112" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_015" assetId="0:99053" id="0:91113" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_020" assetId="0:99054" id="0:91114" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_025" assetId="0:99055" id="0:91115" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_030" assetId="0:99056" id="0:91116" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_035" assetId="0:99057" id="0:91117" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_040" assetId="0:99058" id="0:91118" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_045" assetId="0:99059" id="0:91119" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_050" assetId="0:99060" id="0:91120" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_055" assetId="0:99061" id="0:91121" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_060" assetId="0:99062" id="0:91122" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_065" assetId="0:99063" id="0:91123" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_070" assetId="0:99064" id="0:91124" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_075" assetId="0:99065" id="0:91125" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_080" assetId="0:99066" id="0:91126" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_085" assetId="0:99067" id="0:91127" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_090" assetId="0:99068" id="0:91128" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_095" assetId="0:99069" id="0:91129" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="near_lid_100" assetId="0:99070" id="0:91130" scaleX="0.25" scaleY="0.25" />
+                                    </Solo>
+                                    <Node name="PupilRegistration" id="0:88533">
+                                        <Image name="near_pupil" assetId="0:99071" id="0:91103">
+                                            <DataBindContext propertyKey="13" sourcePathIds="0:40-0:52" />
+                                            <DataBindContext propertyKey="14" sourcePathIds="0:40-0:53" />
+                                        </Image>
+                                    </Node>
                                 </Node>
-                                <Image assetId="0:99121" name="near_white">
-                                    <DataBindContext sourcePathIds="0:40-0:99048" propertyKey="18" />
-                                </Image>
+                                <Image name="near_white" assetId="0:99072" id="0:91104" />
                             </Node>
                             <Node name="worriedfar" id="0:88513">
-                                <Image assetId="0:99122" name="brow_far" />
-                                <Image assetId="0:99123" name="far_rim" />
-                                <Shape name="farOpening" id="0:99124">
+                                <Node name="farBrow" id="0:91150" x="37" y="-48.5">
+                                    <Image name="brow_far" assetId="0:99073" x="-37" y="48.5" />
+                                </Node>
+                                <Image name="far_rim" assetId="0:99074" />
+                                <Shape id="0:91151" name="farOpening">
                                     <PointsPath isClosed="true">
                                         <StraightVertex x="44.938" y="-5.438" />
                                         <StraightVertex x="43.312" y="-5.188" />
@@ -967,76 +783,38 @@
                                     </PointsPath>
                                 </Shape>
                                 <Node name="farClipped">
-                                    <ClippingShape sourceId="0:99124" />
-                                    <Image assetId="0:99125" name="far_lid_005" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99053" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99126" name="far_lid_010" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99055" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99127" name="far_lid_015" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99057" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99128" name="far_lid_020" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99059" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99129" name="far_lid_025" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99061" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99130" name="far_lid_030" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99063" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99131" name="far_lid_035" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99065" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99132" name="far_lid_040" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99067" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99133" name="far_lid_045" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99069" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99134" name="far_lid_050" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99071" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99135" name="far_lid_055" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99073" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99136" name="far_lid_060" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99075" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99137" name="far_lid_065" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99077" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99138" name="far_lid_070" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99079" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99139" name="far_lid_075" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99081" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99140" name="far_lid_080" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99083" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99141" name="far_lid_085" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99085" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99142" name="far_lid_090" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99087" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99143" name="far_lid_095" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99089" propertyKey="18" />
-                                    </Image>
-                                    <Image assetId="0:99144" name="far_lid_100" scaleX="0.25" scaleY="0.25">
-                                        <DataBindContext sourcePathIds="0:40-0:99091" propertyKey="18" />
-                                    </Image>
-                                    <Node name="PupilRegistration" id="0:88534"><Image assetId="0:99145" name="far_pupil">
-                                        <DataBindContext sourcePathIds="0:40-0:99093" propertyKey="13" />
-                                        <DataBindContext sourcePathIds="0:40-0:99094" propertyKey="14" />
-                                        <DataBindContext sourcePathIds="0:40-0:99096" propertyKey="18" />
-                                    </Image></Node>
+                                    <ClippingShape sourceId="0:91151" />
+                                    <Solo id="0:91152" activeComponentId="0:91160">
+                                        <Node name="Open" id="0:91160" />
+                                        <Image name="far_lid_005" assetId="0:99075" id="0:91161" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_010" assetId="0:99076" id="0:91162" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_015" assetId="0:99077" id="0:91163" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_020" assetId="0:99078" id="0:91164" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_025" assetId="0:99079" id="0:91165" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_030" assetId="0:99080" id="0:91166" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_035" assetId="0:99081" id="0:91167" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_040" assetId="0:99082" id="0:91168" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_045" assetId="0:99083" id="0:91169" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_050" assetId="0:99084" id="0:91170" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_055" assetId="0:99085" id="0:91171" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_060" assetId="0:99086" id="0:91172" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_065" assetId="0:99087" id="0:91173" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_070" assetId="0:99088" id="0:91174" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_075" assetId="0:99089" id="0:91175" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_080" assetId="0:99090" id="0:91176" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_085" assetId="0:99091" id="0:91177" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_090" assetId="0:99092" id="0:91178" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_095" assetId="0:99093" id="0:91179" scaleX="0.25" scaleY="0.25" />
+                                        <Image name="far_lid_100" assetId="0:99094" id="0:91180" scaleX="0.25" scaleY="0.25" />
+                                    </Solo>
+                                    <Node name="PupilRegistration" id="0:88534">
+                                        <Image name="far_pupil" assetId="0:99095" id="0:91153">
+                                            <DataBindContext propertyKey="13" sourcePathIds="0:40-0:50" />
+                                            <DataBindContext propertyKey="14" sourcePathIds="0:40-0:51" />
+                                        </Image>
+                                    </Node>
                                 </Node>
-                                <Image assetId="0:99146" name="far_white">
-                                    <DataBindContext sourcePathIds="0:40-0:99096" propertyKey="18" />
-                                </Image>
+                                <Image name="far_white" assetId="0:99096" id="0:91154" />
                             </Node>
                         </Node>
                     </Node>
@@ -2420,6 +2198,1458 @@
             <KeyedObject objectId="0:89192"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="90.72"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:89193"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="90.72"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
+        <LinearAnimation name="lidR_0" duration="1" id="0:92000">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91010" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91110" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_1" duration="1" id="0:92001">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91011" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91111" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_2" duration="1" id="0:92002">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91012" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91112" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_3" duration="1" id="0:92003">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91013" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91113" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_4" duration="1" id="0:92004">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91014" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91114" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_5" duration="1" id="0:92005">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91015" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91115" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_6" duration="1" id="0:92006">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91016" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91116" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_7" duration="1" id="0:92007">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91017" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91117" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_8" duration="1" id="0:92008">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91018" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91118" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_9" duration="1" id="0:92009">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91019" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91119" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_10" duration="1" id="0:92010">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91020" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91120" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_11" duration="1" id="0:92011">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91021" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91121" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_12" duration="1" id="0:92012">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91022" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91122" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_13" duration="1" id="0:92013">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91023" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91123" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_14" duration="1" id="0:92014">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91024" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91124" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_15" duration="1" id="0:92015">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91025" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91125" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_16" duration="1" id="0:92016">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91026" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91126" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_17" duration="1" id="0:92017">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91027" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91127" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_18" duration="1" id="0:92018">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91028" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91128" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_19" duration="1" id="0:92019">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91029" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91129" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidR_20" duration="1" id="0:92020">
+            <KeyedObject objectId="0:91002">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91030" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91102">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91130" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91103">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91104">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="browR_-1" duration="1" id="0:92079">
+            <KeyedObject objectId="0:91000">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-39" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91100">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-42.5" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="browR_0" duration="1" id="0:92080">
+            <KeyedObject objectId="0:91000">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-45" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91100">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-48.5" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="browR_1" duration="1" id="0:92081">
+            <KeyedObject objectId="0:91000">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-51" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91100">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-54.5" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_0" duration="1" id="0:92100">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91060" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91160" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_1" duration="1" id="0:92101">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91061" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91161" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_2" duration="1" id="0:92102">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91062" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91162" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_3" duration="1" id="0:92103">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91063" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91163" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_4" duration="1" id="0:92104">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91064" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91164" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_5" duration="1" id="0:92105">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91065" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91165" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_6" duration="1" id="0:92106">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91066" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91166" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_7" duration="1" id="0:92107">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91067" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91167" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_8" duration="1" id="0:92108">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91068" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91168" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_9" duration="1" id="0:92109">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91069" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91169" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_10" duration="1" id="0:92110">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91070" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91170" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_11" duration="1" id="0:92111">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91071" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91171" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_12" duration="1" id="0:92112">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91072" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91172" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_13" duration="1" id="0:92113">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91073" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91173" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_14" duration="1" id="0:92114">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91074" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91174" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_15" duration="1" id="0:92115">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91075" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91175" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_16" duration="1" id="0:92116">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91076" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91176" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_17" duration="1" id="0:92117">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91077" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91177" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_18" duration="1" id="0:92118">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91078" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91178" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_19" duration="1" id="0:92119">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91079" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91179" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="lidL_20" duration="1" id="0:92120">
+            <KeyedObject objectId="0:91052">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91080" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91053">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91054">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91152">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:91180" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91153">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91154">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="browL_-1" duration="1" id="0:92179">
+            <KeyedObject objectId="0:91050">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-39" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91150">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-42.5" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="browL_0" duration="1" id="0:92180">
+            <KeyedObject objectId="0:91050">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-45" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91150">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-48.5" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="browL_1" duration="1" id="0:92181">
+            <KeyedObject objectId="0:91050">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-51" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:91150">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="-54.5" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.10471975511965978" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
         <LinearAnimation duration="1" name="attentionMode0" id="0:88030">
             <KeyedObject objectId="0:351"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" interpolationType="hold" value="1"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:88500"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
@@ -2604,10 +3834,705 @@
 
                 </BlendState1DViewModel>
             </StateMachineLayer>
+            <StateMachineLayer name="lidR">
+                <AnyState y="-140">
+                    <StateTransition stateToId="0:92050">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92051">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92052">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92053">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92054">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="4" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92055">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="5" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92056">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="6" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92057">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="7" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92058">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="8" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92059">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="9" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92060">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="10" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92061">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="11" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92062">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="12" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92063">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="13" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92064">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="14" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92065">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="15" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92066">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="16" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92067">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="17" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92068">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="18" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92069">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="19" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92070">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="20" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:92050" />
+                </EntryState>
+                <AnimationState id="0:92050" animationId="0:92000" x="0" y="100" />
+                <AnimationState id="0:92051" animationId="0:92001" x="160" y="100" />
+                <AnimationState id="0:92052" animationId="0:92002" x="320" y="100" />
+                <AnimationState id="0:92053" animationId="0:92003" x="480" y="100" />
+                <AnimationState id="0:92054" animationId="0:92004" x="640" y="100" />
+                <AnimationState id="0:92055" animationId="0:92005" x="800" y="100" />
+                <AnimationState id="0:92056" animationId="0:92006" x="960" y="100" />
+                <AnimationState id="0:92057" animationId="0:92007" x="1120" y="100" />
+                <AnimationState id="0:92058" animationId="0:92008" x="1280" y="100" />
+                <AnimationState id="0:92059" animationId="0:92009" x="1440" y="100" />
+                <AnimationState id="0:92060" animationId="0:92010" x="1600" y="100" />
+                <AnimationState id="0:92061" animationId="0:92011" x="1760" y="100" />
+                <AnimationState id="0:92062" animationId="0:92012" x="1920" y="100" />
+                <AnimationState id="0:92063" animationId="0:92013" x="2080" y="100" />
+                <AnimationState id="0:92064" animationId="0:92014" x="2240" y="100" />
+                <AnimationState id="0:92065" animationId="0:92015" x="2400" y="100" />
+                <AnimationState id="0:92066" animationId="0:92016" x="2560" y="100" />
+                <AnimationState id="0:92067" animationId="0:92017" x="2720" y="100" />
+                <AnimationState id="0:92068" animationId="0:92018" x="2880" y="100" />
+                <AnimationState id="0:92069" animationId="0:92019" x="3040" y="100" />
+                <AnimationState id="0:92070" animationId="0:92020" x="3200" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="browR">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:92090" />
+                </EntryState>
+                <BlendState1DViewModel id="0:92090" x="160" y="100">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:56" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="-1" animationId="0:92079" />
+                    <BlendAnimation1D value="0" animationId="0:92080" />
+                    <BlendAnimation1D value="1" animationId="0:92081" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="lidL">
+                <AnyState y="-140">
+                    <StateTransition stateToId="0:92150">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92151">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92152">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92153">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92154">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="4" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92155">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="5" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92156">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="6" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92157">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="7" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92158">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="8" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92159">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="9" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92160">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="10" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92161">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="11" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92162">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="12" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92163">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="13" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92164">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="14" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92165">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="15" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92166">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="16" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92167">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="17" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92168">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="18" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92169">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="19" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:92170">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="20" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:92150" />
+                </EntryState>
+                <AnimationState id="0:92150" animationId="0:92100" x="0" y="100" />
+                <AnimationState id="0:92151" animationId="0:92101" x="160" y="100" />
+                <AnimationState id="0:92152" animationId="0:92102" x="320" y="100" />
+                <AnimationState id="0:92153" animationId="0:92103" x="480" y="100" />
+                <AnimationState id="0:92154" animationId="0:92104" x="640" y="100" />
+                <AnimationState id="0:92155" animationId="0:92105" x="800" y="100" />
+                <AnimationState id="0:92156" animationId="0:92106" x="960" y="100" />
+                <AnimationState id="0:92157" animationId="0:92107" x="1120" y="100" />
+                <AnimationState id="0:92158" animationId="0:92108" x="1280" y="100" />
+                <AnimationState id="0:92159" animationId="0:92109" x="1440" y="100" />
+                <AnimationState id="0:92160" animationId="0:92110" x="1600" y="100" />
+                <AnimationState id="0:92161" animationId="0:92111" x="1760" y="100" />
+                <AnimationState id="0:92162" animationId="0:92112" x="1920" y="100" />
+                <AnimationState id="0:92163" animationId="0:92113" x="2080" y="100" />
+                <AnimationState id="0:92164" animationId="0:92114" x="2240" y="100" />
+                <AnimationState id="0:92165" animationId="0:92115" x="2400" y="100" />
+                <AnimationState id="0:92166" animationId="0:92116" x="2560" y="100" />
+                <AnimationState id="0:92167" animationId="0:92117" x="2720" y="100" />
+                <AnimationState id="0:92168" animationId="0:92118" x="2880" y="100" />
+                <AnimationState id="0:92169" animationId="0:92119" x="3040" y="100" />
+                <AnimationState id="0:92170" animationId="0:92120" x="3200" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="browL">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:92190" />
+                </EntryState>
+                <BlendState1DViewModel id="0:92190" x="160" y="100">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:57" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="-1" animationId="0:92179" />
+                    <BlendAnimation1D value="0" animationId="0:92180" />
+                    <BlendAnimation1D value="1" animationId="0:92181" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
             <StateMachineLayer name="PreserveRest">
-                <AnyState y="-140"/><ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:88032"></StateTransition></EntryState>
-                <AnimationState x="90" y="100" animationId="0:88030" id="0:88032"><StateTransition stateToId="0:88033"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:49" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition></StateTransition><StateTransition stateToId="0:88033"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:47" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition></StateTransition><StateTransition stateToId="0:88033"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:48" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition></StateTransition></AnimationState>
-                <AnimationState x="340" y="100" animationId="0:88031" id="0:88033"><StateTransition stateToId="0:88032"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:49" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:47" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:48" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition></StateTransition></AnimationState>
+                <AnyState y="-140">
+                    <StateTransition stateToId="0:88032">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:47" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:48" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:50" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:51" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:52" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:53" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:56" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:57" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:47" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:48" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:50" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:51" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:52" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:53" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:54" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:55" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:56" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:88033">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:57" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:88032" />
+                </EntryState>
+                <AnimationState id="0:88032" animationId="0:88030" x="0" y="100" />
+                <AnimationState id="0:88033" animationId="0:88031" x="160" y="100" />
             </StateMachineLayer>
         </StateMachine>
 
