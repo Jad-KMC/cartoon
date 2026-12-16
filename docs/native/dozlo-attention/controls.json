@@ -1,0 +1,626 @@
+[
+  {
+    "name": "headYaw",
+    "propertyId": "0:47",
+    "type": "number",
+    "neutral": 1,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized",
+    "sign": "positive right",
+    "notes": "Rig de09c6f. Zero is front. Keep +1 when omitted."
+  },
+  {
+    "name": "headTilt",
+    "propertyId": "0:48",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized",
+    "sign": "positive down",
+    "notes": "Rig de09c6f. Pitch, not roll."
+  },
+  {
+    "name": "nearLid5",
+    "propertyId": "0:99005",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 5%. All steps off at rest."
+  },
+  {
+    "name": "nearLid10",
+    "propertyId": "0:99007",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 10%. All steps off at rest."
+  },
+  {
+    "name": "nearLid15",
+    "propertyId": "0:99009",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 15%. All steps off at rest."
+  },
+  {
+    "name": "nearLid20",
+    "propertyId": "0:99011",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 20%. All steps off at rest."
+  },
+  {
+    "name": "nearLid25",
+    "propertyId": "0:99013",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 25%. All steps off at rest."
+  },
+  {
+    "name": "nearLid30",
+    "propertyId": "0:99015",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 30%. All steps off at rest."
+  },
+  {
+    "name": "nearLid35",
+    "propertyId": "0:99017",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 35%. All steps off at rest."
+  },
+  {
+    "name": "nearLid40",
+    "propertyId": "0:99019",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 40%. All steps off at rest."
+  },
+  {
+    "name": "nearLid45",
+    "propertyId": "0:99021",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 45%. All steps off at rest."
+  },
+  {
+    "name": "nearLid50",
+    "propertyId": "0:99023",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 50%. All steps off at rest."
+  },
+  {
+    "name": "nearLid55",
+    "propertyId": "0:99025",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 55%. All steps off at rest."
+  },
+  {
+    "name": "nearLid60",
+    "propertyId": "0:99027",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 60%. All steps off at rest."
+  },
+  {
+    "name": "nearLid65",
+    "propertyId": "0:99029",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 65%. All steps off at rest."
+  },
+  {
+    "name": "nearLid70",
+    "propertyId": "0:99031",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 70%. All steps off at rest."
+  },
+  {
+    "name": "nearLid75",
+    "propertyId": "0:99033",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 75%. All steps off at rest."
+  },
+  {
+    "name": "nearLid80",
+    "propertyId": "0:99035",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 80%. All steps off at rest."
+  },
+  {
+    "name": "nearLid85",
+    "propertyId": "0:99037",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 85%. All steps off at rest."
+  },
+  {
+    "name": "nearLid90",
+    "propertyId": "0:99039",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 90%. All steps off at rest."
+  },
+  {
+    "name": "nearLid95",
+    "propertyId": "0:99041",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 95%. All steps off at rest."
+  },
+  {
+    "name": "nearLid100",
+    "propertyId": "0:99043",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. One-hot closure 100%. All steps off at rest."
+  },
+  {
+    "name": "nearPupilX",
+    "propertyId": "0:99045",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -17.5,
+      9.0
+    ],
+    "units": "eye-local px",
+    "sign": "positive right",
+    "notes": "Probe only. Anatomical R, screen left. Cardinal extent across expressions. Use the active radial envelope for joint X/Y."
+  },
+  {
+    "name": "nearPupilY",
+    "propertyId": "0:99046",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -15.5,
+      11.0
+    ],
+    "units": "eye-local px",
+    "sign": "positive down",
+    "notes": "Probe only. Anatomical R, screen left. Cardinal extent across expressions. Use the active radial envelope for joint X/Y."
+  },
+  {
+    "name": "nearVisible",
+    "propertyId": "0:99048",
+    "type": "number",
+    "neutral": 1,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical R, screen left. White and pupil. Set 0 at step 20."
+  },
+  {
+    "name": "farLid5",
+    "propertyId": "0:99053",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 5%. All steps off at rest."
+  },
+  {
+    "name": "farLid10",
+    "propertyId": "0:99055",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 10%. All steps off at rest."
+  },
+  {
+    "name": "farLid15",
+    "propertyId": "0:99057",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 15%. All steps off at rest."
+  },
+  {
+    "name": "farLid20",
+    "propertyId": "0:99059",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 20%. All steps off at rest."
+  },
+  {
+    "name": "farLid25",
+    "propertyId": "0:99061",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 25%. All steps off at rest."
+  },
+  {
+    "name": "farLid30",
+    "propertyId": "0:99063",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 30%. All steps off at rest."
+  },
+  {
+    "name": "farLid35",
+    "propertyId": "0:99065",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 35%. All steps off at rest."
+  },
+  {
+    "name": "farLid40",
+    "propertyId": "0:99067",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 40%. All steps off at rest."
+  },
+  {
+    "name": "farLid45",
+    "propertyId": "0:99069",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 45%. All steps off at rest."
+  },
+  {
+    "name": "farLid50",
+    "propertyId": "0:99071",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 50%. All steps off at rest."
+  },
+  {
+    "name": "farLid55",
+    "propertyId": "0:99073",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 55%. All steps off at rest."
+  },
+  {
+    "name": "farLid60",
+    "propertyId": "0:99075",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 60%. All steps off at rest."
+  },
+  {
+    "name": "farLid65",
+    "propertyId": "0:99077",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 65%. All steps off at rest."
+  },
+  {
+    "name": "farLid70",
+    "propertyId": "0:99079",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 70%. All steps off at rest."
+  },
+  {
+    "name": "farLid75",
+    "propertyId": "0:99081",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 75%. All steps off at rest."
+  },
+  {
+    "name": "farLid80",
+    "propertyId": "0:99083",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 80%. All steps off at rest."
+  },
+  {
+    "name": "farLid85",
+    "propertyId": "0:99085",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 85%. All steps off at rest."
+  },
+  {
+    "name": "farLid90",
+    "propertyId": "0:99087",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 90%. All steps off at rest."
+  },
+  {
+    "name": "farLid95",
+    "propertyId": "0:99089",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 95%. All steps off at rest."
+  },
+  {
+    "name": "farLid100",
+    "propertyId": "0:99091",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. One-hot closure 100%. All steps off at rest."
+  },
+  {
+    "name": "farPupilX",
+    "propertyId": "0:99093",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -7.5,
+      14.5
+    ],
+    "units": "eye-local px",
+    "sign": "positive right",
+    "notes": "Probe only. Anatomical L, screen right. Cardinal extent across expressions. Use the active radial envelope for joint X/Y."
+  },
+  {
+    "name": "farPupilY",
+    "propertyId": "0:99094",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -15.5,
+      10.5
+    ],
+    "units": "eye-local px",
+    "sign": "positive down",
+    "notes": "Probe only. Anatomical L, screen right. Cardinal extent across expressions. Use the active radial envelope for joint X/Y."
+  },
+  {
+    "name": "farVisible",
+    "propertyId": "0:99096",
+    "type": "number",
+    "neutral": 1,
+    "range": [
+      0,
+      1
+    ],
+    "units": "opacity",
+    "sign": "1 shows",
+    "notes": "Probe only. Anatomical L, screen right. White and pupil. Set 0 at step 20."
+  }
+]
