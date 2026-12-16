@@ -10,6 +10,9 @@ are dabble, wave, point and giggle. Pair giggle with emotion 1 and beak 4.
 Emotion 4 plays a short blink with existing eye sprites. Return to 0 to
 re-arm. All previous indices and RML IDs are preserved.
 """
+import json
+import shutil
+import xml.etree.ElementTree as ET
 import math
 import base64
 
@@ -214,14 +217,6 @@ def portrait_mesh(width, height, start, yaw, tilt, kind):
 def rest_switch():
     # Metal samples subdivided textures slightly differently. At exactly the
     # accepted pose use the original quads. The mesh starts at the same UVs.
-    def condition(prop, value, op):
-        return (f'<TransitionViewModelCondition opValue="{op}">'
-                '<TransitionPropertyViewModelComparator><BindablePropertyNumber>'
-                f'<DataBindContext sourcePathIds="0:40-0:{prop}" propertyKey="636"/>'
-                '</BindablePropertyNumber></TransitionPropertyViewModelComparator>'
-                f'<TransitionValueNumberComparator value="{value}"/>'
-                '</TransitionViewModelCondition>')
-
     clips = []
     for moving in (0, 1):
         clips.append(f'<LinearAnimation duration="1" name="portrait_{moving}" id="0:{820+moving}">')
@@ -241,7 +236,139 @@ def rest_switch():
     return "\n".join(clips), layer
 
 
-def build_rml():
+def condition(prop, value, op):
+    return (f'<TransitionViewModelCondition opValue="{op}">'
+            '<TransitionPropertyViewModelComparator><BindablePropertyNumber>'
+            f'<DataBindContext sourcePathIds="0:40-0:{prop}" propertyKey="636"/>'
+            '</BindablePropertyNumber></TransitionPropertyViewModelComparator>'
+            f'<TransitionValueNumberComparator value="{value}"/>'
+            '</TransitionViewModelCondition>')
+
+
+def attention(horizontal, vertical, make_layer, output):
+    """Keep the original sampling path at neutral, including turned poses."""
+    kit = Path(__file__).resolve().parents[2] / 'art/eye_kit/duck'
+    apertures = json.loads((kit / 'apertures.json').read_text())['expressions']
+    (output / 'assets').mkdir(exist_ok=True)
+    props = ['farPupilX', 'farPupilY', 'nearPupilX', 'nearPupilY',
+             'lidR', 'lidL', 'browR', 'browL']
+    assets, clips, layers = [], [], []
+    eyes = ET.Element('Solo', name='AttentionEyes', id='0:50000', activeComponentId='0:50001')
+    # Inner tips in the kit canvases, far (R) then near (L).
+    pivots = {'open': [(40, 12), (159, 12)], 'worried': [(49, 5), (148, 5)],
+              'sleepy': [(48, 10), (157, 10)]}
+    for offset, expr in [(1, 'open'), (3, 'worried'), (4, 'sleepy')]:
+        spec = apertures[expr]
+        w, h = spec['canvas']
+        face = ET.SubElement(eyes, 'Node', name=expr, id=f'0:{50000+offset}',
+                             x='-22', y='-66', scaleX='0.82', scaleY='0.82')
+
+        def image(parent, stem, **kwargs):
+            name = f'eye_{expr}_{stem}'
+            file = f'assets/{name}.png'
+            src = kit / expr / (stem + '.png')
+            shutil.copyfile(src, output / file)
+            asset = f'0:{52000+len(assets)}'
+            assets.append(f'<ImageAsset file="{file}" name="{name}" id="{asset}"/>')
+            return ET.SubElement(parent, 'Image', name=name, assetId=asset, **kwargs)
+
+        for i, side in enumerate(('far', 'near')):
+            base = 51000 + offset*100 + i*50
+            eye = ET.SubElement(face, 'Node', name=side, id=f'0:{base}')
+            # Local affine approximation of portrait_mesh across each eye.
+            for a, tracks in horizontal.items():
+                tracks[base] = {13: 26.45*(a+1), 16: 1+(-.13 if i else .13)*(a+1)}
+            for p, tracks in vertical.items():
+                tracks[base] = {14: 27*p}
+            x, y = pivots[expr][i]
+            x, y = x-w/2, y-h/2
+            # The upper edge follows the crest less than the pupil line.
+            anchor = ET.SubElement(eye, 'Node', id=f'0:{base+5}')
+            for a, tracks in horizontal.items():
+                tracks[base+5] = {13: -4.5*(a+1)/tracks[base][16]}
+            for p, tracks in vertical.items():
+                tracks[base+5] = {14: -16*p}
+            brow = ET.SubElement(anchor, 'Node', id=f'0:{base+1}', x=str(x), y=str(y), name=side+'Brow')
+            image(brow, 'brow_'+side, x=str(-x), y=str(-y))
+            # As in the native probe, 100% replaces the entire interior.
+            # Mask the giggle sprite below its brows, one half per eye.
+            mask = ET.SubElement(eye, 'Shape', id=f'0:{base+6}')
+            ET.SubElement(mask, 'Rectangle', width='103', height='72',
+                          x='52' if i else '-52', y='36')
+            closure = ET.SubElement(eye, 'Solo', id=f'0:{base+7}', activeComponentId=f'0:{base+8}')
+            closed = ET.SubElement(closure, 'Node', id=f'0:{base+9}', name=side+'Closed')
+            ET.SubElement(closed, 'ClippingShape', sourceId=mask.get('id'))
+            ET.SubElement(closed, 'Image', assetId='0:116', y=str(2/.82))
+            eye = ET.SubElement(closure, 'Node', id=f'0:{base+8}', name=side+'Visible')
+            image(eye, side+'_rim')
+            if expr == 'sleepy':
+                image(eye, side+'_lidfix')
+            lids = ET.SubElement(eye, 'Solo', id=f'0:{base+3}', activeComponentId=f'0:{base+10}')
+            ET.SubElement(lids, 'Node', id=f'0:{base+10}', name='Open')
+            for n in range(1, 20):
+                image(lids, f'{side}_lid_{5*n:03}', id=f'0:{base+10+n}')
+            interior = ET.SubElement(eye, 'Node', id=f'0:{base+4}', name=side+'Interior')
+            mask = ET.SubElement(interior, 'Shape', name=side+'Opening', id=f'0:{base+2}')
+            path = ET.SubElement(mask, 'PointsPath', isClosed='true')
+            for vx, vy in spec['eyes'][side]['imageLocal']:
+                ET.SubElement(path, 'StraightVertex', x=str(vx), y=str(vy))
+            clip = ET.SubElement(interior, 'Node', name=side+'Clipped')
+            ET.SubElement(clip, 'ClippingShape', sourceId=mask.get('id'))
+            pupil = image(clip, side+'_pupil')
+            for k in range(2):
+                ET.SubElement(pupil, 'DataBindContext', propertyKey=str(13+k),
+                              sourcePathIds=f'0:40-0:{50+i*2+k}')
+            image(interior, side+'_white')
+
+    for i in range(2):
+        states = []
+        for n in range(21):
+            aid = 53000 + i*100 + n
+            states.append((n, f'0:{aid+50}', f'0:{aid}'))
+            clips.append(f'<LinearAnimation duration="1" name="{props[4+i]}_{n}" id="0:{aid}">')
+            for offset in (1, 3, 4):
+                base = 51000 + offset*100 + i*50
+                clips.append(keyed_obj(f'0:{base+3}', [(296, [kf_id(0, f'0:{base+10+(n if n < 20 else 0)}')])]))
+                clips.append(keyed_obj(f'0:{base+7}', [(296, [kf_id(0, f'0:{base+8+int(n == 20)}')])]))
+            clips.append('</LinearAnimation>')
+        layers.append(make_layer(props[4+i], f'0:{54+i}', states))
+        poses = []
+        for lift in (-1, 0, 1):
+            tracks = {}
+            for offset, expr in [(1, 'open'), (3, 'worried'), (4, 'sleepy')]:
+                y = pivots[expr][i][1] - apertures[expr]['canvas'][1]/2
+                tracks[51001+offset*100+i*50] = {14: y-6*lift, 15: math.radians((-6 if i else 6)*lift)}
+            poses.append((lift, tracks))
+        anim, layer = axis(props[6+i], 56+i, 54000+i*10, poses)
+        clips.append(anim)
+        layers.append(layer)
+
+    # A single switch prevents layered texture filtering from changing legacy frames.
+    for n, child in enumerate((50010, 50000)):
+        clips.extend([f'<LinearAnimation duration="1" name="attention_{n}" id="0:{54100+n}">',
+                      keyed_obj('0:50011', [(296, [kf_id(0, f'0:{child}')])]), '</LinearAnimation>'])
+    neutral = ''.join(condition(p, 0, 'equal') for p in range(50, 58))
+    transitions = [f'<StateTransition stateToId="0:54102">{neutral}</StateTransition>']
+    for e in (1, 4):
+        transitions.append(f'<StateTransition stateToId="0:54102">{condition(43,e,"equal")}</StateTransition>')
+    for p in range(50, 58):
+        terms = ''.join(condition(k, v, 'notEqual') for k, v in [(43,1), (43,4), (p,0)])
+        transitions.append(f'<StateTransition stateToId="0:54103">{terms}</StateTransition>')
+    layers.append(f"""<StateMachineLayer name="EyeSource">
+        <AnyState y="-140">{''.join(transitions)}</AnyState>
+        <ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:54102"/></EntryState>
+        <AnimationState x="180" animationId="0:54100" id="0:54102"/>
+        <AnimationState x="360" animationId="0:54101" id="0:54103"/>
+    </StateMachineLayer>""")
+    ET.indent(eyes)
+    return (ET.tostring(eyes, encoding='unicode'), '\n'.join(assets), '\n'.join(clips),
+            '\n'.join(layers), '\n'.join(f'<ViewModelPropertyNumber name="{name}" id="0:{p}"/>'
+                                       for p, name in enumerate(props, 50)),
+            '\n'.join(f'<ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:{p}"/>'
+                      for p in range(50, 58)))
+
+
+def build_rml(output=OUT_RML):
     rest, rest_layer = rest_switch()
     # -1 is the accepted three-quarter left view. Positive pitch looks down.
     horizontal = {a: {3491: {13: 40*(a+1)}, 410: {13: 12+5*(a+1)},
@@ -260,8 +387,6 @@ def build_rml():
     eyes = [portrait_mesh(w,h,2200+i*200,horizontal,vertical,'eyes')
             for i,(w,h) in enumerate([(211,139),(205,110),(211,130),(219,134)])]
     straps = [portrait_mesh(316,371,3000+i*200,horizontal,vertical,'strap') for i in range(2)]
-    yaw, yaw_layer = axis('headYaw', 46, 800, horizontal.items())
-    tilt, tilt_layer = axis('headTilt', 47, 810, vertical.items())
     # ==================== SKELETON GEOMETRY (720x720, GROUND Y=656) ====================
     PELVIS_X, PELVIS_Y = 356.0, 504.0
     PELVIS_LEN = 74.0
@@ -579,7 +704,7 @@ def build_rml():
     def emotion_clip(index, name, frames):
         timing = 'fps="24" duration="6" loopValue="oneShot"' if index == 4 else 'duration="1"'
         lines = [f'<LinearAnimation {timing} name="{name}" id="0:{510+index}">']
-        for solo in (330, 930):
+        for solo in ((330, 930) if index in (1, 4) else (330, 930, 50000)):
             keys = [kf_id(t, f'0:{solo+offset}') for t, offset in frames]
             lines.append(keyed_obj(f'0:{solo}', [(296, keys)]))
         return "\n".join(lines + ['</LinearAnimation>'])
@@ -693,6 +818,10 @@ def build_rml():
         (2, "0:742", "0:532"),
     ])
 
+    (eye_nodes, eye_assets, eye_clips, eye_layers, eye_props, eye_defaults) = attention(
+        horizontal, vertical, make_sm_layer, output.parent)
+    yaw, yaw_layer = axis('headYaw', 46, 800, horizontal.items())
+    tilt, tilt_layer = axis('headTilt', 47, 810, vertical.items())
     rml = f'''<Rive version="1" kind="fragment">
     <!-- ==================== BABY DUCK v3.0 ASSETS (BANDANA #3 + SATCHEL #10) ==================== -->
     <ImageAsset file="assets/torso_naked_34.png" name="torso_naked_34" id="0:100"/>
@@ -732,6 +861,7 @@ def build_rml():
     <ImageAsset file="assets/beak_blow.png" name="beak_blow" id="0:126"/>
 
 {speech_assets}
+{eye_assets}
     <ViewModel defaultInstanceId="0:41" name="DuckRigVM" id="0:40">
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
         <ViewModelPropertyNumber name="emotionState" id="0:43"/>
@@ -740,6 +870,7 @@ def build_rml():
 
         <ViewModelPropertyNumber name="headYaw" id="0:46"/>
         <ViewModelPropertyNumber name="headTilt" id="0:47"/>
+{eye_props}
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
@@ -747,6 +878,7 @@ def build_rml():
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:45"/>
             <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="0:46"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:47"/>
+{eye_defaults}
         </ViewModelInstance>
     </ViewModel>
 
@@ -850,6 +982,9 @@ def build_rml():
 
             </Node>
             <!-- +10% Wider Soulful Eyes & Lifted Brows! -->
+            <Solo name="EyeSource" id="0:50011" activeComponentId="0:50010">
+{eye_nodes}
+            <Node id="0:50010" name="LegacyEyes">
             <Solo name="EyeSampling" activeComponentId="0:330" id="0:830">
             <Solo activeComponentId="0:331" name="EyesSolo" id="0:330">
                 <Image x="-22" y="-66" scaleX="0.82" scaleY="0.82" assetId="0:115" name="Eyes_Open" id="0:331"/>
@@ -865,6 +1000,8 @@ def build_rml():
             </Solo>
             </Solo>
 
+            </Node>
+            </Solo>
             <Solo activeComponentId="0:325" id="0:831">
                 <Image x="-8" y="-68" scaleX="0.86" scaleY="0.86" assetId="0:111" name="DuckHeadBlank" id="0:325"/>
                 <Image x="-8" y="-68" scaleX="0.86" scaleY="0.86" assetId="0:111" name="TurnDuckHeadBlank" id="0:925">{head}</Image>
@@ -985,8 +1122,9 @@ def build_rml():
 {tilt}
 {rest}
 {pucker}
+{eye_clips}
 
-        <!-- ==================== 8-LAYER STATE MACHINE (MainRig) ==================== -->
+        <!-- ==================== STATE MACHINE (MainRig) ==================== -->
         <StateMachine name="MainRig" id="0:700">
 {sm_loco}
 {sm_emo}
@@ -996,13 +1134,14 @@ def build_rml():
 {tilt_layer}
 {rest_layer}
 {pucker_layer}
+{eye_layers}
         </StateMachine>
     </Artboard>
 </Rive>
 '''
-    with open(OUT_RML, "w", encoding="utf-8") as f:
+    with open(output, "w", encoding="utf-8") as f:
         f.write(rml)
-    print(f"Wrote {OUT_RML} ({len(rml.encode())} bytes)")
+    print(f"Wrote {output} ({len(rml.encode())} bytes)")
 
 
 if __name__ == "__main__":

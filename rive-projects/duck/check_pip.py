@@ -13,10 +13,10 @@ if not __debug__:
 scene = Path('scene.rml')
 original = scene.read_bytes()
 with tempfile.TemporaryDirectory() as d:
-    generator = Path('build_duck_v3_rml.py')
-    copy = Path(d) / generator.name
-    copy.write_bytes(generator.read_bytes())
-    subprocess.run([sys.executable, str(copy)], check=True)
+    from build_duck_v3_rml import build_rml
+    build_rml(Path(d) / 'scene.rml')
+    for art in (Path(d) / 'assets').glob('eye_*.png'):
+        assert art.read_bytes() == (Path('assets') / art.name).read_bytes(), art.name
     assert original == (Path(d) / 'scene.rml').read_bytes(), 'Rebuild scene.rml'
 root = ET.fromstring(original)
 ids = {e.attrib['id']:e for e in root.iter() if 'id' in e.attrib}
