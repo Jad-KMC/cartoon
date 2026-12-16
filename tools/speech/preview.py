@@ -4,7 +4,7 @@ Composites the bill drawings onto the native Dippa rest frame from PR 16
 (docs/native/bill-rest.png, bill located there by a least-squares fit) and renders
 original vs two jaw caps (default 28 and 34 px; the first round was 16 and 22) with identical audio and framing, at normal and half speed.
 
-    python3 -I tools/speech/preview.py CUES.json AUDIO.wav OUT_DIR [--line NAME] [--caps 28,34]
+    python3 -I tools/speech/preview.py CUES.json AUDIO.wav OUT_DIR [--line NAME] [--caps 28,34] [--frames 120]
 
 Writes OUT_DIR/{compare.mp4, compare-half.mp4, face-sheet.png, trace-<variant>.json,
 mapping.json, timings.json}. Audio starts at 1 s, 30 samples/s, 120 samples.
@@ -32,6 +32,7 @@ FPS, FRAMES, ONSET = 30, 120, 1.0
 LEGACY = ('part', 'rest', 'open', 'round', 'part', 'rest', 'round')  # tools/native/bill.py slots
 OOH = dict(start=0.03, end=0.17, jaw=0.75, round=1.0, note='Ooh (Rhubarb D, held rounded vowel)')
 CAPS = (28, 34)  # Todd, Dec 15: 16 and 22 px were too small, the original 50 px too big
+WINNER = 34      # Todd, Dec 16: 34 px picked
 
 
 def variants(caps=CAPS):
@@ -54,6 +55,21 @@ def place(bill, size=(720, 720)):
     s = FIT['scale']
     t = (1 / s, 0, -FIT['x'] / s, 0, 1 / s, -FIT['y'] / s)
     return bill.convert('RGBa').transform(size, Image.Transform.AFFINE, t, Image.Resampling.BICUBIC).convert('RGBA')
+
+
+def fill(img, m):
+    """Diffusion-fill the pixels in mask m from their surroundings."""
+    frame = np.asarray(img).astype(np.float32).copy()
+    ys, xs = np.nonzero(m)
+    y0, y1, x0, x1 = ys.min() - 2, ys.max() + 3, xs.min() - 2, xs.max() + 3
+    win = frame[y0:y1, x0:x1].copy()
+    mm = m[y0:y1, x0:x1]
+    win[mm] = win[~mm].mean(0)
+    for _ in range(400):
+        avg = (np.roll(win, 1, 0) + np.roll(win, -1, 0) + np.roll(win, 1, 1) + np.roll(win, -1, 1)) / 4
+        win[mm] = avg[mm]
+    frame[y0:y1, x0:x1] = win
+    return Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8), img.mode)
 
 
 def billless_frame():
@@ -148,6 +164,8 @@ def main(argv):
     line = argv[argv.index('--line') + 1] if '--line' in argv else 'ooh-a-treasure'
     overrides = [OOH] if line == 'ooh-a-treasure' else []
     caps = tuple(int(c) for c in argv[argv.index('--caps') + 1].split(',')) if '--caps' in argv else CAPS
+    global FRAMES
+    FRAMES = int(argv[argv.index('--frames') + 1]) if '--frames' in argv else FRAMES
     vs = variants(caps)
     out.mkdir(parents=True, exist_ok=True)
     timings = {}

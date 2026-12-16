@@ -1,5 +1,22 @@
 # Dippa speech pass · jaw comparison (opt-in diagnostic)
 
+**Round 3 (Dec 16): Todd picked the 34 px cap.** Winner pass in `winner/` (deterministic preview, not native):
+
+- `winner-ooh.mp4`, `winner-pip.mp4`: 34 px jaw with gaze (viewer +0.35 home, look left, look up-right),
+  three blinks (lid 35/75, closed ×2 on eyes_giggle like the rig, 75/35/10) and a head tilt (+0.10, −0.08 rad),
+  all from `tools/speech/attention.py` (one pure function of time shared with the native route). Eyes are
+  rebuilt from `art/eye_kit/duck` with the vector apertures; the tilt rotates a soft head mask about the neck,
+  so a faint line can show at the neck in the preview only.
+- `pip-compare.mp4`, `pip-compare-half.mp4`: original vs 34 px on a second line: "Pip, bring me my blue boat."
+  / held "Ooooooh." / fast "Look, look, a big red ball by the boat!" / 1 s silence. **Stand-in voice:**
+  espeak-ng (robotic), Rhubarb 1.14.0 with the dialog text (`tools/speech/fixtures/pip-blue-boat.*`).
+  Astra should regenerate it with macOS `say`.
+- All four lip contacts (A) in line 2 have samples inside them and every one is closed (0 px). Peak jaw
+  16 px; this voice gives no D cue, so the tongue (past ~28 px) does not show in speech yet, only at the cap.
+  The held "Ooh" is F: round, 0.30 × 34 = 10 px.
+
+Native winner (Mac): see the command block below (`--winner`).
+
 **Round 2 (Dec 15, evening):** Todd found 16 and 22 px too small (the original open drop is about 50 px).
 `preview/` now compares the original, a **28 px** cap and a **34 px** cap. Rounded vowels keep the same
 ratio (14/22): 18 px and 22 px. The painted tongue starts to show past about 28 px of drop. In this line the widest moment is the rounded "Ooh" (18 / 22 px), so the tongue
@@ -74,7 +91,7 @@ both clips, 290 KB and 350 KB.
 
 ## Tests
 
-    python3 -m unittest discover -s tools/speech -p 'test_*.py'   # 23 tests, incl. node vs rhubarb.ts
+    python3 -m unittest discover -s tools/speech -p 'test_*.py'   # 25 tests, incl. node vs rhubarb.ts
     (cd performance-engine && npm test)                            # 87
     (cd remotion-studio && npm run test:rig && npm run typecheck)
 
@@ -87,13 +104,23 @@ From the repository root of this branch, after the PR 16 bench setup in `docs/na
 set -e
 python3 -m unittest discover -s tools/speech -p 'test_*.py'
 python3 tools/native/speech_render.py build/native/bench/out/duck.json build/native/bench/public/duck.wav --caps 28,34
+# winner: 34 px + gaze, blink, tilt on the attention probe's controls, on both lines
+python3 tools/native/speech_render.py build/native/bench/out/duck.json build/native/bench/public/duck.wav --winner
+say -v Samantha -r 180 -o build/native/bench/public/pip.wav --data-format=LEI16@22050 \
+  'Pip, bring me my blue boat. [[slnc 300]] Ooooooh. [[slnc 300]] [[rate 260]] Look, look, a big red ball by the boat! [[slnc 1000]]'
+printf 'Pip, bring me my blue boat. Ooooooh. Look, look, a big red ball by the boat!\n' > build/native/bench/out/pip.txt
+rhubarb -f json -d build/native/bench/out/pip.txt -o build/native/bench/out/pip.json build/native/bench/public/pip.wav
+python3 tools/native/speech_render.py build/native/bench/out/pip.json build/native/bench/public/pip.wav \
+  --line pip-blue-boat --frames 270 --winner
 python3 tools/native/bill_render.py            # 12 Hz four-drawing clip, now with the studio table
 python3 tools/native/bill_render.py --legacy   # optional: rebuilds the PR 16 baseline
 ```
 
-`speech_render.py` writes `docs/native/speech/native-{original,cap28,cap34}.mp4`,
-`native-compare.mp4` (the preview's framing), `speech-mapping-*.json` (cache key, mapping, samples) and
-`native-timings.json` (build/capture seconds, PNG bytes, peak RSS). Each variant is a disposable
+`speech_render.py` writes `docs/native/speech/native-<line>-<variant>.mp4`,
+`native-compare-<line>.mp4` (the preview's framing), `speech-mapping-<line>-<variant>.json` (cache key,
+mapping, samples) and `native-timings-<line>*.json` (build/capture seconds, PNG bytes, peak RSS).
+`--winner` adds `Rig.head()` (layered eyes, HeadAim) and writes gaze, lids, closure and `headTiltRad` per
+sample from `tools/speech/attention.py`; `billShift` stays 0. Each variant is a disposable
 project at `build/native/duck-speech-<variant>-<key>`; the key covers sample rate, mapping, art hash,
 overrides and curve version. For the capped variants the BeakSolo slots are emptied, and a `SpeechBill` node
 at the placement holds only the drawings used, each with its own `speechPoseNN` opacity. Exactly one is 1 per sample.

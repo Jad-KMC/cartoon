@@ -29,33 +29,53 @@ from compose import movie, bench, out  # noqa: E402
 from curve import compile_line, sample, CURVE_VERSION  # noqa: E402
 import jaw  # noqa: E402
 import preview  # noqa: E402
+import attention as att  # noqa: E402
 
 FPS, FRAMES, ONSET = 30, 120, 1.0
 LEGACY_SLOTS = preview.LEGACY
 
 
-def picks_for(name, cap, cues):
+def overrides_for(line):
+    return [preview.OOH] if line == 'ooh-a-treasure' else []
+
+
+def picks_for(name, cap, cues, line='ooh-a-treasure'):
     if cap is None:
         rows = [dict(i=i, t=i / FPS, cue=cue_at(cues, i / FPS - ONSET)) for i in range(FRAMES)]
         for r in rows:
             r['beakPhoneme'] = STUDIO['duck'][r['cue']]
         return rows, None
-    curve = compile_line(cues, cap, start=ONSET, overrides=[preview.OOH], clip=(0.0, FRAMES / FPS))
+    curve = compile_line(cues, cap, start=ONSET, overrides=overrides_for(line), clip=(0.0, FRAMES / FPS))
     rows = sample(curve, FPS, FRAMES)
     return rows, curve
 
 
-def cache_key(name, cap, used):
+def cache_key(name, cap, used, line='ooh-a-treasure'):
     blob = json.dumps(dict(variant=name, cap=cap, fps=FPS, frames=FRAMES, onset=ONSET, curve=CURVE_VERSION,
-                           art=jaw.art_hash(), overrides=[preview.OOH], mapping=used,
+                           art=jaw.art_hash(), overrides=overrides_for(line), mapping=used, line=line,
                            studio=STUDIO['duck']), sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
-def run_variant(name, cap, cues, wav, fam, timings):
-    rows, curve = picks_for(name, cap, cues)
+def attention_data(t):
+    """Gaze, blink and tilt for one sample, in the attention probe's controls (open expression)."""
+    a = att.at(t)
+    man = json.loads((Path('art/eye_kit/duck') / 'manifest.json').read_text())['expressions']['open']['eyes']
+    d = dict(emotionState=0, headTiltRad=a['tilt'], billShift=0)
+    for side in ('far', 'near'):
+        x, y = att.envelope(man[side]['gazeEnvelope']['radiiPx'], a['gx'], a['gy'])
+        d.update({side + 'PupilX': x, side + 'PupilY': y, side + 'Shift': 0, side + 'Scale': 1})
+        for level in att.LID_LEVELS:
+            d[side + 'Lid' + str(level)] = int(not a['closed'] and a['lid'] == level)
+        d[side + 'Closed'] = int(a['closed'])
+        d[side + 'Visible'] = 1 - d[side + 'Closed']
+    return d
+
+
+def run_variant(name, cap, cues, wav, fam, timings, line='ooh-a-treasure', attend=False):
+    rows, curve = picks_for(name, cap, cues, line)
     used = sorted({tuple(r['pick']) for r in rows}, key=lambda p: (p[1], p[0])) if curve else []
-    keyhash = cache_key(name, cap, [list(p) for p in used])
+    keyhash = cache_key(name + ('+attention' if attend else ''), cap, [list(p) for p in used], line)
     folder = root / f'duck-speech-{name}-{keyhash}'
     if (folder / f'f{FRAMES - 1:03}.png').exists() and (folder / 'cache-key.txt').exists():
         # checked before Rig(), which re-extracts the pinned project over the folder
@@ -63,6 +83,8 @@ def run_variant(name, cap, cues, wav, fam, timings):
         return type('Cached', (), {'path': folder})(), rows, used, keyhash
     rig = Rig('duck', f'speech-{name}-{keyhash}')
     t0 = time.time()
+    if attend:
+        rig.head()  # layered eyes, HeadAim tilt and billShift, as in the attention probe
     if curve is None:
         frames = [dict(locomotionState=0, beakPhoneme=r['beakPhoneme']) for r in rows]
     else:
@@ -88,6 +110,8 @@ def run_variant(name, cap, cues, wav, fam, timings):
         for r in rows:
             k = index[tuple(r['pick'])]
             d = dict(locomotionState=0, beakPhoneme=STUDIO['duck']['X'])
+            if attend:
+                d.update(attention_data(r['t']))
             d.update({f'speechPose{j:02d}': int(j == k) for j in range(len(used))})
             frames.append(d)
     rig.save()
@@ -102,11 +126,16 @@ def run_variant(name, cap, cues, wav, fam, timings):
 
 
 def main(argv):
-    caps = tuple(int(c) for c in argv[argv.index('--caps') + 1].split(',')) if '--caps' in argv else preview.CAPS
-    pos = [a for i, a in enumerate(argv[1:], 1) if not a.startswith('--') and argv[i - 1] != '--caps']
+    global FRAMES
+    opt = lambda k, d: argv[argv.index(k) + 1] if k in argv else d
+    caps = tuple(int(c) for c in opt('--caps', ','.join(map(str, preview.CAPS))).split(','))
+    FRAMES = int(opt('--frames', FRAMES))
+    line = opt('--line', 'ooh-a-treasure')
+    winner = '--winner' in argv
+    pos = [a for i, a in enumerate(argv[1:], 1) if not a.startswith('--') and argv[i - 1] not in ('--caps', '--frames', '--line')]
     cues_path = Path(pos[0]) if pos else bench / 'out/duck.json'
     wav = Path(pos[1]) if len(pos) > 1 else bench / 'public/duck.wav'
-    vs = preview.variants(caps)
+    vs = [('winner', f'Jaw cap {preview.WINNER} px + gaze, blink, tilt', preview.WINNER)] if winner else preview.variants(caps)
     cues = json.loads(cues_path.read_text())['mouthCues']
     dest = out / 'speech'
     dest.mkdir(parents=True, exist_ok=True)
@@ -114,16 +143,22 @@ def main(argv):
     timings = {}
     results = {}
     for name, _, cap in vs:
-        rig, rows, used, keyhash = run_variant(name, cap, cues, wav, fam, timings)
+        rig, rows, used, keyhash = run_variant(name, cap, cues, wav, fam, timings, line, attend=winner)
         results[name] = rig
-        (dest / f'speech-mapping-{name}.json').write_text(json.dumps(dict(
-            variant=name, cap=cap, cacheKey=keyhash, sampleRate=FPS, curveVersion=CURVE_VERSION,
-            artHash=jaw.art_hash(), overrides=[preview.OOH] if cap else [],
+        tag = f'{line}-{name}'
+        (dest / f'speech-mapping-{tag}.json').write_text(json.dumps(dict(
+            line=line, variant=name, cap=cap, cacheKey=keyhash, sampleRate=FPS, curveVersion=CURVE_VERSION,
+            artHash=jaw.art_hash(), overrides=overrides_for(line) if cap else [],
+            attention=dict(gaze=att.GAZE, tilt=att.TILT, blinks=att.BLINKS) if winner else None,
             index={jaw.key(*p): k for k, p in enumerate(used)},
             samples=[dict(r, pick=list(r['pick'])) if 'pick' in r else r for r in rows]), indent=0))
-        movie(rig.path, f'speech/native-{name}.mp4', wav, fps=FPS)
+        movie(rig.path, f'speech/native-{tag}.mp4', wav, fps=FPS)
+    if winner:
+        (dest / f'native-timings-{line}-winner.json').write_text(json.dumps(timings, indent=1))
+        print(json.dumps(timings, indent=1))
+        return
     # side by side, same framing as the deterministic preview
-    side = root / 'speech-compare'
+    side = root / f'speech-compare-{line}'
     side.mkdir(exist_ok=True)
     labels = [lab for _, lab, _ in vs]
     t0 = time.time()
@@ -131,14 +166,14 @@ def main(argv):
         frames = [preview.Image.open(results[n].path / f'f{i:03}.png').convert('RGB') for n, _, _ in vs]
         preview.panel_frame(frames, labels, f'native Rive 1.14.1 · sample {i + 1}/{FRAMES} at {FPS}/s').save(
             side / f'f{i:03}.png')
-    movie(side, 'speech/native-compare.mp4', wav, fps=FPS)
+    movie(side, f'speech/native-compare-{line}.mp4', wav, fps=FPS)
     timings['compare_s'] = round(time.time() - t0, 2)
     try:
         import resource
         timings['max_rss_mb'] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1 << 20 if sys.platform == 'darwin' else 1 << 10), 1)
     except ImportError:
         pass
-    (dest / 'native-timings.json').write_text(json.dumps(timings, indent=1))
+    (dest / f'native-timings-{line}.json').write_text(json.dumps(timings, indent=1))
     print(json.dumps(timings, indent=1))
 
 

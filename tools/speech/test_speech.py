@@ -251,5 +251,24 @@ class Drawings(unittest.TestCase):
         self.assertLess(narrow, wide * 0.8)
 
 
+class Attention(unittest.TestCase):
+    def test_blinks_close_and_reopen(self):
+        import attention as A
+        for b in A.BLINKS:
+            seq = [A.at(b + (i + 0.5) / FPS) for i in range(len(A.BLINK_STEPS) + 1)]
+            self.assertEqual(sum(s['closed'] for s in seq), 2)
+            self.assertEqual(seq[-1]['lid'], 0)
+            self.assertTrue(all(s['lid'] in [0] + A.LID_LEVELS for s in seq))
+
+    def test_pure_function_and_home_gaze(self):
+        import attention as A
+        ts = [i / FPS for i in range(270)]
+        a = [A.at(t) for t in ts]
+        self.assertEqual(a, [A.at(t) for t in ts])
+        self.assertEqual((a[0]['gx'], a[0]['gy'], a[0]['tilt']), (A.VIEWER[0], A.VIEWER[1], 0.0))
+        self.assertAlmostEqual(A.at(8.0)['tilt'], 0.0)
+        self.assertTrue(max(abs(x['tilt']) for x in a) <= 0.1 + 1e-9)
+
+
 if __name__ == '__main__':
     unittest.main()
