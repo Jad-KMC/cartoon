@@ -1,5 +1,6 @@
 import {dippaSpeech} from './dippa-speech';
 import {lowerDippa} from './dippa-attention';
+import {DozloView, lowerDozlo, swapLid} from './dozlo-attention';
 import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
 import {getPhonemeAtTime} from './rhubarb';
 import {format, isError, plan, sampleAt} from '@wattle/performance-engine';
@@ -18,7 +19,9 @@ function index(map:Record<string,number>, name:string) {
 }
 
 export function bind(id:CharacterId, key:CharacterKeyframe, phoneme:number) {
-  if ((key.viewAngle ?? 'three_quarter') !== 'three_quarter' || key.gazeX || key.gazeY ||
+  const view = key.viewAngle ?? 'three_quarter';
+  // Dozlo's drawn front view is a performance-route control (planScene adds headYaw and the swap blink).
+  if ((view !== 'three_quarter' && !(id === 'koala' && view === 'front')) || key.gazeX || key.gazeY ||
       (key.handPose ?? 'relaxed') !== 'relaxed' || (id === 'duck' && key.yawn))
     throw Error(id + ' unsupported pose at ' + key.sec + 's');
   return {
@@ -34,9 +37,11 @@ export function bind(id:CharacterId, key:CharacterKeyframe, phoneme:number) {
 // Capture, RivePuppet, PropTransfer and the ownership probe all read it.
 // The legacy route (no performance fields) is byte-identical to the accepted pipeline.
 // PIPE-BIND: Dippa's semantic attention (gaze, lids, brows) becomes her native pupil, lid and
-// brow data with browDrop=16 on the performance route only; Dozlo passes through until section 3.
+// brow data with browDrop=16, and Dozlo's into his pupils, lids, brows and drawn view (headYaw),
+// on the performance route only.
 export const adapters: Adapters = {bind, phonemeAt: (d, id, sec) => getPhonemeAtTime(d as never, id, sec).phoneme,
-  lower: (id, data, {flipX}) => id === 'duck' ? lowerDippa(data, flipX) : data};
+  lower: (id, data, {flipX}) => id === 'duck' ? lowerDippa(data, flipX)
+    : lowerDozlo(data, {flipX, view:'three_quarter', swapLid:0})};
 
 const plans = new WeakMap<object, Map<string, FrameManifest>>();
 export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='production'): FrameManifest {
@@ -53,8 +58,17 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
     sceneAdapters = {...adapters, phonemeAt: (d,id,sec) =>
       id === 'duck' ? speech(sec) : adapters.phonemeAt(d,id,sec)};
   }
+  const dozlo = dozloViews(scene, hz);
+  if (dozlo.usesFront) {
+    const base = sceneAdapters;
+    sceneAdapters = {...base, lower: (id, data, at) => id === 'koala'
+      ? lowerDozlo(data, {flipX:at.flipX, view:dozlo.viewAt(at.ms), swapLid:swapLid(at.ms, dozlo.crossings, dozlo.holdMs)})
+      : base.lower!(id, data, at)};
+  }
   const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:scene.mixer === true});
   if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');
+  if (dozlo.usesFront && manifest.route !== 'performance')
+    throw Error('Dozlo front view needs the performance route (add performanceVersion and performances) in ' + scene.id);
   byOpts.set(key, manifest);
   return manifest;
 }
@@ -87,4 +101,25 @@ export function ownsProp(scene:EpisodeScene,id:CharacterId,frame:number,fps:numb
   const ms = sampleAt(planScene(scene, fps, hz), id, frame).ms;
   if (typeof held[ms] !== 'boolean') throw Error('Missing ownership for '+id+' at '+ms);
   return held[ms];
+}
+
+// Dozlo's view per keyframe: a swap happens at a key whose view differs from the previous one.
+// Astra's rule: both lids closed on the last old and the first new drawing, open or worried only.
+function dozloViews(scene:EpisodeScene, hz:number) {
+  const keys = scene.characters.koala ?? [];
+  const viewOf = (k:CharacterKeyframe):DozloView => k.viewAngle === 'front' ? 'front' : 'three_quarter';
+  const crossings:number[] = [];
+  keys.forEach((k, i) => {
+    if (i && viewOf(k) !== viewOf(keys[i - 1])) {
+      for (const e of [keys[i - 1].emotion ?? 'happy', k.emotion ?? 'happy'])
+        if (e !== 'happy' && e !== 'worried')
+          throw Error(`Dozlo turns at ${k.sec}s with emotion ${e}; use happy or worried (sleepy and laugh cannot blink)`);
+      crossings.push(Math.round(k.sec * 1000));
+    }
+  });
+  return {
+    crossings, usesFront: keys.some(k => viewOf(k) === 'front'),
+    holdMs: Math.max(Math.ceil(1000 / hz) + 1, 63),   // and at least Astra's 125 ms (3 frames at 24 fps)
+    viewAt: (ms:number) => viewOf(keys.filter(k => Math.round(k.sec * 1000) <= ms).at(-1) ?? keys[0]),
+  };
 }

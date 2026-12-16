@@ -11,7 +11,7 @@
   "koala": {
    "rig": "koala",
    "displayName": "Dozlo",
-   "revision": "0795ce1ad829ec120603ed6c20d71fb21eac468b",
+   "revision": "72b2c3262632dfb527d2bf537df508f07580c32e",
    "artboard": {
     "width": 720,
     "height": 720
@@ -104,7 +104,7 @@
     {
      "channel": "gazeX",
      "kind": "continuous",
-     "status": "proposed",
+     "status": "wired",
      "nativeProperty": null,
      "type": "number",
      "neutral": 0,
@@ -113,7 +113,7 @@
       1
      ],
      "units": "normalized",
-     "sign": "positive = screen right",
+     "sign": "positive screen right",
      "space": "screen, before mirroring",
      "affects": [
       "gazeY"
@@ -123,13 +123,19 @@
       "three_quarter"
      ],
      "calibration": "missing: Dozlo layered eye art (ART-EYES, after Dippa is proven)",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Adapter-owned (remotion-studio src/lib/dozlo-attention.ts): gazeX and gazeY together become far/near pupil offsets through the open or worried kit envelope, mirrored once for flipX; same on the front and right drawings (front registration is inside the rig). Viewer (-0.35, 0). Sleepy and laugh keep their swaps (pupils 0). Parity with tools/native/dozlo_production.py pose() is tested.",
+     "nativeProperties": [
+      "farPupilX",
+      "farPupilY",
+      "nearPupilX",
+      "nearPupilY"
+     ]
     },
     {
      "channel": "gazeY",
      "kind": "continuous",
-     "status": "proposed",
+     "status": "wired",
      "nativeProperty": null,
      "type": "number",
      "neutral": 0,
@@ -138,7 +144,7 @@
       1
      ],
      "units": "normalized",
-     "sign": "positive = screen down",
+     "sign": "positive down",
      "space": "screen, before mirroring",
      "affects": [
       "gazeX"
@@ -148,8 +154,14 @@
       "three_quarter"
      ],
      "calibration": "missing: Dozlo layered eye art (ART-EYES, after Dippa is proven)",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Lowered together with gazeX (see gazeX).",
+     "nativeProperties": [
+      "farPupilX",
+      "farPupilY",
+      "nearPupilX",
+      "nearPupilY"
+     ]
     },
     {
      "channel": "headTurn",
@@ -271,8 +283,8 @@
     {
      "channel": "lidL",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "lidL",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -280,7 +292,7 @@
       1
      ],
      "units": "closure",
-     "sign": "1 = closed",
+     "sign": "positive closes",
      "space": "anatomical left",
      "affects": [],
      "incompatibleActions": [
@@ -290,14 +302,14 @@
       "three_quarter"
      ],
      "calibration": "missing: Dozlo lid and brow layers",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical L = far eye (screen right). Closure x 20 rounded to the native step (painted lids; 20 hides white and pupil). The adapter also closes both lids around every front/three-quarter view swap. Open and worried only."
     },
     {
      "channel": "lidR",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "lidR",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -305,7 +317,7 @@
       1
      ],
      "units": "closure",
-     "sign": "1 = closed",
+     "sign": "positive closes",
      "space": "anatomical right",
      "affects": [],
      "incompatibleActions": [
@@ -315,22 +327,22 @@
       "three_quarter"
      ],
      "calibration": "missing: Dozlo lid and brow layers",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical R = near eye (screen left). See lidL."
     },
     {
      "channel": "browL",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "browL",
      "type": "number",
      "neutral": 0,
      "range": [
       -1,
       1
      ],
-     "units": "normalized",
-     "sign": "positive = lift",
+     "units": "normalized lift",
+     "sign": "positive lifts",
      "space": "anatomical left",
      "affects": [],
      "incompatibleActions": [],
@@ -338,22 +350,22 @@
       "three_quarter"
      ],
      "calibration": "missing: Dozlo lid and brow layers",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical L = far. 1:1 with native browL (-6v source px, -6v deg about the inner tip). Open and worried only."
     },
     {
      "channel": "browR",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "browR",
      "type": "number",
      "neutral": 0,
      "range": [
       -1,
       1
      ],
-     "units": "normalized",
-     "sign": "positive = lift",
+     "units": "normalized lift",
+     "sign": "positive lifts",
      "space": "anatomical right",
      "affects": [],
      "incompatibleActions": [],
@@ -361,8 +373,8 @@
       "three_quarter"
      ],
      "calibration": "missing: Dozlo lid and brow layers",
-     "evidence": null,
-     "notes": ""
+     "evidence": "Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Not verified: no engine-planned shot rendered natively yet.",
+     "notes": "Anatomical R = near. 1:1 with native browR (+6v deg). Open and worried only."
     },
     {
      "channel": "mouthCurve",

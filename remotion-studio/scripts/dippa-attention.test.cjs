@@ -60,8 +60,8 @@ assert.equal(viewer.data.nearPupilX, 8.05);
 const leftward = duck.find(s => s.ms >= 4800);
 assert.ok(leftward.data.farPupilX < 0 && leftward.data.nearPupilX < 0, 'looks screen-left at Dozlo');
 assert.ok(duck.some(s => s.data.lidL === 20), 'automatic blink reaches the closed arc');
-// Koala controls are still proposed: nothing new reaches Dozlo's rig.
-for (const s of probe.actors.koala.samples) assert.ok(!('gazeX' in s.data) && !('lidL' in s.data));
+// Dozlo goes through his own adapter: no semantic gaze reaches his rig, and he stays in the right view.
+for (const s of probe.actors.koala.samples) assert.ok(!('gazeX' in s.data) && s.data.headYaw === 1);
 // Production mode accepts only verified controls: an explicit gaze request is refused until Todd
 // signs off a native render of an engine-planned shot.
 assert.throws(() => planScene(perf, 30, 12, 'production'), /E_UNSUPPORTED.*gazeX is wired on duck/);

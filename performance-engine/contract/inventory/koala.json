@@ -1,14 +1,38 @@
 {
  "inventoryVersion": 1,
  "rig": "koala",
- "revision": "0795ce1ad829ec120603ed6c20d71fb21eac468b",
- "source": "0795ce1ad829ec120603ed6c20d71fb21eac468b:rive-projects/koala/scene.rml",
+ "revision": "72b2c3262632dfb527d2bf537df508f07580c32e",
+ "source": "72b2c3262632dfb527d2bf537df508f07580c32e:rive-projects/koala/scene.rml",
  "artboard": {
   "name": "KoalaRig",
   "width": 720,
   "height": 720
  },
  "inputs": {
+  "browL": {
+   "property": "0:57",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PreserveRest",
+   "values": {
+    "0": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "browR": {
+   "property": "0:56",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PreserveRest",
+   "values": {
+    "0": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
   "emotionState": {
    "property": "0:43",
    "type": "number",
@@ -25,6 +49,30 @@
     0
    ]
   },
+  "farPupilX": {
+   "property": "0:50",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PreserveRest",
+   "values": {
+    "0": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "farPupilY": {
+   "property": "0:51",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PreserveRest",
+   "values": {
+    "0": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
   "handPose": {
    "property": "0:45",
    "type": "number",
@@ -32,6 +80,95 @@
    "layer": null,
    "values": {},
    "transitionMs": []
+  },
+  "headTilt": {
+   "property": "0:48",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PreserveRest",
+   "values": {
+    "0": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "headYaw": {
+   "property": "0:47",
+   "type": "number",
+   "default": 1.0,
+   "layer": "PaintedView",
+   "values": {
+    "0": "frontPlate",
+    "1": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "lidL": {
+   "property": "0:55",
+   "type": "number",
+   "default": 0.0,
+   "layer": "lidL",
+   "values": {
+    "0": "attentionMode1",
+    "1": "lidL_1",
+    "2": "lidL_2",
+    "3": "lidL_3",
+    "4": "lidL_4",
+    "5": "lidL_5",
+    "6": "lidL_6",
+    "7": "lidL_7",
+    "8": "lidL_8",
+    "9": "lidL_9",
+    "10": "lidL_10",
+    "11": "lidL_11",
+    "12": "lidL_12",
+    "13": "lidL_13",
+    "14": "lidL_14",
+    "15": "lidL_15",
+    "16": "lidL_16",
+    "17": "lidL_17",
+    "18": "lidL_18",
+    "19": "lidL_19",
+    "20": "lidL_20"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "lidR": {
+   "property": "0:54",
+   "type": "number",
+   "default": 0.0,
+   "layer": "lidR",
+   "values": {
+    "0": "attentionMode1",
+    "1": "lidR_1",
+    "2": "lidR_2",
+    "3": "lidR_3",
+    "4": "lidR_4",
+    "5": "lidR_5",
+    "6": "lidR_6",
+    "7": "lidR_7",
+    "8": "lidR_8",
+    "9": "lidR_9",
+    "10": "lidR_10",
+    "11": "lidR_11",
+    "12": "lidR_12",
+    "13": "lidR_13",
+    "14": "lidR_14",
+    "15": "lidR_15",
+    "16": "lidR_16",
+    "17": "lidR_17",
+    "18": "lidR_18",
+    "19": "lidR_19",
+    "20": "lidR_20"
+   },
+   "transitionMs": [
+    0
+   ]
   },
   "locomotionState": {
    "property": "0:42",
@@ -71,6 +208,30 @@
     0
    ]
   },
+  "nearPupilX": {
+   "property": "0:52",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PreserveRest",
+   "values": {
+    "0": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "nearPupilY": {
+   "property": "0:53",
+   "type": "number",
+   "default": 0.0,
+   "layer": "PreserveRest",
+   "values": {
+    "0": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
   "outfitId": {
    "property": "0:46",
    "type": "number",
@@ -86,8 +247,205 @@
    ]
   }
  },
- "dataBindings": [],
+ "dataBindings": [
+  {
+   "property": "nearPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "near_pupil"
+  },
+  {
+   "property": "nearPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "near_pupil"
+  },
+  {
+   "property": "farPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "far_pupil"
+  },
+  {
+   "property": "farPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "far_pupil"
+  },
+  {
+   "property": "nearPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "near_pupil"
+  },
+  {
+   "property": "nearPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "near_pupil"
+  },
+  {
+   "property": "farPupilX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "far_pupil"
+  },
+  {
+   "property": "farPupilY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "far_pupil"
+  },
+  {
+   "property": "headYaw",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "DrawnYaw"
+  },
+  {
+   "property": "headTilt",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "DrawnTilt"
+  },
+  {
+   "property": "browR",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "browR"
+  },
+  {
+   "property": "browL",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "browL"
+  }
+ ],
  "animations": [
+  {
+   "name": "attentionMode0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "DrawnSurfaces": [
+     "opacity"
+    ],
+    "KoalaHeadBlank": [
+     "opacity"
+    ],
+    "Painted_Eyes_Open": [
+     "opacity"
+    ],
+    "Painted_Eyes_Worried": [
+     "opacity"
+    ],
+    "Rest_Eyes_Open": [
+     "opacity"
+    ],
+    "Rest_Eyes_Worried": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "attentionMode1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "DrawnSurfaces": [
+     "opacity"
+    ],
+    "KoalaHeadBlank": [
+     "opacity"
+    ],
+    "Painted_Eyes_Open": [
+     "opacity"
+    ],
+    "Painted_Eyes_Worried": [
+     "opacity"
+    ],
+    "Rest_Eyes_Open": [
+     "opacity"
+    ],
+    "Rest_Eyes_Worried": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "browL_-1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "farBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browL_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "farBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browL_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "farBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browR_-1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "nearBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browR_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "nearBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "browR_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "nearBrow": [
+     "rotation",
+     "y"
+    ]
+   }
+  },
   {
    "name": "crouch",
    "fps": 60,
@@ -153,6 +511,205 @@
    }
   },
   {
+   "name": "drawnTilt0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "y"
+    ],
+    "MeshVertex": [
+     "25"
+    ],
+    "MouthSolo": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "drawnTilt1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "y"
+    ],
+    "MeshVertex": [
+     "25"
+    ],
+    "MouthSolo": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "drawnTilt2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "y"
+    ],
+    "MeshVertex": [
+     "25"
+    ],
+    "MouthSolo": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "drawnYaw0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "x"
+    ],
+    "MeshVertex": [
+     "24"
+    ],
+    "MouthSolo": [
+     "x"
+    ],
+    "PupilRegistration": [
+     "x"
+    ],
+    "ViewRegistration": [
+     "y"
+    ],
+    "openfar": [
+     "scaleX",
+     "x"
+    ],
+    "opennear": [
+     "x"
+    ],
+    "worriedfar": [
+     "scaleX",
+     "x"
+    ],
+    "worriednear": [
+     "x"
+    ]
+   }
+  },
+  {
+   "name": "drawnYaw1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "x"
+    ],
+    "MeshVertex": [
+     "24"
+    ],
+    "MouthSolo": [
+     "x"
+    ],
+    "PupilRegistration": [
+     "x"
+    ],
+    "ViewRegistration": [
+     "y"
+    ],
+    "openfar": [
+     "scaleX",
+     "x"
+    ],
+    "opennear": [
+     "x"
+    ],
+    "worriedfar": [
+     "scaleX",
+     "x"
+    ],
+    "worriednear": [
+     "x"
+    ]
+   }
+  },
+  {
+   "name": "drawnYaw2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "x"
+    ],
+    "MeshVertex": [
+     "24"
+    ],
+    "MouthSolo": [
+     "x"
+    ],
+    "PupilRegistration": [
+     "x"
+    ],
+    "ViewRegistration": [
+     "y"
+    ],
+    "openfar": [
+     "scaleX",
+     "x"
+    ],
+    "opennear": [
+     "x"
+    ],
+    "worriedfar": [
+     "scaleX",
+     "x"
+    ],
+    "worriednear": [
+     "x"
+    ]
+   }
+  },
+  {
+   "name": "drawnYaw3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "EyesSolo": [
+     "x"
+    ],
+    "MeshVertex": [
+     "24"
+    ],
+    "MouthSolo": [
+     "x"
+    ],
+    "PupilRegistration": [
+     "x"
+    ],
+    "ViewRegistration": [
+     "y"
+    ],
+    "openfar": [
+     "scaleX",
+     "x"
+    ],
+    "opennear": [
+     "x"
+    ],
+    "worriedfar": [
+     "scaleX",
+     "x"
+    ],
+    "worriednear": [
+     "x"
+    ]
+   }
+  },
+  {
    "name": "eyes_laugh",
    "fps": 60,
    "frames": 1,
@@ -192,6 +749,17 @@
    "loop": "oneShot",
    "keys": {
     "EyesSolo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "frontPlate",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "DrawnSurfaces": [
      "soloActiveComponentId"
     ]
    }
@@ -385,6 +953,720 @@
     ],
     "TorsoBone": [
      "rotation"
+    ]
+   }
+  },
+  {
+   "name": "lidL_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_10",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_11",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_12",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_13",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_14",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_15",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_16",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_17",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_18",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_19",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_20",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidL_9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "far_pupil": [
+     "opacity"
+    ],
+    "far_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_10",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_11",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_12",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_13",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_14",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_15",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_16",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_17",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_18",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_19",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_20",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "lidR_9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ],
+    "near_pupil": [
+     "opacity"
+    ],
+    "near_white": [
+     "opacity"
     ]
    }
   },
@@ -802,6 +2084,17 @@
     ],
     "TorsoBone": [
      "rotation"
+    ]
+   }
+  },
+  {
+   "name": "rightPlate",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "DrawnSurfaces": [
+     "soloActiveComponentId"
     ]
    }
   },
@@ -1348,6 +2641,13 @@
     "Mouth_Blow"
    ],
    "keyedBy": [
+    "drawnTilt0",
+    "drawnTilt1",
+    "drawnTilt2",
+    "drawnYaw0",
+    "drawnYaw1",
+    "drawnYaw2",
+    "drawnYaw3",
     "mouth_ah",
     "mouth_blow",
     "mouth_ee",
@@ -1368,11 +2668,149 @@
     "Eyes_Sleepy"
    ],
    "keyedBy": [
+    "drawnTilt0",
+    "drawnTilt1",
+    "drawnTilt2",
+    "drawnYaw0",
+    "drawnYaw1",
+    "drawnYaw2",
+    "drawnYaw3",
     "eyes_laugh",
     "eyes_open",
     "eyes_sleepy",
     "eyes_worried",
     "slow_blink"
+   ]
+  },
+  {
+   "name": null,
+   "id": "0:91002",
+   "active": "Open",
+   "children": [
+    "Open",
+    "near_lid_005",
+    "near_lid_010",
+    "near_lid_015",
+    "near_lid_020",
+    "near_lid_025",
+    "near_lid_030",
+    "near_lid_035",
+    "near_lid_040",
+    "near_lid_045",
+    "near_lid_050",
+    "near_lid_055",
+    "near_lid_060",
+    "near_lid_065",
+    "near_lid_070",
+    "near_lid_075",
+    "near_lid_080",
+    "near_lid_085",
+    "near_lid_090",
+    "near_lid_095",
+    "near_lid_100"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:91052",
+   "active": "Open",
+   "children": [
+    "Open",
+    "far_lid_005",
+    "far_lid_010",
+    "far_lid_015",
+    "far_lid_020",
+    "far_lid_025",
+    "far_lid_030",
+    "far_lid_035",
+    "far_lid_040",
+    "far_lid_045",
+    "far_lid_050",
+    "far_lid_055",
+    "far_lid_060",
+    "far_lid_065",
+    "far_lid_070",
+    "far_lid_075",
+    "far_lid_080",
+    "far_lid_085",
+    "far_lid_090",
+    "far_lid_095",
+    "far_lid_100"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:91102",
+   "active": "Open",
+   "children": [
+    "Open",
+    "near_lid_005",
+    "near_lid_010",
+    "near_lid_015",
+    "near_lid_020",
+    "near_lid_025",
+    "near_lid_030",
+    "near_lid_035",
+    "near_lid_040",
+    "near_lid_045",
+    "near_lid_050",
+    "near_lid_055",
+    "near_lid_060",
+    "near_lid_065",
+    "near_lid_070",
+    "near_lid_075",
+    "near_lid_080",
+    "near_lid_085",
+    "near_lid_090",
+    "near_lid_095",
+    "near_lid_100"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:91152",
+   "active": "Open",
+   "children": [
+    "Open",
+    "far_lid_005",
+    "far_lid_010",
+    "far_lid_015",
+    "far_lid_020",
+    "far_lid_025",
+    "far_lid_030",
+    "far_lid_035",
+    "far_lid_040",
+    "far_lid_045",
+    "far_lid_050",
+    "far_lid_055",
+    "far_lid_060",
+    "far_lid_065",
+    "far_lid_070",
+    "far_lid_075",
+    "far_lid_080",
+    "far_lid_085",
+    "far_lid_090",
+    "far_lid_095",
+    "far_lid_100"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": "DrawnSurfaces",
+   "id": "0:88500",
+   "active": "RightThreeQuarter",
+   "children": [
+    "Front",
+    "RightThreeQuarter"
+   ],
+   "keyedBy": [
+    "attentionMode0",
+    "attentionMode1",
+    "frontPlate",
+    "rightPlate"
    ]
   },
   {
@@ -1595,6 +3033,14 @@
  ],
  "images": [
   "blue_feather",
+  "dozlo_34_base",
+  "dozlo_34_earL",
+  "dozlo_34_earR",
+  "dozlo_34_nose",
+  "dozlo_front_base",
+  "dozlo_front_earL",
+  "dozlo_front_earR",
+  "dozlo_front_nose",
   "eyes_laugh",
   "eyes_open",
   "eyes_sleepy",
@@ -1631,11 +3077,107 @@
   "mouth_frown",
   "mouth_oh",
   "mouth_smile",
+  "open_brow_far",
+  "open_brow_near",
+  "open_far_lid_005",
+  "open_far_lid_010",
+  "open_far_lid_015",
+  "open_far_lid_020",
+  "open_far_lid_025",
+  "open_far_lid_030",
+  "open_far_lid_035",
+  "open_far_lid_040",
+  "open_far_lid_045",
+  "open_far_lid_050",
+  "open_far_lid_055",
+  "open_far_lid_060",
+  "open_far_lid_065",
+  "open_far_lid_070",
+  "open_far_lid_075",
+  "open_far_lid_080",
+  "open_far_lid_085",
+  "open_far_lid_090",
+  "open_far_lid_095",
+  "open_far_lid_100",
+  "open_far_pupil",
+  "open_far_rim",
+  "open_far_white",
+  "open_near_lid_005",
+  "open_near_lid_010",
+  "open_near_lid_015",
+  "open_near_lid_020",
+  "open_near_lid_025",
+  "open_near_lid_030",
+  "open_near_lid_035",
+  "open_near_lid_040",
+  "open_near_lid_045",
+  "open_near_lid_050",
+  "open_near_lid_055",
+  "open_near_lid_060",
+  "open_near_lid_065",
+  "open_near_lid_070",
+  "open_near_lid_075",
+  "open_near_lid_080",
+  "open_near_lid_085",
+  "open_near_lid_090",
+  "open_near_lid_095",
+  "open_near_lid_100",
+  "open_near_pupil",
+  "open_near_rim",
+  "open_near_white",
   "sleeve_left",
   "sleeve_left_back",
   "sleeve_right",
   "sleeve_right_back",
-  "torso_stand"
+  "torso_stand",
+  "worried_brow_far",
+  "worried_brow_near",
+  "worried_far_lid_005",
+  "worried_far_lid_010",
+  "worried_far_lid_015",
+  "worried_far_lid_020",
+  "worried_far_lid_025",
+  "worried_far_lid_030",
+  "worried_far_lid_035",
+  "worried_far_lid_040",
+  "worried_far_lid_045",
+  "worried_far_lid_050",
+  "worried_far_lid_055",
+  "worried_far_lid_060",
+  "worried_far_lid_065",
+  "worried_far_lid_070",
+  "worried_far_lid_075",
+  "worried_far_lid_080",
+  "worried_far_lid_085",
+  "worried_far_lid_090",
+  "worried_far_lid_095",
+  "worried_far_lid_100",
+  "worried_far_pupil",
+  "worried_far_rim",
+  "worried_far_white",
+  "worried_near_lid_005",
+  "worried_near_lid_010",
+  "worried_near_lid_015",
+  "worried_near_lid_020",
+  "worried_near_lid_025",
+  "worried_near_lid_030",
+  "worried_near_lid_035",
+  "worried_near_lid_040",
+  "worried_near_lid_045",
+  "worried_near_lid_050",
+  "worried_near_lid_055",
+  "worried_near_lid_060",
+  "worried_near_lid_065",
+  "worried_near_lid_070",
+  "worried_near_lid_075",
+  "worried_near_lid_080",
+  "worried_near_lid_085",
+  "worried_near_lid_090",
+  "worried_near_lid_095",
+  "worried_near_lid_100",
+  "worried_near_pupil",
+  "worried_near_rim",
+  "worried_near_white"
  ],
- "clippingShapes": 0
+ "clippingShapes": 4
 }
