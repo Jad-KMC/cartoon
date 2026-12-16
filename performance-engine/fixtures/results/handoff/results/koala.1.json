@@ -1,10 +1,10 @@
 {
  "resultsVersion": 1,
- "planId": "sha256:67d97b9bd2bebfa01d4c7016259b0713a6178bdb834ebd6e04248c7a7786af1f",
+ "planId": "sha256:882c97db6c43e3f0e49829d082a9c91e6601acaada57bf81fd03253d4a51d406",
  "scene": "fixture_handoff",
  "actor": "koala",
  "pass": "koala#1",
- "inputDigest": "sha256:85ea8c3eabbcb74f61ea15e463d44b43b7334dcebc7c230503b851bf940e9588",
+ "inputDigest": "sha256:7d94e02b034806ac1e8837e2693b78ddf50ff0aa4b2fa04ee1791f1b5dcee51d",
  "calibration": {
   "revision": "MOCK-not-a-rig-revision",
   "method": "mock"

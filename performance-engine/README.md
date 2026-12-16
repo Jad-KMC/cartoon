@@ -28,7 +28,10 @@ git (`git fetch origin production/pipeline production/milo production/pip`).
 | Pipeline wiring: capture, RivePuppet, PropTransfer, ownership | `../remotion-studio` (`rig.ts`, `capture.cjs`, `CaptureManifest.tsx`) | Done; legacy route matches fb18c1a |
 | MOCK example results for Mac integration | `fixtures/results/handoff/` (`npm run example-results`) | Mock only, not evidence |
 | Fixtures: drawing, interruption, handoff + 19 failing variants | `fixtures/` | Done |
-| Mixer, timing profiles, personas | — | Blocked on the native probes (Todd, Dec 15) |
+| Layer mixer, eyes→head→body timing, seeded variation | `src/mixer.ts`, `src/random.ts` | Built, plan mode, opt-in (`plan(..., {mixer: true})`); no native evidence yet |
+| Personality profiles, face presets, gaze anchors | `src/persona.ts` | Proposed defaults (Dozlo slow/deliberate, Dippa quick/bouncy); viewer poses approved |
+| Many props per character: logical ownership through any number of handoffs, `heldPropPose` | `src/props.ts` (+ `remotion-studio/scripts/capture.cjs` records it per pass) | Built; drawing held props waits on measured production sockets (Astra section 4) |
+| Curve preview | `scripts/curves.ts` → `../docs/performance_engine/preview/curves.html` (`npm run curves`) | Diagnostics only |
 
 ## How it fits the pipeline
 

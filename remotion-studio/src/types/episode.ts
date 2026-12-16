@@ -89,6 +89,7 @@ export interface CameraKeyframe {
 }
 
 export interface EpisodeScene {
+  dippaSpeech?: 'speech-curve-2'; // 36 px, exact rest, 30 fps native capture
   id: string;
   title: string;
   durationSec: number;

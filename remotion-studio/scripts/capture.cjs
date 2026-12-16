@@ -3,7 +3,7 @@ const path = require('node:path');
 const {capture} = require('./matte.cjs');
 const {PNG} = require('pngjs');
 const {bind,planScene} = require('../.rig/lib/rig');
-const {passRecord,resultsFile,validateResults,checkManifest,serialize} = require('@wattle/performance-engine');
+const {passRecord,resultsFile,validateResults,checkManifest,serialize,logicalOwnership,trackedProps} = require('@wattle/performance-engine');
 
 function asset(root, name) {
   if (typeof name !== 'string' || !name || path.isAbsolute(name) || name.split(/[\\/]/).includes('..'))
@@ -18,6 +18,11 @@ function preflight(scene, fps=30) {
     throw Error('Invalid scene duration');
   if (typeof scene.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(scene.id)) throw Error('Unsafe scene id');
   for (const id of ['koala','duck']) {
+    // Each rig has one built-in prop sprite, so the pixel-measured heldBy route takes one prop per
+    // actor. More props per actor are independently drawn and tracked logically (propOwners + gives).
+    const builtIn = (scene.props ?? []).filter(p => p.heldBy === id);
+    if (builtIn.length > 1) throw Error(id+' has '+builtIn.length+' heldBy props ('+builtIn.map(p=>p.id).join(', ')+
+      '); the rig has one built-in prop sprite. Track the others with propOwners and give.');
     const keys = scene.characters[id];
     if (keys[0]?.sec !== 0) throw Error('Missing opening pose for '+id);
     keys.forEach((k,i)=>{
@@ -96,8 +101,16 @@ function captureScene(scene, m, grip=null) {
       }
       for (const name of fs.readdirSync(work)) if (name.endsWith('.png')) fs.renameSync(path.join(work,name),path.join(actorDir,name));
       const donors = pass.dependsOn.map(d=>records.find(r=>r.pass===d));
-      const measure = grip ? grip.measure(m,pass,work) :
-        s=>held ? {ownership:{[owner.id]:held[s.ms]}} : undefined;
+      const logical = trackedProps(m).length > 0;
+      const measure = grip ? grip.measure(m,pass,work) : s => {
+        if (!held && !logical) return undefined;
+        const ownership = logical ? logicalOwnership(m,id,s.ms) : {};
+        if (held) {
+          if (owner.id in ownership) throw Error('Prop '+owner.id+' is both heldBy and tracked by the plan');
+          ownership[owner.id] = held[s.ms];
+        }
+        return {ownership};
+      };
       const extra = grip ? {calibration:{revision:m.probeCalibration[id],method:'Rive two-marker 24px gripR'}} : {};
       const record = passRecord(m,pass,measure,donors,extra);
       fs.rmSync(work,{recursive:true,force:true});

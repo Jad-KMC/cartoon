@@ -3,6 +3,13 @@ const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const {PNG} = require('pngjs');
 
+// Match the approved speech renderer's untimed Metal warmup. Keep scratch
+// draws private to the capture process, including replays for later passes.
+function nativeBatch(batch) {
+  if (!/^data beakPhoneme=(?:[7-9]|[1-9]\d+)$/m.test(batch)) return batch;
+  return batch.replace(/^advance 0ms\n/m, line => line + 'screenshot warmup.png\n'.repeat(6));
+}
+
 // Rive 1.14.1 clears the Metal target to opaque #1d1d1d. Render identical
 // commands over two known backgrounds to recover straight RGBA, including shadows.
 function capture(project, dest, batch, owner) {
@@ -15,7 +22,7 @@ function capture(project, dest, batch, owner) {
   try {
     fs.cpSync(path.join(project,'assets'),path.join(tmp,'assets'),{recursive:true});
     fs.copyFileSync(path.join(project,'rive.yaml'),path.join(tmp,'rive.yaml'));
-    fs.writeFileSync(path.join(tmp,'frames.txt'),batch);
+    fs.writeFileSync(path.join(tmp,'frames.txt'),nativeBatch(batch));
     function replay(color) {
       const plate = '<Shape x="360" y="360" name="Matte"><Rectangle width="724" height="724"/><Fill><SolidColor colorValue="FF'+color+'"/></Fill></Shape>';
       fs.writeFileSync(path.join(tmp,'scene.rml'),source.replace(shadow,'$&'+plate));
@@ -47,4 +54,4 @@ function capture(project, dest, batch, owner) {
     if (owner) require('./ownership.cjs').probe(tmp,dest,names,owner,replay);
   } finally {fs.rmSync(tmp,{recursive:true,force:true});}
 }
-module.exports = {capture};
+module.exports = {capture,nativeBatch};
