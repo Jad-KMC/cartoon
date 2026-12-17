@@ -332,7 +332,7 @@
       "title": "Waddle walk",
       "who": "Dippa",
       "priority": "have",
-      "status": "built",
+      "status": "done",
       "scenes": [
         1,
         3,
@@ -342,9 +342,9 @@
       ],
       "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
       "next": "Check it in an Ep 1 scene render once the scene is blocked.",
-      "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+      "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17: Todd approved Astra's new waddle (built from his duck-waddle reference video). Move A1 passed.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-17"
     },
     {
       "id": "P-HOP",
@@ -2746,6 +2746,12 @@
       "who": "Gemini · brief 3 Part A (Remotion world plates)",
       "did": "Built Remotion layered world-plate pipeline on gemini/remotion-plates: sync-plates.cjs, pure plate.ts maths, WorldPlate.tsx (back/front z-split, parallax, variants, layer visibility), minimal EpisodeComposition.tsx hook, PlatePreview composition + rendered docs/world-kit-previews/plate-preview.mp4, and plate.test.cjs. typecheck, test:plates, and test:rig all pass.",
       "next": "Todd reviews and merges Part A PR, then proceed to Brief 3 Part B (tracked effects) or resume Phase 2 art once image-gen quota resets."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Claude · thread \"List every move Episode 1 needs\"",
+      "did": "Todd approved Dippa's new waddle (move A1 passed; P-WADDLE done).",
+      "next": "Astra's remaining section 6 clips; Gemini brief 3 Part B."
     }
   ]
 }
