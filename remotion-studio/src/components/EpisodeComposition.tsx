@@ -1,6 +1,7 @@
 import {CaptureManifest} from './CaptureManifest';
 import {PropTransfer} from './PropTransfer';
 import {GripOverlays, HeldProp} from './HeldProps';
+import {DrawnLine} from './DrawnLine';
 import {isTracked} from '../lib/held-props';
 import {useCapture} from './CaptureManifest';
 import React from 'react';
@@ -139,6 +140,7 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           </PropTransfer>;
         })}
 
+        {manifest.route === 'performance' && scene.drawLine && <DrawnLine scene={scene}/>}
         {manifest.route === 'performance' && <GripOverlays scene={scene}/>}
 
         {/* Deterministic Water, Rain, Splash, Dust & Firefly FX */}
@@ -153,6 +155,13 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           </Sequence>
         ) : null
       )}
+
+      {/* Sound effects */}
+      {scene.sfx?.map((fx) => (
+        <Sequence key={fx.id} from={Math.round(fx.startSec * fps)}>
+          <Audio src={staticFile(fx.audioFile)} volume={fx.volume ?? 1} />
+        </Sequence>
+      ))}
 
       {/* Optional Calm Caption Bar */}
       {activeCaption ? (

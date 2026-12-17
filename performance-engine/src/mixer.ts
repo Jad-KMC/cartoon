@@ -85,7 +85,11 @@ export function propHandsOf(scene: PerformanceScene, resolved: Resolved): PropHa
   for (const [prop, owner] of Object.entries(scene.propOwners ?? {})) out[prop] = [{ms: 0, actor: owner, side: 'R'}];
   for (const h of [...resolved.handoffs].sort((a, b) => a.transferMs - b.transferMs || a.event.localeCompare(b.event))) {
     const reaching = resolved.events.filter(e => e.actor === h.to && HAND_ACTIONS.has(e.action) && e.startMs <= h.transferMs && h.transferMs <= e.endMs).at(-1);
+    // A supported give: the giver closes its hand from pickup, and the recipient's hand opens again at set-down.
+    const give = resolved.events.find(e => e.id === h.event);
+    if (h.support) (out[h.prop] ??= []).push({ms: h.support.pickup.ms, actor: h.from, side: give ? handSide(give) : 'R'});
     (out[h.prop] ??= []).push({ms: h.transferMs, actor: h.to, side: reaching ? handSide(reaching) : 'R'});
+    if (h.support) (out[h.prop] ??= []).push({ms: h.support.setDown.ms, actor: null, side: 'R'});
   }
   return out;
 }

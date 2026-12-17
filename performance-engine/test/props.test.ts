@@ -57,6 +57,17 @@ test('a supported give is the world before pickup and after set-down', () => {
   assert.deepEqual([1280, 1281, 5099, 5100, 7344, 7345].map(ms => ownerAtMs(m, 'leaf', ms)), ['world', 'duck', 'duck', 'koala', 'koala', 'world']);
 });
 
+test('a supported give closes the giver\'s hand from pickup and frees the recipient\'s hand at set-down', () => {
+  const s = fixture('handoff');
+  s.propOwners = {leaf: null};
+  s.performances = s.performances!.filter(p => p.id !== 'dozlo.give_back');
+  s.performances.find(p => p.action === 'give')!.support = {pickup: {ms: 1281, x: 670, y: 498, rotation: 0}, setDown: {ms: 7345, x: 512, y: 498, rotation: 0}};
+  const m = plan(s, {fps: 30, hz: 12, adapters: adapters(), mode: 'plan', mixer: true}).manifest!;
+  const give = s.performances.find(p => p.action === 'give')!;
+  assert.deepEqual(m.propHands!.leaf.map(c => [c.ms, c.actor]), [[0, null], [1281, 'duck'], [5100, 'koala'], [7345, null]]);
+  assert.equal(m.propHands!.leaf[1].side, give.side ?? 'R');
+});
+
 test('heldPropPose follows each prop through all its handoffs and matches propPose on a single one', () => {
   const s = twoProps();
   const m = plan(s, {fps: 30, hz: 12, adapters: adapters(), mode: 'plan'}).manifest!;
