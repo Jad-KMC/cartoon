@@ -1,0 +1,30 @@
+[
+  {
+    "rig": "koala",
+    "name": "earR",
+    "propertyId": "0:90",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "Positive lifts anatomical right (screen left in front view)",
+    "notes": "Independent hinge. At full lift, rotates 0.052 rad in front and 0.050 rad in right three-quarter. Ease back to 0 to settle."
+  },
+  {
+    "rig": "koala",
+    "name": "earL",
+    "propertyId": "0:91",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "Positive lifts anatomical left (screen right in front view)",
+    "notes": "Independent hinge. At full lift, rotates -0.052 rad in front and -0.046 rad in right three-quarter. Ease back to 0 to settle."
+  }
+]

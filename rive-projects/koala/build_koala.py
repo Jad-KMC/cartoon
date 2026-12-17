@@ -152,6 +152,43 @@ for name, pid, base, target, key, gain, values in [
         sub(blend, 'BlendAnimation1D', value=str(v), animationId=aid)
 
 
+
+# Each drawn view has its own hinge at the overlap with the skull.
+for side, pid, base, targets in [
+    ('R', 90, 75010, {75000: .052, 75002: .050}),
+    ('L', 91, 75020, {75001: -.052, 75003: -.046}),
+]:
+    name = 'ear' + side
+    root, _ = layer(name, base)
+    blend = sub(root, 'BlendState1DViewModel', id=f'0:{base}', x='160')
+    sub(sub(blend, 'BindablePropertyNumber'), 'DataBindContext',
+        sourcePathIds=f'0:40-0:{pid}', propertyKey='636')
+    for amount in (0, 1):
+        aid = f'0:{base+amount+1}'
+        clip = ET.Element('LinearAnimation', name=f'{name}_{amount}', duration='1', id=aid)
+        clips.append(clip)
+        for target, radians in targets.items():
+            track(clip, target, {15: amount*radians})
+        sub(blend, 'BlendAnimation1D', value=str(amount), animationId=aid)
+
+# The legacy rest plate contains baked ears. Expose the split head during
+# an ear cue, leaving the existing eye and expression selection independent.
+root, any_state = layer('EarSurface', 75030)
+neutral = sub(any_state, 'StateTransition', stateToId='0:75030')
+for pid in (90, 91):
+    condition(neutral, pid, 0)
+    condition(sub(any_state, 'StateTransition', stateToId='0:75031'), pid, 0, 'greaterThan')
+for active in (0, 1):
+    clip = ET.Element('LinearAnimation', name=f'earSurface_{active}', duration='1',
+                      id=f'0:{75032+active}')
+    clips.append(clip)
+    if active:
+        track(clip, 351, {18: 0})
+        track(clip, 88500, {18: 1})
+    sub(root, 'AnimationState', id=f'0:{75030+active}', animationId=clip.get('id'),
+        x=str(160*active), y='100')
+
+
 def curve(clip, target, key, points, hold=False):
     obj = sub(clip, 'KeyedObject', objectId=f'0:{target}')
     prop = sub(obj, 'KeyedProperty', propertyKey=str(key))
@@ -256,9 +293,9 @@ parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(la
              properties=xml([ET.Element('ViewModelPropertyNumber', name=name, id=f'0:{p}')
                              for p, name in enumerate(props, 50)] + [ET.Element('ViewModelPropertyNumber', name=n, id=f'0:{p}')
                              for p, n in [(70, 'bodyLean'), (71, 'breath'), (72, 'posture'),
-                                          (80, 'calmIdle')]], 2),
+                                          (80, 'calmIdle'), (90, 'earR'), (91, 'earL')]], 2),
              defaults=xml([ET.Element('ViewModelInstanceNumber', propertyValue='0',
-                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80]], 3))
+                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80, 90, 91]], 3))
 for key, content in parts.items():
     scene = scene.replace('@'+key+'@', content)
 import sys

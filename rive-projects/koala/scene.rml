@@ -179,6 +179,8 @@
         <ViewModelPropertyNumber name="breath" id="0:71" />
         <ViewModelPropertyNumber name="posture" id="0:72" />
         <ViewModelPropertyNumber name="calmIdle" id="0:80" />
+        <ViewModelPropertyNumber name="earR" id="0:90" />
+        <ViewModelPropertyNumber name="earL" id="0:91" />
         <ViewModelPropertyNumber name="headYaw" id="0:47" />
         <ViewModelPropertyNumber name="headTilt" id="0:48" />
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
@@ -212,6 +214,8 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:71" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:72" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:80" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:90" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:91" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:44"/>
@@ -897,7 +901,8 @@
                                 <MeshVertex id="0:89024" x="222" y="143" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88601" name="dozlo_front_earR">
+                        <Node x="-104" y="-128" id="0:75000" name="front_earRHinge">
+                        <Image x="104" y="46" scaleX="0.84" scaleY="0.84" assetId="0:88601" name="dozlo_front_earR">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earR_mesh">
                                 <MeshVertex id="0:89025" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89026" x="-88" y="-143" u="0.30180180" v="0.00000000"/>
@@ -926,7 +931,9 @@
                                 <MeshVertex id="0:89049" x="222" y="143" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88602" name="dozlo_front_earL">
+                        </Node>
+                        <Node x="104" y="-126" id="0:75001" name="front_earLHinge">
+                        <Image x="-104" y="44" scaleX="0.84" scaleY="0.84" assetId="0:88602" name="dozlo_front_earL">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earL_mesh">
                                 <MeshVertex id="0:89050" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89051" x="-88" y="-143" u="0.30180180" v="0.00000000"/>
@@ -955,6 +962,7 @@
                                 <MeshVertex id="0:89074" x="222" y="143" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
+                        </Node>
                         <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88603" name="dozlo_front_base">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_base_mesh">
                                 <MeshVertex id="0:89075" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
@@ -1016,7 +1024,8 @@
                                 <MeshVertex id="0:89124" x="207" y="142" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88605" name="dozlo_34_earR">
+                        <Node x="-93" y="-126" id="0:75002" name="34_earRHinge">
+                        <Image x="95" y="44" scaleX="0.86" scaleY="0.86" assetId="0:88605" name="dozlo_34_earR">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earR_mesh">
                                 <MeshVertex id="0:89125" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89126" x="-58" y="-142" u="0.35990338" v="0.00000000"/>
@@ -1045,7 +1054,9 @@
                                 <MeshVertex id="0:89149" x="207" y="142" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88606" name="dozlo_34_earL">
+                        </Node>
+                        <Node x="96" y="-122" id="0:75003" name="34_earLHinge">
+                        <Image x="-94" y="40" scaleX="0.86" scaleY="0.86" assetId="0:88606" name="dozlo_34_earL">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earL_mesh">
                                 <MeshVertex id="0:89150" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89151" x="-58" y="-142" u="0.35990338" v="0.00000000"/>
@@ -1074,6 +1085,7 @@
                                 <MeshVertex id="0:89174" x="207" y="142" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
+                        </Node>
                         <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88607" name="dozlo_34_base">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_base_mesh">
                                 <MeshVertex id="0:89175" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
@@ -3753,6 +3765,67 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
+        <LinearAnimation name="earR_0" duration="1" id="0:75011">
+            <KeyedObject objectId="0:75000">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75002">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earR_1" duration="1" id="0:75012">
+            <KeyedObject objectId="0:75000">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.052" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75002">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="0.05" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earL_0" duration="1" id="0:75021">
+            <KeyedObject objectId="0:75001">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75003">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earL_1" duration="1" id="0:75022">
+            <KeyedObject objectId="0:75001">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.052" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75003">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" value="-0.046" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earSurface_0" duration="1" id="0:75032" />
+        <LinearAnimation name="earSurface_1" duration="1" id="0:75033">
+            <KeyedObject objectId="0:351">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:88500">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
         <LinearAnimation loopValue="loop" duration="330" name="calm_stand" id="0:70002" fps="60">
             <KeyedObject objectId="0:230">
                 <KeyedProperty propertyKey="90">
@@ -5307,6 +5380,82 @@
                     <BlendAnimation1D value="0" animationId="0:65021" />
                     <BlendAnimation1D value="1" animationId="0:65022" />
                 </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="earR">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75010" />
+                </EntryState>
+                <BlendState1DViewModel id="0:75010" x="160">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="0" animationId="0:75011" />
+                    <BlendAnimation1D value="1" animationId="0:75012" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="earL">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75020" />
+                </EntryState>
+                <BlendState1DViewModel id="0:75020" x="160">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="0" animationId="0:75021" />
+                    <BlendAnimation1D value="1" animationId="0:75022" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="EarSurface">
+                <AnyState y="-140">
+                    <StateTransition stateToId="0:75030">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:75031">
+                        <TransitionViewModelCondition opValue="greaterThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:75031">
+                        <TransitionViewModelCondition opValue="greaterThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75030" />
+                </EntryState>
+                <AnimationState id="0:75030" animationId="0:75032" x="0" y="100" />
+                <AnimationState id="0:75031" animationId="0:75033" x="160" y="100" />
             </StateMachineLayer>
             <StateMachineLayer name="Posture">
                 <AnyState y="-140">

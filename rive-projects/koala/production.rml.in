@@ -412,7 +412,8 @@
                                 <MeshVertex id="0:89024" x="222" y="143" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88601" name="dozlo_front_earR">
+                        <Node x="-104" y="-128" id="0:75000" name="front_earRHinge">
+                        <Image x="104" y="46" scaleX="0.84" scaleY="0.84" assetId="0:88601" name="dozlo_front_earR">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earR_mesh">
                                 <MeshVertex id="0:89025" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89026" x="-88" y="-143" u="0.30180180" v="0.00000000"/>
@@ -441,7 +442,9 @@
                                 <MeshVertex id="0:89049" x="222" y="143" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88602" name="dozlo_front_earL">
+                        </Node>
+                        <Node x="104" y="-126" id="0:75001" name="front_earLHinge">
+                        <Image x="-104" y="44" scaleX="0.84" scaleY="0.84" assetId="0:88602" name="dozlo_front_earL">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earL_mesh">
                                 <MeshVertex id="0:89050" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89051" x="-88" y="-143" u="0.30180180" v="0.00000000"/>
@@ -470,6 +473,7 @@
                                 <MeshVertex id="0:89074" x="222" y="143" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
+                        </Node>
                         <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88603" name="dozlo_front_base">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_base_mesh">
                                 <MeshVertex id="0:89075" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
@@ -531,7 +535,8 @@
                                 <MeshVertex id="0:89124" x="207" y="142" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88605" name="dozlo_34_earR">
+                        <Node x="-93" y="-126" id="0:75002" name="34_earRHinge">
+                        <Image x="95" y="44" scaleX="0.86" scaleY="0.86" assetId="0:88605" name="dozlo_34_earR">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earR_mesh">
                                 <MeshVertex id="0:89125" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89126" x="-58" y="-142" u="0.35990338" v="0.00000000"/>
@@ -560,7 +565,9 @@
                                 <MeshVertex id="0:89149" x="207" y="142" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88606" name="dozlo_34_earL">
+                        </Node>
+                        <Node x="96" y="-122" id="0:75003" name="34_earLHinge">
+                        <Image x="-94" y="40" scaleX="0.86" scaleY="0.86" assetId="0:88606" name="dozlo_34_earL">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earL_mesh">
                                 <MeshVertex id="0:89150" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
                                 <MeshVertex id="0:89151" x="-58" y="-142" u="0.35990338" v="0.00000000"/>
@@ -589,6 +596,7 @@
                                 <MeshVertex id="0:89174" x="207" y="142" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
+                        </Node>
                         <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88607" name="dozlo_34_base">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_base_mesh">
                                 <MeshVertex id="0:89175" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
