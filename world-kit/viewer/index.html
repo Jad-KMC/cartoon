@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dozlo &amp; Dippa — World Kit Viewer</title>
+<style>
+  :root {
+    --bg: #1e2124;
+    --panel: #272b30;
+    --panel-alt: #2f343a;
+    --border: #3d434b;
+    --text: #e6e9ec;
+    --muted: #9aa3ad;
+    --accent: #81a6a2;
+    --accent-warm: #f7db86;
+    --danger: #d96c5b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    grid-template-rows: 44px 1fr;
+    height: 100vh;
+  }
+  header {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  header h1 { font-size: 14px; font-weight: 600; margin: 0; letter-spacing: 0.2px; }
+  .tabs { display: flex; gap: 6px; }
+  .tab-btn {
+    background: transparent; color: var(--muted);
+    border: 1px solid transparent; border-radius: 5px;
+    padding: 5px 11px; cursor: pointer; font-weight: 500;
+  }
+  .tab-btn.active {
+    background: var(--panel-alt); color: var(--text);
+    border-color: var(--border);
+  }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  button, select, input[type="range"] {
+    font: inherit;
+  }
+  .btn {
+    background: var(--panel-alt); color: var(--text);
+    border: 1px solid var(--border); border-radius: 5px;
+    padding: 5px 10px; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: #365250; border-color: var(--accent); }
+
+  aside {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 10px 12px 24px;
+  }
+  .section {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+  }
+  .section:last-child { border-bottom: none; }
+  .section h2 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--muted); margin: 0 0 8px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 5px 0; }
+  .row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  select {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border); border-radius: 4px; padding: 5px 7px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .layer-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 4px; border-radius: 4px; font-size: 12px;
+  }
+  .layer-item:hover { background: var(--panel-alt); }
+  .pill {
+    font-size: 10px; padding: 1px 5px; border-radius: 3px;
+    background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+  }
+  .small-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  main {
+    position: relative;
+    background: #14171a;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #stage-canvas {
+    display: block;
+    max-width: 100%; max-height: 100%;
+    cursor: grab;
+    background: #1a1d20;
+  }
+  #stage-canvas.dragging { cursor: grabbing; }
+  .hud {
+    position: absolute; left: 12px; bottom: 12px;
+    background: rgba(20, 23, 26, 0.85);
+    border: 1px solid var(--border); border-radius: 5px;
+    padding: 6px 10px; font-size: 11px; color: var(--muted);
+    pointer-events: none;
+  }
+  .dippa-view {
+    display: none;
+    width: 100%; height: 100%; overflow: auto;
+    padding: 18px;
+  }
+  .dippa-view.active { display: block; }
+  .dippa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px; margin-top: 14px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 13px; }
+  .card canvas, .card img {
+    display: block; max-width: 100%; height: auto;
+    background: repeating-conic-gradient(#c8c8c8 0% 25%, #e2e2e2 0% 50%) 50% / 16px 16px;
+    border-radius: 4px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <h1>Dozlo &amp; Dippa — World Kit Viewer</h1>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="plates">Plates &amp; Props</button>
+        <button class="tab-btn" data-tab="dippa">Dippa Parts</button>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="status-badge" class="pill">loading…</span>
+      <button id="btn-screenshot" class="btn primary">Screenshot PNG</button>
+    </div>
+  </header>
+
+  <aside id="sidebar-plates">
+    <div class="section">
+      <h2>Plate &amp; Variant</h2>
+      <select id="plate-select"></select>
+      <div class="row" style="margin-top:8px;">
+        <span>Variant</span>
+        <select id="variant-select" style="width:160px;"></select>
+      </div>
+      <div id="plate-meta" class="small-note"></div>
+    </div>
+
+    <div class="section">
+      <h2>Camera &amp; Crops</h2>
+      <div class="row">
+        <span>Pan X</span>
+        <span id="pan-val" class="pill">0 px</span>
+      </div>
+      <input id="pan-slider" type="range" min="-480" max="480" value="0" step="1" />
+      <div class="row">
+        <span>Zoom</span>
+        <span id="zoom-val" class="pill">1.00×</span>
+      </div>
+      <input id="zoom-slider" type="range" min="0.45" max="1.8" value="1.0" step="0.01" />
+      <div class="row">
+        <button id="btn-reset-cam" class="btn" style="width:100%;">Reset Camera</button>
+      </div>
+      <div id="crops-list" style="margin-top:6px;"></div>
+    </div>
+
+    <div class="section">
+      <h2>Overlays</h2>
+      <div class="row"><label><input type="checkbox" id="ov-window" checked /> 1920×1080 camera window</label></div>
+      <div class="row"><label><input type="checkbox" id="ov-safe" /> Action / title safe lines</label></div>
+      <div class="row"><label><input type="checkbox" id="ov-floor" checked /> Floor line</label></div>
+      <div class="row"><label><input type="checkbox" id="ov-marks" checked /> Marks (labelled)</label></div>
+      <div class="row"><label><input type="checkbox" id="ov-water" /> Water mask tint</label></div>
+      <div class="row"><label><input type="checkbox" id="ov-standees" checked /> Character standees (draggable)</label></div>
+      <div class="row">
+        <button id="btn-reset-standees" class="btn" style="width:100%;">Snap Standees to Marks</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Layers (front → back)</h2>
+      <div id="layers-list"></div>
+    </div>
+
+    <div class="section">
+      <h2>Props Inspector (1×)</h2>
+      <select id="prop-select"></select>
+      <div class="row" style="margin-top:6px;">
+        <span>State</span>
+        <select id="prop-state-select" style="width:160px;"></select>
+      </div>
+      <div class="row">
+        <button id="btn-drop-prop" class="btn">Drop on Plate</button>
+        <button id="btn-clear-prop" class="btn">Clear</button>
+      </div>
+      <div class="row"><label><input type="checkbox" id="prop-show-guides" checked /> Show grips &amp; handleAxis</label></div>
+      <div class="row"><label><input type="checkbox" id="prop-held" /> Held on dummy hand socket</label></div>
+      <div id="held-controls" class="hidden">
+        <div class="row">
+          <span>Holder</span>
+          <select id="prop-holder" style="width:140px;">
+            <option value="koala">Dozlo (koala)</option>
+            <option value="duck">Dippa (duck)</option>
+          </select>
+        </div>
+        <div class="row">
+          <span>Socket angle</span>
+          <span id="socket-angle-val" class="pill">0°</span>
+        </div>
+        <input id="socket-angle" type="range" min="-180" max="180" value="0" step="1" />
+        <div id="prop-hold-note" class="small-note"></div>
+      </div>
+    </div>
+  </aside>
+
+  <aside id="sidebar-dippa" class="hidden">
+    <div class="section">
+      <h2>Dippa Part Set</h2>
+      <select id="dippa-set-select"></select>
+      <div id="dippa-meta" class="small-note"></div>
+    </div>
+    <div class="section">
+      <h2>Display</h2>
+      <div class="row"><label><input type="checkbox" id="dippa-pivots" checked /> Show pivots &amp; labels</label></div>
+    </div>
+  </aside>
+
+  <main>
+    <canvas id="stage-canvas" width="2880" height="1620"></canvas>
+    <div id="hud" class="hud">Drag standees or dropped prop on canvas. Scroll or use sliders to inspect.</div>
+
+    <div id="dippa-view" class="dippa-view">
+      <div id="dippa-fit-card" class="card" style="max-width:680px;"></div>
+      <div id="dippa-parts-grid" class="dippa-grid"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const KIT_BASE = "..";
+  const state = {
+    tab: "plates",
+    kit: null,
+    plate: null,
+    plateBase: "",
+    variant: "default",
+    layerVisible: {},
+    layerImages: {},
+    waterMaskImg: null,
+    panX: 0,
+    zoom: 1.0,
+    activeCrops: new Set(["wide", "portrait"]),
+    standees: [],
+    propsDoc: null,
+    activeProp: null, // { def, stateName, img, x, y }
+    dragging: null,
+    dippaSets: {},
+    currentDippaSet: null,
+  };
+
+  const canvas = document.getElementById("stage-canvas");
+  const ctx = canvas.getContext("2d");
+  const hud = document.getElementById("hud");
+
+  function loadImg(url) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error("Failed to load " + url));
+      img.src = url;
+    });
+  }
+
+  function depthScaleAt(plate, y) {
+    const d = plate.depthScale;
+    if (!d || d.y1 === d.y0) return 1.0;
+    const t = (y - d.y0) / (d.y1 - d.y0);
+    return d.s0 + t * (d.s1 - d.s0);
+  }
+
+  function buildStandees(plate) {
+    state.standees = (plate.marks || [])
+      .filter(m => m.who === "dozlo" || m.who === "dippa" || m.who === "either")
+      .map(m => ({
+        id: m.id,
+        who: m.who === "either" ? "dozlo" : m.who,
+        x: m.x,
+        y: m.y,
+        facing: m.facing || "right",
+        pose: m.pose || "stand",
+        explicitScale: m.scale ?? null,
+        inWater: Boolean(m.inWater),
+      }));
+  }
+
+  async function init() {
+    try {
+      const res = await fetch(`${KIT_BASE}/kit.json`);
+      state.kit = await res.json();
+      document.getElementById("status-badge").textContent = state.kit.phase || "loaded";
+
+      const plateSel = document.getElementById("plate-select");
+      state.kit.plates.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.path;
+        opt.textContent = `${p.id} — ${p.title}`;
+        plateSel.appendChild(opt);
+      });
+
+      if (state.kit.props) {
+        const pres = await fetch(`${KIT_BASE}/${state.kit.props}`);
+        state.propsDoc = await pres.json();
+        populateProps();
+      }
+
+      const dippaSel = document.getElementById("dippa-set-select");
+      for (const ds of (state.kit.dippaSets || [])) {
+        const opt = document.createElement("option");
+        opt.value = ds.path;
+        opt.textContent = `${ds.set} — ${ds.title}`;
+        dippaSel.appendChild(opt);
+      }
+
+      if (state.kit.plates.length) {
+        await loadPlate(state.kit.plates[0].path);
+      }
+      if ((state.kit.dippaSets || []).length) {
+        await loadDippaSet(state.kit.dippaSets[0].path);
+      }
+    } catch (err) {
+      document.getElementById("status-badge").textContent = "error";
+      hud.textContent = "Error loading kit.json: " + err.message + " (Run python3 -m http.server inside world-kit/)";
+    }
+  }
+
+  async function loadPlate(relPath) {
+    const res = await fetch(`${KIT_BASE}/${relPath}`);
+    const plate = await res.json();
+    state.plate = plate;
+    state.plateBase = `${KIT_BASE}/${relPath.replace(/\/[^/]+$/, "")}`;
+    state.variant = "default";
+    state.layerVisible = {};
+    state.layerImages = {};
+    state.waterMaskImg = null;
+    state.activeCrops = new Set(Object.keys(plate.crops || {}).filter(k => k === "wide" || k === "portrait"));
+
+    const varSel = document.getElementById("variant-select");
+    varSel.innerHTML = `<option value="default">default</option>`;
+    Object.keys(plate.variants || {}).forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      varSel.appendChild(opt);
+    });
+
+    document.getElementById("plate-meta").textContent =
+      `Scenes: ${(plate.scenes || []).join(", ")} · Canvas: ${plate.canvas[0]}×${plate.canvas[1]}`;
+
+    (plate.layers || []).forEach(l => {
+      state.layerVisible[l.name] = l.visible !== false;
+    });
+
+    buildStandees(plate);
+    renderLayersUI();
+    renderCropsUI();
+    await loadPlateImages();
+    draw();
+  }
+
+  async function loadPlateImages() {
+    const plate = state.plate;
+    const vmap = state.variant !== "default" ? (plate.variants?.[state.variant] || {}) : {};
+    const promises = (plate.layers || []).map(async l => {
+      const file = vmap[l.name] || l.file;
+      try {
+        state.layerImages[l.name] = await loadImg(`${state.plateBase}/${file}`);
+      } catch {
+        state.layerImages[l.name] = null;
+      }
+    });
+    if (plate.masks?.water) {
+      promises.push(
+        loadImg(`${state.plateBase}/${plate.masks.water}`)
+          .then(img => { state.waterMaskImg = img; })
+          .catch(() => { state.waterMaskImg = null; })
+      );
+    }
+    await Promise.all(promises);
+  }
+
+  function renderLayersUI() {
+    const list = document.getElementById("layers-list");
+    list.innerHTML = "";
+    const sorted = [...(state.plate.layers || [])].sort((a, b) => b.z - a.z);
+    for (const l of sorted) {
+      const row = document.createElement("div");
+      row.className = "layer-item";
+      const lbl = document.createElement("label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!state.layerVisible[l.name];
+      cb.addEventListener("change", () => { state.layerVisible[l.name] = cb.checked; draw(); });
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(" " + l.name));
+      const meta = document.createElement("span");
+      meta.className = "pill";
+      meta.textContent = `z:${l.z} p:${l.parallax}`;
+      row.appendChild(lbl);
+      row.appendChild(meta);
+      list.appendChild(row);
+    }
+  }
+
+  function renderCropsUI() {
+    const wrap = document.getElementById("crops-list");
+    wrap.innerHTML = "";
+    for (const [name, rect] of Object.entries(state.plate.crops || {})) {
+      const div = document.createElement("div");
+      div.className = "row";
+      const lbl = document.createElement("label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = state.activeCrops.has(name);
+      cb.addEventListener("change", () => {
+        if (cb.checked) state.activeCrops.add(name); else state.activeCrops.delete(name);
+        draw();
+      });
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(` crop: ${name}`));
+      const pill = document.createElement("span");
+      pill.className = "pill";
+      pill.textContent = `${rect[2]}×${rect[3]}`;
+      div.appendChild(lbl);
+      div.appendChild(pill);
+      wrap.appendChild(div);
+    }
+  }
+
+  function populateProps() {
+    const sel = document.getElementById("prop-select");
+    sel.innerHTML = "";
+    for (const p of (state.propsDoc?.props || [])) {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = `${p.id} (${p.size[0]}×${p.size[1]})`;
+      sel.appendChild(opt);
+    }
+    updatePropStatesUI();
+  }
+
+  function getSelectedPropDef() {
+    const id = document.getElementById("prop-select").value;
+    return (state.propsDoc?.props || []).find(p => p.id === id) || null;
+  }
+
+  function updatePropStatesUI() {
+    const def = getSelectedPropDef();
+    const stSel = document.getElementById("prop-state-select");
+    stSel.innerHTML = `<option value="default">default</option>`;
+    if (def?.states) {
+      for (const s of Object.keys(def.states)) {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        stSel.appendChild(opt);
+      }
+    }
+  }
+
+  async function dropSelectedProp() {
+    const def = getSelectedPropDef();
+    if (!def) return;
+    const stateName = document.getElementById("prop-state-select").value;
+    const file = stateName === "default" ? def.file : def.states[stateName];
+    const propsDir = `${KIT_BASE}/${state.kit.props.replace(/\/[^/]+$/, "")}`;
+    const img = await loadImg(`${propsDir}/${file}`);
+    state.activeProp = {
+      def,
+      stateName,
+      img,
+      x: 1440,
+      y: 1080,
+    };
+    const holderSel = document.getElementById("prop-holder");
+    if (def.grips?.koala && !def.grips?.duck) holderSel.value = "koala";
+    else if (def.grips?.duck && !def.grips?.koala) holderSel.value = "duck";
+    updatePropHoldNote();
+    draw();
+  }
+
+  function updatePropHoldNote() {
+    const note = document.getElementById("prop-hold-note");
+    if (!state.activeProp) { note.textContent = ""; return; }
+    const d = state.activeProp.def;
+    const holder = document.getElementById("prop-holder").value;
+    const g = d.grips?.[holder];
+    const ha = d.holdAngle ?? 0;
+    note.textContent = `grip(${holder}): ${g ? `[${g[0]}, ${g[1]}]` : "centre fallback"} · holdAngle: ${ha.toFixed(2)} rad${d.passed ? " (passed)" : ""}`;
+  }
+
+  function drawStandee(st) {
+    const plate = state.plate;
+    const mult = st.explicitScale ?? depthScaleAt(plate, st.y);
+    const baseH = st.who === "dozlo" ? 495 : 450; // Dozlo 495@1.0, Dippa 450@0.8
+    const h = baseH * mult;
+    const w = (st.who === "dozlo" ? 280 : 210) * mult;
+    const x = st.x;
+    const y = st.y;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = st.who === "dozlo" ? "rgba(120, 128, 134, 0.72)" : "rgba(182, 166, 120, 0.72)";
+    ctx.strokeStyle = st.who === "dozlo" ? "#e0e6ea" : "#fff2c2";
+    ctx.lineWidth = 3;
+
+    // Rounded body + head silhouette anchored at feet (0, 0)
+    const bodyH = st.pose === "sit" ? h * 0.76 : h;
+    ctx.beginPath();
+    ctx.roundRect(-w / 2, -bodyH, w, bodyH, [w * 0.45, w * 0.45, 22, 22]);
+    ctx.fill();
+    ctx.stroke();
+
+    // Facing arrow
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 24px sans-serif";
+    ctx.textAlign = "center";
+    const arrow = st.facing === "left" ? "←" : st.facing === "right" ? "→" : st.facing === "away" ? "↑" : "●";
+    ctx.fillText(`${st.who === "dozlo" ? "Dozlo" : "Dippa"} ${arrow}`, 0, -bodyH / 2);
+    ctx.font = "18px sans-serif";
+    ctx.fillText(`${Math.round(h)}px (${mult.toFixed(2)}×)`, 0, -bodyH / 2 + 26);
+    if (st.inWater) {
+      ctx.fillStyle = "rgba(80, 170, 240, 0.45)";
+      ctx.fillRect(-w / 2, -32, w, 32);
+    }
+    // Foot anchor dot
+    ctx.fillStyle = "#ff5c5c";
+    ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawActiveProp() {
+    const ap = state.activeProp;
+    if (!ap || !ap.img) return;
+    const def = ap.def;
+    const [w, h] = def.size;
+    const held = document.getElementById("prop-held").checked;
+    const showGuides = document.getElementById("prop-show-guides").checked;
+    const holder = document.getElementById("prop-holder").value;
+    const socketDeg = Number(document.getElementById("socket-angle").value);
+    const socketRad = socketDeg * Math.PI / 180;
+    const holdAngle = def.holdAngle || 0;
+    const grip = def.grips?.[holder] || [w / 2, h / 2];
+
+    ctx.save();
+    if (held) {
+      // Dummy hand socket at (ap.x, ap.y)
+      ctx.translate(ap.x, ap.y);
+      // Draw socket arrow
+      ctx.save();
+      ctx.rotate(socketRad);
+      ctx.strokeStyle = "#f7db86";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(75, 0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(75, 0); ctx.lineTo(60, -10); ctx.lineTo(60, 10); ctx.closePath();
+      ctx.fillStyle = "#f7db86"; ctx.fill();
+      ctx.restore();
+
+      // Place grip point on socket, rotate by socketRad + holdAngle
+      ctx.rotate(socketRad + holdAngle);
+      ctx.translate(-grip[0], -grip[1]);
+    } else {
+      ctx.translate(ap.x - w / 2, ap.y - h / 2);
+    }
+
+    ctx.drawImage(ap.img, 0, 0, w, h);
+
+    if (showGuides) {
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0, 0, w, h);
+      if (def.handleAxis) {
+        const [[x1, y1], [x2, y2]] = def.handleAxis;
+        ctx.strokeStyle = "#5eead4";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      if (def.restPoint) {
+        ctx.fillStyle = "#a78bfa";
+        ctx.beginPath(); ctx.arc(def.restPoint[0], def.restPoint[1], 5, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const [who, pt] of Object.entries(def.grips || {})) {
+        ctx.fillStyle = who === "koala" ? "#f87171" : "#60a5fa";
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#111"; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function draw() {
+    const plate = state.plate;
+    if (!plate) return;
+    const [cw, ch] = plate.canvas;
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw; canvas.height = ch;
+    }
+
+    ctx.save();
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = "#14171a";
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Apply zoom around canvas centre
+    ctx.translate(cw / 2, ch / 2);
+    ctx.scale(state.zoom, state.zoom);
+    ctx.translate(-cw / 2, -ch / 2);
+
+    const layers = [...(plate.layers || [])].sort((a, b) => a.z - b.z);
+    const drawLayer = (l) => {
+      if (!state.layerVisible[l.name]) return;
+      const img = state.layerImages[l.name];
+      if (!img) return;
+      ctx.save();
+      if (l.blend === "screen") ctx.globalCompositeOperation = "screen";
+      else if (l.blend === "multiply") ctx.globalCompositeOperation = "multiply";
+      const dx = -state.panX * (l.parallax ?? 1.0);
+      ctx.drawImage(img, dx, 0, cw, ch);
+      ctx.restore();
+    };
+
+    // Behind characters (z < 0)
+    layers.filter(l => l.z < 0).forEach(drawLayer);
+
+    // Water mask tint (at stage parallax 1.0)
+    if (document.getElementById("ov-water").checked && state.waterMaskImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.35;
+      ctx.drawImage(state.waterMaskImg, -state.panX, 0, cw, ch);
+      ctx.restore();
+    }
+
+    // Characters & dropped prop at z = 0 (stage parallax 1.0)
+    ctx.save();
+    ctx.translate(-state.panX, 0);
+    if (document.getElementById("ov-standees").checked) {
+      state.standees.forEach(drawStandee);
+    }
+    drawActiveProp();
+    ctx.restore();
+
+    // In front of characters (z >= 0)
+    layers.filter(l => l.z >= 0).forEach(drawLayer);
+
+    // Stage-space overlays (floorLine, marks)
+    ctx.save();
+    ctx.translate(-state.panX, 0);
+    if (document.getElementById("ov-floor").checked && plate.floorLine?.length >= 2) {
+      ctx.strokeStyle = "#f7db86";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([14, 8]);
+      ctx.beginPath();
+      plate.floorLine.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (document.getElementById("ov-marks").checked) {
+      for (const m of (plate.marks || [])) {
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath(); ctx.arc(m.x, m.y, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0b1116"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillStyle = "rgba(15,20,24,0.82)";
+        const tw = ctx.measureText(m.id).width;
+        ctx.fillRect(m.x + 12, m.y - 26, tw + 12, 30);
+        ctx.fillStyle = "#a7f3d0";
+        ctx.fillText(m.id, m.x + 18, m.y - 4);
+      }
+    }
+    ctx.restore();
+
+    // Camera window & crops
+    if (document.getElementById("ov-window").checked) {
+      const [wx, wy, ww, wh] = plate.crops?.[plate.defaultCrop] || [480, 270, 1920, 1080];
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(wx, wy, ww, wh);
+      if (document.getElementById("ov-safe").checked) {
+        ctx.strokeStyle = "rgba(255,255,255,0.45)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 8]);
+        // Action safe (90%) and title safe (80%)
+        ctx.strokeRect(wx + ww * 0.05, wy + wh * 0.05, ww * 0.9, wh * 0.9);
+        ctx.strokeRect(wx + ww * 0.10, wy + wh * 0.10, ww * 0.8, wh * 0.8);
+        ctx.setLineDash([]);
+      }
+    }
+
+    const cropColors = { wide: "#ffffff", portrait: "#f59e0b", two_shot: "#38bdf8", wattle: "#facc15", canopy: "#4ade80" };
+    for (const cname of state.activeCrops) {
+      const rect = plate.crops?.[cname];
+      if (!rect) continue;
+      ctx.strokeStyle = cropColors[cname] || "#e879f9";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(rect[0], rect[1], rect[2], rect[3]);
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillStyle = cropColors[cname] || "#e879f9";
+      ctx.fillText(cname, rect[0] + 10, rect[1] + 30);
+    }
+
+    ctx.restore();
+  }
+
+  // Canvas pointer interaction (drag standees or dropped prop)
+  function canvasToStage(evt) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = (evt.clientX - rect.left) * (canvas.width / rect.width);
+    const cy = (evt.clientY - rect.top) * (canvas.height / rect.height);
+    const sx = (cx - canvas.width / 2) / state.zoom + canvas.width / 2 + state.panX;
+    const sy = (cy - canvas.height / 2) / state.zoom + canvas.height / 2;
+    return { x: sx, y: sy };
+  }
+
+  canvas.addEventListener("pointerdown", evt => {
+    const pt = canvasToStage(evt);
+    if (state.activeProp) {
+      const dist = Math.hypot(pt.x - state.activeProp.x, pt.y - state.activeProp.y);
+      if (dist < Math.max(80, state.activeProp.def.size[0] / 2)) {
+        state.dragging = { type: "prop", dx: state.activeProp.x - pt.x, dy: state.activeProp.y - pt.y };
+        canvas.classList.add("dragging");
+        return;
+      }
+    }
+    if (document.getElementById("ov-standees").checked) {
+      for (let i = state.standees.length - 1; i >= 0; i--) {
+        const st = state.standees[i];
+        if (Math.abs(pt.x - st.x) < 120 && pt.y <= st.y + 20 && pt.y >= st.y - 500) {
+          state.dragging = { type: "standee", st, dx: st.x - pt.x, dy: st.y - pt.y };
+          canvas.classList.add("dragging");
+          return;
+        }
+      }
+    }
+  });
+
+  window.addEventListener("pointermove", evt => {
+    if (!state.dragging) return;
+    const pt = canvasToStage(evt);
+    if (state.dragging.type === "prop" && state.activeProp) {
+      state.activeProp.x = Math.round(pt.x + state.dragging.dx);
+      state.activeProp.y = Math.round(pt.y + state.dragging.dy);
+      hud.textContent = `Prop ${state.activeProp.def.id} at (${state.activeProp.x}, ${state.activeProp.y})`;
+      draw();
+    } else if (state.dragging.type === "standee") {
+      state.dragging.st.x = Math.round(pt.x + state.dragging.dx);
+      state.dragging.st.y = Math.round(pt.y + state.dragging.dy);
+      state.dragging.st.explicitScale = null;
+      hud.textContent = `Standee ${state.dragging.st.id} at (${state.dragging.st.x}, ${state.dragging.st.y})`;
+      draw();
+    }
+  });
+
+  window.addEventListener("pointerup", () => {
+    state.dragging = null;
+    canvas.classList.remove("dragging");
+  });
+
+  // Dippa Sets tab
+  async function loadDippaSet(relPath) {
+    const res = await fetch(`${KIT_BASE}/${relPath}`);
+    const doc = await res.json();
+    const base = `${KIT_BASE}/${relPath.replace(/\/[^/]+$/, "")}`;
+    state.currentDippaSet = { doc, base };
+    document.getElementById("dippa-meta").textContent =
+      `View: ${doc.view} · Scale ref: ${doc.scaleReference}`;
+    await renderDippaView();
+  }
+
+  async function renderDippaView() {
+    if (!state.currentDippaSet) return;
+    const { doc, base } = state.currentDippaSet;
+    const showPivots = document.getElementById("dippa-pivots").checked;
+
+    const fitCard = document.getElementById("dippa-fit-card");
+    fitCard.innerHTML = `<h3>Fit Preview — ${doc.set} (${doc.view})</h3><img src="${base}/${doc.fitPreview}" alt="fit preview" />`;
+
+    const grid = document.getElementById("dippa-parts-grid");
+    grid.innerHTML = "";
+    for (const part of doc.parts) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<h3>${part.name} <span class="pill">${part.size[0]}×${part.size[1]} z:${part.z}</span></h3>`;
+      const c = document.createElement("canvas");
+      c.width = part.size[0]; c.height = part.size[1];
+      const pctx = c.getContext("2d");
+      try {
+        const img = await loadImg(`${base}/${part.file}`);
+        pctx.drawImage(img, 0, 0);
+      } catch {}
+      if (showPivots) {
+        for (const [pname, [px, py]] of Object.entries(part.pivots || {})) {
+          pctx.fillStyle = "#ef4444";
+          pctx.beginPath(); pctx.arc(px, py, 6, 0, Math.PI * 2); pctx.fill();
+          pctx.strokeStyle = "#fff"; pctx.lineWidth = 2; pctx.stroke();
+          pctx.font = "bold 14px sans-serif";
+          pctx.fillStyle = "#111";
+          pctx.fillText(pname, px + 9, py + 5);
+        }
+      }
+      card.appendChild(c);
+      grid.appendChild(card);
+    }
+  }
+
+  // Controls wiring
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.tab = btn.dataset.tab;
+      const isPlates = state.tab === "plates";
+      document.getElementById("sidebar-plates").classList.toggle("hidden", !isPlates);
+      document.getElementById("sidebar-dippa").classList.toggle("hidden", isPlates);
+      canvas.classList.toggle("hidden", !isPlates);
+      hud.classList.toggle("hidden", !isPlates);
+      document.getElementById("dippa-view").classList.toggle("active", !isPlates);
+    });
+  });
+
+  document.getElementById("plate-select").addEventListener("change", e => loadPlate(e.target.value));
+  document.getElementById("variant-select").addEventListener("change", async e => {
+    state.variant = e.target.value;
+    await loadPlateImages();
+    draw();
+  });
+  document.getElementById("pan-slider").addEventListener("input", e => {
+    state.panX = Number(e.target.value);
+    document.getElementById("pan-val").textContent = `${state.panX} px`;
+    draw();
+  });
+  document.getElementById("zoom-slider").addEventListener("input", e => {
+    state.zoom = Number(e.target.value);
+    document.getElementById("zoom-val").textContent = `${state.zoom.toFixed(2)}×`;
+    draw();
+  });
+  document.getElementById("btn-reset-cam").addEventListener("click", () => {
+    state.panX = 0; state.zoom = 1.0;
+    document.getElementById("pan-slider").value = 0;
+    document.getElementById("zoom-slider").value = 1.0;
+    document.getElementById("pan-val").textContent = "0 px";
+    document.getElementById("zoom-val").textContent = "1.00×";
+    draw();
+  });
+  document.getElementById("btn-reset-standees").addEventListener("click", () => {
+    if (state.plate) { buildStandees(state.plate); draw(); }
+  });
+  ["ov-window", "ov-safe", "ov-floor", "ov-marks", "ov-water", "ov-standees", "prop-show-guides"].forEach(id => {
+    document.getElementById(id).addEventListener("change", draw);
+  });
+
+  document.getElementById("prop-select").addEventListener("change", updatePropStatesUI);
+  document.getElementById("btn-drop-prop").addEventListener("click", dropSelectedProp);
+  document.getElementById("btn-clear-prop").addEventListener("click", () => { state.activeProp = null; draw(); });
+  document.getElementById("prop-held").addEventListener("change", e => {
+    document.getElementById("held-controls").classList.toggle("hidden", !e.target.checked);
+    updatePropHoldNote();
+    draw();
+  });
+  document.getElementById("prop-holder").addEventListener("change", () => { updatePropHoldNote(); draw(); });
+  document.getElementById("socket-angle").addEventListener("input", e => {
+    document.getElementById("socket-angle-val").textContent = `${e.target.value}°`;
+    draw();
+  });
+  document.getElementById("dippa-set-select").addEventListener("change", e => loadDippaSet(e.target.value));
+  document.getElementById("dippa-pivots").addEventListener("change", renderDippaView);
+
+  document.getElementById("btn-screenshot").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.download = `${state.plate?.id || "world-kit"}_view.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>

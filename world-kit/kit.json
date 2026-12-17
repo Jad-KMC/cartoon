@@ -1,0 +1,45 @@
+{
+  "episode": "ep01",
+  "title": "Dozlo & Dippa \u2014 Episode 1 World Kit (Where's Yellow?)",
+  "phase": "phase0-setup",
+  "plates": [
+    {
+      "id": "hollow_ext",
+      "title": "Hollow exterior: the round green door",
+      "path": "plates/ep01/hollow_ext/plate.json"
+    },
+    {
+      "id": "hollow_int",
+      "title": "Inside the hollow",
+      "path": "plates/ep01/hollow_int/plate.json"
+    },
+    {
+      "id": "trail",
+      "title": "The woodland trail",
+      "path": "plates/ep01/trail/plate.json"
+    },
+    {
+      "id": "creek_bend",
+      "title": "The creek bend: bank, shallows, reflecting water",
+      "path": "plates/ep01/creek_bend/plate.json"
+    },
+    {
+      "id": "glade",
+      "title": "The gum and the fallen log by the creek",
+      "path": "plates/ep01/glade/plate.json"
+    },
+    {
+      "id": "puddle_bend",
+      "title": "The path bend and the puddle",
+      "path": "plates/ep01/puddle_bend/plate.json"
+    }
+  ],
+  "props": "props/ep01/props.json",
+  "dippaSets": [
+    {
+      "set": "seated_34",
+      "title": "Seated, three-quarter left",
+      "path": "characters/dippa/seated_34/parts.json"
+    }
+  ]
+}

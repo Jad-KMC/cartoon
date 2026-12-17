@@ -1,0 +1,218 @@
+{
+  "id": "glade",
+  "title": "The gum and the fallen log by the creek",
+  "scenes": [
+    8,
+    9
+  ],
+  "canvas": [
+    2880,
+    1620
+  ],
+  "defaultCrop": "wide",
+  "light": "morning sun from upper left, soft shade in canopy corner",
+  "layers": [
+    {
+      "name": "sky",
+      "file": "layers/sky.png",
+      "z": -40,
+      "parallax": 0.1
+    },
+    {
+      "name": "far",
+      "file": "layers/far.png",
+      "z": -30,
+      "parallax": 0.3,
+      "note": "distant creek and gums"
+    },
+    {
+      "name": "mid",
+      "file": "layers/mid.png",
+      "z": -20,
+      "parallax": 0.6
+    },
+    {
+      "name": "stage",
+      "file": "layers/stage.png",
+      "z": -10,
+      "parallax": 1.0,
+      "note": "glade ground, canopy corner on left"
+    },
+    {
+      "name": "set_wattle",
+      "file": "layers/set_wattle.png",
+      "z": -8,
+      "parallax": 1.0,
+      "note": "golden wattle corner beyond log, can be hidden"
+    },
+    {
+      "name": "set_hug_tree",
+      "file": "layers/set_hug_tree.png",
+      "z": -5,
+      "parallax": 1.0,
+      "note": "smooth pale huggable gum trunk ~260 px wide"
+    },
+    {
+      "name": "set_log",
+      "file": "layers/set_log.png",
+      "z": -3,
+      "parallax": 1.0,
+      "note": "sloping fallen log, raised end ~480 px above ground"
+    },
+    {
+      "name": "front",
+      "file": "layers/front.png",
+      "z": 10,
+      "parallax": 1.3
+    },
+    {
+      "name": "light",
+      "file": "layers/light.png",
+      "z": 20,
+      "parallax": 1.0,
+      "blend": "screen"
+    }
+  ],
+  "masks": {},
+  "floorLine": [
+    [
+      0,
+      1232
+    ],
+    [
+      1440,
+      1230
+    ],
+    [
+      2880,
+      1234
+    ]
+  ],
+  "depthScale": {
+    "y0": 1230,
+    "s0": 1.0,
+    "y1": 1000,
+    "s1": 0.8
+  },
+  "marks": [
+    {
+      "id": "hug_tree",
+      "x": 1060,
+      "y": 1231,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "right",
+      "scenes": [
+        8
+      ]
+    },
+    {
+      "id": "log_low",
+      "x": 1380,
+      "y": 1230,
+      "who": "dozlo",
+      "pose": "crouch",
+      "facing": "right",
+      "scenes": [
+        9
+      ]
+    },
+    {
+      "id": "log_high",
+      "x": 1680,
+      "y": 750,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "offFloor": true,
+      "scale": 1.0,
+      "scenes": [
+        9
+      ],
+      "note": "on raised end of sloping log at stage depth (~480 px above ground)"
+    },
+    {
+      "id": "behind_log",
+      "x": 1520,
+      "y": 1230,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "scenes": [
+        8
+      ]
+    },
+    {
+      "id": "wattle",
+      "x": 1980,
+      "y": 1232,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "right",
+      "scenes": [
+        8
+      ]
+    },
+    {
+      "id": "canopy",
+      "x": 760,
+      "y": 1231,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "scenes": [
+        8
+      ]
+    }
+  ],
+  "pivots": {},
+  "crops": {
+    "wide": [
+      480,
+      270,
+      1920,
+      1080
+    ],
+    "portrait": [
+      1180,
+      270,
+      608,
+      1080
+    ],
+    "wattle": [
+      1520,
+      420,
+      1080,
+      930
+    ],
+    "canopy": [
+      480,
+      320,
+      960,
+      1030
+    ]
+  },
+  "inserts": [
+    {
+      "id": "insert_sky_track",
+      "size": [
+        1920,
+        3240
+      ],
+      "files": {
+        "base": "inserts/insert_sky_track/base.png"
+      },
+      "scenes": [
+        9
+      ],
+      "note": "tall sky strip (3 screens high) with gum-leaf tips at bottom for Dippa's flight"
+    }
+  ],
+  "colourRules": [
+    "Golden wattle only in wattle corner (set_wattle)",
+    "Canopy corner has zero yellow (README 5.3)"
+  ],
+  "concept": "",
+  "approvedBy": "",
+  "notes": "Phase 0 placeholder."
+}
