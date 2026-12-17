@@ -36,7 +36,10 @@ holds a pencil (seated, in section 5).
    the accepted renders **byte for byte**. When the weight goes back to 0 the arm returns to the underlying action while that
    action keeps playing (no pop). The diagnostic version is `rig.reach()` in `tools/native/probe.py`.
 2. **Grip drawings, both hands.** The nine-key closure set `gripKey0..8` you verified for the right hand (see
-   `tools/native/matrix.py` and `docs/native/matrix/keys.png`), made selectable by **one number per side** (`gripR`,
+   `tools/native/matrix.py` and `docs/native/matrix/keys.png`). The 36 key PNGs are committed in
+   `rive-projects/{koala,duck}/assets/grip_keys/` (`{actor}_body0..8`, `{actor}_front0..8`). They are the output of
+   `remotion-studio/scripts/grip-keys.cjs` on the base cuts, a deterministic pixel warp, the same bank the approved
+   matrix used. That is not new art; you may re-run the script. Make them selectable by **one number per side** (`gripR`,
    `gripL`, 0..8) instead of nine one-hot inputs. Add the left hand. The legacy `handPose` input on Dozlo keeps working.
 3. **Socket markers** `gripR` and `gripL` in both production rigs. Same method as `tools/native/transfer.py` `mark()` /
    `socket()`: two 7 px squares 24 px apart, rendered only in a separate marker replay, never in the beauty pass. Put the
@@ -49,7 +52,7 @@ holds a pencil (seated, in section 5).
 ### Results format (what `measure` returns)
 
 `{sockets: {gripR: {x, y, rotation}, gripL: {x, y, rotation}}}` in **720 artboard px, unmirrored** (rig-local, before any
-flip), `rotation` in degrees **clockwise from +x** along the marker pair. Socket names are rig suffixes, not screen sides.
+flip), `rotation` in **radians**, clockwise from +x (+y is down, so this is `atan2(dy, dx)` as in `transfer.py` `socket()`), along the marker pair. Socket names are rig suffixes, not screen sides.
 Results files also need `calibration.revision` (the rig RML hash) when sockets are present. Read
 `performance-engine/src/results.ts` (`validateResults`, `socketAt`) and the mock example in
 `performance-engine/fixtures/results/handoff/` before you write it.
