@@ -3,17 +3,17 @@
 Todd opens **one fresh Astra chat per section** to keep usage low. Each section is self-contained:
 read this page (shared context, 2 minutes), then only your section file. **Do not search the whole repository.**
 
-## Where things stand (Dec 16, 2026)
+## Where things stand (Dec 17, 2026)
 
 - **Goal:** pass the 40-second quality test (`ENG-TEST` in the Ep 1 tracker) with the real rigs. Todd must pass it
   before any Episode 1 scene animation starts. Beats are in `ENG-TEST`'s notes in `docs/episodes/ep01_tracker/tracker.json`.
 - **Roles.** Astra (Codex, Todd's Mac, Rive CLI 1.14.1 + Metal): RML, generators, artwork in Rive, all native evidence.
   Claude (cloud, no Rive): `performance-engine/` (compiler, mixer, props), `remotion-studio/` adapters (`rig.ts` `bind()`),
   the rig contract (`performance-engine/contract/rig-contract.json`), tracker bookkeeping. Todd: creative calls and the gate.
-- **On main after PRs #23 and #24:** production Dippa rig (`rive-projects/duck`, production/pip bacda74 head yaw/tilt + the
-  approved 36 px `speech-curve-2` mouth via `beakPhoneme` 7–91); performance-engine with the layer mixer, personas,
-  seeded variation and many-props ownership; Dippa and Dozlo eye kits (`art/eye_kit/duck`, `art/eye_kit/koala`, incl.
-  Dozlo's painted lids). **Dozlo's production rig is still only on `origin/production/milo` (0795ce1)**; main has the starter koala until PR #28 (drawn two-view head turn) merges.
+- **On main:** both production rigs. Dippa = `rive-projects/duck` (head yaw/tilt, 36 px mouth on `beakPhoneme` 7–91,
+  resting bill 7, eyes/lids/brows). Dozlo = `rive-projects/koala` (`production.rml.in` + `build_koala.py`, drawn front /
+  right three-quarter head via `headYaw`, eyes/lids/brows). Gaze, lids and brows are wired in `rig.ts` and **verified** on
+  both rigs (PR #34). The engine has the mixer, personas, seeded variation and many-props ownership.
 - **Approved by Todd (do not ask again):** Dippa production gaze, blinks, lowered brows (browDrop=16), frontal bill and viewer gaze (+0.35, 0); Dozlo viewer gaze (−0.35, 0); Dippa bill art
   (`art/bill/dippa`, zero rotation) and 36 px mouth on speech-curve-2; Dozlo painted blink (2D preview); headTurn
   parallax with independent gaze; native transfer matrix (`docs/native/matrix/transfers.mp4`); the mixer.
@@ -30,12 +30,23 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 
 | # | Section | Can start | Status |
 | --- | --- | --- | --- |
-| 1 | [Dozlo attention: painted blink, head turn, talking check](1-dozlo-attention.md) | — | Blink, talk and still sheet approved; warp sweeps rejected; drawn two-view turn in PR #28 awaits Todd |
-| 2 | [Dippa production attention: gaze, blink, viewer, brows in the production duck rig](2-dippa-production-attention.md) | — | [Approved and merged in #27](../../native/dippa-attention/CLAUDE_HANDOFF.md) |
-| 3 | [Dozlo production rig on main, with attention](3-dozlo-production-rig.md) | after Todd approves PR #28 and #26/#28 merge | not started |
-| 4 | [Production grips and sockets (left grips, calibrated gripR/gripL)](4-grips-and-sockets.md) | after 2 and 3 merge | not started |
-| 5 | [Sit, seated idle, lean, pencil grip](5-sit-lean-draw.md) | after 3 merges | not started |
+| 1 | [Dozlo attention: painted blink, head turn, talking check](1-dozlo-attention.md) | — | Done (drawn two-view turn, #26/#28/#30) |
+| 2 | [Dippa production attention](2-dippa-production-attention.md) | — | Done (#27) |
+| 3 | [Dozlo production rig on main, with attention](3-dozlo-production-rig.md) | — | Done (#31), wired and verified (#32–#34) |
+| 4 | [Production grips, reach and sockets](4-grips-and-sockets.md) | now | not started |
+| 5 | [Sit, seated idle, lean, pencil grip](5-sit-lean-draw.md) | now (pencil stroke after 4 merges) | not started |
 | 6 | ENG-TEST native render (Claude writes this file when 1–5 pass) | after 5 | not started |
+
+## Running 4 and 5 at the same time
+
+Two fresh chats can run 4 and 5 in parallel. Both edit the two generators, so keep out of each other's way:
+
+- **Ids.** Section 4 uses view-model ids `0:60`–`0:69` and object ids `0:60000`–`0:64999`. Section 5 uses `0:70`–`0:79` and
+  `0:65000`–`0:69999`. All are free on both rigs today. Add new state-machine layers rather than editing shared ones.
+- **Ownership.** 4 owns reach, grip drawings, socket markers and `socket-probe.cjs`. 5 owns sit, seated idle, breath and
+  lean. 5's pencil stroke uses 4's controls, so it waits for 4's PR to merge (5 can open its pose PR first).
+- **Merge order.** Whichever PR merges second rebases onto `main` and re-runs the regression. Claude fixes tracker conflicts.
+
 
 Claude, between sections: forwards new controls through `bind()` (PIPE-BIND), updates the contract to `wired`/`verified`
 after Todd's review, builds the props compositor on your sockets, makes the test assets (background, pencil, scratch voices)
