@@ -1809,11 +1809,13 @@
             <StateMachineLayer name="LocomotionLayer" id="0:701">
                 <AnyState x="160" y="-140">
                     <StateTransition stateToId="0:710" duration="120">
+@legacy_idle_condition@
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:42" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
                             <TransitionValueNumberComparator value="0"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
+                    @calm_idle_transitions@
                     <StateTransition stateToId="0:711" duration="120">
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:42" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
@@ -1871,6 +1873,7 @@
                 <ExitState x="720" y="-140"/>
                 <EntryState x="0" y="0"><StateTransition stateToId="0:710"/></EntryState>
                 <AnimationState x="160" y="0" animationId="0:800" id="0:710"/>
+                @calm_idle_states@
                 <AnimationState x="340" y="0" animationId="0:801" id="0:711"/>
                 <AnimationState x="520" y="0" animationId="0:802" id="0:712"/>
                 <AnimationState x="700" y="0" animationId="0:803" id="0:713"/>

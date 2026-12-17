@@ -1,0 +1,58 @@
+[
+  {
+    "rig": "koala",
+    "name": "calmIdle",
+    "propertyId": "0:80",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "integer enum",
+    "sign": "1 selects calm",
+    "notes": "Use exact 0 or 1 with locomotionState 0. Posture 0 selects calm standing. Postures 1–3 suppress the underlying standing sway. Posture 2 removes automatic seated breathing. The existing breath input (0:71) drives rise in either pose."
+  },
+  {
+    "rig": "duck",
+    "name": "calmIdle",
+    "propertyId": "0:80",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "integer enum",
+    "sign": "1 selects calm",
+    "notes": "Use exact 0 or 1. Active at locomotionState 0 only. Tail angle rests and wing targets follow the shallow rise."
+  },
+  {
+    "rig": "duck",
+    "name": "breath",
+    "propertyId": "0:81",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "normalized",
+    "sign": "Positive up",
+    "notes": "Up to 2 artboard px of chest and shoulder rise. Drive an eased rise and release. Pelvis, legs and tail are outside the chest pivot."
+  },
+  {
+    "rig": "duck",
+    "name": "tailWag",
+    "propertyId": "0:82",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "integer enum",
+    "sign": "1 cues the accent",
+    "notes": "With calmIdle=1 and locomotionState=0, set to 1 for the two-second one-shot. Hold through the accent and reset to 0 before another cue. The tail settles at neutral while held."
+  }
+]

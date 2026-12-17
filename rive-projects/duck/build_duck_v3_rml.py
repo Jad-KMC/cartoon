@@ -651,10 +651,10 @@ def build_rml(output=OUT_RML):
 
     # All actions share the idle skeleton tracks. A single Solo selects either
     # the normal wing or the grip, preventing opacity crossfades between them.
-    def action(index, name, frames, poses, near=310, far=390, block=((0,316),), loop=False):
+    def action(animation_id, name, frames, poses, near=310, far=390, block=((0,316),), loop=False):
         mode = "loop" if loop else "oneShot"
         tracks = [
-            f'        <LinearAnimation fps="24" duration="{frames}" loopValue="{mode}" name="{name}" id="0:{500+index}">'
+            f'        <LinearAnimation fps="24" duration="{frames}" loopValue="{mode}" name="{name}" id="0:{animation_id}">'
         ]
         for target, defaults in [
             (230, {90:356, 91:504, 15:-1.5708}), (231,{15:0}), (232,{15:0}),
@@ -673,6 +673,22 @@ def build_rml(output=OUT_RML):
             tracks.append(keyed_obj(f"0:{target}",[("296",[kf_id(t,f"0:{v}") for t,v in keys])]))
         return "\n".join(tracks+['        </LinearAnimation>'])
 
+    # A slow, shallow rise keeps the planted foot targets fixed. Wing
+    # targets follow the pelvis vertically, and the tail has no rotation.
+    def calm_rise(frame):
+        return 0.8 * (1 - math.cos(math.tau * frame / 132))
+
+    calm_pose = {
+        (target, key): [(f, y + calm_rise(f)) for f in range(0, 133, 4)]
+        for target, key, y in ((230, 91, 504), (222, 14, 512), (223, 14, 514))
+    }
+    calm_pose[231, 15] = [(f, .001 * math.sin(math.tau*f/132)) for f in range(0, 133, 4)]
+    calm_idle = action(70000, "calm_idle", 132, calm_pose, loop=True)
+    tail_wag = action(70001, "tail_wag", 48, {
+        (235, 15): [(f, TAIL_LROT + delta)
+                    for f, delta in [(0, 0), (12, .16), (24, -.10), (36, .14), (48, 0)]],
+    })
+
     # Lean left over the support. Hold the contact pose across the ownership cut.
     grab = {
         (230,90):[(0,356),(10,292),(24,356)],
@@ -687,12 +703,12 @@ def build_rml(output=OUT_RML):
     }
     for key, (start, contact, end) in grab.items():
         grab[key] = [start, (8,contact[1]), (12,contact[1]), end]
-    anim_grab = action(3,"grab_block",24,grab,near=314,block=[(0,316),(10,306)])
+    anim_grab = action(503,"grab_block",24,grab,near=314,block=[(0,316),(10,306)])
     reverse = {k:[(24-t,v) for t,v in reversed(keys)] for k,keys in grab.items()}
-    release = action(5,"release_block",24,reverse,near=314,block=[(0,306),(14,316)])
+    release = action(505,"release_block",24,reverse,near=314,block=[(0,306),(14,316)])
 
     # Leave both flat feet and the full shadow planted throughout the flutter.
-    anim_fly = action(4,"flap_fly",16,{
+    anim_fly = action(504,"flap_fly",16,{
         (230,91):[(0,516),(8,503),(16,516)],
         (231,15):[(0,-0.05),(8,0.03),(16,-0.05)],
         (232,15):[(0,0.06),(8,-0.04),(16,0.06)],
@@ -700,16 +716,16 @@ def build_rml(output=OUT_RML):
         (222,13):[(0,210),(8,224),(16,210)], (222,14):[(0,350),(8,466),(16,350)],
         (223,13):[(0,500),(8,486),(16,500)], (223,14):[(0,350),(8,466),(16,350)]
     },near=312,far=392,loop=True)
-    dabble = action(6,"dabble",36,{
+    dabble = action(506,"dabble",36,{
         (230,91):[(0,504),(12,556),(25,554),(36,504)],
         (230,15):[(0,-1.57),(12,-1.88),(25,-1.88),(36,-1.57)],
         (231,15):[(0,0),(12,-0.43),(25,-0.43),(36,0)],
         (232,15):[(0,0),(12,-0.26),(18,-0.15),(25,-0.28),(36,0)],
         (235,15):[(0,TAIL_LROT),(12,TAIL_LROT-0.30),(25,TAIL_LROT-0.18),(36,TAIL_LROT)]
     })
-    wave = action(7,"wave",24,{(394,15):[(0,-0.36),(6,0.31),(12,-0.36),(18,0.31),(24,-0.36)]},far=394,loop=True)
-    point = action(8,"point",12,{(396,15):[(0,-0.4),(8,0.09),(12,0)]},far=396)
-    giggle = action(9,"giggle",12,{
+    wave = action(507,"wave",24,{(394,15):[(0,-0.36),(6,0.31),(12,-0.36),(18,0.31),(24,-0.36)]},far=394,loop=True)
+    point = action(508,"point",12,{(396,15):[(0,-0.4),(8,0.09),(12,0)]},far=396)
+    giggle = action(509,"giggle",12,{
         (230,91):[(0,504),(6,512),(12,504)],
         (232,15):[(0,0),(6,0.08),(12,0)],
         (235,15):[(0,TAIL_LROT),(6,TAIL_LROT+0.16),(12,TAIL_LROT)]
@@ -828,7 +844,11 @@ def build_rml(output=OUT_RML):
         (v, {65000: {'15': -0.12*v}}) for v in (-1, 0, 1)
     ])
 
-    def make_sm_layer(layer_name, vm_prop_id, states, trans_dur=0):
+    breath_clips, breath_layer = axis('breath', 81, 70010, [
+        (v, {70009: {'90': 2*v}}) for v in (0, 1)
+    ])
+
+    def make_sm_layer(layer_name, vm_prop_id, states, trans_dur=0, extra_conditions=None):
         lines = [
             f'            <StateMachineLayer name="{layer_name}">',
             '                <AnyState x="160" y="-140">',
@@ -842,7 +862,8 @@ def build_rml(output=OUT_RML):
                 f'<DataBindContext sourcePathIds="0:40-{vm_prop_id}" propertyKey="636"/>'
                 f'</BindablePropertyNumber></TransitionPropertyViewModelComparator>'
                 f'<TransitionValueNumberComparator value="{val}"/>'
-                f'</TransitionViewModelCondition></StateTransition>'
+                f'</TransitionViewModelCondition>'
+                f'{(extra_conditions or {}).get(st_id, "")}</StateTransition>'
             )
         lines.append('                </AnyState>')
         lines.append(f'                <ExitState x="{180 * (len(states) + 1)}" y="-140"/>')
@@ -858,7 +879,13 @@ def build_rml(output=OUT_RML):
         (2, "0:712", "0:502"),
         (3, "0:713", "0:503"),
         *[(n, f"0:{710+n}", f"0:{500+n}") for n in range(4,10)],
-    ], trans_dur=100)
+        (0, "0:70002", "0:70000"),
+        (0, "0:70003", "0:70001"),
+    ], trans_dur=100, extra_conditions={
+        "0:710": condition(80, 0, "equal"),
+        "0:70002": condition(80, 1, "equal") + condition(82, 0, "equal"),
+        "0:70003": condition(80, 1, "equal") + condition(82, 1, "equal"),
+    })
     sm_emo = make_sm_layer("EmotionLayer", "0:43", [
         (0, "0:720", "0:510"),
         (1, "0:721", "0:511"),
@@ -936,6 +963,9 @@ def build_rml(output=OUT_RML):
         <ViewModelPropertyNumber name="headTilt" id="0:47"/>
 {eye_props}
         <ViewModelPropertyNumber name="bodyLean" id="0:70"/>
+        <ViewModelPropertyNumber name="calmIdle" id="0:80"/>
+        <ViewModelPropertyNumber name="breath" id="0:81"/>
+        <ViewModelPropertyNumber name="tailWag" id="0:82"/>
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
@@ -945,6 +975,9 @@ def build_rml(output=OUT_RML):
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:47"/>
 {eye_defaults}
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:70"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:80"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:81"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:82"/>
         </ViewModelInstance>
     </ViewModel>
 
@@ -975,6 +1008,7 @@ def build_rml(output=OUT_RML):
                 <RootBone x="{TAIL_LX:.2f}" y="{TAIL_LY:.2f}" length="44" rotation="{TAIL_LROT:.6f}" name="TailBone" id="0:235"/>
 
                 <Bone length="0" name="LeanPivot" id="0:65000">
+                <RootBone length="0" name="ChestRise" id="0:70009">
                 <Bone length="{TORSO_LEN:.1f}" rotation="0" name="TorsoBone" id="0:231">
                     <RootBone x="{GRAB_LX:.2f}" y="{GRAB_LY:.2f}" length="96" rotation="{GRAB_LROT:.6f}" name="GrabArmBone" id="0:265"/>
 
@@ -994,6 +1028,7 @@ def build_rml(output=OUT_RML):
 
                     <Bone length="88" rotation="0" name="HeadBone" id="0:232"/>
                 </Bone>
+                </RootBone>
                 </Bone>
             </RootBone>
         </Node>
@@ -1179,7 +1214,10 @@ def build_rml(output=OUT_RML):
 
         <!-- ==================== ANIMATION TIMELINES ==================== -->
 {lean_clips}
+{breath_clips}
 {anim_idle}
+{calm_idle}
+{tail_wag}
 {anim_walk}
 {anim_hop}
 {anim_grab}
@@ -1211,6 +1249,7 @@ def build_rml(output=OUT_RML):
 {eye_layers}
 {bill_layer}
 {lean_layer}
+{breath_layer}
         </StateMachine>
     </Artboard>
 </Rive>

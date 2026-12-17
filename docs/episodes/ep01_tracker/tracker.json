@@ -125,11 +125,11 @@
         12,
         13
       ],
-      "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
-      "next": "Check it in an Ep 1 scene render once the scene is blocked.",
-      "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+      "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml · astra/stillness · docs/native/stillness/F1.mp4",
+      "next": "Review Dozlo’s calm standing clip before wiring calmIdle.",
+      "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17: added opt-in calm standing with planted feet.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-17"
     },
     {
       "id": "D-WALK",
@@ -320,11 +320,11 @@
         12,
         13
       ],
-      "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
-      "next": "Check it in an Ep 1 scene render once the scene is blocked.",
-      "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+      "where": "production/pip c214db2 · rive-projects/duck/scene.rml · astra/stillness · docs/native/stillness/F2.mp4",
+      "next": "Review Dippa’s calm standing clip before wiring calmIdle, breath and tailWag.",
+      "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17: added opt-in calm standing with planted feet, separate tail wag and native breath.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-17"
     },
     {
       "id": "P-WADDLE",
@@ -634,9 +634,9 @@
         12,
         13
       ],
-      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
-      "next": "Todd reviews the clip before Claude wires the native controls.",
-      "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5.",
+      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F4.mp4",
+      "next": "Review Dozlo’s sit and seated arm before wiring the calm posture.",
+      "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s seated resting elbows measured about 15°.",
       "owner": "",
       "updated": "2026-12-17",
       "lead": "Astra"
@@ -654,9 +654,9 @@
         12,
         13
       ],
-      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
-      "next": "Todd reviews the clip before Claude wires the native controls.",
-      "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: the engine drives breath (Dozlo 0:71, Dippa 0:81) only on the calm base (mixer.calm), probe-only.",
+      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F3.mp4",
+      "next": "Review Dozlo’s seated stroke before wiring calmIdle and driving breath.",
+      "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s head stayed fixed during the 15-second native check. Dec 17: the engine drives breath (Dozlo 0:71, Dippa 0:81) only on the calm base (mixer.calm), probe-only.",
       "owner": "",
       "updated": "2026-12-17",
       "lead": "Astra"
@@ -2761,9 +2761,15 @@
     },
     {
       "date": "2026-12-17",
+      "who": "Astra (astra/stillness)",
+      "did": "Added calm standing on both rigs, a calm seated stroke and straighter arm rest for Dozlo, and breath and a separate tail cue for Dippa. Published the native review reel and measurements in docs/native/stillness/.",
+      "next": "Todd reviews the native moves on astra/stillness. Claude then wires the approved controls. ENG-TEST remains paused."
+    },
+    {
+      "date": "2026-12-17",
       "who": "Claude · claude/project-thread-tuvxlv",
       "did": "Engine moves F5 (breath drive on Astra's calm idle base), H7 (gaze lock: eyes carry what the head can't show, gaps bridged, W_GAZE_LOCK check) and H15 (look targets that follow a path or a Gemini world effect via evaluateWorldFx). Contract pinned to Astra's section 6 rig commit 1d243f4 (breath wired on both rigs, Dippa headTurn aimRange 0..1). Probe episode gaze_breath_probe.json + GazeBreathProbe composition; engine 132 tests and test:rig pass. All probe-only.",
-      "next": "Merge PR #56 first, then this PR. Astra renders GazeBreathProbe in probe mode; Todd passes or fails F5, H7, H15. A14 path copy and B11/B13 contact not started."
+      "next": "Merge PR #56 first, then this PR (#60). Astra renders GazeBreathProbe in probe mode; Todd passes or fails F5, H7, H15. A14 path copy and B11/B13 contact not started."
     }
   ]
 }

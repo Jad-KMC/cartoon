@@ -178,6 +178,7 @@
         <ViewModelPropertyNumber name="bodyLean" id="0:70" />
         <ViewModelPropertyNumber name="breath" id="0:71" />
         <ViewModelPropertyNumber name="posture" id="0:72" />
+        <ViewModelPropertyNumber name="calmIdle" id="0:80" />
         <ViewModelPropertyNumber name="headYaw" id="0:47" />
         <ViewModelPropertyNumber name="headTilt" id="0:48" />
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
@@ -210,6 +211,7 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:70" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:71" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:72" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:80" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:44"/>
@@ -3751,6 +3753,276 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="330" name="calm_stand" id="0:70002" fps="60">
+            <KeyedObject objectId="0:230">
+                <KeyedProperty propertyKey="90">
+                    <KeyFrameDouble value="360" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="91">
+                    <KeyFrameDouble value="514.000000" interpolationType="linear" frame="0" />
+                    <KeyFrameDouble frame="10" value="514.018071" interpolationType="linear" />
+                    <KeyFrameDouble frame="20" value="514.071632" interpolationType="linear" />
+                    <KeyFrameDouble frame="30" value="514.158746" interpolationType="linear" />
+                    <KeyFrameDouble frame="40" value="514.276266" interpolationType="linear" />
+                    <KeyFrameDouble frame="50" value="514.419943" interpolationType="linear" />
+                    <KeyFrameDouble frame="60" value="514.584585" interpolationType="linear" />
+                    <KeyFrameDouble frame="70" value="514.764241" interpolationType="linear" />
+                    <KeyFrameDouble frame="80" value="514.952418" interpolationType="linear" />
+                    <KeyFrameDouble frame="90" value="515.142315" interpolationType="linear" />
+                    <KeyFrameDouble frame="100" value="515.327068" interpolationType="linear" />
+                    <KeyFrameDouble frame="110" value="515.500000" interpolationType="linear" />
+                    <KeyFrameDouble frame="120" value="515.654861" interpolationType="linear" />
+                    <KeyFrameDouble frame="130" value="515.786053" interpolationType="linear" />
+                    <KeyFrameDouble frame="140" value="515.888835" interpolationType="linear" />
+                    <KeyFrameDouble frame="150" value="515.959493" interpolationType="linear" />
+                    <KeyFrameDouble frame="160" value="515.995472" interpolationType="linear" />
+                    <KeyFrameDouble frame="170" value="515.995472" interpolationType="linear" />
+                    <KeyFrameDouble frame="180" value="515.959493" interpolationType="linear" />
+                    <KeyFrameDouble frame="190" value="515.888835" interpolationType="linear" />
+                    <KeyFrameDouble frame="200" value="515.786053" interpolationType="linear" />
+                    <KeyFrameDouble frame="210" value="515.654861" interpolationType="linear" />
+                    <KeyFrameDouble frame="220" value="515.500000" interpolationType="linear" />
+                    <KeyFrameDouble frame="230" value="515.327068" interpolationType="linear" />
+                    <KeyFrameDouble frame="240" value="515.142315" interpolationType="linear" />
+                    <KeyFrameDouble frame="250" value="514.952418" interpolationType="linear" />
+                    <KeyFrameDouble frame="260" value="514.764241" interpolationType="linear" />
+                    <KeyFrameDouble frame="270" value="514.584585" interpolationType="linear" />
+                    <KeyFrameDouble frame="280" value="514.419943" interpolationType="linear" />
+                    <KeyFrameDouble frame="290" value="514.276266" interpolationType="linear" />
+                    <KeyFrameDouble frame="300" value="514.158746" interpolationType="linear" />
+                    <KeyFrameDouble frame="310" value="514.071632" interpolationType="linear" />
+                    <KeyFrameDouble frame="320" value="514.018071" interpolationType="linear" />
+                    <KeyFrameDouble frame="330" value="514.000000" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:231">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.000000" interpolationType="linear" frame="0" />
+                    <KeyFrameDouble frame="10" value="0.000379" interpolationType="linear" />
+                    <KeyFrameDouble frame="20" value="0.000743" interpolationType="linear" />
+                    <KeyFrameDouble frame="30" value="0.001081" interpolationType="linear" />
+                    <KeyFrameDouble frame="40" value="0.001380" interpolationType="linear" />
+                    <KeyFrameDouble frame="50" value="0.001629" interpolationType="linear" />
+                    <KeyFrameDouble frame="60" value="0.001819" interpolationType="linear" />
+                    <KeyFrameDouble frame="70" value="0.001944" interpolationType="linear" />
+                    <KeyFrameDouble frame="80" value="0.001998" interpolationType="linear" />
+                    <KeyFrameDouble frame="90" value="0.001980" interpolationType="linear" />
+                    <KeyFrameDouble frame="100" value="0.001890" interpolationType="linear" />
+                    <KeyFrameDouble frame="110" value="0.001732" interpolationType="linear" />
+                    <KeyFrameDouble frame="120" value="0.001511" interpolationType="linear" />
+                    <KeyFrameDouble frame="130" value="0.001236" interpolationType="linear" />
+                    <KeyFrameDouble frame="140" value="0.000916" interpolationType="linear" />
+                    <KeyFrameDouble frame="150" value="0.000563" interpolationType="linear" />
+                    <KeyFrameDouble frame="160" value="0.000190" interpolationType="linear" />
+                    <KeyFrameDouble frame="170" value="-0.000190" interpolationType="linear" />
+                    <KeyFrameDouble frame="180" value="-0.000563" interpolationType="linear" />
+                    <KeyFrameDouble frame="190" value="-0.000916" interpolationType="linear" />
+                    <KeyFrameDouble frame="200" value="-0.001236" interpolationType="linear" />
+                    <KeyFrameDouble frame="210" value="-0.001511" interpolationType="linear" />
+                    <KeyFrameDouble frame="220" value="-0.001732" interpolationType="linear" />
+                    <KeyFrameDouble frame="230" value="-0.001890" interpolationType="linear" />
+                    <KeyFrameDouble frame="240" value="-0.001980" interpolationType="linear" />
+                    <KeyFrameDouble frame="250" value="-0.001998" interpolationType="linear" />
+                    <KeyFrameDouble frame="260" value="-0.001944" interpolationType="linear" />
+                    <KeyFrameDouble frame="270" value="-0.001819" interpolationType="linear" />
+                    <KeyFrameDouble frame="280" value="-0.001629" interpolationType="linear" />
+                    <KeyFrameDouble frame="290" value="-0.001380" interpolationType="linear" />
+                    <KeyFrameDouble frame="300" value="-0.001081" interpolationType="linear" />
+                    <KeyFrameDouble frame="310" value="-0.000743" interpolationType="linear" />
+                    <KeyFrameDouble frame="320" value="-0.000379" interpolationType="linear" />
+                    <KeyFrameDouble frame="330" value="-0.000000" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:232">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:220">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="310" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="618" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:221">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="394" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="608" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:870">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:874">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:871">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:875">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:873">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:881">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:883">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:222">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="266" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="514" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:223">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="450" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="514" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:269">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId value="0:270" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:289">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId value="0:290" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="330" name="calm_seated_base" id="0:70003" fps="60">
+            <KeyedObject objectId="0:230">
+                <KeyedProperty propertyKey="90">
+                    <KeyFrameDouble value="360" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="91">
+                    <KeyFrameDouble value="514" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:231">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:232">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:220">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="310" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="618" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:221">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="394" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="608" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:870">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:874">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:871">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:875">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:873">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:881">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:883">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:222">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="266" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="514" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:223">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="450" interpolationType="linear" frame="0" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="514" frame="0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:269">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId value="0:270" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:289">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId value="0:290" frame="0" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
         <LinearAnimation name="standing" id="0:65040" duration="36" loopValue="oneShot">
             <KeyedObject objectId="0:65003">
                 <KeyedProperty propertyKey="18">
@@ -3782,21 +4054,21 @@
             <KeyedObject objectId="0:222">
                 <KeyedProperty propertyKey="14">
                     <KeyFrameDouble frame="0" value="514.0" interpolationType="linear" />
-                    <KeyFrameDouble frame="6" value="511.48" interpolationType="linear" />
-                    <KeyFrameDouble frame="12" value="517.36" interpolationType="linear" />
-                    <KeyFrameDouble frame="24" value="550.12" interpolationType="linear" />
-                    <KeyFrameDouble frame="29" value="555.16" interpolationType="linear" />
-                    <KeyFrameDouble frame="36" value="552.64" interpolationType="linear" />
+                    <KeyFrameDouble frame="6" value="510.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="12" value="518.0869565217391" interpolationType="linear" />
+                    <KeyFrameDouble frame="24" value="557.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="29" value="564.0652173913044" interpolationType="linear" />
+                    <KeyFrameDouble frame="36" value="561.0" interpolationType="linear" />
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:223">
                 <KeyedProperty propertyKey="14">
                     <KeyFrameDouble frame="0" value="514.0" interpolationType="linear" />
-                    <KeyFrameDouble frame="6" value="511.48" interpolationType="linear" />
-                    <KeyFrameDouble frame="12" value="517.36" interpolationType="linear" />
-                    <KeyFrameDouble frame="24" value="550.12" interpolationType="linear" />
-                    <KeyFrameDouble frame="29" value="555.16" interpolationType="linear" />
-                    <KeyFrameDouble frame="36" value="552.64" interpolationType="linear" />
+                    <KeyFrameDouble frame="6" value="510.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="12" value="518.0869565217391" interpolationType="linear" />
+                    <KeyFrameDouble frame="24" value="557.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="29" value="564.0652173913044" interpolationType="linear" />
+                    <KeyFrameDouble frame="36" value="561.0" interpolationType="linear" />
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:220">
@@ -3860,48 +4132,48 @@
             </KeyedObject>
             <KeyedObject objectId="0:222">
                 <KeyedProperty propertyKey="14">
-                    <KeyFrameDouble frame="0" value="552.64" interpolationType="linear" />
-                    <KeyFrameDouble frame="10" value="552.5640127021902" interpolationType="linear" />
-                    <KeyFrameDouble frame="20" value="552.3452159983299" interpolationType="linear" />
-                    <KeyFrameDouble frame="30" value="552.01" interpolationType="linear" />
-                    <KeyFrameDouble frame="40" value="551.5987967038603" interpolationType="linear" />
-                    <KeyFrameDouble frame="50" value="551.1612032961397" interpolationType="linear" />
-                    <KeyFrameDouble frame="60" value="550.75" interpolationType="linear" />
-                    <KeyFrameDouble frame="70" value="550.4147840016701" interpolationType="linear" />
-                    <KeyFrameDouble frame="80" value="550.1959872978098" interpolationType="linear" />
-                    <KeyFrameDouble frame="90" value="550.12" interpolationType="linear" />
-                    <KeyFrameDouble frame="100" value="550.1959872978098" interpolationType="linear" />
-                    <KeyFrameDouble frame="110" value="550.4147840016701" interpolationType="linear" />
-                    <KeyFrameDouble frame="120" value="550.75" interpolationType="linear" />
-                    <KeyFrameDouble frame="130" value="551.1612032961397" interpolationType="linear" />
-                    <KeyFrameDouble frame="140" value="551.5987967038603" interpolationType="linear" />
-                    <KeyFrameDouble frame="150" value="552.01" interpolationType="linear" />
-                    <KeyFrameDouble frame="160" value="552.3452159983299" interpolationType="linear" />
-                    <KeyFrameDouble frame="170" value="552.5640127021902" interpolationType="linear" />
-                    <KeyFrameDouble frame="180" value="552.64" interpolationType="linear" />
+                    <KeyFrameDouble frame="0" value="561.0" interpolationType="linear" />
+                    <KeyFrameDouble frame="10" value="560.9075723862045" interpolationType="linear" />
+                    <KeyFrameDouble frame="20" value="560.641437679128" interpolationType="linear" />
+                    <KeyFrameDouble frame="30" value="560.2336956521739" interpolationType="linear" />
+                    <KeyFrameDouble frame="40" value="559.7335260114244" interpolationType="linear" />
+                    <KeyFrameDouble frame="50" value="559.2012565972714" interpolationType="linear" />
+                    <KeyFrameDouble frame="60" value="558.7010869565217" interpolationType="linear" />
+                    <KeyFrameDouble frame="70" value="558.2933449295676" interpolationType="linear" />
+                    <KeyFrameDouble frame="80" value="558.0272102224911" interpolationType="linear" />
+                    <KeyFrameDouble frame="90" value="557.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="100" value="558.0272102224911" interpolationType="linear" />
+                    <KeyFrameDouble frame="110" value="558.2933449295676" interpolationType="linear" />
+                    <KeyFrameDouble frame="120" value="558.7010869565217" interpolationType="linear" />
+                    <KeyFrameDouble frame="130" value="559.2012565972714" interpolationType="linear" />
+                    <KeyFrameDouble frame="140" value="559.7335260114244" interpolationType="linear" />
+                    <KeyFrameDouble frame="150" value="560.2336956521739" interpolationType="linear" />
+                    <KeyFrameDouble frame="160" value="560.641437679128" interpolationType="linear" />
+                    <KeyFrameDouble frame="170" value="560.9075723862045" interpolationType="linear" />
+                    <KeyFrameDouble frame="180" value="561.0" interpolationType="linear" />
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:223">
                 <KeyedProperty propertyKey="14">
-                    <KeyFrameDouble frame="0" value="552.64" interpolationType="linear" />
-                    <KeyFrameDouble frame="10" value="552.5640127021902" interpolationType="linear" />
-                    <KeyFrameDouble frame="20" value="552.3452159983299" interpolationType="linear" />
-                    <KeyFrameDouble frame="30" value="552.01" interpolationType="linear" />
-                    <KeyFrameDouble frame="40" value="551.5987967038603" interpolationType="linear" />
-                    <KeyFrameDouble frame="50" value="551.1612032961397" interpolationType="linear" />
-                    <KeyFrameDouble frame="60" value="550.75" interpolationType="linear" />
-                    <KeyFrameDouble frame="70" value="550.4147840016701" interpolationType="linear" />
-                    <KeyFrameDouble frame="80" value="550.1959872978098" interpolationType="linear" />
-                    <KeyFrameDouble frame="90" value="550.12" interpolationType="linear" />
-                    <KeyFrameDouble frame="100" value="550.1959872978098" interpolationType="linear" />
-                    <KeyFrameDouble frame="110" value="550.4147840016701" interpolationType="linear" />
-                    <KeyFrameDouble frame="120" value="550.75" interpolationType="linear" />
-                    <KeyFrameDouble frame="130" value="551.1612032961397" interpolationType="linear" />
-                    <KeyFrameDouble frame="140" value="551.5987967038603" interpolationType="linear" />
-                    <KeyFrameDouble frame="150" value="552.01" interpolationType="linear" />
-                    <KeyFrameDouble frame="160" value="552.3452159983299" interpolationType="linear" />
-                    <KeyFrameDouble frame="170" value="552.5640127021902" interpolationType="linear" />
-                    <KeyFrameDouble frame="180" value="552.64" interpolationType="linear" />
+                    <KeyFrameDouble frame="0" value="561.0" interpolationType="linear" />
+                    <KeyFrameDouble frame="10" value="560.9075723862045" interpolationType="linear" />
+                    <KeyFrameDouble frame="20" value="560.641437679128" interpolationType="linear" />
+                    <KeyFrameDouble frame="30" value="560.2336956521739" interpolationType="linear" />
+                    <KeyFrameDouble frame="40" value="559.7335260114244" interpolationType="linear" />
+                    <KeyFrameDouble frame="50" value="559.2012565972714" interpolationType="linear" />
+                    <KeyFrameDouble frame="60" value="558.7010869565217" interpolationType="linear" />
+                    <KeyFrameDouble frame="70" value="558.2933449295676" interpolationType="linear" />
+                    <KeyFrameDouble frame="80" value="558.0272102224911" interpolationType="linear" />
+                    <KeyFrameDouble frame="90" value="557.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="100" value="558.0272102224911" interpolationType="linear" />
+                    <KeyFrameDouble frame="110" value="558.2933449295676" interpolationType="linear" />
+                    <KeyFrameDouble frame="120" value="558.7010869565217" interpolationType="linear" />
+                    <KeyFrameDouble frame="130" value="559.2012565972714" interpolationType="linear" />
+                    <KeyFrameDouble frame="140" value="559.7335260114244" interpolationType="linear" />
+                    <KeyFrameDouble frame="150" value="560.2336956521739" interpolationType="linear" />
+                    <KeyFrameDouble frame="160" value="560.641437679128" interpolationType="linear" />
+                    <KeyFrameDouble frame="170" value="560.9075723862045" interpolationType="linear" />
+                    <KeyFrameDouble frame="180" value="561.0" interpolationType="linear" />
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:65005">
@@ -3933,21 +4205,21 @@
             </KeyedObject>
             <KeyedObject objectId="0:222">
                 <KeyedProperty propertyKey="14">
-                    <KeyFrameDouble frame="0" value="552.64" interpolationType="linear" />
-                    <KeyFrameDouble frame="7" value="555.16" interpolationType="linear" />
-                    <KeyFrameDouble frame="12" value="550.12" interpolationType="linear" />
-                    <KeyFrameDouble frame="24" value="517.36" interpolationType="linear" />
-                    <KeyFrameDouble frame="30" value="511.48" interpolationType="linear" />
+                    <KeyFrameDouble frame="0" value="561.0" interpolationType="linear" />
+                    <KeyFrameDouble frame="7" value="564.0652173913044" interpolationType="linear" />
+                    <KeyFrameDouble frame="12" value="557.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="24" value="518.0869565217391" interpolationType="linear" />
+                    <KeyFrameDouble frame="30" value="510.9347826086956" interpolationType="linear" />
                     <KeyFrameDouble frame="36" value="514.0" interpolationType="linear" />
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:223">
                 <KeyedProperty propertyKey="14">
-                    <KeyFrameDouble frame="0" value="552.64" interpolationType="linear" />
-                    <KeyFrameDouble frame="7" value="555.16" interpolationType="linear" />
-                    <KeyFrameDouble frame="12" value="550.12" interpolationType="linear" />
-                    <KeyFrameDouble frame="24" value="517.36" interpolationType="linear" />
-                    <KeyFrameDouble frame="30" value="511.48" interpolationType="linear" />
+                    <KeyFrameDouble frame="0" value="561.0" interpolationType="linear" />
+                    <KeyFrameDouble frame="7" value="564.0652173913044" interpolationType="linear" />
+                    <KeyFrameDouble frame="12" value="557.9347826086956" interpolationType="linear" />
+                    <KeyFrameDouble frame="24" value="518.0869565217391" interpolationType="linear" />
+                    <KeyFrameDouble frame="30" value="510.9347826086956" interpolationType="linear" />
                     <KeyFrameDouble frame="36" value="514.0" interpolationType="linear" />
                 </KeyedProperty>
             </KeyedObject>
@@ -3983,6 +4255,38 @@
                 <KeyedProperty propertyKey="18">
                     <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
                     <KeyFrameDouble frame="13" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="calm_seated" id="0:70005" duration="180" loopValue="loop">
+            <KeyedObject objectId="0:230">
+                <KeyedProperty propertyKey="91">
+                    <KeyFrameDouble frame="0" value="560" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:222">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="561.0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:223">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="561.0" interpolationType="linear" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65005">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65003">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65004">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
@@ -4057,8 +4361,68 @@
                 <AnyState x="160" y="-140">
                     <StateTransition stateToId="0:710" duration="120">
                         <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:80" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:42" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator>
                             <TransitionValueNumberComparator value="0"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                                        <StateTransition stateToId="0:70000" duration="120">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:42" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:80" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:72" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:70001" duration="120">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:42" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:80" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:72" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
                         </TransitionViewModelCondition>
                     </StateTransition>
                     <StateTransition stateToId="0:711" duration="120">
@@ -4118,6 +4482,8 @@
                 <ExitState x="720" y="-140"/>
                 <EntryState x="0" y="0"><StateTransition stateToId="0:710"/></EntryState>
                 <AnimationState x="160" y="0" animationId="0:800" id="0:710"/>
+                                <AnimationState id="0:70000" x="180" y="160" animationId="0:70002" />
+                <AnimationState id="0:70001" x="360" y="160" animationId="0:70003" />
                 <AnimationState x="340" y="0" animationId="0:801" id="0:711"/>
                 <AnimationState x="520" y="0" animationId="0:802" id="0:712"/>
                 <AnimationState x="700" y="0" animationId="0:803" id="0:713"/>
@@ -4973,6 +5339,14 @@
                             </TransitionPropertyViewModelComparator>
                             <TransitionValueNumberComparator value="2" />
                         </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:80" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
                     </StateTransition>
                     <StateTransition stateToId="0:65033">
                         <TransitionViewModelCondition opValue="equal">
@@ -4984,6 +5358,24 @@
                             <TransitionValueNumberComparator value="3" />
                         </TransitionViewModelCondition>
                     </StateTransition>
+                    <StateTransition stateToId="0:70004">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:72" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:80" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
                 </AnyState>
                 <ExitState x="400" y="-140" />
                 <EntryState>
@@ -4993,6 +5385,7 @@
                 <AnimationState id="0:65031" animationId="0:65041" x="160" y="100" />
                 <AnimationState id="0:65032" animationId="0:65042" x="320" y="100" />
                 <AnimationState id="0:65033" animationId="0:65043" x="480" y="100" />
+                <AnimationState id="0:70004" animationId="0:70005" x="640" y="100" />
             </StateMachineLayer>
         <StateMachineLayer name="GripModeR" id="0:60024">
                 <AnyState>
