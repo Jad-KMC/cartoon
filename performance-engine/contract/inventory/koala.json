@@ -1,8 +1,8 @@
 {
  "inventoryVersion": 1,
  "rig": "koala",
- "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
- "source": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2:rive-projects/koala/scene.rml",
+ "revision": "1d243f46c0ae27eaab70a098c934aa49a407fb1a",
+ "source": "1d243f46c0ae27eaab70a098c934aa49a407fb1a:rive-projects/koala/scene.rml",
  "artboard": {
   "name": "KoalaRig",
   "width": 720,
@@ -47,6 +47,18 @@
    },
    "transitionMs": [
     0
+   ]
+  },
+  "calmIdle": {
+   "property": "0:80",
+   "type": "number",
+   "default": 0.0,
+   "layer": "LocomotionLayer",
+   "values": {
+    "0": "idle_stand"
+   },
+   "transitionMs": [
+    120
    ]
   },
   "emotionState": {
@@ -247,7 +259,7 @@
    "default": 0.0,
    "layer": "LocomotionLayer",
    "values": {
-    "0": "idle_stand",
+    "0": "calm_seated_base",
     "1": "walk_calm",
     "2": "reach_grab",
     "3": "wave_happy",
@@ -325,7 +337,7 @@
    "values": {
     "0": "standing",
     "1": "sit_down",
-    "2": "seated_idle",
+    "2": "calm_seated",
     "3": "stand_up"
    },
    "transitionMs": [
@@ -1167,6 +1179,160 @@
     "nearBrow": [
      "rotation",
      "y"
+    ]
+   }
+  },
+  {
+   "name": "calm_seated",
+   "fps": 60,
+   "frames": 180,
+   "loop": "loop",
+   "keys": {
+    "HandTargetL": [
+     "y"
+    ],
+    "HandTargetR": [
+     "y"
+    ],
+    "Hem": [
+     "y"
+    ],
+    "PelvisBone": [
+     "rootBoneY"
+    ],
+    "SeatedFeet": [
+     "opacity"
+    ],
+    "StandingLegs": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "calm_seated_base",
+   "fps": 60,
+   "frames": 330,
+   "loop": "loop",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "calm_stand",
+   "fps": 60,
+   "frames": 330,
+   "loop": "loop",
+   "keys": {
+    "BootLAnkleRoll": [
+     "rotation"
+    ],
+    "BootLBackAnkleRoll": [
+     "rotation"
+    ],
+    "BootRAnkleRoll": [
+     "rotation"
+    ],
+    "BootRBackAnkleRoll": [
+     "rotation"
+    ],
+    "FootLAnkleRoll": [
+     "rotation"
+    ],
+    "FootLToeBone": [
+     "rotation"
+    ],
+    "FootRAnkleRoll": [
+     "rotation"
+    ],
+    "FootRToeBone": [
+     "rotation"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "HandSoloL": [
+     "soloActiveComponentId"
+    ],
+    "HandSoloR": [
+     "soloActiveComponentId"
+    ],
+    "HandTargetL": [
+     "x",
+     "y"
+    ],
+    "HandTargetR": [
+     "x",
+     "y"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY"
+    ],
+    "TorsoBone": [
+     "rotation"
     ]
    }
   },
@@ -3150,6 +3316,8 @@
    "targetId": "0:220",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3172,6 +3340,8 @@
    "targetId": "0:221",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3194,6 +3364,9 @@
    "targetId": "0:222",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated",
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3217,6 +3390,9 @@
    "targetId": "0:223",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated",
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3260,6 +3436,8 @@
    "targetId": "0:232",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3280,6 +3458,8 @@
    "targetId": "0:232",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3300,6 +3480,8 @@
    "targetId": "0:231",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3320,6 +3502,8 @@
    "targetId": "0:231",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3402,6 +3586,8 @@
    "targetId": "0:220",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3424,6 +3610,8 @@
    "targetId": "0:221",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3446,6 +3634,9 @@
    "targetId": "0:222",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated",
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3469,6 +3660,9 @@
    "targetId": "0:223",
    "strength": 1.0,
    "targetKeyedBy": [
+    "calm_seated",
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3532,6 +3726,8 @@
     "HandL_ThumbsUp"
    ],
    "keyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3840,6 +4036,8 @@
     "HandR_ThumbsUp"
    ],
    "keyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3907,6 +4105,8 @@
   {
    "name": "FootLToeBone",
    "keyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3925,6 +4125,8 @@
   {
    "name": "FootRToeBone",
    "keyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3947,6 +4149,8 @@
   {
    "name": "HeadBone",
    "keyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -3969,6 +4173,9 @@
   {
    "name": "PelvisBone",
    "keyedBy": [
+    "calm_seated",
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",
@@ -4002,6 +4209,8 @@
   {
    "name": "TorsoBone",
    "keyedBy": [
+    "calm_seated_base",
+    "calm_stand",
     "crouch",
     "hold_feather",
     "hug",

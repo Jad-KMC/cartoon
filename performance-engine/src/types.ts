@@ -63,6 +63,8 @@ export interface LegacyScene {
   props?: SceneProp[];
   dialogue?: DialogueLine[];
   fx?: unknown;
+  /** World effects (remotion-studio src/lib/world/fx). The engine reads only the ids; positions come from MixerOptions.fxAt. */
+  worldFx?: Array<{id: string; kind?: string}>;
 }
 
 /** A legacy scene plus the optional performance fields (schema version 1). */

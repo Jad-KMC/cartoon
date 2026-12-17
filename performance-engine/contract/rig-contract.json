@@ -11,7 +11,7 @@
   "koala": {
    "rig": "koala",
    "displayName": "Dozlo",
-   "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
+   "revision": "1d243f46c0ae27eaab70a098c934aa49a407fb1a",
    "artboard": {
     "width": 720,
     "height": 720
@@ -263,8 +263,8 @@
     {
      "channel": "breath",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "breath",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -280,8 +280,8 @@
       "three_quarter"
      ],
      "calibration": null,
-     "evidence": null,
-     "notes": "Native breath adds up to 3 px; seated_idle breathes on its own, so the mixer does not drive it yet."
+     "evidence": "Astra section 6 (PR #56, 1d243f4): native breath 0:71 (existing); a 4 s 0->1->0 probe measured about 2 px standing and 3 px seated. Lowered only on the calm base (mixer calm, probe-only); the legacy idles breathe on their own.",
+     "notes": "F5. Slow rise and release from the persona breath cycle, a fuller inhale before each line, let out while speaking. Wired by Claude; not yet reviewed natively from the engine."
     },
     {
      "channel": "lidL",
@@ -653,7 +653,7 @@
   "duck": {
    "rig": "duck",
    "displayName": "Dippa",
-   "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
+   "revision": "1d243f46c0ae27eaab70a098c934aa49a407fb1a",
    "artboard": {
     "width": 720,
     "height": 720
@@ -829,9 +829,13 @@
      ],
      "calibration": null,
      "evidence": "Production duck headYaw (-1 original three-quarter, 0 frontal bill, PR #27). Adapter: headYaw = -1 + max(0, rig-space turn). Wired by Claude; not yet reviewed natively from the engine.",
-     "notes": "",
+     "notes": "Only turning toward camera (rig-space 0..1) shows: the adapter clamps the rest to the original three-quarter view. With gaze lock the eyes carry the part the head cannot show.",
      "nativeProperties": [
       "headYaw"
+     ],
+     "aimRange": [
+      0,
+      1
      ]
     },
     {
@@ -909,8 +913,8 @@
     {
      "channel": "breath",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "breath",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -926,8 +930,8 @@
       "three_quarter"
      ],
      "calibration": null,
-     "evidence": null,
-     "notes": ""
+     "evidence": "Astra section 6 (PR #56, 1d243f4): native breath 0:81 (new); a 4 s 0->1->0 probe measured about 2 px, chest and shoulders only. Lowered only on the calm base (mixer calm, probe-only); the legacy idles breathe on their own.",
+     "notes": "F5. Slow rise and release from the persona breath cycle, a fuller inhale before each line, let out while speaking. Wired by Claude; not yet reviewed natively from the engine."
     },
     {
      "channel": "lidL",

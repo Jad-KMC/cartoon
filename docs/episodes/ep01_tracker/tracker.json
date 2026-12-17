@@ -656,7 +656,7 @@
       ],
       "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F3.mp4",
       "next": "Review Dozlo’s seated stroke before wiring calmIdle and driving breath.",
-      "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s head stayed fixed during the 15-second native check.",
+      "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s head stayed fixed during the 15-second native check. Dec 17: the engine drives breath (Dozlo 0:71, Dippa 0:81) only on the calm base (mixer.calm), probe-only.",
       "owner": "",
       "updated": "2026-12-17",
       "lead": "Astra"
@@ -961,11 +961,11 @@
         12,
         13
       ],
-      "where": "performance-engine/src/mixer.ts (PR on claude/project-thread-i43xn2)",
-      "next": "PIPE-BIND forwards the channels; then compare native looks against the curve preview (docs/performance_engine/preview/curves.html).",
-      "notes": "Can only drive inputs that exist in the rigs, so it grows as P1 inputs land. BLOCKED (Todd, Dec 15): the full mixer waits for native probes A and B. Per-channel ownership trace, no array-order tie breaking (final plan section 2). Dec 16: Todd lifted the hold. Built in the cloud: rest < idle < acting < override layers, per-channel owner trace, speech owns mouthCurve, viewer holds protected from blinks and eye wander, overrides ease against the live value, attention conflicts rejected (E_ATTENTION_CONFLICT), saturation reported (W_SATURATED). Opt-in (PlanOptions.mixer) until PIPE-BIND forwards the controls. Plan mode only; no native evidence.",
+      "where": "performance-engine/src/mixer.ts (PR on claude/project-thread-i43xn2) · claude/project-thread-tuvxlv (F5 breath drive, H7 gaze lock, H15 moving look targets)",
+      "next": "Astra renders remotion-studio GazeBreathProbe (src/episodes/gaze_breath_probe.json, --mode=probe) after PR #56 merges; Todd passes or fails F5, H7 and H15.",
+      "notes": "Can only drive inputs that exist in the rigs, so it grows as P1 inputs land. BLOCKED (Todd, Dec 15): the full mixer waits for native probes A and B. Per-channel ownership trace, no array-order tie breaking (final plan section 2). Dec 16: Todd lifted the hold. Built in the cloud: rest < idle < acting < override layers, per-channel owner trace, speech owns mouthCurve, viewer holds protected from blinks and eye wander, overrides ease against the live value, attention conflicts rejected (E_ATTENTION_CONFLICT), saturation reported (W_SATURATED). Opt-in (PlanOptions.mixer) until PIPE-BIND forwards the controls. Plan mode only; no native evidence. Dec 17 (Claude): probe-only scene opt-ins mixer.gazeLock (eyes carry the part of a look the head cannot show; same-target gaps bridged; W_GAZE_LOCK check) and mixer.calm (calmIdle 1 at rest + breath lowered with an inhale before lines). Look targets path and fx follow scene.worldFx through evaluateWorldFx. The ENG-TEST drift was Dozlo's unlowered headTurn: his eyes showed about 40% of each look.",
       "owner": "",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "lead": "Claude",
       "depends": [
         "ENG-PROBE-XFER"
@@ -2031,7 +2031,7 @@
         4
       ],
       "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/driftingLeaf.ts · src/components/world/fx/DriftingLeafFx.tsx · docs/world-kit-previews/fx-preview.mp4",
-      "next": "Claude wires evaluateWorldFx into gaze/head tracking (move H15); swap placeholder SVG for red_leaf prop sprite when delivered.",
+      "next": "Looks can track it: target {kind:\"fx\", id} with mixer.gazeLock (H15, probe-only). Astra probe in GazeBreathProbe; Todd review.",
       "notes": "Brief 3 Part B: deterministic sway & slow turn from seed, settles on exact end point at endSec; uses spritePath when provided.",
       "owner": "Gemini",
       "updated": "2026-12-17"
@@ -2047,7 +2047,7 @@
         9
       ],
       "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/butterfly.ts · src/components/world/fx/ButterflyFx.tsx · docs/world-kit-previews/fx-preview.mp4",
-      "next": "Claude wires evaluateWorldFx into gaze/head tracking (move H15); optionally swap code-drawn yellow wings for butterfly prop frames later.",
+      "next": "Looks can track it: target {kind:\"fx\", id} with mixer.gazeLock (H15, probe-only). Astra probe in GazeBreathProbe; Todd review.",
       "notes": "Brief 3 Part B: deterministic waypoint flight, ~6 Hz wing open/close cycle, landing holds, and circular orbits.",
       "owner": "Gemini",
       "updated": "2026-12-17"
@@ -2764,6 +2764,12 @@
       "who": "Astra (astra/stillness)",
       "did": "Added calm standing on both rigs, a calm seated stroke and straighter arm rest for Dozlo, and breath and a separate tail cue for Dippa. Published the native review reel and measurements in docs/native/stillness/.",
       "next": "Todd reviews the native moves on astra/stillness. Claude then wires the approved controls. ENG-TEST remains paused."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Claude · claude/project-thread-tuvxlv",
+      "did": "Engine moves F5 (breath drive on Astra's calm idle base), H7 (gaze lock: eyes carry what the head can't show, gaps bridged, W_GAZE_LOCK check) and H15 (look targets that follow a path or a Gemini world effect via evaluateWorldFx). Contract pinned to Astra's section 6 rig commit 1d243f4 (breath wired on both rigs, Dippa headTurn aimRange 0..1). Probe episode gaze_breath_probe.json + GazeBreathProbe composition; engine 132 tests and test:rig pass. All probe-only.",
+      "next": "Merge PR #56 first, then this PR (#60). Astra renders GazeBreathProbe in probe mode; Todd passes or fails F5, H7, H15. A14 path copy and B11/B13 contact not started."
     }
   ]
 }
