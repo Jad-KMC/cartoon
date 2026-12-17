@@ -35,6 +35,8 @@ export interface RigContract {
   foot: number;
   inventory: string;
   capabilities: Capability[];
+  /** Ground speed (artboard px per second, before actor scale) at which a locomotion cycle's planted foot does not slide. */
+  stride?: Record<string, {pxPerSec: number; source: string}>;
 }
 
 export interface Preset {status: CapabilityStatus; emotion?: string; notes?: string}

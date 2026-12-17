@@ -85,3 +85,13 @@ test('heldPropPose follows each prop through all its handoffs and matches propPo
   assert.ok(at('pebble', 7100).pose!.x > 700 && at('leaf', 3000).pose!.x < 700);
   assert.deepEqual([at('leaf', 9300).owner, at('leaf', 9300).handoff!.event], ['duck', 'dozlo.give_back']);
 });
+
+test('a supported give without a set-down: the recipient keeps the prop and its hand stays closed', () => {
+  const s = fixture('handoff');
+  s.propOwners = {leaf: null};
+  s.performances = s.performances!.filter(p => p.id !== 'dozlo.give_back');
+  s.performances.find(p => p.action === 'give')!.support = {pickup: {ms: 1281, x: 670, y: 498, rotation: 0}} as never;
+  const m = plan(s, {fps: 30, hz: 12, adapters: adapters(), mode: 'plan', mixer: true}).manifest!;
+  assert.deepEqual([1280, 1281, 5100, 9000].map(ms => ownerAtMs(m, 'leaf', ms)), ['world', 'duck', 'koala', 'koala']);
+  assert.deepEqual(m.propHands!.leaf.map(c => c.actor), [null, 'duck', 'koala']);
+});

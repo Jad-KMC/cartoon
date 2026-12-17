@@ -12,7 +12,7 @@ function ease(t:number,a:number,b:number){
 
 export function transferFrame(scene:EpisodeScene,v:ValidatedResults,frame:number,mirror=false){
   const m=v.manifest,h=m.handoffs[0],support=h.support;
-  if(!support || scene.props?.length!==1 || scene.props[0].id!==h.prop)throw Error('Expected one shared sprite and support');
+  if(!support?.setDown || scene.props?.length!==1 || scene.props[0].id!==h.prop)throw Error('Expected one shared sprite and support');
   const art=anchors[h.prop as keyof typeof anchors];
   const place=(a:CharacterId)=>scene.characters[a][0];
   const {owner,pose}=propPose(v,h,frame,place,a=>ground[a],()=> 'gripR');

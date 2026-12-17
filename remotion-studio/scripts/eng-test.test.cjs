@@ -23,16 +23,34 @@ assert.equal(scene.durationSec, 40);
 
 // Beats in order: pickup < approach < contact < transfer < set-down < buzz; Dozlo keeps the pencil, takes with his left paw.
 const h = m.handoffs[0];
-assert.ok(h.support.pickup.ms < h.approachStartMs && h.approachStartMs < h.contactMs && h.contactMs < h.transferMs && h.transferMs < h.support.setDown.ms);
+assert.ok(h.support.pickup.ms < h.approachStartMs && h.approachStartMs < h.contactMs && h.contactMs < h.transferMs);
+assert.equal(h.support.setDown, undefined, 'Dozlo keeps the feather');
 const buzz = scene.sfx.find(s => s.id === 'buzz').startSec * 1000;
-assert.ok(h.support.setDown.ms < buzz && buzz < 35000);
+assert.ok(h.transferMs < buzz && buzz < 35000);
 assert.equal(m.propHands.feather.find(c => c.actor === 'koala').side, 'L');
 assert.deepEqual(m.propHands.pencil, [{ms: 0, actor: 'koala', side: 'R'}], 'the pencil never changes hands');
 const at = (a, ms) => m.actors[a].samples.filter(s => s.ms <= ms).at(-1).data;
 assert.equal(at('koala', h.transferMs + 500).gripL, 8, 'Dozlo holds the feather in his left paw');
 assert.equal(at('koala', h.transferMs + 500).gripR, 5, 'and the pencil in his right');
 assert.equal(at('duck', h.support.pickup.ms + 500).gripR, 8, 'Dippa closes on the feather from pickup');
-assert.ok(at('koala', h.support.setDown.ms + 500).gripL < 8, 'Dozlo opens his hand after set-down');
+assert.equal(at('koala', 38000).gripL, 8, 'and still holds it at the end');
+
+// Staging: Dippa's walk keeps her planted foot still (the planner would have errored), she is in reach for the handoff, and the
+// leaf stays inside the seated stroke region Astra measured (hand x +80..+200 from Dozlo, y 481..506), where the reach map is learned.
+assert.ok(!diagnostics.some(d => /FOOT_SLIDE/.test(d.code)));
+assert.equal(scene.characters.duck.at(-1).x, 715);
+for (const k of scene.props.find(p => p.id === 'stroke_guide').keyframes) {
+  assert.ok(k.x - 486 >= 80 && k.x - 486 <= 200 && k.y >= 478 && k.y <= 508, 'stroke point inside the measured seated region ' + JSON.stringify(k));
+}
+{ // Eyes toward the person she talks to: pupils (positive = screen right) point left at Dozlo while she faces left.
+  const talk = at('duck', 21000), listen = at('duck', 12000);
+  assert.ok(talk.nearPupilX < 0 && listen.nearPupilX < 0, 'Dippa looks at Dozlo while they talk: ' + [listen.nearPupilX, talk.nearPupilX]);
+}
+{ // A hand goal the seated left arm cannot reach is now an error, where it used to be silent.
+  const far = structuredClone(scene);
+  far.performances.find(p => p.id === 'k.take').target = {kind: 'point', x: 700, y: 440};
+  assert.throws(() => planScene(far, fps, hz, 'probe'), /koala's L hand cannot reach/);
+}
 
 // Dialogue: per speaker in order and not overlapping; audio files exist; cues span the line.
 for (const who of ['koala', 'duck']) {
@@ -51,26 +69,31 @@ assert.ok(fs.existsSync(path.join(root, scene.sfx[0].audioFile)));
 assert.ok(fs.existsSync(path.join(root, 'assets', scene.backgroundPath)));
 assert.ok(scene.dialogue.filter(l => l.speaker === 'duck').every(l => l.endSec <= 38.6), 'the closing line is not cut by the end');
 
-// Compositor on stand-in sockets (the reach goal while reaching, else a rest point).
-const records = [];
-for (const pass of m.passes) {
-  const sock = s => {
-    const goal = k => m.reachGoals?.[pass.actor]?.find(g => g.ms === s.ms && g.side === k);
-    const side = k => goal(k) ? {x: goal(k).x, y: goal(k).y, rotation: 0.3}
-      : s.data['reach' + k + 'Weight'] > 0.5 ? {x: s.data['reach' + k + 'X'], y: s.data['reach' + k + 'Y'], rotation: 0.3}
-      : {x: k === 'R' ? 450 : 270, y: 520, rotation: 1.4};
-    return {ownership: logicalOwnership(m, pass.actor, s.ms), sockets: {gripR: side('R'), gripL: side('L')}};
-  };
-  records.push(passRecord(m, pass, sock, pass.dependsOn.map(d => records.find(r => r.pass === d)), {calibration: {revision: 'test', method: 'stand-in'}}));
+// Compositor on stand-in sockets (the reach goal while reaching, else a rest point). `off` shifts every socket,
+// standing in for a reach that has not converged.
+function stand(off) {
+  const records = [];
+  for (const pass of m.passes) {
+    const sock = s => {
+      const goal = k => m.reachGoals?.[pass.actor]?.find(g => g.ms === s.ms && g.side === k);
+      const side = k => goal(k) ? {x: goal(k).x + off, y: goal(k).y, rotation: 0.3}
+        : s.data['reach' + k + 'Weight'] > 0.5 ? {x: s.data['reach' + k + 'X'] + off, y: s.data['reach' + k + 'Y'], rotation: 0.3}
+        : {x: k === 'R' ? 450 : 270, y: 520, rotation: 1.4};
+      return {ownership: logicalOwnership(m, pass.actor, s.ms), sockets: {gripR: side('R'), gripL: side('L')}};
+    };
+    records.push(passRecord(m, pass, sock, pass.dependsOn.map(d => records.find(r => r.pass === d)), {calibration: {revision: 'test', method: 'stand-in'}}));
+  }
+  const {results, errors} = validateResults(m, records);
+  assert.ok(results, (errors ?? []).join('\n'));
+  return results;
 }
-const {results: v, errors} = validateResults(m, records);
-assert.ok(v, (errors ?? []).join('\n'));
+const v = stand(0);
 const feather = scene.props.find(p => p.id === 'feather');
 const frameOf = ms => Math.ceil(ms * fps / 1000);
 assert.equal(heldProp(v, scene, feather, feather.size, frameOf(h.support.pickup.ms) - 2, fps, 0.95), undefined, 'the feather stands on the table before pickup');
 assert.ok(heldProp(v, scene, feather, feather.size, frameOf(h.support.pickup.ms) + 2, fps, 0.95), 'Dippa has it after pickup');
 assert.ok(heldProp(v, scene, feather, feather.size, frameOf(h.transferMs) + 5, fps, 0.95), 'Dozlo has it after transfer');
-assert.equal(heldProp(v, scene, feather, feather.size, frameOf(h.support.setDown.ms) + 2, fps, 0.95), undefined, 'and it is back on the table after set-down');
+assert.ok(heldProp(v, scene, feather, feather.size, m.durationFrames - 2, fps, 0.95), 'and still has it at the end');
 { // At pickup the quill's duck grip point is where Dippa's wing already is: the sprite does not jump.
   const k = feather.keyframes[0], g = feather.grips.duck, pf = frameOf(h.support.pickup.ms);
   const s = heldProp(v, scene, feather, feather.size, pf, fps, 0.95);
@@ -81,8 +104,18 @@ assert.equal(heldProp(v, scene, feather, feather.size, frameOf(h.support.setDown
   assert.ok(Math.abs(s.rotation) < 0.05, 'upright on the pickup frame: ' + s.rotation);
   const late = heldProp(v, scene, feather, feather.size, pf + 12, fps, 0.95);
   assert.ok(Math.abs(late.rotation) > 0.5, 'turned to the hand after 300 ms');
-  const sd = frameOf(h.support.setDown.ms), end = heldProp(v, scene, feather, feather.size, sd - 1, fps, 0.95);
-  assert.ok(Math.abs(end.rotation) < 0.05, 'upright again as it is set down: ' + end.rotation);
+}
+{ // A hand 36 px off the grip at pickup (Astra's first render): the feather glides to it, no jump on any frame.
+  const off = stand(36), pf = frameOf(h.support.pickup.ms);
+  let prev, worst = 0;
+  for (let f = pf - 1; f <= pf + 14; f++) {
+    const s = heldProp(off, scene, feather, feather.size, f, fps, 0.95);
+    const g = s ? (() => { const gr = feather.grips.duck, k = 0.95, dx = (gr[0] - s.anchor[0]) * k, dy = (gr[1] - s.anchor[1]) * k;
+      return [s.x + dx * Math.cos(s.rotation) - dy * Math.sin(s.rotation), s.y + dx * Math.sin(s.rotation) + dy * Math.cos(s.rotation)]; })() : [feather.keyframes[0].x + (84 - 68) * 0.95, feather.keyframes[0].y + (56 - 87) * 0.95];
+    if (prev) worst = Math.max(worst, Math.hypot(g[0] - prev[0], g[1] - prev[1]));
+    prev = g;
+  }
+  assert.ok(worst < 8, 'the grip point moves at most ' + worst.toFixed(1) + ' px per frame across pickup with a 36 px offset');
 }
 const pencil = scene.props.find(p => p.id === 'pencil');
 for (let f = 0; f < m.durationFrames; f += 7) assert.ok(heldProp(v, scene, pencil, pencil.size, f, fps, 0.55), 'pencil in hand at ' + f);

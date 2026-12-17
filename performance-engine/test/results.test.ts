@@ -165,7 +165,7 @@ test('supported gives reject conflicting initial ownership, bad timing and malfo
     const {scene,give}=supported();
     if(change==='owned')scene.propOwners!.leaf='duck';
     if(change==='late')give.support!.pickup.ms=3901;
-    if(change==='early')give.support!.setDown.ms=5100;
+    if(change==='early')give.support!.setDown!.ms=5100;
     if(change==='nan')give.support!.pickup.x=NaN;
     const result=plan(scene,{fps:30,hz:12,adapters:adapters(),mode:change==='production'?'production':'plan'});
     assert.ok(result.diagnostics.some(d=>d.field==='support'),change);

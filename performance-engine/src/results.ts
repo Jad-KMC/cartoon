@@ -149,7 +149,7 @@ export function gripWorld(t: SocketTransform, actor: Placement, foot: number): S
 }
 
 export function transferOwner(h:Handoff, ms:number) {
-  if (h.support && (ms<h.support.pickup.ms || ms>=h.support.setDown.ms)) return 'world';
+  if (h.support && (ms<h.support.pickup.ms || (h.support.setDown && ms>=h.support.setDown.ms))) return 'world';
   return ms>=h.transferMs?h.to:h.from;
 }
 
@@ -174,7 +174,7 @@ export function propPose(v: ValidatedResults, h: Handoff, frame: number, placeme
   const owner = transferOwner(h,t);
   if (owner==='world') {
     const a=h.support!;
-    const {x,y,rotation}=t<a.pickup.ms?a.pickup:a.setDown;
+    const {x,y,rotation}=t<a.pickup.ms||!a.setDown?a.pickup:a.setDown;
     return {owner,contact:[],pose:{x,y,rotation}};
   }
   const contact = t >= h.contactMs && t < h.transferMs ? [h.from, h.to] : [owner];

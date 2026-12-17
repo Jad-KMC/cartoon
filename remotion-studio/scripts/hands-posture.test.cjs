@@ -17,9 +17,9 @@ const scene = {id:'hands-posture', title:'t', durationSec:6, background:'', mixe
   props:[{id:'feather', spritePath:'props/learning_nature/blue_feather.png', keyframes:[{sec:0, x:560, y:560}]}],
   propOwners:{feather:'duck'},
   performances:[
-    {id:'d.present', actor:'duck', start:{atMs:500}, durationMs:1500, action:'reach', side:'R', target:{kind:'point', x:500, y:470}},
+    {id:'d.present', actor:'duck', start:{atMs:500}, durationMs:1500, action:'reach', side:'R', target:{kind:'point', x:530, y:470}},
     {id:'d.give', actor:'duck', start:{after:'d.present'}, durationMs:800, action:'give', side:'R', prop:'feather', to:'koala', approachStartMs:1200},
-    {id:'k.take', actor:'koala', start:{atMs:1200}, durationMs:2200, action:'reach', side:'L', target:{kind:'point', x:500, y:470}}]};
+    {id:'k.take', actor:'koala', start:{atMs:1200}, durationMs:2200, action:'reach', side:'L', target:{kind:'point', x:530, y:470}}]};
 const m = planScene(scene, 30, 12, 'probe');
 assert.deepEqual(checkManifest(m), []);
 const at = (a, ms) => m.actors[a].samples.filter(s => s.ms <= ms).at(-1).data;

@@ -166,7 +166,7 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
       for (const h of resolved.handoffs) if (h.from === actor || h.to === actor) {
         if (h.support) {
           add(h.support.pickup.ms, `pickup:${h.event}`);
-          add(h.support.setDown.ms, `setDown:${h.event}`);
+          if (h.support.setDown) add(h.support.setDown.ms, `setDown:${h.event}`);
         }
         if (h.to === actor) add(h.approachStartMs, `approach:${h.event}`);
         add(h.contactMs, `contact:${h.event}`);
