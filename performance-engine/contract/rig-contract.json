@@ -1252,7 +1252,7 @@
    "stride": {
     "walk_calm": {
      "pxPerSec": 112,
-     "source": "rive-projects/duck waddle_walk: the planted foot travels 56 artboard px over 12 of 24 frames at 24 fps (FootTargetL 276->332, FootTargetR 422->366), so a walk that does not slide covers 112 px/s of artboard, times the actor scale"
+     "source": "rive-projects/duck waddle_walk (walk_calm, state 1) at 24 fps. Each foot plants for 9 frames and moves 42 artboard px (112 px/s times actor scale). Contacts alternate every 8 frames in the 16-frame loop."
     }
    }
   }

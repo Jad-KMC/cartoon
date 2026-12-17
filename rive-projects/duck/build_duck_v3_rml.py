@@ -503,8 +503,8 @@ def build_rml(output=OUT_RML):
         keyed_obj("0:366", [("296", [kf_id(0, "0:367")])]),
         keyed_obj("0:374", [("172", [kf_double(0, 0.0)])]),
         keyed_obj("0:364", [("172", [kf_double(0, 0.0)])]),
-        keyed_obj("0:373", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
-        keyed_obj("0:363", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
+        keyed_obj("0:373", [("15", [kf_double(0, 0)]), ("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
+        keyed_obj("0:363", [("15", [kf_double(0, 0)]), ("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
         keyed_obj("0:309", [("296", [kf_id(0, "0:310")])]),
         keyed_obj("0:389", [("296", [kf_id(0, "0:390")])]),
         keyed_obj("0:315", [("296",[kf_id(0,"0:316")])]),
@@ -514,39 +514,59 @@ def build_rml(output=OUT_RML):
         '        </LinearAnimation>',
     ])
 
+    # Three short steps/s. Keep the plant linear even when sampled at 30/60 fps.
+    # One frame of double support lets weight settle before the trailing heel rises.
+    def cycle(sample, offset=0, phases=range(0, 16, 2)):
+        frames = {0, 16} | {(phase-offset) % 16 for phase in phases}
+        return [f'<KeyFrameDouble frame="{f}" interpolationType="linear" '
+                f'value="{sample((f+offset) % 16):.6f}"/>' for f in sorted(frames)]
+
+    def leg_walk(offset, target, visual, x, floor):
+        # Roll off the toes, fold the hock, then open the web ahead of touchdown.
+        swing_x = {10: 24, 12: 10, 13: -4, 15: -23}
+        lift = {10: 10, 12: 28, 13: 24, 15: 6}
+        pitch = {11: -.30, 12: -.32, 14: .045}
+        return [
+            keyed_obj(f"0:{target}", [
+                ("13", cycle(lambda f: x + ((f-4.5)*112/24 if f <= 9 else swing_x[f]), offset, (0, 9, *swing_x))),
+                ("14", cycle(lambda f: floor if f <= 9 else floor-lift[f], offset, (0, 9, *lift))),
+            ]),
+            keyed_obj(f"0:{visual}", [
+                ("15", cycle(lambda f: 0 if f <= 9 else pitch[f], offset, (0, 9, *pitch))),
+                ("16", [kf_double(0, 1)]), ("17", [kf_double(0, 1)]),
+            ]),
+            keyed_obj(f"0:{visual+1}", [("172", [kf_double(0, 0)])]),
+            keyed_obj(f"0:{visual+3}", [("296", [kf_id(0, f"0:{visual+4}")])]),
+        ]
+
+    # Weight moves over the supporting leg. Let the head counter-roll and the
+    # tail follow a beat later. Keep the wings close to the satchel.
+    def sway(f):
+        return -math.sin((f-.5)*math.pi/8)
+
+    def rise(f):
+        return math.cos((f-1)*math.pi/4)
+
     anim_walk = "\n".join([
-        '        <LinearAnimation fps="24" duration="24" loopValue="loop" name="waddle_walk" id="0:501">',
+        '        <LinearAnimation fps="24" duration="16" loopValue="loop" name="waddle_walk" id="0:501">',
         keyed_obj("0:230", [
-            ("90", [kf_double(0, 350), kf_double(6, 356), kf_double(12, 362), kf_double(18, 356), kf_double(24, 350)]),
-            ("91", [kf_double(0, 512), kf_double(6, 504), kf_double(12, 512), kf_double(18, 504), kf_double(24, 512)]),
-            ("15", [kf_double(0, -1.62), kf_double(6, -1.57), kf_double(12, -1.52), kf_double(18, -1.57), kf_double(24, -1.62)]),
+            ("90", cycle(lambda f: PELVIS_X + 10*sway(f))),
+            ("91", cycle(lambda f: 508 + 3.5*rise(f))),
+            ("15", cycle(lambda f: -math.pi/2 + .043*sway(f))),
         ]),
-        keyed_obj("0:231", [("15", [kf_double(0, -0.06), kf_double(6, -0.02), kf_double(12, 0.06), kf_double(18, 0.02), kf_double(24, -0.06)])]),
-        keyed_obj("0:232", [("15", [kf_double(0, 0.08), kf_double(6, 0.02), kf_double(12, -0.08), kf_double(18, -0.02), kf_double(24, 0.08)])]),
-        keyed_obj("0:235", [("15", [kf_double(0, TAIL_LROT + 0.24), kf_double(6, TAIL_LROT - 0.06), kf_double(12, TAIL_LROT - 0.24), kf_double(18, TAIL_LROT + 0.06), kf_double(24, TAIL_LROT + 0.24)])]),
+        keyed_obj("0:231", [("15", cycle(lambda f: -.022 - .014*sway(f)))]),
+        keyed_obj("0:232", [("15", cycle(lambda f: .018 - .038*sway(f-1) + .009*rise(f-1)))]),
+        keyed_obj("0:235", [("15", cycle(lambda f: TAIL_LROT + .09*sway(f-1) + .045*rise(f-1)))]),
         keyed_obj("0:265", [("15", [kf_double(0, GRAB_LROT)])]),
-        # Walk strides cleanly staggered around LEG_L_X=304 (ANKLE_L_Y=615) & LEG_R_X=394 (ANKLE_R_Y=621)
-        keyed_obj("0:220", [
-            ("13", [kf_double(0, 276), kf_double(6, 304), kf_double(12, 332), kf_double(18, 302), kf_double(24, 276)]),
-            ("14", [kf_double(0, ANKLE_L_Y), kf_double(6, ANKLE_L_Y), kf_double(12, ANKLE_L_Y), kf_double(18, ANKLE_L_Y - 36), kf_double(24, ANKLE_L_Y)]),
-        ]),
-        keyed_obj("0:221", [
-            ("13", [kf_double(0, 422), kf_double(6, 394), kf_double(12, 366), kf_double(18, 396), kf_double(24, 422)]),
-            ("14", [kf_double(0, ANKLE_R_Y), kf_double(6, ANKLE_R_Y - 36), kf_double(12, ANKLE_R_Y), kf_double(18, ANKLE_R_Y), kf_double(24, ANKLE_R_Y)]),
-        ]),
-        keyed_obj("0:376", [("296", [kf_id(0, "0:377"), kf_id(15, "0:378"), kf_id(22, "0:377")])]),
-        keyed_obj("0:366", [("296", [kf_id(0, "0:367"), kf_id(3, "0:368"), kf_id(10, "0:367")])]),
-        keyed_obj("0:374", [("172", [kf_double(0, 0.0), kf_double(14, 0.0), kf_double(18, 0.55), kf_double(22, 0.0), kf_double(24, 0.0)])]),
-        keyed_obj("0:364", [("172", [kf_double(0, 0.0), kf_double(2, 0.0), kf_double(6, 0.55), kf_double(10, 0.0), kf_double(24, 0.0)])]),
-        keyed_obj("0:373", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
-        keyed_obj("0:363", [("16", [kf_double(0, 1.0)]), ("17", [kf_double(0, 1.0)])]),
+        *leg_walk(0, 220, 373, LEG_L_X - 6, ANKLE_L_Y),
+        *leg_walk(8, 221, 363, LEG_R_X + 5, ANKLE_R_Y),
         keyed_obj("0:222", [
-            ("13", [kf_double(0, 282), kf_double(6, 264), kf_double(12, 238), kf_double(18, 264), kf_double(24, 282)]),
-            ("14", [kf_double(0, 510), kf_double(6, 514), kf_double(12, 498), kf_double(18, 514), kf_double(24, 510)]),
+            ("13", cycle(lambda f: 270 + 9*sway(f) + 10*math.cos(f*math.pi/8))),
+            ("14", cycle(lambda f: 512 + 4*rise(f) - 4*sway(f))),
         ]),
         keyed_obj("0:223", [
-            ("13", [kf_double(0, 382), kf_double(6, 416), kf_double(12, 440), kf_double(18, 416), kf_double(24, 382)]),
-            ("14", [kf_double(0, 498), kf_double(6, 516), kf_double(12, 510), kf_double(18, 516), kf_double(24, 498)]),
+            ("13", cycle(lambda f: 417 + 9*sway(f) - 12*math.cos(f*math.pi/8))),
+            ("14", cycle(lambda f: 514 + 4*rise(f) + 4*sway(f))),
         ]),
         keyed_obj("0:309", [("296", [kf_id(0, "0:310")])]),
         keyed_obj("0:389", [("296", [kf_id(0, "0:390")])]),
@@ -554,9 +574,8 @@ def build_rml(output=OUT_RML):
         keyed_obj("0:394", [("15",[kf_double(0,0)])]),
         keyed_obj("0:396", [("15",[kf_double(0,0)])]),
         keyed_obj("0:399", [
-            ("16", [kf_double(0, 1.05), kf_double(6, 0.94), kf_double(12, 1.05), kf_double(18, 0.94), kf_double(24, 1.05)]),
-            ("17", [kf_double(0, 1.0), kf_double(24, 1.0)]),
-            ("18", [kf_double(0, 1.0)]),
+            ("16", cycle(lambda f: 1 + .025*rise(f))),
+            ("17", [kf_double(0, 1)]), ("18", [kf_double(0, 1)]),
         ]),
         '        </LinearAnimation>',
     ])
@@ -601,11 +620,11 @@ def build_rml(output=OUT_RML):
         keyed_obj("0:366", [("296", [kf_id(0, "0:367"), kf_id(10, "0:369"), kf_id(12, "0:368"), kf_id(20, "0:369"), kf_id(22, "0:367")])]),
         keyed_obj("0:374", [("172", [kf_double(0, 0.0), kf_double(11, 0.0), kf_double(14, 0.85), kf_double(18, 0.85), kf_double(20, 0.0), kf_double(32, 0.0)])]),
         keyed_obj("0:364", [("172", [kf_double(0, 0.0), kf_double(11, 0.0), kf_double(14, 0.85), kf_double(18, 0.85), kf_double(20, 0.0), kf_double(32, 0.0)])]),
-        keyed_obj("0:373", [
+        keyed_obj("0:373", [("15", [kf_double(0, 0)]),
             ("16", [kf_double(0, 1.0), kf_double(20, 1.0), kf_double(21, 1.05), kf_double(22, 1.10), kf_double(24, 1.05), kf_double(28, 1.0), kf_double(32, 1.0)]),
             ("17", [kf_double(0, 1.0), kf_double(20, 1.0), kf_double(21, 0.95), kf_double(22, 0.89), kf_double(24, 0.95), kf_double(28, 1.0), kf_double(32, 1.0)]),
         ]),
-        keyed_obj("0:363", [
+        keyed_obj("0:363", [("15", [kf_double(0, 0)]),
             ("16", [kf_double(0, 1.0), kf_double(20, 1.0), kf_double(21, 1.05), kf_double(22, 1.10), kf_double(24, 1.05), kf_double(28, 1.0), kf_double(32, 1.0)]),
             ("17", [kf_double(0, 1.0), kf_double(20, 1.0), kf_double(21, 0.95), kf_double(22, 0.89), kf_double(24, 0.95), kf_double(28, 1.0), kf_double(32, 1.0)]),
         ]),
@@ -642,7 +661,7 @@ def build_rml(output=OUT_RML):
             (235,{15:TAIL_LROT}), (265,{15:GRAB_LROT}),
             (220,{13:LEG_L_X, 14:ANKLE_L_Y}), (221,{13:LEG_R_X,14:ANKLE_R_Y}),
             (222,{13:274,14:512}), (223,{13:418,14:514}),
-            (374,{172:0}), (364,{172:0}), (373,{16:1,17:1}), (363,{16:1,17:1}),
+            (374,{172:0}), (364,{172:0}), (373,{15:0,16:1,17:1}), (363,{15:0,16:1,17:1}),
             (399,{16:1,17:1,18:1}), (394,{15:0}), (396,{15:0})
         ]:
             tracks.append(keyed_obj(f"0:{target}", [
