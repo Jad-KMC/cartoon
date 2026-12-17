@@ -1,4 +1,5 @@
 """Build Dozlo from the approved production body and drawn head template plus the eye kit."""
+from copy import deepcopy
 from pathlib import Path
 import json
 import math
@@ -159,12 +160,65 @@ def curve(clip, target, key, points, hold=False):
             interpolationType='hold' if hold else 'linear')
 
 
+scene = (project / 'production.rml.in').read_text()
+legacy_idle = ET.fromstring(scene).find(".//LinearAnimation[@id='0:800']")
+legacy_transition = ET.Element('StateTransition')
+condition(legacy_transition, 80, 0)
+parts['legacy_idle_condition'] = xml(list(legacy_transition), 6)
+
+# Start with the stock neutral hand/foot setup so exiting an action resets
+# the same targets and drawing selections on either standing base.
+idle_transitions, idle_states = [], []
+for seated, state_id in enumerate((70000, 70001)):
+    animation_id = state_id + 2
+    idle = deepcopy(legacy_idle)
+    idle.tail = None
+    idle.attrib.update(id=f'0:{animation_id}', fps='60', duration='330',
+                       name=('calm_stand', 'calm_seated_base')[seated])
+    for keyed_object in idle:
+        for prop in keyed_object:
+            del prop[1:]
+            frame = prop[0]
+            del frame[:]
+            if frame.tag == 'KeyFrameDouble':
+                frame.set('interpolationType', 'linear')
+            target = keyed_object.get('objectId')
+            key = prop.get('propertyKey')
+            if (target, key) == ('0:232', '15'):
+                frame.set('value', '0')
+            if not seated and (target, key) in {('0:230', '91'), ('0:231', '15')}:
+                neutral = float(frame.get('value'))
+                for f in range(0, 331, 10):
+                    phase = math.tau*f/330
+                    value = neutral + (1-math.cos(phase) if key == '91'
+                                       else .002*math.sin(phase))
+                    if not f:
+                        frame.set('value', f'{value:.6f}')
+                    else:
+                        sub(prop, 'KeyFrameDouble', frame=str(f),
+                            value=f'{value:.6f}', interpolationType='linear')
+    clips.append(idle)
+    transition = ET.Element('StateTransition', stateToId=f'0:{state_id}', duration='120')
+    condition(transition, 42, 0)
+    condition(transition, 80, 1)
+    condition(transition, 72, 0, 'notEqual' if seated else 'equal')
+    idle_transitions.append(transition)
+    idle_states.append(ET.Element('AnimationState', id=f'0:{state_id}',
+                                  x=str(180+180*seated), y='160',
+                                  animationId=f'0:{animation_id}'))
+parts['calm_idle_transitions'] = xml(idle_transitions, 5)
+parts['calm_idle_states'] = xml(idle_states, 4)
+
 root, any_state = layer('Posture', 65030)
-for i, name in enumerate(('standing', 'sit_down', 'seated_idle', 'stand_up')):
-    state, aid = f'0:{65030+i}', f'0:{65040+i}'
-    condition(sub(any_state, 'StateTransition', stateToId=state), 72, i)
+for i, name in enumerate(('standing', 'sit_down', 'seated_idle', 'stand_up', 'calm_seated')):
+    calm_seated = i == 4
+    state, aid = ('0:70004', '0:70005') if calm_seated else (f'0:{65030+i}', f'0:{65040+i}')
+    transition = sub(any_state, 'StateTransition', stateToId=state)
+    condition(transition, 72, 2 if calm_seated else i)
+    if i in (2, 4):
+        condition(transition, 80, int(calm_seated))
     sub(root, 'AnimationState', id=state, animationId=aid, x=str(160*i), y='100')
-    idle = i == 2
+    idle = i in (2, 4)
     clip = ET.Element('LinearAnimation', name=name, id=aid, duration='180' if idle else '36',
                       loopValue='loop' if idle else 'oneShot')
     clips.append(clip)
@@ -177,11 +231,15 @@ for i, name in enumerate(('standing', 'sit_down', 'seated_idle', 'stand_up')):
     descent = [(0, 0), (6, -3), (12, 4), (24, 43), (29, 49), (36, 46)]
     if i == 3:
         descent = [(36-f, y) for f, y in reversed(descent)]
-    if idle:
+    if calm_seated:
+        descent = [(0, 46)]
+    elif idle:
         descent = [(f, 44.5+1.5*math.cos(math.tau*f/180)) for f in range(0, 181, 10)]
     curve(clip, 230, 91, [(f, 514+y) for f, y in descent])
+    # Keep the paw level with the descent and add one pixel at full sit.
+    # That extra extension brings both elbows under the 20-degree target.
     for target in (222, 223):
-        curve(clip, target, 14, [(f, 514+y*.84) for f, y in descent])
+        curve(clip, target, 14, [(f, 514+y+y/46) for f, y in descent])
     if not idle:
         # Slide the ankles toward the soles in the seated drawing before the cut.
         for target, start, end in ((220, 310, 366), (221, 394, 467)):
@@ -197,10 +255,10 @@ for i, name in enumerate(('standing', 'sit_down', 'seated_idle', 'stand_up')):
 parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(layers, 3),
              properties=xml([ET.Element('ViewModelPropertyNumber', name=name, id=f'0:{p}')
                              for p, name in enumerate(props, 50)] + [ET.Element('ViewModelPropertyNumber', name=n, id=f'0:{p}')
-                             for p, n in enumerate(('bodyLean', 'breath', 'posture'), 70)], 2),
+                             for p, n in [(70, 'bodyLean'), (71, 'breath'), (72, 'posture'),
+                                          (80, 'calmIdle')]], 2),
              defaults=xml([ET.Element('ViewModelInstanceNumber', propertyValue='0',
-                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72]], 3))
-scene = (project / 'production.rml.in').read_text()
+                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80]], 3))
 for key, content in parts.items():
     scene = scene.replace('@'+key+'@', content)
 import sys
