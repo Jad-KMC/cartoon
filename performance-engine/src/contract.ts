@@ -14,6 +14,8 @@ export interface Capability {
   type: string;
   neutral: number | null;
   range?: [number, number];
+  /** Head channels: the rig-space part of the range that actually turns the face (the adapter clamps the rest). Default: range. */
+  aimRange?: [number, number];
   values?: Record<string, number | string>;
   units?: string;
   sign?: string;

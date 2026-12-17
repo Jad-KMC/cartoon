@@ -72,7 +72,7 @@ export const PERSONAS: Record<ActorId, Persona> = {
     headThreshold: 0.3, bodyThreshold: 0.7, gazeRangePx: [420, 300],
     viewer: {gazeX: -0.35, gazeY: 0, headTurn: 0},
     blink: {meanIntervalMs: 4200, jitterMs: 1500, closeMs: 90, holdMs: 50, openMs: 140, turnChance: 0.5, turnThreshold: 0.6},
-    idle: {saccadeMeanMs: 2600, saccadeJitterMs: 900, saccadeAmplitude: 0.05, saccadeMs: 120, breathPeriodMs: 4200, breathDepth: 0.6},
+    idle: {saccadeMeanMs: 2600, saccadeJitterMs: 900, saccadeAmplitude: 0.05, saccadeMs: 120, breathPeriodMs: 4600, breathDepth: 0.8},
     faceScale: 0.85, faceAttackMs: 260, faceReleaseMs: 420,
   },
   duck: {
@@ -82,7 +82,7 @@ export const PERSONAS: Record<ActorId, Persona> = {
     headThreshold: 0.2, bodyThreshold: 0.55, gazeRangePx: [380, 260],
     viewer: {gazeX: 0.35, gazeY: 0, headTurn: 0},
     blink: {meanIntervalMs: 2900, jitterMs: 1200, closeMs: 55, holdMs: 25, openMs: 90, turnChance: 0.35, turnThreshold: 0.5},
-    idle: {saccadeMeanMs: 1100, saccadeJitterMs: 500, saccadeAmplitude: 0.09, saccadeMs: 60, breathPeriodMs: 2600, breathDepth: 0.45},
+    idle: {saccadeMeanMs: 1100, saccadeJitterMs: 500, saccadeAmplitude: 0.09, saccadeMs: 60, breathPeriodMs: 3400, breathDepth: 0.7},
     faceScale: 1.15, faceAttackMs: 120, faceReleaseMs: 240,
   },
 };
