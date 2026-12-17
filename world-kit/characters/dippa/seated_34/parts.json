@@ -21,43 +21,43 @@
       "z": 0,
       "pivots": {
         "neck": [
-          165,
-          36
+          164,
+          42
         ],
         "shoulderL": [
-          110,
-          135
-        ],
-        "shoulderR": [
-          235,
+          104,
           140
         ],
+        "shoulderR": [
+          232,
+          145
+        ],
         "hipL": [
-          120,
-          290
+          98,
+          308
         ],
         "hipR": [
-          210,
-          295
+          212,
+          315
         ],
         "tailRoot": [
-          300,
-          260
+          294,
+          275
         ],
         "bandanaAnchor": [
-          165,
-          80
+          164,
+          88
         ],
         "satchelAnchor": [
           180,
-          175
+          185
         ],
         "seatContact": [
-          170,
-          368
+          172,
+          370
         ]
       },
-      "note": "Phase 0 placeholder seated torso"
+      "note": "Final seated 3/4 left bare-fluff torso matched to torso_naked_34.png; 25 px neck overlap at top, softly squashed round bottom"
     },
     {
       "name": "leg_seated_far",
@@ -69,11 +69,11 @@
       "z": -2,
       "pivots": {
         "hip": [
-          95,
-          40
+          86,
+          28
         ],
         "ankle": [
-          24,
+          34,
           82
         ]
       },
@@ -81,7 +81,7 @@
         "part": "torso_seated_34",
         "pivot": "hipL"
       },
-      "note": "Phase 0 placeholder far seated leg"
+      "note": "Final far seated leg with rounded overlap caps at hip and ankle"
     },
     {
       "name": "foot_seated_far",
@@ -93,15 +93,15 @@
       "z": -1,
       "pivots": {
         "ankle": [
-          90,
-          55
+          98,
+          112
         ]
       },
       "attachTo": {
         "part": "leg_seated_far",
         "pivot": "ankle"
       },
-      "note": "Phase 0 placeholder far seated foot"
+      "note": "Final far upturned webbed foot with sole partly visible"
     },
     {
       "name": "leg_seated_near",
@@ -113,11 +113,11 @@
       "z": 1,
       "pivots": {
         "hip": [
-          95,
-          40
+          86,
+          28
         ],
         "ankle": [
-          24,
+          34,
           82
         ]
       },
@@ -125,7 +125,7 @@
         "part": "torso_seated_34",
         "pivot": "hipR"
       },
-      "note": "Phase 0 placeholder near seated leg"
+      "note": "Final near seated leg with rounded overlap caps at hip and ankle"
     },
     {
       "name": "foot_seated_near",
@@ -137,15 +137,15 @@
       "z": 2,
       "pivots": {
         "ankle": [
-          90,
-          55
+          74,
+          114
         ]
       },
       "attachTo": {
         "part": "leg_seated_near",
         "pivot": "ankle"
       },
-      "note": "Phase 0 placeholder near seated foot"
+      "note": "Final near upturned webbed foot with sole partly visible"
     },
     {
       "name": "satchel_ground",
@@ -157,13 +157,14 @@
       "z": 3,
       "pivots": {
         "restContact": [
-          130,
+          125,
           198
         ]
       },
-      "note": "Phase 0 placeholder satchel resting on ground beside Dippa"
+      "note": "Final satchel resting beside Dippa with slack stitched strap, matched to rig satchel_front.png"
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png. Phase 4 will paint cut-out parts and assemble fit_preview.png with existing head and wings."
+  "fitPreviewFrontBill": "fit_preview_front_bill.png",
+  "notes": "Final Dippa seated_34 cut-out parts matched to head_blank_34.png, torso_naked_34.png, foot_flat_front.png, and satchel_front.png. Includes 3/4 fit_preview.png and frontal-bill fit_preview_front_bill.png (approved art/bill/dippa/front/rest.png)."
 }
