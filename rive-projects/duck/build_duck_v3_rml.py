@@ -805,6 +805,10 @@ def build_rml(output=OUT_RML):
         outfit_anim("0:532", "outfit_satchel", 0.0, 1.0),  # #10 Explorer Satchel Only
     ])
 
+    lean_clips, lean_layer = axis('bodyLean', 70, 65010, [
+        (v, {65000: {'15': -0.12*v}}) for v in (-1, 0, 1)
+    ])
+
     def make_sm_layer(layer_name, vm_prop_id, states, trans_dur=0):
         lines = [
             f'            <StateMachineLayer name="{layer_name}">',
@@ -912,6 +916,7 @@ def build_rml(output=OUT_RML):
         <ViewModelPropertyNumber name="headYaw" id="0:46"/>
         <ViewModelPropertyNumber name="headTilt" id="0:47"/>
 {eye_props}
+        <ViewModelPropertyNumber name="bodyLean" id="0:70"/>
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
@@ -920,6 +925,7 @@ def build_rml(output=OUT_RML):
             <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="0:46"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:47"/>
 {eye_defaults}
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:70"/>
         </ViewModelInstance>
     </ViewModel>
 
@@ -949,6 +955,7 @@ def build_rml(output=OUT_RML):
 
                 <RootBone x="{TAIL_LX:.2f}" y="{TAIL_LY:.2f}" length="44" rotation="{TAIL_LROT:.6f}" name="TailBone" id="0:235"/>
 
+                <Bone length="0" name="LeanPivot" id="0:65000">
                 <Bone length="{TORSO_LEN:.1f}" rotation="0" name="TorsoBone" id="0:231">
                     <RootBone x="{GRAB_LX:.2f}" y="{GRAB_LY:.2f}" length="96" rotation="{GRAB_LROT:.6f}" name="GrabArmBone" id="0:265"/>
 
@@ -967,6 +974,7 @@ def build_rml(output=OUT_RML):
                     </RootBone>
 
                     <Bone length="88" rotation="0" name="HeadBone" id="0:232"/>
+                </Bone>
                 </Bone>
             </RootBone>
         </Node>
@@ -1151,6 +1159,7 @@ def build_rml(output=OUT_RML):
         </Shape>
 
         <!-- ==================== ANIMATION TIMELINES ==================== -->
+{lean_clips}
 {anim_idle}
 {anim_walk}
 {anim_hop}
@@ -1182,6 +1191,7 @@ def build_rml(output=OUT_RML):
 {pucker_layer}
 {eye_layers}
 {bill_layer}
+{lean_layer}
         </StateMachine>
     </Artboard>
 </Rive>

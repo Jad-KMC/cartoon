@@ -1,0 +1,58 @@
+[
+  {
+    "rig": "koala",
+    "name": "bodyLean",
+    "propertyId": "0:70",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized",
+    "sign": "Positive forward (screen right unmirrored)",
+    "notes": "Continuous spine offset up to 0.12 radians in either direction."
+  },
+  {
+    "rig": "duck",
+    "name": "bodyLean",
+    "propertyId": "0:70",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "normalized",
+    "sign": "Positive forward (screen left unmirrored)",
+    "notes": "Continuous spine offset up to 0.12 radians in either direction."
+  },
+  {
+    "rig": "koala",
+    "name": "breath",
+    "propertyId": "0:71",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "normalized",
+    "sign": "Positive up",
+    "notes": "Adds up to 3 px of rise. Leave at zero for automatic seated breathing."
+  },
+  {
+    "rig": "koala",
+    "name": "posture",
+    "propertyId": "0:72",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      3
+    ],
+    "units": "integer enum",
+    "sign": "Discrete",
+    "notes": "0 standing, 1 sit_down (600 ms), 2 seated_idle (3 s loop), 3 stand_up (600 ms). Select the next state explicitly. Use locomotionState 0."
+  }
+]

@@ -134,11 +134,72 @@ for p in [47, 48, *range(50, 58)]:
 for i in range(2):
     sub(root, 'AnimationState', id=f'0:{88032+i}', animationId=f'0:{88030+i}', x=str(i*160), y='100')
 
+# A zero-length joint composes lean with the existing animated spine.
+for name, pid, base, target, key, gain, values in [
+    ('bodyLean', 70, 65010, 65000, 15, 0.12, (-1, 0, 1)),
+    ('breath', 71, 65020, 65002, 14, -3, (0, 1)),
+]:
+    root, _ = layer(name, base)
+    blend = sub(root, 'BlendState1DViewModel', id=f'0:{base}', x='160')
+    sub(sub(blend, 'BindablePropertyNumber'), 'DataBindContext',
+        sourcePathIds=f'0:40-0:{pid}', propertyKey='636')
+    for i, v in enumerate(values):
+        aid = f'0:{base+i+1}'
+        clip = ET.Element('LinearAnimation', name=f'{name}_{i}', duration='1', id=aid)
+        clips.append(clip)
+        track(clip, target, {key: gain*v})
+        sub(blend, 'BlendAnimation1D', value=str(v), animationId=aid)
+
+
+def curve(clip, target, key, points, hold=False):
+    obj = sub(clip, 'KeyedObject', objectId=f'0:{target}')
+    prop = sub(obj, 'KeyedProperty', propertyKey=str(key))
+    for frame, value in points:
+        sub(prop, 'KeyFrameDouble', frame=str(frame), value=str(value),
+            interpolationType='hold' if hold else 'linear')
+
+
+root, any_state = layer('Posture', 65030)
+for i, name in enumerate(('standing', 'sit_down', 'seated_idle', 'stand_up')):
+    state, aid = f'0:{65030+i}', f'0:{65040+i}'
+    condition(sub(any_state, 'StateTransition', stateToId=state), 72, i)
+    sub(root, 'AnimationState', id=state, animationId=aid, x=str(160*i), y='100')
+    idle = i == 2
+    clip = ET.Element('LinearAnimation', name=name, id=aid, duration='180' if idle else '36',
+                      loopValue='loop' if idle else 'oneShot')
+    clips.append(clip)
+    if not i:
+        track(clip, 65003, {18: 0})
+        track(clip, 65004, {18: 1})
+        track(clip, 65005, {14: 80})
+        continue
+    # Switch the leg drawing at the deepest bend. Reverse the same arc to rise.
+    descent = [(0, 0), (6, -3), (12, 4), (24, 43), (29, 49), (36, 46)]
+    if i == 3:
+        descent = [(36-f, y) for f, y in reversed(descent)]
+    if idle:
+        descent = [(f, 44.5+1.5*math.cos(math.tau*f/180)) for f in range(0, 181, 10)]
+    curve(clip, 230, 91, [(f, 514+y) for f, y in descent])
+    for target in (222, 223):
+        curve(clip, target, 14, [(f, 514+y*.84) for f, y in descent])
+    if not idle:
+        # Slide the ankles toward the soles in the seated drawing before the cut.
+        for target, start, end in ((220, 310, 366), (221, 394, 467)):
+            slide = [(0, start), (14, start), (19, start+15), (24, end)]
+            if i == 3:
+                slide = [(36-f, x) for f, x in reversed(slide)]
+            curve(clip, target, 13, slide)
+    seated = [(0, 1)] if idle else ([(0, 0), (24, 1)] if i == 1 else [(0, 1), (13, 0)])
+    curve(clip, 65005, 14, [(f, 80*(1-v)) for f, v in seated], True)
+    curve(clip, 65003, 18, seated, True)
+    curve(clip, 65004, 18, [(f, 1-v) for f, v in seated], True)
+
 parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(layers, 3),
              properties=xml([ET.Element('ViewModelPropertyNumber', name=name, id=f'0:{p}')
-                             for p, name in enumerate(props, 50)], 2),
+                             for p, name in enumerate(props, 50)] + [ET.Element('ViewModelPropertyNumber', name=n, id=f'0:{p}')
+                             for p, n in enumerate(('bodyLean', 'breath', 'posture'), 70)], 2),
              defaults=xml([ET.Element('ViewModelInstanceNumber', propertyValue='0',
-                                      viewModelPropertyId=f'0:{p}') for p in range(50, 58)], 3))
+                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72]], 3))
 scene = (project / 'production.rml.in').read_text()
 for key, content in parts.items():
     scene = scene.replace('@'+key+'@', content)

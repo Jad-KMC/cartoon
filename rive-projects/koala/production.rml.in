@@ -9,6 +9,7 @@
     <ImageAsset file="assets/dozlo_34_earL.png" name="dozlo_34_earL" id="0:88606"/>
     <ImageAsset file="assets/dozlo_34_base.png" name="dozlo_34_base" id="0:88607"/>
 @assets@
+    <ImageAsset file="assets/pelvis_sit.png" name="pelvis_sit" id="0:65001"/>
     <ImageAsset file="assets/torso_stand.png" name="torso_stand" id="0:100"/>
     <ImageAsset file="assets/sleeve_left.png" name="sleeve_left" id="0:101"/>
     <ImageAsset file="assets/sleeve_right.png" name="sleeve_right" id="0:102"/>
@@ -100,6 +101,7 @@
             <Node x="450" y="514" name="HandTargetR" id="0:223"/>
 
             <!-- PELVIS / SPINE / HEAD CHAIN (Hips tucked inward & up under sweater hem!) -->
+            <Node name="ChestRise" id="0:65002">
             <RootBone x="360" y="512" length="74" rotation="-1.5707963" name="PelvisBone" id="0:230">
                 <!-- NEAR / LEFT LEG 2-BONE IK (Bind pose 338,492 -> 338,555 -> 338,618. Planted ankle 310,618; 63+63=126px) -->
                 <RootBone x="20" y="-45" length="63" rotation="3.1415927" name="ThighLBone" id="0:240">
@@ -117,6 +119,7 @@
                     </Bone>
                 </RootBone>
 
+                <Bone length="0" name="LeanPivot" id="0:65000">
                 <Bone length="118" rotation="0" name="TorsoBone" id="0:231">
                     <!-- FRONT / LEFT ARM 2-BONE IK (World Shoulder 298,376 -> Elbow 276,452 -> Wrist 266,514) -->
                     <RootBone x="62" y="-62" length="79" rotation="3.4232" name="UpperArmLBone" id="0:260">
@@ -138,7 +141,9 @@
 
                     <Bone length="90" rotation="0" name="HeadBone" id="0:232"/>
                 </Bone>
+                </Bone>
             </RootBone>
+            </Node>
         </Node>
 
         <!-- ====================================================================== -->
@@ -627,15 +632,37 @@
             <TranslationConstraint targetId="0:231" name="TorsoPosFollow"/>
             <RotationConstraint targetId="0:231" name="TorsoRotFollow"/>
             <Node x="0" y="0" rotation="1.5707963" name="TorsoUpright">
+                <!-- Follow the sweater hem when the seated drawing supplies the belly. -->
+                <Shape name="Hem" id="0:65005" y="80">
+                    <PointsPath isClosed="true">
+                        <StraightVertex x="-160" y="-280"/>
+                        <StraightVertex x="160" y="-280"/>
+                        <StraightVertex x="160" y="55"/>
+                        <StraightVertex x="92" y="55"/>
+                        <StraightVertex x="80" y="72"/>
+                        <StraightVertex x="56" y="81"/>
+                        <StraightVertex x="22" y="87"/>
+                        <StraightVertex x="-16" y="88"/>
+                        <StraightVertex x="-48" y="85"/>
+                        <StraightVertex x="-77" y="78"/>
+                        <StraightVertex x="-97" y="67"/>
+                        <StraightVertex x="-160" y="60"/>
+                    </PointsPath>
+                </Shape>
+                <Node name="HemMask">
+                    <ClippingShape sourceId="0:65005"/>
                 <Solo activeComponentId="0:345" name="OutfitTorsoSolo" id="0:344">
                     <Image x="0" y="10" scaleX="0.58" scaleY="0.58" assetId="0:100" name="Outfit_Cardigan" id="0:345"/>
                     <Image x="0" y="6"  scaleX="0.58" scaleY="0.58" assetId="0:140" name="Outfit_Raincoat" id="0:346"/>
                     <Image x="0" y="10" scaleX="0.58" scaleY="0.58" assetId="0:142" name="Outfit_Pajamas" id="0:347"/>
                 </Solo>
+                </Node>
             </Node>
         </Node>
 
         <!-- [LAYER 5A] NEAR / LEFT RAIN BOOT FRONT (RIGID RUBBER BOOT + SHAFT BONE FOR ZERO CUFF DRIFT!) -->
+        <Image x="389" y="561" scaleX="0.78" scaleY="0.78" opacity="0" assetId="0:65001" name="SeatedFeet" id="0:65003"/>
+        <Node name="StandingLegs" id="0:65004">
         <Node x="338" y="618" name="BootLVisual" id="0:306">
             <TranslationConstraint targetId="0:243" name="BootLPosFollow"/>
             <Node x="0" y="0" rotation="0" name="BootLAnkleRoll" id="0:870">
@@ -972,6 +999,7 @@
         </Node>
 
         <!-- [LAYER 9] FAR / RIGHT SOFT-MESH SLEEVE SOLO (BEHIND TORSO!) -->
+        </Node>
         <Solo activeComponentId="0:310" name="SleeveRSolo" id="0:309">
             <Image x="436" y="444" assetId="0:102" name="SleeveR_Cardigan" id="0:310">
                 <Mesh triangleIndexBytes="AAEQABAPAQIDAQMQDxARDxEOEAMEEAQRDhESDhINEQQFEQUSDRITDRMMEgUGEgYTDBMUDBQLEwYHEwcUCxQJCwkKFAcIFAgJ" name="SleeveRMesh" id="0:311">

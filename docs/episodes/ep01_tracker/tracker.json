@@ -1,7 +1,7 @@
 {
  "episode": "Episode 1 — Where's Yellow?",
  "source": "docs/episodes/ep01_screenplay.md (Screenplay 2, 9:17)",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "statuses": {
   "done": "Finished and checked",
   "built": "Exists and passed rig QA; still needs an Ep 1 render check",
@@ -627,18 +627,18 @@
    "title": "Sit down and stand up",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     10,
     12,
     13
    ],
-   "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
-   "notes": "Dippa poses on the cushion; both sit by the puddle.",
+   "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
+   "next": "Todd reviews the clip before Claude wires the native controls.",
+   "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5.",
    "owner": "",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -647,18 +647,18 @@
    "title": "Seated idle and breathing",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     10,
     12,
     13
    ],
-   "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
-   "notes": "",
+   "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
+   "next": "Todd reviews the clip before Claude wires the native controls.",
+   "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5.",
    "owner": "",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -667,18 +667,18 @@
    "title": "Lean forward and back",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "built",
    "scenes": [
     3,
     5,
     7,
     11
    ],
-   "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
-   "notes": "Dippa leans over the creek and puddle; Dozlo extends the net.",
+   "where": "astra/seated · docs/native/seated/lean.mp4",
+   "next": "Todd reviews the clip before Claude wires the native controls.",
+   "notes": "Dippa leans over the creek and puddle; Dozlo extends the net. Continuous bodyLean on both rigs. Positive follows facing.",
    "owner": "",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -775,9 +775,9 @@
    ],
    "where": "",
    "next": "New Dozlo pose: board, net, bark.",
-   "notes": "",
+   "notes": "Dozlo can sit and lean. Two-hand contact still requires section 4 sockets and a separate handling pass.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   {
    "id": "P1-ATTACH",
@@ -1195,16 +1195,16 @@
    "title": "Drawing and writing (pencil)",
    "who": "Dozlo",
    "priority": "P2",
-   "status": "todo",
+   "status": "blocked",
    "scenes": [
     3,
     12
    ],
-   "where": "",
-   "next": "Astra section 5 part C after section 4 merges: seated gripR pencil grip + reach stroke.",
+   "where": "astra/seated · docs/native/seated/",
+   "next": "After section 4 merges, probe gripR seated and test the pencil stroke with reachR.",
    "notes": "Includes sighting along the pencil.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -2563,6 +2563,18 @@
    "next": "Claude marks the reviewed controls verified."
   },
   {
+   "date": "2026-12-16",
+   "who": "Astra · section 4 (grips and sockets)",
+   "did": "Stopped section 4 before implementation per Todd (no art generation). Confirmed no prebuilt duck/koala body0..8 or matching front keys in production assets; no body0 in build/native/matrix or Drive search. Wrote docs/native/grips/missing-art.md and CLAUDE_HANDOFF.md; set P1-GRIP blocked pending an existing approved bank. Left mirror untested; results.ts expects radians vs section degrees; dashboard refresh pending.",
+   "next": "Todd/Astra supply the existing approved grip key bank (no new drawings) to unblock P1-GRIP. Claude: align radians/degrees and refresh the dashboard."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Astra · astra/grips (section 4)",
+   "did": "PR 37 supplied the PNGs. PR 36 implemented the section 4 native controls on both production rigs: reach (6 inputs), gripR/gripL (-1 legacy, integer 0..8), hideNativeProps and socketPass; per-actor neutrals from scene.rml; socket angles in radians. All four hands had nine distinct native PNG hashes each; legacy triangle and feather hide and restore exactly. Wrote docs/native/grips/controls.json and CLAUDE_HANDOFF.md (front masks for the compositor, calibration revision). Updated P1-GRIP, P1-ATTACH, ENG-IK and ENG-PROBE-XFER to built pending Todd review, preserved history, left PIPE-PROPS partial and checked walking reach and release.",
+   "next": "Todd reviews native grips and sockets. Claude wires socket-probe.cjs into capture.cjs, binds the controls, composites held props with front masks and calibration revision, and refreshes the dashboard from tracker.json (no dashboard access from this run)."
+  },
+  {
    "date": "2026-12-17",
    "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Marked Dippa and Dozlo gaze, lids and brows verified in the rig contract after Todd approved both native probes (a33abda). Production mode now lowers them; tests updated (engine 110, test:rig all pass).",
@@ -2575,16 +2587,10 @@
    "next": "Astra sections 4 and 5 in two fresh chats; 5's pencil stroke waits for 4. Claude: pencil sprite, socket-probe wiring into capture.cjs after 4."
   },
   {
-   "date": "2026-12-16",
-   "who": "Astra · section 4 (grips and sockets)",
-   "did": "Stopped section 4 before implementation per Todd (no art generation). Confirmed no prebuilt duck/koala body0..8 or matching front keys in production assets; no body0 in build/native/matrix or Drive search. Wrote docs/native/grips/missing-art.md and CLAUDE_HANDOFF.md; set P1-GRIP blocked pending an existing approved bank. Left mirror untested; results.ts expects radians vs section degrees; dashboard refresh pending.",
-   "next": "Todd/Astra supply the existing approved grip key bank (no new drawings) to unblock P1-GRIP. Claude: align radians/degrees and refresh the dashboard."
-  },
-  {
-   "date": "2026-12-16",
-   "who": "Astra · astra/grips (section 4)",
-   "did": "PR 37 supplied the PNGs. PR 36 implemented the section 4 native controls on both production rigs: reach (6 inputs), gripR/gripL (-1 legacy, integer 0..8), hideNativeProps and socketPass; per-actor neutrals from scene.rml; socket angles in radians. All four hands had nine distinct native PNG hashes each; legacy triangle and feather hide and restore exactly. Wrote docs/native/grips/controls.json and CLAUDE_HANDOFF.md (front masks for the compositor, calibration revision). Updated P1-GRIP, P1-ATTACH, ENG-IK and ENG-PROBE-XFER to built pending Todd review, preserved history, left PIPE-PROPS partial and checked walking reach and release.",
-   "next": "Todd reviews native grips and sockets. Claude wires socket-probe.cjs into capture.cjs, binds the controls, composites held props with front masks and calibration revision, and refreshes the dashboard from tracker.json (no dashboard access from this run)."
+   "date": "2026-12-17",
+   "who": "Astra · section 5 seated",
+   "did": "Built Dozlo sit, breathing and rise, plus continuous lean on both rigs. Both verified clean, 324 accepted hashes and 492 cold replay frames matched.",
+   "next": "Todd reviews the clips. Section 5C waits for section 4 to merge."
   }
  ]
 }
