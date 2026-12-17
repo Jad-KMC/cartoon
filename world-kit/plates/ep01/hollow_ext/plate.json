@@ -82,19 +82,19 @@
   "floorLine": [
     [
       0,
-      1235
+      1140
     ],
     [
       1200,
-      1230
+      1110
     ],
     [
-      1600,
-      1230
+      1620,
+      1150
     ],
     [
       2880,
-      1240
+      1190
     ]
   ],
   "depthScale": {
@@ -106,8 +106,8 @@
   "marks": [
     {
       "id": "dippa_knock",
-      "x": 1200,
-      "y": 1230,
+      "x": 1080,
+      "y": 1115,
       "who": "dippa",
       "pose": "stand",
       "facing": "right",
@@ -118,8 +118,8 @@
     },
     {
       "id": "dippa_viewer",
-      "x": 1440,
-      "y": 1230,
+      "x": 1340,
+      "y": 1122,
       "who": "dippa",
       "pose": "stand",
       "facing": "camera",
@@ -130,8 +130,8 @@
     },
     {
       "id": "dozlo_doorstep",
-      "x": 1350,
-      "y": 1230,
+      "x": 1225,
+      "y": 1110,
       "who": "dozlo",
       "pose": "stand",
       "facing": "right",
@@ -141,8 +141,8 @@
     },
     {
       "id": "walk_off",
-      "x": 2160,
-      "y": 1234,
+      "x": 2080,
+      "y": 1165,
       "who": "either",
       "pose": "stand",
       "facing": "right",
@@ -154,8 +154,8 @@
   ],
   "pivots": {
     "set_slot_flap": [
-      1320,
-      900
+      1225,
+      965
     ]
   },
   "crops": {
@@ -198,7 +198,7 @@
   "colourRules": [
     "No yellow flowers or strong yellow objects near where Dippa stands (README 5.3)"
   ],
-  "concept": "",
+  "concept": "concept_v1.png",
   "approvedBy": "",
-  "notes": "Phase 0 placeholder."
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
 }

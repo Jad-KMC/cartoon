@@ -1,5 +1,5 @@
 {
- "episode": "Episode 1 — Where's Yellow?",
+ "episode": "Episode 1 \u2014 Where's Yellow?",
  "source": "docs/episodes/ep01_screenplay.md (Screenplay 2, 9:17)",
  "updated": "2026-12-17",
  "statuses": {
@@ -12,13 +12,13 @@
  },
  "tracks": {
   "existing": "Rig actions we already have",
-  "p1": "Priority 1 · Foundational performance",
+  "p1": "Priority 1 \u00b7 Foundational performance",
   "eng": "Performance engine (layer above Rive)",
-  "p2": "Priority 2 · Character acting",
-  "p3": "Priority 3 · Extra views",
+  "p2": "Priority 2 \u00b7 Character acting",
+  "p3": "Priority 3 \u00b7 Extra views",
   "bg": "Backgrounds",
   "props": "Props",
-  "fx": "Priority 4 · Effects (Remotion)",
+  "fx": "Priority 4 \u00b7 Effects (Remotion)",
   "pipe": "Pipeline and tech checks",
   "prep": "Story and audio prep"
  },
@@ -125,7 +125,7 @@
     12,
     13
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -145,7 +145,7 @@
     10,
     11
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -161,7 +161,7 @@
    "scenes": [
     13
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -178,7 +178,7 @@
     6,
     12
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -195,7 +195,7 @@
     9,
     10
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -212,7 +212,7 @@
     8,
     13
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -229,7 +229,7 @@
     1,
     8
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -245,7 +245,7 @@
    "scenes": [
     13
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -264,7 +264,7 @@
     6,
     11
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -273,7 +273,7 @@
   {
    "id": "D-FACE",
    "track": "existing",
-   "title": "Faces: open, laugh, sleepy, worried eyes · 7 mouth shapes",
+   "title": "Faces: open, laugh, sleepy, worried eyes \u00b7 7 mouth shapes",
    "who": "Dozlo",
    "priority": "have",
    "status": "built",
@@ -292,7 +292,7 @@
     12,
     13
    ],
-   "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml",
+   "where": "production/milo 0795ce1 \u00b7 rive-projects/koala/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -320,7 +320,7 @@
     12,
     13
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -340,7 +340,7 @@
     7,
     11
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -358,7 +358,7 @@
     4,
     9
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -376,7 +376,7 @@
     11,
     12
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -392,7 +392,7 @@
    "scenes": [
     1
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -408,7 +408,7 @@
    "scenes": [
     12
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -425,7 +425,7 @@
     9,
     12
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -453,7 +453,7 @@
     12,
     13
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -470,7 +470,7 @@
     5,
     7
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -487,7 +487,7 @@
     5,
     8
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -496,7 +496,7 @@
   {
    "id": "P-FACE",
    "track": "existing",
-   "title": "Faces: open, giggle, worried, sleepy · 7 beak shapes · satchel and bandana",
+   "title": "Faces: open, giggle, worried, sleepy \u00b7 7 beak shapes \u00b7 satchel and bandana",
    "who": "Dippa",
    "priority": "have",
    "status": "built",
@@ -515,7 +515,7 @@
     12,
     13
    ],
-   "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
+   "where": "production/pip c214db2 \u00b7 rive-projects/duck/scene.rml",
    "next": "Check it in an Ep 1 scene render once the scene is blocked.",
    "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
    "owner": "",
@@ -538,7 +538,7 @@
     11,
     12
    ],
-   "where": "rive-projects/duck (generator) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/",
+   "where": "rive-projects/duck (generator) \u00b7 docs/native/dippa-attention/controls.json \u00b7 docs/native/dippa-attention/CLAUDE_HANDOFF.md \u00b7 astra/dippa-attention \u00b7 astra/dozlo-production \u00b7 rive-projects/koala/build_koala.py \u00b7 docs/native/dozlo-production/",
    "next": "Review gaze.mp4. Claude maps the per-expression radial envelopes and pupil offsets in bind() for both rigs.",
    "notes": "rig.ts bind() throws on gazeX/gazeY today. Top technical priority. Art from ART-EYES; Astra adds the rig inputs; evidence via ENG-PROBE-ATTN; Claude allows them in bind() (PIPE-BIND). Dec 16 (astra/dippa-attention): Dippa production generator now exposes native farPupilX/farPupilY/nearPupilX/nearPupilY (0:50..53) source-px pupil offsets using the probe envelope and kit radiiPx; documented in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dippa side partial pending Claude bind(); Dozlo native gaze remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain.",
    "owner": "",
@@ -564,8 +564,8 @@
     11,
     12
    ],
-   "where": "production/pip @ bacda74 · rive-projects/duck/scene.rml · docs/production-qa/dippa.md · astra/dozlo-attention de09c6f on production/milo · docs/native/dozlo-attention/head.mp4, head.jpg · astra/dozlo-drawn-turn · rive-projects/koala/scene.rml · docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg) · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/",
-   "next": "Claude clamps Dozlo yaw to 0–1 and schedules full closure across 0.5 in both directions. Keep Dippa frontal pucker review separate.",
+   "where": "production/pip @ bacda74 \u00b7 rive-projects/duck/scene.rml \u00b7 docs/production-qa/dippa.md \u00b7 astra/dozlo-attention de09c6f on production/milo \u00b7 docs/native/dozlo-attention/head.mp4, head.jpg \u00b7 astra/dozlo-drawn-turn \u00b7 rive-projects/koala/scene.rml \u00b7 docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg) \u00b7 astra/dozlo-production \u00b7 rive-projects/koala/build_koala.py \u00b7 docs/native/dozlo-production/",
+   "next": "Claude clamps Dozlo yaw to 0\u20131 and schedules full closure across 0.5 in both directions. Keep Dippa frontal pucker review separate.",
    "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Dippa half. Independent continuous headYaw (-1 left default, 0 front, +1 right) and headTilt (-1 up, 0 level default, +1 down). The frontal pucker has a doubled contour and open bills retain some left bias. No rear art or Dozlo work in this pass. Evidence via ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin; a planar tilt alone does not prove a turn). Preview proposal (Todd approved Dec 15): headTurn moves features by depth (far eye 5, near eye 8, bill 11 head units at 1.0) and foreshortens each eye about its pupil; gaze stays independent. Dec 16 (astra/dozlo-attention de09c6f on production/milo): Dozlo half adds native headYaw (default +1) and headTilt (default 0), independently -1..1. Default matches all 127 accepted PNGs; 343 cold-replay frames identical. Todd reviews the head sweep; not yet promoted to main. Dec 16: Todd approved blink.mp4, talk.mp4 and original head.jpg. Original head.mp4 rejected for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested; no new approval implied. Dozlo half remains partial and not promoted to main. Dec 16 (astra/dozlo-drawn-turn): Todd rejected both large warp sweeps. Prior approvals for blink.mp4, talk.mp4 and the original still sheet (head.jpg) stand. New candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. Dozlo half remains partial and not promoted to main. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain.",
    "owner": "",
    "updated": "2026-12-16",
@@ -590,8 +590,8 @@
     12,
     13
    ],
-   "where": "rive-projects/duck (generator) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/",
-   "next": "Claude binds Dozlo viewer (−0.35, 0) and Dippa (+0.35, 0) with Dippa browDrop=16.",
+   "where": "rive-projects/duck (generator) \u00b7 docs/native/dippa-attention/controls.json \u00b7 docs/native/dippa-attention/CLAUDE_HANDOFF.md \u00b7 astra/dippa-attention \u00b7 astra/dozlo-production \u00b7 rive-projects/koala/build_koala.py \u00b7 docs/native/dozlo-production/",
+   "next": "Claude binds Dozlo viewer (\u22120.35, 0) and Dippa (+0.35, 0) with Dippa browDrop=16.",
    "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists. Dec 16: Todd approved Dozlo viewer gaze (-0.35, 0), the native value in docs/native/koala.mp4. Both viewer poses are now approved (Dippa +0.35, 0). Dec 16 (astra/dippa-attention): Dippa production layered eyes support approved viewer gaze (+0.35, 0) via pupil offsets; exact per-expression viewer offsets in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dippa side partial pending Claude bind(); Dozlo production rig remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain.",
    "owner": "",
    "updated": "2026-12-16",
@@ -634,7 +634,7 @@
     12,
     13
    ],
-   "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
+   "where": "astra/seated \u00b7 docs/native/seated/dozlo-sit.mp4",
    "next": "Todd reviews the clip before Claude wires the native controls.",
    "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5.",
    "owner": "",
@@ -654,7 +654,7 @@
     12,
     13
    ],
-   "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
+   "where": "astra/seated \u00b7 docs/native/seated/dozlo-sit.mp4",
    "next": "Todd reviews the clip before Claude wires the native controls.",
    "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5.",
    "owner": "",
@@ -674,7 +674,7 @@
     7,
     11
    ],
-   "where": "astra/seated · docs/native/seated/lean.mp4",
+   "where": "astra/seated \u00b7 docs/native/seated/lean.mp4",
    "next": "Todd reviews the clip before Claude wires the native controls.",
    "notes": "Dippa leans over the creek and puddle; Dozlo extends the net. Continuous bodyLean on both rigs. Positive follows facing.",
    "owner": "",
@@ -750,7 +750,7 @@
     8,
     12
    ],
-   "where": "astra/grips · PR 36 · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md",
+   "where": "astra/grips \u00b7 PR 36 \u00b7 rive-projects/grips.py \u00b7 rive-projects/koala/scene.rml \u00b7 rive-projects/duck/scene.rml \u00b7 docs/native/grips/controls.json \u00b7 docs/native/grips/CLAUDE_HANDOFF.md",
    "next": "Todd reviews native grips in docs/native/grips/. Claude binds gripR/gripL and reach/hideNativeProps in PIPE-BIND.",
    "notes": "PR 37 supplied the registered keys. Socket angles are radians. Dec 16 (astra/grips, PR 36): Native section 4 controls implemented on both production rigs per section: reach, gripR/gripL (-1 legacy, integer 0..8), hideNativeProps and socketPass; per-actor neutrals from scene.rml; socket angles in radians. All four hands had nine distinct native PNG hashes each; legacy triangle and feather hide and restore exactly. Built pending Todd review.",
    "owner": "",
@@ -794,7 +794,7 @@
     9,
     12
    ],
-   "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · remotion-studio/scripts/socket-probe.cjs · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md",
+   "where": "native/transfer-matrix \u00b7 docs/native/matrix/README.md \u00b7 PR 36 \u00b7 astra/grips \u00b7 rive-projects/grips.py \u00b7 rive-projects/koala/scene.rml \u00b7 rive-projects/duck/scene.rml \u00b7 remotion-studio/scripts/socket-probe.cjs \u00b7 docs/native/grips/controls.json \u00b7 docs/native/grips/CLAUDE_HANDOFF.md",
    "next": "Todd reviews native sockets/controls. Claude wires socket-probe.cjs measure() into capture.cjs and composites props from measured gripR/gripL sockets with calibration revision.",
    "notes": "Measured right-grip position and rotation with registered feather and daisy anchors in the diagnostic. Dec 16 (astra/grips, PR 36): Production reach, left/right grips and socket controls implemented on both rigs; all four hands had nine distinct native PNG hashes; legacy triangle and feather hide and restore exactly. socket-probe.cjs returns gripR/gripL in 720 artboard px unmirrored, rotation radians clockwise from +x, with calibration revision from the scene.rml SHA-256. Built pending Todd review.",
    "owner": "",
@@ -826,7 +826,7 @@
     12,
     13
    ],
-   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/schema.ts, fixtures/",
+   "where": "PR 10 \u00b7 branch claude/project-thread-aert2r b1e7fd4 \u00b7 performance-engine/src/schema.ts, fixtures/",
    "next": "Agree contract channel names and the minimum manifest format with Astra; then extend the schema only for controls the probes verify.",
    "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout. Dec 15: give accepts approachStartMs (before contact); handoffs keep approach, contact and transfer times separately.",
    "owner": "",
@@ -838,11 +838,11 @@
    "id": "ENG-QA",
    "track": "eng",
    "title": "Baseline harness, capability inventory and candidate mode for production-qa.sh",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [],
-   "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · scripts/production-qa.sh, tools/rig_inventory.py, performance-engine/contract/",
+   "where": "PR 10 \u00b7 branch claude/project-thread-aert2r b1e7fd4 \u00b7 scripts/production-qa.sh, tools/rig_inventory.py, performance-engine/contract/",
    "next": "Astra: run scripts/production-qa.sh (pinned) on the Mac to record the native baseline, then --candidate with the probe rig revisions.",
    "notes": "Final plan PR A. Baseline = koala 0795ce1, duck c214db2, pipeline fb18c1a. Native baseline runs (324 rig checks, 120 seeks) need the Mac; cloud marks them pending and never substitutes preview output for native evidence. Dec 15: RML inventory for both rigs + rig contract (docs/performance_engine/RIG_CONTRACT.md); --candidate mode (commits or local dirs with tree digest, prints loaded versions, fails on missing/mismatched candidates, runs engine tests) and --stage-only, tested from a clean clone. Native Rive steps not run in the cloud. Finding: koala handPose exists in the ViewModel but no layer reads it.",
    "owner": "",
@@ -872,7 +872,7 @@
     12,
     13
    ],
-   "where": "branch claude/project-thread-aert2r (PR C) · performance-engine/src/manifest.ts, passes.ts, results.ts · remotion-studio/src/lib/rig.ts, scripts/capture.cjs, src/components/CaptureManifest.tsx · example: performance-engine/fixtures/results/handoff/ (MOCK)",
+   "where": "branch claude/project-thread-aert2r (PR C) \u00b7 performance-engine/src/manifest.ts, passes.ts, results.ts \u00b7 remotion-studio/src/lib/rig.ts, scripts/capture.cjs, src/components/CaptureManifest.tsx \u00b7 example: performance-engine/fixtures/results/handoff/ (MOCK)",
    "next": "Astra: Mac integration. Run npm run test:rig and a real capture on the candidate pipeline; produce per-pass native results (gripR/gripL sockets + calibration revision) in the results v1 shape. Native controls stay unverified until Todd reviews the evidence.",
    "notes": "Final plan PR C (starts alongside PR A). Legacy commands, filenames, ownership lookups and event boundaries must stay byte-identical; add a new-only fixture with an off-grid change; per-actor pass order for handoffs (donor measured before recipient compiled). Dec 15: legacy route byte-identical to fb18c1a (samples, data, command bytes, filenames, frame lookup, ownership lookups), tested against the pipeline's own code; 1090 ms off-grid fixture shows from frame 33 where the old lookup shows 1083 ms; hidden events reported. Capture passes ordered by dependency so props can pass either way (Todd, Dec 15); overlapping opposite transfers rejected. Finding: the repo starter ep01_woods_colors.json uses side view + gaze, which fb18c1a bind() refuses. Dec 15 (PR C, Astra accepted the manifest v1 shape and per-pass results): capture preflight, command selection, RivePuppet, PropTransfer and ownership now read one manifest; matches fb18c1a on 4 legacy scenes (2,820 actor-frames) against the independent oracle, plus the 1090 ms off-grid boundary end to end. Recipient passes start at the first sample at or after approachStartMs; native history replays from 0. Per-pass results are validated before any lookup (version, planId, scene, actor, pass, sample id, finite sockets, calibration, duplicates, stale donor digest, mock flag). Remotion bundles with no Node modules. Production capture accepts verified controls only. Later Dec 15: Astra's native handoff probe (contacts.json, test input only, wrapped as mock) runs through the 30 fps reader: world grips reproduce the native contact errors (max 1.18 px), one logical owner every frame, transfer shows from frame 65. Fixed propPose to switch owner on the displayed sample time, matching ownership. Matte and ownership passes are asserted to receive identical command streams. production-qa.sh left as on main for Astra's Bash 3.2 fix.",
    "owner": "",
@@ -888,9 +888,9 @@
    "priority": "P1",
    "status": "partial",
    "scenes": [],
-   "where": "native/approved-art · docs/native/README.md and tools/native · rive-projects/duck (production attention) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention · astra/dozlo-attention de09c6f on production/milo · docs/native/dozlo-attention/ (blink.mp4, head.mp4, head.jpg, talk.mp4) · astra/dozlo-drawn-turn · rive-projects/koala/scene.rml · docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg)",
+   "where": "native/approved-art \u00b7 docs/native/README.md and tools/native \u00b7 rive-projects/duck (production attention) \u00b7 docs/native/dippa-attention/controls.json \u00b7 docs/native/dippa-attention/CLAUDE_HANDOFF.md \u00b7 astra/dippa-attention \u00b7 astra/dozlo-attention de09c6f on production/milo \u00b7 docs/native/dozlo-attention/ (blink.mp4, head.mp4, head.jpg, talk.mp4) \u00b7 astra/dozlo-drawn-turn \u00b7 rive-projects/koala/scene.rml \u00b7 docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg)",
    "next": "Claude binds the reported Dippa controls including browDrop=16 in rig.ts bind() (PIPE-BIND; see docs/native/dippa-attention/CLAUDE_HANDOFF.md). Native Dozlo attention remains open. Todd reviews Dozlo drawn-turn candidate turn.mp4, comparison.mp4 and views.jpg (docs/native/dozlo-drawn-turn/, astra/dozlo-drawn-turn) before section 3; both large warp sweeps rejected; blink.mp4, talk.mp4 and original head.jpg approved; no jaw pass requested.",
-   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (−0.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill. Todd approved Dippa’s Samantha speech. PR #23 records approval of Dozlo’s viewer gaze and painted blink preview. Native Dozlo attention remains open. Dec 16 (astra/dippa-attention): Production Dippa attention built into rive-projects/duck with controls farPupilX/farPupilY/nearPupilX/nearPupilY/lidR/lidL/browR/browL (0:50..57); controls.json records envelope algorithm, viewer (+0.35, 0), giggle/legacy-blink bypass and legacy neutral path. Both rigs verified; 197/197 default PNGs identical to bacda74. All 884 review frames matched cold replay byte for byte. Dozlo native attention remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Dec 16 (astra/dozlo-attention de09c6f on production/milo): Dozlo attention clips and contact sheet in docs/native/dozlo-attention/ (blink.mp4, head.mp4, head.jpg, talk.mp4). Painted open and worried lids and viewer gaze are in the disposable probe only. Blink: tiny white flecks in two cases at 95%; none fully closed. Head: native yaw default +1 and tilt default 0, independently -1..1; 127 default matches; 343 identical cold frames. Speech reads as talking with crisp swaps, no mouth separation or seams. Todd reviews the clips; probe stays partial. Dec 16: Todd approved blink.mp4, talk.mp4 and original head.jpg. Original head.mp4 rejected for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested; no new approval implied. Probe stays partial. Dec 16 (astra/dozlo-drawn-turn): Todd rejected both large warp sweeps. Prior approvals for blink.mp4, talk.mp4 and the original still sheet (head.jpg) stand. New candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. Probe stays partial.",
+   "notes": "Final plan section 1A. Exit evidence: short native clips, raw input trace, candidate revisions, missing-art list, updated capability table. A failed probe stays as a regression fixture. Gates ENG-LAYERS and ENG-PERSONA (Todd, Dec 15). Dec 15: vector clipping already verified natively by Astra (zero errors/warnings, PNG clipping confirmed). Dippa layered gaze and brow-preserving blink rendered, viewer (0.35,0). Both head controls neutral matched with synchronized data writes. Dozlo viewer (\u22120.35,0) and independent blink arcs rendered. 24 native clip comparisons. Both cold replays exact. Dippa uses the new registered zero-rotation bill. Todd approved Dippa\u2019s Samantha speech. PR #23 records approval of Dozlo\u2019s viewer gaze and painted blink preview. Native Dozlo attention remains open. Dec 16 (astra/dippa-attention): Production Dippa attention built into rive-projects/duck with controls farPupilX/farPupilY/nearPupilX/nearPupilY/lidR/lidL/browR/browL (0:50..57); controls.json records envelope algorithm, viewer (+0.35, 0), giggle/legacy-blink bypass and legacy neutral path. Both rigs verified; 197/197 default PNGs identical to bacda74. All 884 review frames matched cold replay byte for byte. Dozlo native attention remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Dec 16 (astra/dozlo-attention de09c6f on production/milo): Dozlo attention clips and contact sheet in docs/native/dozlo-attention/ (blink.mp4, head.mp4, head.jpg, talk.mp4). Painted open and worried lids and viewer gaze are in the disposable probe only. Blink: tiny white flecks in two cases at 95%; none fully closed. Head: native yaw default +1 and tilt default 0, independently -1..1; 127 default matches; 343 identical cold frames. Speech reads as talking with crisp swaps, no mouth separation or seams. Todd reviews the clips; probe stays partial. Dec 16: Todd approved blink.mp4, talk.mp4 and original head.jpg. Original head.mp4 rejected for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested; no new approval implied. Probe stays partial. Dec 16 (astra/dozlo-drawn-turn): Todd rejected both large warp sweeps. Prior approvals for blink.mp4, talk.mp4 and the original still sheet (head.jpg) stand. New candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. Probe stays partial.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Astra",
@@ -906,9 +906,9 @@
    "priority": "P1",
    "status": "built",
    "scenes": [],
-   "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · remotion-studio/scripts/socket-probe.cjs · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md",
+   "where": "native/transfer-matrix \u00b7 docs/native/matrix/README.md \u00b7 PR 36 \u00b7 astra/grips \u00b7 rive-projects/grips.py \u00b7 rive-projects/koala/scene.rml \u00b7 rive-projects/duck/scene.rml \u00b7 remotion-studio/scripts/socket-probe.cjs \u00b7 docs/native/grips/controls.json \u00b7 docs/native/grips/CLAUDE_HANDOFF.md",
    "next": "Todd reviews production grips and sockets. Claude: PIPE-PROPS production adapter using socket-probe.cjs and measured sockets.",
-   "notes": "Native diagnostic passed 864 samples, two props at three heights, supported pickup and return, moving donors in both directions, perturbations and mirrored replay. Peak contact 0.69 px and switch movement 0.73 px at 1280×720. Production controls remain gated. Dec 16: Todd approved docs/native/matrix/transfers.mp4 (grips, supported pickup, two-way transfers). Dec 16 (astra/grips, PR 36): Production reach, grip keys, hideNativeProps and socketPass implemented on both rigs; all four hands had nine distinct native PNG hashes; legacy triangle and feather hide and restore exactly. Built pending Todd review.",
+   "notes": "Native diagnostic passed 864 samples, two props at three heights, supported pickup and return, moving donors in both directions, perturbations and mirrored replay. Peak contact 0.69 px and switch movement 0.73 px at 1280\u00d7720. Production controls remain gated. Dec 16: Todd approved docs/native/matrix/transfers.mp4 (grips, supported pickup, two-way transfers). Dec 16 (astra/grips, PR 36): Production reach, grip keys, hideNativeProps and socketPass implemented on both rigs; all four hands had nine distinct native PNG hashes; legacy triangle and feather hide and restore exactly. Built pending Todd review.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Astra",
@@ -931,7 +931,7 @@
     11,
     12
    ],
-   "where": "art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE) · art/eye_kit/koala (Dozlo, started) · tools/eye_kit/ · rive-projects/duck (production attention generator) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention · astra/dozlo-attention de09c6f on production/milo · docs/native/dozlo-attention/blink.mp4 · astra/dozlo-drawn-turn · rive-projects/koala/scene.rml · docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg) · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/",
+   "where": "art/eye_kit/duck (preview https://claude.ai/artifact/2bwySFDaiCYiEM9ekwUHdE) \u00b7 art/eye_kit/koala (Dozlo, started) \u00b7 tools/eye_kit/ \u00b7 rive-projects/duck (production attention generator) \u00b7 docs/native/dippa-attention/controls.json \u00b7 docs/native/dippa-attention/CLAUDE_HANDOFF.md \u00b7 astra/dippa-attention \u00b7 astra/dozlo-attention de09c6f on production/milo \u00b7 docs/native/dozlo-attention/blink.mp4 \u00b7 astra/dozlo-drawn-turn \u00b7 rive-projects/koala/scene.rml \u00b7 docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg) \u00b7 astra/dozlo-production \u00b7 rive-projects/koala/build_koala.py \u00b7 docs/native/dozlo-production/",
    "next": "Review blink.mp4 at steps 19 and 20. Claude binds both lid steps for open and worried.",
    "notes": "Dippa prototype built from eyes_open/worried/sleepy (giggle stays a swap). Neutral recomposite matches the originals within a few edge pixels; originals and EyesSolo untouched. Not yet in a .riv, so not built. Todd judges the 3/4 viewer pose. Dec 15: vector apertures (SVG + image-local + HeadVisual coordinates, IoU 0.987-0.991 vs the PNG masks) and native reference stacks with exact pupil offsets delivered. Astra verified vector clipping on Dippa's RML generator with Rive 1.14.1 (zero errors). Preview now draws the bills through the c214db2 meshes and has headTurn facial parallax with independent gaze (Todd approved). Dec 15: Dozlo kit started with Dippa's conventions: open/worried/sleepy layers, lids, brows, vector apertures (IoU 0.978-0.987) and reference stacks; laugh stays a swap. Parity vs originals: open 3 px over 16 levels, worried 0, sleepy exact. His sleepy lid is cut along its dark lid line and the pupil's hidden top is completed. Dippa's kit rebuilds byte-identical. Later Dec 15 (after Astra's native probes): Dozlo faces screen-right, so his screen-left eye is near (anatomical R); sides named on every eye and brow. Per-expression registrations read from the 0795ce1 RML (EyesSolo 42,-62, image scale 1.00 x 0.96, own canvas each). Closed arcs cut from laugh (exact parity) so a blink keeps the current brows; reference stacks for each pairing. Viewer candidate derived from his own geometry (-0.43, 0), not approved. Dec 15: Astra's painted lid keys (open/worried x quarter/half/closed) imported to art/eye_kit/koala/painted_lids with 20 steps per eye drawn from the same paint field (no crossfade, no sliding); keys reproduced exactly; closed lid covers the widened clip; procedural lids kept as fallback. Not in Rive yet. Dec 15: Dippa bill shallow-jaw family (speech pass, tools/speech/jaw.py) derived from the approved bill art; approved PNGs and placement unchanged. Dec 16 speech review uses existing gaze, blinks and tilt. No eye artwork or gaze changes. Dozlo review remains open. Dec 16 (astra/dippa-attention): Dippa layered kit eyes, vector apertures, 20-step lids, closed arc and brows are now wired into the production duck generator (rive-projects/duck) with native controls 0:50..57; controls documented in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dippa side partial pending Claude bind(); Dozlo painted blink native check remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Dec 16 (astra/dozlo-attention de09c6f on production/milo): Dozlo painted open and worried lids and viewer gaze run in a disposable probe only. Blink clip docs/native/dozlo-attention/blink.mp4 shows tiny white flecks in two cases at 95% and none fully closed. Todd reviews; production rig wiring remains. Dec 16: Todd approved blink.mp4, talk.mp4 and original head.jpg. Original head.mp4 rejected for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested; no new approval implied. Production rig wiring remains. Dec 16 (astra/dozlo-drawn-turn): Todd rejected both large warp sweeps. Prior approvals for blink.mp4, talk.mp4 and the original still sheet (head.jpg) stand. New candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. Production rig wiring remains. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain.",
    "owner": "",
@@ -1083,7 +1083,7 @@
     8,
     12
    ],
-   "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md",
+   "where": "native/transfer-matrix \u00b7 docs/native/matrix/README.md \u00b7 PR 36 \u00b7 astra/grips \u00b7 rive-projects/grips.py \u00b7 rive-projects/koala/scene.rml \u00b7 rive-projects/duck/scene.rml \u00b7 docs/native/grips/controls.json \u00b7 docs/native/grips/CLAUDE_HANDOFF.md",
    "next": "Todd reviews native reach. Claude retains the production adapter.",
    "notes": "Both right chains followed moving donors in the probe. Measured 0, 0.5, 1 and release against live idle with independent left influence. Dec 16 (astra/grips, PR 36): Native reach controls reachRX/RY/reachRWeight and reachLX/LY/reachLWeight implemented on both production rigs with per-actor neutrals from scene.rml. Built pending Todd review; walking reach and release also passed.",
    "owner": "",
@@ -1108,9 +1108,9 @@
     10,
     11
    ],
-   "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) · tools/native/speech_render.py · docs/native/speech/ · docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md · rive-projects/duck/build_duck_v3_rml.py · remotion-studio/src/lib/dippa-speech.ts · docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention · astra/dozlo-attention de09c6f on production/milo · docs/native/dozlo-attention/talk.mp4 · astra/dozlo-drawn-turn · rive-projects/koala/scene.rml · docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg) · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/",
+   "where": "tools/speech (jaw.py, curve.py, cues.py, preview.py) \u00b7 tools/native/speech_render.py \u00b7 docs/native/speech/ \u00b7 docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md \u00b7 rive-projects/duck/build_duck_v3_rml.py \u00b7 remotion-studio/src/lib/dippa-speech.ts \u00b7 docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md \u00b7 docs/native/dippa-attention/controls.json \u00b7 docs/native/dippa-attention/CLAUDE_HANDOFF.md \u00b7 astra/dippa-attention \u00b7 astra/dozlo-attention de09c6f on production/milo \u00b7 docs/native/dozlo-attention/talk.mp4 \u00b7 astra/dozlo-drawn-turn \u00b7 rive-projects/koala/scene.rml \u00b7 docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg) \u00b7 astra/dozlo-production \u00b7 rive-projects/koala/build_koala.py \u00b7 docs/native/dozlo-production/",
    "next": "Review brows.mp4. Claude binds browR/L and retains existing speech swaps, then checks reaction presets.",
-   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet. Dec 16: Todd picked the 34 px jaw cap (16/22 too small, 50 too big; tongue shows past ~28 px). Winner preview with gaze, blinks and head tilt on two lines in docs/native/speech/winner (stand-in espeak voice for line 2). Dec 16 native review supersedes 34 px. Todd chose 36 px on speech-curve-2. The control matches all 432 staged samples. Opt-in --hold-rest keeps the jaw closed in silence on both voices. No promotion. Todd approved the Samantha exact-rest clip. PR #22 merged. Separate production change on astra/dippa-production-mouth adds 36 px speech via beakPhoneme 7–91. All 852 selections match the two approved-timing references. Legacy indices 0–6, gaze and bill rotation preserved. Broader face work remains partial. Dec 16 (astra/dippa-attention): Production Dippa face controls lidR/lidL (0..20; kit 5% steps 1..19, closed arc 20), browR/browL (-1..1; 6 source px lift plus mirrored 6 degrees about inner tip) and pupil offsets added via 0:50..57; documented in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dozlo speech and reaction presets remain open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Dec 16 (astra/dozlo-attention de09c6f on production/milo): Dozlo talking check in docs/native/dozlo-attention/talk.mp4 uses existing mouth indices 0–3 and no new art. Speech reads as talking with crisp swaps, no mouth separation or seams. Todd reviews the clip and decides on a jaw pass before section 3; production controls remain gated. Dec 16: Todd approved blink.mp4, talk.mp4 and original head.jpg. Original head.mp4 rejected for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested; no new approval implied. talk.mp4 approval does not extend to the replacement head clip. Production controls remain gated. Dec 16 (astra/dozlo-drawn-turn): Todd rejected both large warp sweeps. Prior approvals for blink.mp4, talk.mp4 and the original still sheet (head.jpg) stand. New candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. talk.mp4 approval does not extend to the drawn-turn candidate. Production controls remain gated. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain.",
+   "notes": "Replaces building P1-SURPRISE/THINK/SAD as separate fixed poses. Eyes/lids/brows art comes from ART-EYES; Astra adds the rig inputs. Dec 15 speech pass (opt-in diagnostic, not promoted): Dippa mouth as two continuous values, jaw (0-22 source px, 1 px drawings) and round (0/0.5/1, capped at 14 px), on the approved bill with the upper bill locked. Absolute-time cue compiler speech-curve-1 at 30 samples/s. The probe cue table had A/B swapped vs rhubarb.ts and is fixed; the PR 16 clip is archived as the baseline. Preview only, no native evidence yet. Dec 16: Todd picked the 34 px jaw cap (16/22 too small, 50 too big; tongue shows past ~28 px). Winner preview with gaze, blinks and head tilt on two lines in docs/native/speech/winner (stand-in espeak voice for line 2). Dec 16 native review supersedes 34 px. Todd chose 36 px on speech-curve-2. The control matches all 432 staged samples. Opt-in --hold-rest keeps the jaw closed in silence on both voices. No promotion. Todd approved the Samantha exact-rest clip. PR #22 merged. Separate production change on astra/dippa-production-mouth adds 36 px speech via beakPhoneme 7\u201391. All 852 selections match the two approved-timing references. Legacy indices 0\u20136, gaze and bill rotation preserved. Broader face work remains partial. Dec 16 (astra/dippa-attention): Production Dippa face controls lidR/lidL (0..20; kit 5% steps 1..19, closed arc 20), browR/browL (-1..1; 6 source px lift plus mirrored 6 degrees about inner tip) and pupil offsets added via 0:50..57; documented in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dozlo speech and reaction presets remain open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Dec 16 (astra/dozlo-attention de09c6f on production/milo): Dozlo talking check in docs/native/dozlo-attention/talk.mp4 uses existing mouth indices 0\u20133 and no new art. Speech reads as talking with crisp swaps, no mouth separation or seams. Todd reviews the clip and decides on a jaw pass before section 3; production controls remain gated. Dec 16: Todd approved blink.mp4, talk.mp4 and original head.jpg. Original head.mp4 rejected for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested; no new approval implied. talk.mp4 approval does not extend to the replacement head clip. Production controls remain gated. Dec 16 (astra/dozlo-drawn-turn): Todd rejected both large warp sweeps. Prior approvals for blink.mp4, talk.mp4 and the original still sheet (head.jpg) stand. New candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. talk.mp4 approval does not extend to the drawn-turn candidate. Production controls remain gated. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Claude + Astra",
@@ -1122,7 +1122,7 @@
    "id": "ENG-CACHE",
    "track": "eng",
    "title": "Render caching + draft/final quality (re-render only changed shots)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P2",
    "status": "todo",
    "scenes": [],
@@ -1200,7 +1200,7 @@
     3,
     12
    ],
-   "where": "astra/seated-stroke · docs/native/seated/stroke.json and dozlo-sit.mp4",
+   "where": "astra/seated-stroke \u00b7 docs/native/seated/stroke.json and dozlo-sit.mp4",
    "next": "Todd reviews wrist and grip contact. Claude attaches PR-PENCIL to measured gripR and derives the tip.",
    "notes": "Includes sighting along the pencil. Seated gripR 5 holds a grey review bar through a measured 49 px stroke. Real pencil geometry, tip tracking and sighting remain open.",
    "owner": "",
@@ -1415,7 +1415,7 @@
     5,
     11
    ],
-   "where": "production/pip @ bacda74 · rive-projects/duck/scene.rml · docs/production-qa/dippa.md",
+   "where": "production/pip @ bacda74 \u00b7 rive-projects/duck/scene.rml \u00b7 docs/production-qa/dippa.md",
    "next": "PIPE-BIND on production/pipeline must forward headYaw and headTilt in bind() with defaults -1 and 0.",
    "notes": "Continuous up/down pitch on DuckRigVM. Verified with all three outfits, seven speech indices, blink, emotions and actions. Pitch uses the existing painted pupils and bill.",
    "owner": "",
@@ -1643,7 +1643,7 @@
    "title": "Dippa art: seated parts, 3/4-right accessories, rear 3/4, front, bare side, satchel states",
    "who": "Dippa",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     4,
@@ -1654,10 +1654,10 @@
     12,
     13
    ],
-   "where": "",
-   "next": "Gemini: seated_34 sketch in Phase 1, then parts in the brief's priority order.",
-   "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/characters/dippa/seated_34/sketch_v1.png",
+   "next": "Todd reviews Dippa seated_34 sketch_v1 before Phase 4 layered cut-out parts.",
+   "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her).",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1665,17 +1665,17 @@
    "id": "BG-EXT",
    "track": "bg",
    "title": "Hollow exterior: round green door, mail slot, doorstep, nearby trees",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     1,
     2
    ],
-   "where": "",
-   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/hollow_ext/.",
-   "notes": "Brief: docs/handoffs/gemini/README.md.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/hollow_ext/concept_v1.png",
+   "next": "Todd reviews Phase 1 concept_v1 before final 2880x1620 layers.",
+   "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1683,18 +1683,18 @@
    "id": "BG-INT",
    "track": "bg",
    "title": "Hollow interior: round window, low drawing table, cushion, pantry, picture peg",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     12,
     13
    ],
-   "where": "",
-   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/hollow_int/ (morning + golden).",
-   "notes": "bg_playroom.jpg exists but is a playroom, not the hollow. Brief: docs/handoffs/gemini/README.md.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/hollow_int/concept_v1.png",
+   "next": "Todd reviews Phase 1 concept_v1 (curved hollow + red/blue/yellow window view) before final layers.",
+   "notes": "bg_playroom.jpg exists but is a playroom, not the hollow. Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1702,17 +1702,17 @@
    "id": "BG-TRAIL",
    "track": "bg",
    "title": "Woodland trail: path, fallen log, stone, prickly branch (plate P03 trail)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [
     4,
     11
    ],
-   "where": "assets/backgrounds/bg_woodland_trail_log.jpg",
-   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/trail/.",
-   "notes": "One flat plate exists. Needs layers, wider overscan and a portrait crop. Brief: docs/handoffs/gemini/README.md.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/trail/concept_v1.png",
+   "next": "Todd reviews Phase 1 concept_v1 (Australian flora, zero red/yellow near stage) before final layers.",
+   "notes": "One flat plate exists. Needs layers, wider overscan and a portrait crop. Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1720,18 +1720,18 @@
    "id": "BG-CREEK",
    "track": "bg",
    "title": "Creek bend: bank, shallows, stones, reflecting water (plate P04 creek_bend)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     5,
     6,
     7
    ],
-   "where": "",
-   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/creek_bend/.",
-   "notes": "Brief: docs/handoffs/gemini/README.md.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/creek_bend/concept_v1.png",
+   "next": "Todd reviews Phase 1 concept_v1 (brown/grey stones, sky reflection only) before final layers.",
+   "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1739,17 +1739,17 @@
    "id": "BG-GLADE",
    "track": "bg",
    "title": "Gum tree and sloping log by the creek, wattle corner, canopy corner (plate P05 glade)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     8,
     9
    ],
-   "where": "",
-   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/glade/.",
-   "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/glade/concept_v1.png",
+   "next": "Todd reviews Phase 1 concept_v1 (wattle corner isolated right, canopy corner 0.185% yellow < 0.2%) before final layers.",
+   "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; canopy yellow share 0.185% passes check_kit.py.",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1757,17 +1757,17 @@
    "id": "BG-PUDDLE",
    "track": "bg",
    "title": "Path bend with a still puddle, creek in the distance (plate P06 puddle_bend)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     10,
     11
    ],
-   "where": "",
-   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/puddle_bend/.",
-   "notes": "Split out of BG-TRAIL/BG-CREEK on Dec 17. Zero yellow anywhere (reflection reveal). Brief: docs/handoffs/gemini/README.md.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/puddle_bend/concept_v1.png",
+   "next": "Todd reviews Phase 1 concept_v1 (0.000% yellow) before final layers.",
+   "notes": "Split out of BG-TRAIL/BG-CREEK on Dec 17. Zero yellow anywhere (reflection reveal). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; 0.000% yellow passes check_kit.py.",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1775,7 +1775,7 @@
    "id": "BG-LAYERS",
    "track": "bg",
    "title": "Separate foreground, middle-ground and background layers for all four",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -1804,7 +1804,7 @@
    "id": "BG-INSERTS",
    "track": "bg",
    "title": "Insert shots: mail-slot close-up, overhead tool fan, drawing board close-ups, puddle reflection, sky track",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -1825,8 +1825,8 @@
   {
    "id": "PR-BOARD",
    "track": "props",
-   "title": "Drawing board in stages: pencil only → leaf → pebble → Dippa drawn → feather",
-   "who": "—",
+   "title": "Drawing board in stages: pencil only \u2192 leaf \u2192 pebble \u2192 Dippa drawn \u2192 feather",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -1844,7 +1844,7 @@
    "id": "PR-PENCIL",
    "track": "props",
    "title": "Stubby pencil",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [
@@ -1862,7 +1862,7 @@
    "id": "PR-LEAVES",
    "track": "props",
    "title": "Gum leaves (2 near-identical), red gum leaf, green canopy leaf",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -1881,18 +1881,18 @@
    "id": "PR-PEBBLE",
    "track": "props",
    "title": "Thin flat blue pebble + brown stones",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     5,
     7,
     12
    ],
-   "where": "remotion-studio/public/assets/props/",
-   "next": "Make the sprite and register it with the compositor.",
-   "notes": "Brief: docs/handoffs/gemini/README.md.",
-   "owner": "",
+   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/props/ep01/blue_pebble.png",
+   "next": "Todd approves prop style lock before Phase 3 full prop library.",
+   "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 sample prop delivered (1x 42x26, @2x 84x52, edge & wet states, clean straight-alpha cut-out, passes check_kit.py).",
+   "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
   },
@@ -1900,7 +1900,7 @@
    "id": "PR-BOAT",
    "track": "props",
    "title": "Curved bark + twig",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -1917,7 +1917,7 @@
    "id": "PR-SATCHEL3",
    "track": "props",
    "title": "Long-handled net, small cup, giant-bowl wooden spoon",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [
@@ -1935,7 +1935,7 @@
    "id": "PR-BRANCH",
    "track": "props",
    "title": "Prickly branch, wattle branch",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -1953,7 +1953,7 @@
    "id": "PR-FEATHER",
    "track": "props",
    "title": "Small yellow feather",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -1971,7 +1971,7 @@
    "id": "FX-SLOT",
    "track": "fx",
    "title": "Mail-slot eye (open, droop, close)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -1987,7 +1987,7 @@
    "id": "FX-REFLECT",
    "track": "fx",
    "title": "Water reflections (sky ripple, Dippa's mirrored reflection)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2004,7 +2004,7 @@
    "id": "FX-LEAF",
    "track": "fx",
    "title": "Falling / drifting leaf",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2020,7 +2020,7 @@
    "id": "FX-BUTTERFLY",
    "track": "fx",
    "title": "Butterfly flight",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2036,7 +2036,7 @@
    "id": "FX-BEE",
    "track": "fx",
    "title": "Bee in a wattle bloom",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2052,7 +2052,7 @@
    "id": "FX-WATER",
    "track": "fx",
    "title": "Water droplets, splashes, shake spray, nose drip, puddle ring",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2070,7 +2070,7 @@
    "id": "FX-SATCHEL",
    "track": "fx",
    "title": "Satchel wiggle, expansion and pop back",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2086,7 +2086,7 @@
    "id": "FX-SPOON",
    "track": "fx",
    "title": "Oversized spoon rising out of the bag",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2102,7 +2102,7 @@
    "id": "FX-DRAW",
    "track": "fx",
    "title": "Drawing progression (pencil lines appear)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2119,7 +2119,7 @@
    "id": "FX-FEATHER",
    "track": "fx",
    "title": "Floating feather",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2135,7 +2135,7 @@
    "id": "FX-CONTACT",
    "track": "fx",
    "title": "Character contact and attachment (Dippa on Dozlo's head, leaning)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P4",
    "status": "todo",
    "scenes": [
@@ -2153,11 +2153,11 @@
    "id": "PIPE-MERGE",
    "track": "pipe",
    "title": "Merge production/master-qa (accepted rigs + pipeline) into main",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [],
-   "where": "remotion-studio/ · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/",
+   "where": "remotion-studio/ \u00b7 astra/dozlo-production \u00b7 rive-projects/koala/build_koala.py \u00b7 docs/native/dozlo-production/",
    "next": "Merge the section 3 koala generator and native controls after review, then check the combined rig bindings.",
    "notes": "Every other rig item builds on this. Dec 16: Dippa half done by PR 24 (production duck bacda74 + 36 px mouth on main). Dozlo half = Astra section 3 (docs/handoffs/astra/3-dozlo-production-rig.md). Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain.",
    "owner": "",
@@ -2167,11 +2167,11 @@
    "id": "PIPE-BIND",
    "track": "pipe",
    "title": "Allow gaze, head, view angle and hand pose in rig.ts bind()",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [],
-   "where": "remotion-studio/src/lib/dippa-attention.ts (lowerDippa) · remotion-studio/src/lib/rig.ts adapters.lower · performance-engine Adapters.lower hook (src/manifest.ts) · performance-engine/contract/rig-contract.json (duck @87bc981) · remotion-studio/scripts/dippa-attention.test.cjs · tools/native/export_dippa_attention.py · docs/native/dippa-attention/CLAUDE_HANDOFF.md · remotion-studio/src/lib/dozlo-attention.ts (lowerDozlo) · remotion-studio/scripts/dozlo-attention.test.cjs · tools/native/export_dozlo_attention.py · docs/native/dozlo-production/CLAUDE_HANDOFF.md",
+   "where": "remotion-studio/src/lib/dippa-attention.ts (lowerDippa) \u00b7 remotion-studio/src/lib/rig.ts adapters.lower \u00b7 performance-engine Adapters.lower hook (src/manifest.ts) \u00b7 performance-engine/contract/rig-contract.json (duck @87bc981) \u00b7 remotion-studio/scripts/dippa-attention.test.cjs \u00b7 tools/native/export_dippa_attention.py \u00b7 docs/native/dippa-attention/CLAUDE_HANDOFF.md \u00b7 remotion-studio/src/lib/dozlo-attention.ts (lowerDozlo) \u00b7 remotion-studio/scripts/dozlo-attention.test.cjs \u00b7 tools/native/export_dozlo_attention.py \u00b7 docs/native/dozlo-production/CLAUDE_HANDOFF.md",
    "next": "Sections 4/5 wired (reach, grips, sockets in capture, posture, lean, head pitch; Dippa head turn). Astra: render remotion-studio/src/episodes/hands_posture_probe.json in probe mode for Todd; then verify.",
    "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan). Dec 16: Todd approved Dippa section 2 creative work (gaze, blinks, lower brows and new frontal bill; PR #27 @ 87bc981), so the Dippa attention controls are ready to wire. Dec 16 (Claude, PIPE-BIND Dippa): engine Adapters gets an optional lower() step called only on the performance route (legacy bytes unchanged: 4 legacy scenes still match fb18c1a). rig.ts lowerDippa turns gazeX/gazeY (screen space, mirrored once for flipX) into farPupilX/Y and nearPupilX/Y through the active expression's kit envelope with the sleepy 8 px upward limit, lids 0..1 to integer steps 0..20, brows 1:1, browDrop=16 on every performance-route sample; giggle and legacy blink bypass. 576 parity cases match tools/native/dippa_attention.py make_frame within 5e-7 (viewer gives farPupilX 3.325, nearPupilX 8.05). Contract duck revision moved to 87bc981 with a regenerated inventory; gazeX/gazeY (adapter-owned, nativeProperties listed), lidL/R and browL/R are wired, not verified, so production mode refuses them and probe mode lowers them. Scenes opt into the mixer with mixer:true. headTurn/headYaw not mapped yet. Dec 16 (Claude, PIPE-BIND Dozlo after PR #31): lowerDozlo ports tools/native/dozlo_production.py pose() (384 parity cases within 5e-7; viewer gives farPupilX -2.625, nearPupilX -6.125). Keyframe viewAngle front/three_quarter selects the drawn view (headYaw 0/1) on the performance route; both lids held at 20 within max(one sample + 1 ms, 63 ms) of each swap with 150 ms ease, checked at 12 and 30 Hz; swaps under sleepy or laugh refused; front on the legacy route refused. Contract koala revision 72b2c32 with regenerated inventory; gaze/lids/brows wired, not verified. Dec 16 (Astra found, Claude fixed): silent performance scenes rested Dippa at legacy beakPhoneme 1 (sideways bill); now they rest at 7 (approved frontal bill) and a performance scene where Dippa speaks must set dippaSpeech speech-curve-2. Legacy scenes unchanged. Dec 17 (after a33abda, Todd approved both native probes): contract gazeX/gazeY/lidL/lidR/browL/browR marked verified on duck and koala, so production mode now lowers them. headTurn, headTilt/headPitch, bodyLean, breath, mouthCurve and reach stay proposed.",
    "owner": "",
@@ -2186,7 +2186,7 @@
    "id": "PIPE-PROPS",
    "track": "pipe",
    "title": "Many props per character (heldBy is pinned to one feather/one block)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [
@@ -2198,7 +2198,7 @@
     8,
     12
    ],
-   "where": "performance-engine/src/props.ts · remotion-studio/scripts/capture.cjs (PR 23) · PR 36 · remotion-studio/scripts/socket-probe.cjs · rive-projects/grips.py · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md",
+   "where": "performance-engine/src/props.ts \u00b7 remotion-studio/scripts/capture.cjs (PR 23) \u00b7 PR 36 \u00b7 remotion-studio/scripts/socket-probe.cjs \u00b7 rive-projects/grips.py \u00b7 docs/native/grips/controls.json \u00b7 docs/native/grips/CLAUDE_HANDOFF.md",
    "next": "Claude: wire socket-probe.cjs measure() into capture.cjs and draw held props in the compositor from measured gripR/gripL sockets, with front masks ({actor}_front0..8.png) above the prop and calibration revision (scene.rml SHA-256). Todd reviews native controls first.",
    "notes": "Logical ownership per prop, separate from visibility and layer order; legacy feather/triangle keep their route. Dec 16: logical ownership per prop through any number of handoffs (ownerAtMs, logicalOwnership), recorded in every pass's results by capture; heldPropPose gives the owner, contact and grip pose for any prop on any frame. Two props on one character tested end to end with the fake rive. The pixel-measured heldBy route keeps one built-in sprite per rig and refuses a second with a clear error. Dec 16 (astra/grips, PR 36): Native section 4 controls and measured gripR/gripL sockets now implemented on both production rigs for both hands; front masks {actor}_front0..8 are for the compositor, not Rive beauty. Remains partial pending Claude compositor wiring and Todd review.",
    "owner": "",
@@ -2213,13 +2213,13 @@
    "id": "PIPE-RES",
    "track": "pipe",
    "title": "Resolution test: close-ups at 720, 1440 and 2160",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [],
    "where": "remotion-studio/",
    "next": "Render the same close-ups at all three; compare texture, mesh, face, edges; decide on higher-res source art.",
-   "notes": "Both artboards are 720 × 720. Upscaling can't recover missing detail.",
+   "notes": "Both artboards are 720 \u00d7 720. Upscaling can't recover missing detail.",
    "owner": "",
    "updated": "2026-12-15"
   },
@@ -2227,7 +2227,7 @@
    "id": "PIPE-PORTRAIT",
    "track": "pipe",
    "title": "9:16 portrait framing and social clip exports (S1-S7)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -2248,7 +2248,7 @@
    "id": "PIPE-NAMES",
    "track": "pipe",
    "title": "Show Dozlo/Dippa on screen while rig ids stay koala/duck",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [],
@@ -2262,7 +2262,7 @@
    "id": "PIPE-RHUBARB",
    "track": "pipe",
    "title": "Real Rhubarb speech on Ep 1 lines",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "partial",
    "scenes": [],
@@ -2276,7 +2276,7 @@
    "id": "PREP-SCREENPLAY",
    "track": "prep",
    "title": "Screenplay 2 (9:17, 13 scenes)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "done",
    "scenes": [],
@@ -2290,7 +2290,7 @@
    "id": "PREP-SHOTLIST",
    "track": "prep",
    "title": "Shot list with camera, background and poses per shot",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -2318,7 +2318,7 @@
    "id": "PREP-SCRATCH",
    "track": "prep",
    "title": "Scratch voices for every line",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -2346,7 +2346,7 @@
    "id": "PREP-ANIMATIC",
    "track": "prep",
    "title": "Timed animatic",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -2374,7 +2374,7 @@
    "id": "PREP-THEME",
    "track": "prep",
    "title": "Theme song (knock-knock lyrics)",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -2391,7 +2391,7 @@
    "id": "PREP-SFX",
    "track": "prep",
    "title": "Sound effects list and pulls",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -2419,7 +2419,7 @@
    "id": "PREP-VOICES",
    "track": "prep",
    "title": "Final voices for Dozlo and Dippa",
-   "who": "—",
+   "who": "\u2014",
    "priority": "P1",
    "status": "todo",
    "scenes": [
@@ -2495,133 +2495,133 @@
   },
   {
    "date": "2026-12-15",
-   "who": "Astra · native/dippa-bill-15",
-   "did": "Rendered Dippa’s painted three-quarter speech poses with a 15° rotation at the bridge. Recorded native attention, handoff and baseline evidence in docs/native.",
+   "who": "Astra \u00b7 native/dippa-bill-15",
+   "did": "Rendered Dippa\u2019s painted three-quarter speech poses with a 15\u00b0 rotation at the bridge. Recorded native attention, handoff and baseline evidence in docs/native.",
    "next": "Review both clips. Keep production gates closed pending remaining probe work."
   },
   {
    "date": "2026-12-15",
-   "who": "Astra · native/approved-art",
-   "did": "Rendered the approved bill and both gaze clips. Checked Dozlo’s rimUnmix kit and measured 96 grip samples through probe capture. Both probes remain partial.",
+   "who": "Astra \u00b7 native/approved-art",
+   "did": "Rendered the approved bill and both gaze clips. Checked Dozlo\u2019s rimUnmix kit and measured 96 grip samples through probe capture. Both probes remain partial.",
    "next": "Todd reviews native clips. Claude refits eyelids and refreshes the dashboard after merge. Continue the transfer matrix before promotion."
   },
   {
    "date": "2026-12-15",
-   "who": "Astra · native/transfer-matrix",
+   "who": "Astra \u00b7 native/transfer-matrix",
    "did": "Rendered two props at three heights, reverse ownership and mirrored staging in a dedicated Remotion review. Recorded native contact and failure tests. ENG-PROBE-XFER stays partial.",
    "next": "Todd reviews docs/native/matrix/transfers.mp4. Astra follows up on pickup, grasp and release. Claude refreshes dashboard after integration. Speech and eye work unchanged."
   },
   {
    "date": "2026-12-15",
-   "who": "Claude · thread \"Add Dozlo's eyelid blink\"",
+   "who": "Claude \u00b7 thread \"Add Dozlo's eyelid blink\"",
    "did": "Imported Astra's six painted Dozlo lid keys into the koala eye kit, built every blink step from the same paint, and made a face-level blink preview (slow scrub, real-time blinks, extreme gaze). ART-EYES stays partial.",
    "next": "Todd approves the blink; then Astra wires it natively and checks both attention clips."
   },
   {
    "date": "2026-12-15",
-   "who": "Astra · native/transfer-matrix",
+   "who": "Astra \u00b7 native/transfer-matrix",
    "did": "Verified nine-key grips, supported pickup and set-down, and moving transfers in both directions. ENG-PROBE-XFER built in the diagnostic. See docs/native/matrix/report.json and transfers.mp4.",
    "next": "Todd reviews grip and support. Astra continues generator and left-side checks. Claude retains PIPE-PROPS and the production adapter. The separate ENG-TEST approval remains required."
   },
   {
    "date": "2026-12-15",
-   "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
+   "who": "Claude \u00b7 thread \"Fix Dippa's speech mouth motion\"",
    "did": "Dippa speech pass, first deliverable: fixed the probe A/B cue swap (shared table read from rhubarb.ts), shallow jaw family with a locked upper bill, absolute-time jaw/round curve compiler, 30 Hz opt-in native route, deterministic original vs 16 vs 22 px preview at normal and half speed. 22 speech tests; engine 87/87, test:rig and typecheck pass. Probes stay partial.",
    "next": "Todd picks 16 or 22 px from docs/native/speech/preview. Astra runs tools/native/speech_render.py on the Mac (command in docs/native/speech/README.md)."
   },
   {
    "date": "2026-12-16",
-   "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
+   "who": "Claude \u00b7 thread \"Fix Dippa's speech mouth motion\"",
    "did": "Round 2 (28/34 px) and Todd picked 34 px. Winner preview: 34 px jaw + gaze, blinks, head tilt on \"Ooh, a treasure!\" and a second line with contacts, held vowel, fast phrase and silence (all contacts closed). Native --winner route written (attention probe controls + SpeechBill). Probes stay partial.",
    "next": "Astra: native speech_render runs (commands in docs/native/speech/README.md). Todd: review native winner."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dippa-36-native",
+   "who": "Astra \u00b7 astra/dippa-36-native",
    "did": "Rendered Dippa at 36 px with speech-curve-2 in disposable Rive projects. Compared the original timing with exact rest in pauses for espeak and Samantha. Both probes remain partial. See docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md.",
    "next": "Todd reviews the Samantha clip for timing and jaw travel. Claude refreshes the dashboard from tracker.json and records feedback. Keep production unchanged pending approval."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dippa-production-mouth",
+   "who": "Astra \u00b7 astra/dippa-production-mouth",
    "did": "Merged #22 after Todd approved Samantha. Staged the production/pip duck at bacda74 and added the 36 px exact-rest speech path. Both speech tracks matched 852/852 selections, both cold replays matched and all 197 legacy captures were unchanged. See docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md.",
    "next": "Review #24. Reconcile tracker logs with #23 (viewer gaze, painted blink, transfer and mixer release already approved). Astra: native Dozlo attention. Claude: PIPE-PROPS. Preserve this duck project during branch integration. ENG-TEST remains the gate."
   },
   {
    "date": "2026-12-16",
-   "who": "Claude · thread \"Plan finishing the character performance engine\"",
+   "who": "Claude \u00b7 thread \"Plan finishing the character performance engine\"",
    "did": "Todd approved the native transfer matrix (docs/native/matrix/transfers.mp4).",
    "next": "Todd: Dozlo viewer gaze; lift the mixer hold. Astra: Dozlo native blink, head turn and speech check. Claude: engine core and PIPE-PROPS."
   },
   {
    "date": "2026-12-16",
-   "who": "Claude · thread \"Plan finishing the character performance engine\"",
+   "who": "Claude \u00b7 thread \"Plan finishing the character performance engine\"",
    "did": "Todd approved Dozlo viewer gaze (-0.35, 0) and lifted the mixer hold. Built the layer mixer, eyes-head-body timing, seeded variation and personality profiles in performance-engine (opt-in, plan mode, 17 new tests, 106 total) plus a curve preview. Wrote Astra's Dozlo attention handoff.",
    "next": "Astra: docs/native/ASTRA_HANDOFF_dozlo_attention.md. Claude: PIPE-PROPS. Then promote verified controls and PIPE-BIND."
   },
   {
    "date": "2026-12-16",
-   "who": "Claude · thread \"Plan finishing the character performance engine\"",
+   "who": "Claude \u00b7 thread \"Plan finishing the character performance engine\"",
    "did": "Merged Astra's production Dippa mouth (#24) into #23 keeping both tracker sides. PIPE-PROPS cloud part: logical ownership for many props through any number of handoffs, in every pass's results, plus heldPropPose (110 engine tests, test:rig with a two-prop capture). Wrote self-contained Astra sections 1-5 in docs/handoffs/astra/.",
    "next": "Todd merges #23 (it contains #24). Astra: sections 1 and 2 in parallel fresh chats. Claude: PIPE-BIND as controls land, props compositor after section 4, test assets."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dozlo-attention (section 1)",
-   "did": "Dozlo attention on production/milo: painted open and worried blink lids and viewer gaze in a disposable probe only, native headYaw (default +1) and headTilt (default 0) independently -1..1, and talking check with existing mouth indices 0–3. Blink: 95% tiny white flecks in two cases, none fully closed. 127 default matches; 343 identical cold frames. Speech reads as talking with crisp swaps, no mouth separation or seams. Evidence: docs/native/dozlo-attention/ blink.mp4, head.mp4, head.jpg, talk.mp4. ART-EYES, P1-HEAD, ENG-PROBE-ATTN and ENG-FACE stay partial.",
+   "who": "Astra \u00b7 astra/dozlo-attention (section 1)",
+   "did": "Dozlo attention on production/milo: painted open and worried blink lids and viewer gaze in a disposable probe only, native headYaw (default +1) and headTilt (default 0) independently -1..1, and talking check with existing mouth indices 0\u20133. Blink: 95% tiny white flecks in two cases, none fully closed. 127 default matches; 343 identical cold frames. Speech reads as talking with crisp swaps, no mouth separation or seams. Evidence: docs/native/dozlo-attention/ blink.mp4, head.mp4, head.jpg, talk.mp4. ART-EYES, P1-HEAD, ENG-PROBE-ATTN and ENG-FACE stay partial.",
    "next": "Todd reviews the clips and decides on a Dozlo jaw pass before section 3. Dippa next: Astra section 2 (docs/handoffs/astra/2-dippa-production-attention.md). Claude to refresh the dashboard."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dozlo-attention (section 1)",
+   "who": "Astra \u00b7 astra/dozlo-attention (section 1)",
    "did": "Recorded Todd's review: approved blink.mp4, talk.mp4 and original head.jpg; rejected original head.mp4 for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 are in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested. ART-EYES, ENG-FACE, P1-HEAD and ENG-PROBE-ATTN stay partial.",
    "next": "Todd reviews replacement Dozlo head.mp4 and head-comparison.jpg. Dippa next: Astra section 2 (docs/handoffs/astra/2-dippa-production-attention.md). Claude refreshes the dashboard."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dippa-attention",
+   "who": "Astra \u00b7 astra/dippa-attention",
    "did": "Wired Dippa production attention into rive-projects/duck: native number properties farPupilX/farPupilY/nearPupilX/nearPupilY/lidR/lidL/browR/browL (0:50..57) driving layered kit eyes, vector apertures, 20-step lids, closed arc and brows. Documented the probe envelope algorithm, gaze domain, viewer (+0.35, 0), giggle/legacy-blink bypass and neutral legacy path in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74; 884/884 review frames identical on cold replay. Closed the five Dippa-side rows as partial pending Todd review and Claude bind().",
    "next": "Todd reviews Dippa attention clips; Claude wires Dippa attention controls in rig.ts bind() (PIPE-BIND); Astra sections 3+ continue Dozlo production rig/attention. No dashboard access from this run, so Claude refreshes the visual tracker from tracker.json."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dippa-attention",
+   "who": "Astra \u00b7 astra/dippa-attention",
    "did": "Todd approved Dippa gaze and blinks on PR #27. Lowered the production brow baseline by 16 source px and corrected a 17 px frontal offset across all 85 painted bill slots. Kept gaze, blink, speech and expression timing. See docs/native/dippa-attention/brows-comparison.png. Todd identified a remaining perspective issue after centering. Added a separate painted front view with 85 speech drawings, preserving the original three-quarter library.",
    "next": "Todd reviews the new brow height and new frontal bill artwork. Claude should wire browDrop=16 with the other attention inputs in PIPE-BIND and refresh the dashboard from the merged tracker."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dippa-attention",
-   "did": "Todd approved Dippa’s lowered brows and new frontal bill at 87bc981 in PR #27, completing section 2 after his gaze and blink approvals. The five shared items still cover Dozlo and engine integration.",
+   "who": "Astra \u00b7 astra/dippa-attention",
+   "did": "Todd approved Dippa\u2019s lowered brows and new frontal bill at 87bc981 in PR #27, completing section 2 after his gaze and blink approvals. The five shared items still cover Dozlo and engine integration.",
    "next": "Claude wires the nine Dippa controls in PIPE-BIND with browDrop=16 per docs/native/dippa-attention/CLAUDE_HANDOFF.md and refreshes the dashboard from main. ENG-TEST remains gated."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dozlo-drawn-turn (section 1)",
+   "who": "Astra \u00b7 astra/dozlo-drawn-turn (section 1)",
    "did": "Recorded Todd's rejection of both large warp sweeps; prior blink.mp4, talk.mp4 and original head.jpg approvals stand. New Dozlo candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. P1-HEAD, ART-EYES, ENG-FACE and ENG-PROBE-ATTN stay partial.",
    "next": "Todd reviews docs/native/dozlo-drawn-turn/ turn.mp4, comparison.mp4 and views.jpg. Dippa next: Astra section 2 (docs/handoffs/astra/2-dippa-production-attention.md). Claude refreshes the dashboard."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/dozlo-production (section 3)",
+   "who": "Astra \u00b7 astra/dozlo-production (section 3)",
    "did": "Built Dozlo from the approved two-view template with automatic neutral sampling, gaze, integer lids and independent brows. Both rigs verify cleanly. See docs/native/dozlo-production/ for clips, controls and handoff.",
    "next": "Todd reviews gaze, blink and brows. Claude refreshes the dashboard and wires bind() with the yaw crossing blink. Start section 4 after merge."
   },
   {
    "date": "2026-12-16",
-   "who": "Claude · thread \"Merge Astra's section 1 and 2 PRs\"",
+   "who": "Claude \u00b7 thread \"Merge Astra's section 1 and 2 PRs\"",
    "did": "PIPE-BIND for Dippa: engine lower() hook (performance route only), lowerDippa adapter (gaze -> pupil offsets via kit envelopes, integer lids, brows, browDrop=16), contract duck @87bc981 with gaze/lids/brows wired (not verified), opt-in mixer:true per scene. 576 make_frame parity cases, engine 110 tests, test:rig incl. legacy fb18c1a identity all pass.",
    "next": "Astra renders one engine-planned Dippa shot natively; Todd looks; Claude marks verified. Dozlo wiring after PR #31 merges."
   },
   {
    "date": "2026-12-16",
-   "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+   "who": "Claude \u00b7 thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "PIPE-BIND for Dozlo: lowerDozlo (pose() parity, 384 cases), drawn front/three-quarter view per keyframe with the closed-lid hold on every swap, contract koala @72b2c32 wired (not verified), probe episode dozlo_attention_probe.json. Engine 110 tests and test:rig (legacy fb18c1a identity, Dippa and Dozlo attention) pass.",
    "next": "Astra renders both probe episodes natively; Todd looks; Claude marks verified."
   },
   {
    "date": "2026-12-16",
-   "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+   "who": "Claude \u00b7 thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Fixed Astra's PIPE-BIND regression: silent performance scenes rest Dippa at beakPhoneme 7 (approved bill), Dippa dialogue in performance scenes requires speech-curve-2; legacy unchanged. test:rig, speech goldens, attention parity pass.",
    "next": "Astra re-renders both probes; Todd approves; Claude marks verified."
   },
@@ -2633,43 +2633,43 @@
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · section 4 (grips and sockets)",
+   "who": "Astra \u00b7 section 4 (grips and sockets)",
    "did": "Stopped section 4 before implementation per Todd (no art generation). Confirmed no prebuilt duck/koala body0..8 or matching front keys in production assets; no body0 in build/native/matrix or Drive search. Wrote docs/native/grips/missing-art.md and CLAUDE_HANDOFF.md; set P1-GRIP blocked pending an existing approved bank. Left mirror untested; results.ts expects radians vs section degrees; dashboard refresh pending.",
    "next": "Todd/Astra supply the existing approved grip key bank (no new drawings) to unblock P1-GRIP. Claude: align radians/degrees and refresh the dashboard."
   },
   {
    "date": "2026-12-16",
-   "who": "Astra · astra/grips (section 4)",
+   "who": "Astra \u00b7 astra/grips (section 4)",
    "did": "PR 37 supplied the PNGs. PR 36 implemented the section 4 native controls on both production rigs: reach (6 inputs), gripR/gripL (-1 legacy, integer 0..8), hideNativeProps and socketPass; per-actor neutrals from scene.rml; socket angles in radians. All four hands had nine distinct native PNG hashes each; legacy triangle and feather hide and restore exactly. Wrote docs/native/grips/controls.json and CLAUDE_HANDOFF.md (front masks for the compositor, calibration revision). Updated P1-GRIP, P1-ATTACH, ENG-IK and ENG-PROBE-XFER to built pending Todd review, preserved history, left PIPE-PROPS partial and checked walking reach and release.",
    "next": "Todd reviews native grips and sockets. Claude wires socket-probe.cjs into capture.cjs, binds the controls, composites held props with front masks and calibration revision, and refreshes the dashboard from tracker.json (no dashboard access from this run)."
   },
   {
    "date": "2026-12-17",
-   "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+   "who": "Claude \u00b7 thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Marked Dippa and Dozlo gaze, lids and brows verified in the rig contract after Todd approved both native probes (a33abda). Production mode now lowers them; tests updated (engine 110, test:rig all pass).",
    "next": "Astra section 4 (grips and sockets). Claude: map headTurn/headTilt when Todd wants head motion in production."
   },
   {
    "date": "2026-12-17",
-   "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+   "who": "Claude \u00b7 thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Rewrote Astra handoffs 4 (grips, reach, sockets) and 5 (sit, lean, pencil) for cold starts: files, sheets, results format, checks, reserved id ranges so both run in parallel.",
    "next": "Astra sections 4 and 5 in two fresh chats; 5's pencil stroke waits for 4. Claude: pencil sprite, socket-probe wiring into capture.cjs after 4."
   },
   {
    "date": "2026-12-17",
-   "who": "Astra · section 5 seated",
+   "who": "Astra \u00b7 section 5 seated",
    "did": "Built Dozlo sit, breathing and rise, plus continuous lean on both rigs. Both verified clean, 324 accepted hashes and 492 cold replay frames matched.",
    "next": "Todd reviews the clips. Section 5C waits for section 4 to merge."
   },
   {
    "date": "2026-12-17",
-   "who": "Astra · section 5C",
+   "who": "Astra \u00b7 section 5C",
    "did": "Tested all nine seated right grips. Captured the key 5 placeholder stroke and measured gripR on the merged rig.",
    "next": "Todd reviews wrist and grip contact. Claude attaches PR-PENCIL to measured gripR and derives the tip."
   },
   {
    "date": "2026-12-17",
-   "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+   "who": "Claude \u00b7 thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Wired sections 4 and 5 into the engine and adapters (wired, not verified): reach/grip curves from reach, give and draw_stroke, socket measuring in capture.cjs, Dozlo posture, lean, head pitch, Dippa head turn, built-in prop hiding. Probe episode hands_posture_probe.json. Drafted the ENG-TEST script for Todd.",
    "next": "Astra: native render of the hands probe for Todd. Claude: held-prop compositor, test plate, scratch voices, ENG-TEST scene after Todd OKs the script."
   },
@@ -2681,15 +2681,21 @@
   },
   {
    "date": "2026-12-17",
-   "who": "Claude · thread \"Write Gemini handoff for Episode 1 world kit\"",
+   "who": "Claude \u00b7 thread \"Write Gemini handoff for Episode 1 world kit\"",
    "did": "Wrote the Gemini world-kit brief (docs/handoffs/gemini/: plates, props with grip format, Dippa parts, viewer, checker, style guide). Set lead Gemini on BG and PR rows (not PR-PENCIL), split BG-GLADE and BG-PUDDLE out of BG-TRAIL/BG-CREEK, added ART-DIPPA-KIT, added Gemini to tracker leads.",
    "next": "Todd hands the brief to Gemini. Gemini Phase 0-1 (viewer, checker, concepts) on gemini/* branches; Todd reviews concepts before final plates."
   },
   {
    "date": "2026-12-17",
-   "who": "Claude · thread \"Build the 40-second test scene\"",
+   "who": "Claude \u00b7 thread \"Build the 40-second test scene\"",
    "did": "Built the ENG-TEST scene: code-drawn hollow plate, espeak stand-in voices with audio-derived mouth cues, buzz, drawn pencil line under the tip, EngTest composition, and eng_test.json (Dozlo seated, pencil in R paw, feather taken with L paw and set back; supported give). Plans with no out-of-reach goals; supported gives now close the giver hand at pickup and free the recipient hand at set-down; held feather turns over 300 ms at pickup and set-down. Script doc updated (right-facing staging, pencil kept, left paw takes).",
    "next": "Astra renders it (docs/performance_engine/ENG_TEST_ASTRA_PROMPT.md). Not wired yet: Dozlo head turn and tilt (buzz reaction is eyes only)."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Gemini \u00b7 world-kit Phase 1",
+   "did": "Delivered Phase 1 concepts on gemini/ep01-world-kit-p1-concepts: 6 flat 1920x1080 location concepts + concept_v1_marks overlays, Dippa seated_34 sketch_v1, finished sample prop blue_pebble (1x, @2x, edge, wet), first STYLE_GUIDE.md with palette/lighting visuals, and updated contact_sheet.png. All check_kit.py checks pass (glade.concept.canopy 0.185% yellow, puddle_bend.concept 0.000% yellow).",
+   "next": "Todd reviews Phase 1 concepts, Dippa sketch, blue_pebble sample, and STYLE_GUIDE.md before Phase 2 final 2880x1620 layered plates begin."
   }
  ]
 }

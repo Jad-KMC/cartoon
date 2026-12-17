@@ -189,7 +189,7 @@
   "colourRules": [
     "Plate leaves stay green and brown, no red accents near the stage (README 5.3)"
   ],
-  "concept": "",
+  "concept": "concept_v1.png",
   "approvedBy": "",
-  "notes": "Phase 0 placeholder. Full 2880 overscan for walk pans."
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
 }

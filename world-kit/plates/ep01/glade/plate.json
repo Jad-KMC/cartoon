@@ -77,15 +77,15 @@
   "floorLine": [
     [
       0,
-      1232
+      1185
     ],
     [
       1440,
-      1230
+      1185
     ],
     [
       2880,
-      1234
+      1185
     ]
   ],
   "depthScale": {
@@ -97,19 +97,22 @@
   "marks": [
     {
       "id": "hug_tree",
-      "x": 1060,
-      "y": 1231,
+      "x": 1160,
+      "y": 1005,
       "who": "dozlo",
       "pose": "stand",
       "facing": "right",
+      "offFloor": true,
+      "scale": 0.88,
       "scenes": [
         8
-      ]
+      ],
+      "note": "standing beside pale gum trunk slightly behind front staging band"
     },
     {
       "id": "log_low",
-      "x": 1380,
-      "y": 1230,
+      "x": 1260,
+      "y": 1185,
       "who": "dozlo",
       "pose": "crouch",
       "facing": "right",
@@ -119,8 +122,8 @@
     },
     {
       "id": "log_high",
-      "x": 1680,
-      "y": 750,
+      "x": 1820,
+      "y": 860,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -129,12 +132,12 @@
       "scenes": [
         9
       ],
-      "note": "on raised end of sloping log at stage depth (~480 px above ground)"
+      "note": "on raised end of sloping log at stage depth"
     },
     {
       "id": "behind_log",
       "x": 1520,
-      "y": 1230,
+      "y": 1180,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -144,8 +147,8 @@
     },
     {
       "id": "wattle",
-      "x": 1980,
-      "y": 1232,
+      "x": 2020,
+      "y": 1182,
       "who": "dippa",
       "pose": "stand",
       "facing": "right",
@@ -156,7 +159,7 @@
     {
       "id": "canopy",
       "x": 760,
-      "y": 1231,
+      "y": 1185,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -174,22 +177,22 @@
       1080
     ],
     "portrait": [
-      1180,
+      1120,
       270,
       608,
       1080
     ],
     "wattle": [
-      1520,
-      420,
-      1080,
+      1820,
+      380,
+      580,
       930
     ],
     "canopy": [
       480,
-      320,
-      960,
-      1030
+      270,
+      900,
+      1080
     ]
   },
   "inserts": [
@@ -212,7 +215,7 @@
     "Golden wattle only in wattle corner (set_wattle)",
     "Canopy corner has zero yellow (README 5.3)"
   ],
-  "concept": "",
+  "concept": "concept_v1.png",
   "approvedBy": "",
-  "notes": "Phase 0 placeholder."
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
 }

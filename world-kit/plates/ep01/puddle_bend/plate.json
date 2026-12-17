@@ -59,15 +59,15 @@
   "floorLine": [
     [
       0,
-      1234
+      1155
     ],
     [
       1440,
-      1230
+      1155
     ],
     [
       2880,
-      1232
+      1155
     ]
   ],
   "depthScale": {
@@ -79,8 +79,8 @@
   "marks": [
     {
       "id": "dippa_puddle",
-      "x": 1340,
-      "y": 1230,
+      "x": 1160,
+      "y": 1155,
       "who": "dippa",
       "pose": "sit",
       "facing": "right",
@@ -91,8 +91,8 @@
     },
     {
       "id": "dozlo_puddle",
-      "x": 1060,
-      "y": 1231,
+      "x": 920,
+      "y": 1155,
       "who": "dozlo",
       "pose": "sit",
       "facing": "right",
@@ -103,25 +103,31 @@
     },
     {
       "id": "bend_exit",
-      "x": 2200,
-      "y": 1231,
+      "x": 1680,
+      "y": 890,
       "who": "dozlo",
       "pose": "stand",
       "facing": "right",
+      "offFloor": true,
+      "scale": 0.72,
       "scenes": [
         10
-      ]
+      ],
+      "note": "farther along path bend toward bushes"
     },
     {
       "id": "sniff_leaves",
-      "x": 2020,
-      "y": 1231,
+      "x": 1960,
+      "y": 980,
       "who": "dozlo",
       "pose": "stand",
       "facing": "right",
+      "offFloor": true,
+      "scale": 0.82,
       "scenes": [
         10
-      ]
+      ],
+      "note": "by low bushes right of path"
     }
   ],
   "pivots": {},
@@ -159,7 +165,7 @@
   "colourRules": [
     "Zero yellow anywhere in the whole plate (README 5.3)"
   ],
-  "concept": "",
+  "concept": "concept_v1.png",
   "approvedBy": "",
-  "notes": "Phase 0 placeholder."
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
 }
