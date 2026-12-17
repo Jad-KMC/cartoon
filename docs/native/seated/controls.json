@@ -53,6 +53,6 @@
     ],
     "units": "integer enum",
     "sign": "Discrete",
-    "notes": "0 standing, 1 sit_down (600 ms), 2 seated_idle (3 s loop), 3 stand_up (600 ms). Select the next state explicitly. Use locomotionState 0."
+    "notes": "0 standing, 1 sit_down (600 ms), 2 seated_idle (3 s loop), 3 stand_up (600 ms). Select the next state explicitly. Use locomotionState 0. For the seated stroke use posture 2, gripR 5, hideNativeProps 1 and reachRX/RY with reachRWeight 1. See ../grips/controls.json for the existing section 4 IDs and stroke.json for measured gripR. No new input or socket."
   }
 ]
