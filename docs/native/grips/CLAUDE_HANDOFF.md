@@ -6,6 +6,12 @@ PR #37 supplied 18 registered PNGs per actor. PR #36 adds the production control
 
 Watch [reach.mp4](reach.mp4) for the return to idle and wave on each side, especially Dippa's far wing. Check the mirrored drawings and grip gaps in [sockets.png](sockets.png). The sheet compares the measured centers against marker bounds. It does not measure world-space handoff error. [report.json](report.json) records the sweeps, cold replay, RML revisions and default regression.
 
+### Dozlo left wrist
+
+[Native frames 002–005](dozlo-left-wrist.png) show the previous grip above the corrected grip at identical times and crops.
+
+The left bank mirrors the drawing and its mounting angle. The local center is (10, 7) at −0.61 radians, with the same transform on the markers. Recalibrate from the new RML before reusing any socket data. The compositor still uses the same socket-relative offset. The cuff check samples five points on the painted wrist under the teal knit and one exposed palm point across all nine keys.
+
 ## Capture and binding
 
 Use [controls.json](controls.json) for both rigs. Forward the six reach numbers, integer grip selectors and native prop switch. Preserve `-1` for the live action and Dozlo's handPose. Keys 0 through 8 select open through closed. With external props, set `hideNativeProps=1`. Targets drive IK. The measured socket gives the actual grip location.
@@ -33,4 +39,5 @@ node --test remotion-studio/scripts/socket-probe.test.cjs
 python3 tools/native/grip_checks.py
 node remotion-studio/scripts/grip-regression.cjs
 node remotion-studio/scripts/grip-review.cjs
+node remotion-studio/scripts/grip-cuff.cjs
 ```

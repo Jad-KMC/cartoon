@@ -24,14 +24,14 @@
     "markerSpacingPx": 24,
     "independentCheck": "exact-colour bbox centre per marker",
     "revisions": {
-      "koala": "becccb8fb29afa6644322715fb96e6fe54b7165b5202b4bd5e2a2faec6cd2507",
+      "koala": "a8ca5bb816c3b53f963fc1be05217fbf4846625901cb0bb8a82cf337ef73cf45",
       "duck": "a526d96ed68725382cbdbc3de481b35c6c6ad9b7243eff9e8b6f46d82b97af1b"
     }
   },
   "socketMaxErrorPx": {
     "koala": {
       "gripR": 0.5467073155618822,
-      "gripL": 0.517279542413964
+      "gripL": 0.3563048203434806
     },
     "duck": {
       "gripR": 0.3901566636906587,
@@ -44,7 +44,7 @@
     "socketMaxErrorPx": {
       "koala": {
         "gripR": 0.5467073155618822,
-        "gripL": 0.517279542413964
+        "gripL": 0.3563048203434806
       },
       "duck": {
         "gripR": 0.3901566636906587,
@@ -62,7 +62,7 @@
   "rigs": {
     "koala": {
       "project": "rive-projects/koala",
-      "calibrationRevision": "becccb8fb29afa6644322715fb96e6fe54b7165b5202b4bd5e2a2faec6cd2507",
+      "calibrationRevision": "a8ca5bb816c3b53f963fc1be05217fbf4846625901cb0bb8a82cf337ef73cf45",
       "locomotion": {
         "idle": 0,
         "wave": 3
@@ -274,7 +274,7 @@
                 "y": 368.5,
                 "rotation": -0.4353532751523024
               },
-              "peakOpaqueChannelDifference": 1,
+              "peakOpaqueChannelDifference": 0,
               "errorPx": 0.33657280044590654,
               "rotationErrorRad": 0.021367061355428263,
               "markerSpacingPx": 23.71181140275875,
@@ -345,10 +345,10 @@
         "gripL": {
           "ok": true,
           "sampleCount": 12,
-          "maxErrorPx": 0.517279542413964,
-          "meanErrorPx": 0.24473107157281404,
-          "maxRotationErrorRad": 0.02958382368615453,
-          "maxSpacingErrorPx": 0.7405933007739876,
+          "maxErrorPx": 0.3563048203434806,
+          "meanErrorPx": 0.23783063668956647,
+          "maxRotationErrorRad": 0.016966063400300935,
+          "maxSpacingErrorPx": 0.41823089414955916,
           "limitPx": 1.5,
           "samples": [
             {
@@ -356,240 +356,240 @@
               "ms": 0,
               "file": "s000.png",
               "measured": {
-                "x": 257.4375,
-                "y": 523.5625,
-                "rotation": 2.099895555932022
+                "x": 261.25,
+                "y": 530.25,
+                "rotation": 0.8850196905352048
               },
               "independent": {
-                "x": 257.5,
-                "y": 523.5,
-                "rotation": 2.0899424410414196
+                "x": 261.5,
+                "y": 530,
+                "rotation": 0.8894981015070477
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.08838834764831845,
-              "rotationErrorRad": 0.009953114890602244,
-              "markerSpacingPx": 24.186773244895647,
-              "markerSpacingErrorPx": 0.1867732448956474
+              "errorPx": 0.3535533905932738,
+              "rotationErrorRad": 0.004478410971842872,
+              "markerSpacingPx": 23.817010727629107,
+              "markerSpacingErrorPx": 0.18298927237089302
             },
             {
               "index": 1,
               "ms": 83,
               "file": "s001.png",
               "measured": {
-                "x": 240.85294117647058,
-                "y": 481.88235294117646,
-                "rotation": 1.7313311954236335
+                "x": 246.75,
+                "y": 486.59375,
+                "rotation": 0.5182565458439278
               },
               "independent": {
-                "x": 241,
-                "y": 482,
-                "rotation": 1.7393932664043263
+                "x": 246.5,
+                "y": 486.5,
+                "rotation": 0.5191461142465229
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.18832718345391802,
-              "rotationErrorRad": 0.008062070980692893,
-              "markerSpacingPx": 23.837994882120434,
-              "markerSpacingErrorPx": 0.16200511787956628
+              "errorPx": 0.2670001170411728,
+              "rotationErrorRad": 0.0008895684025951311,
+              "markerSpacingPx": 24.186773244895647,
+              "markerSpacingErrorPx": 0.1867732448956474
             },
             {
               "index": 2,
               "ms": 167,
               "file": "s002.png",
               "measured": {
-                "x": 212,
-                "y": 434,
-                "rotation": 2.174641034536345
+                "x": 215.40625,
+                "y": 440.84375,
+                "rotation": 0.9530935163590234
               },
               "independent": {
-                "x": 212,
-                "y": 434,
-                "rotation": 2.1763409903998667
+                "x": 215.5,
+                "y": 440.5,
+                "rotation": 0.960070362405688
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0,
-              "rotationErrorRad": 0.0016999558635215628,
-              "markerSpacingPx": 23.717082451262844,
-              "markerSpacingErrorPx": 0.28291754873715647
+              "errorPx": 0.3563048203434806,
+              "rotationErrorRad": 0.006976846046664598,
+              "markerSpacingPx": 24.413111231467404,
+              "markerSpacingErrorPx": 0.41311123146740414
             },
             {
               "index": 3,
               "ms": 250,
               "file": "s003.png",
               "measured": {
-                "x": 226.28125,
-                "y": 458.03125,
-                "rotation": 1.9964505315949501
+                "x": 230.5,
+                "y": 464,
+                "rotation": 0.7559948751934432
               },
               "independent": {
-                "x": 226.5,
-                "y": 458.5,
-                "rotation": 2.0152155366959956
+                "x": 230.5,
+                "y": 464,
+                "rotation": 0.7559948751934432
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.517279542413964,
-              "rotationErrorRad": 0.018765005101045507,
-              "markerSpacingPx": 23.259406699226012,
-              "markerSpacingErrorPx": 0.7405933007739876
+              "errorPx": 0,
+              "rotationErrorRad": 0,
+              "markerSpacingPx": 24.052026941611384,
+              "markerSpacingErrorPx": 0.0520269416113841
             },
             {
               "index": 4,
               "ms": 333,
               "file": "s004.png",
               "measured": {
-                "x": 237.34375,
-                "y": 480.5,
-                "rotation": 1.9480833139405391
+                "x": 242,
+                "y": 486.5,
+                "rotation": 0.7266423406817256
               },
               "independent": {
-                "x": 237.5,
-                "y": 480.5,
-                "rotation": 1.9591150449673627
+                "x": 242,
+                "y": 486.5,
+                "rotation": 0.7266423406817256
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.15625,
-              "rotationErrorRad": 0.011031731026823532,
-              "markerSpacingPx": 23.769728648009426,
-              "markerSpacingErrorPx": 0.2302713519905737
+              "errorPx": 0,
+              "rotationErrorRad": 0,
+              "markerSpacingPx": 24.08318915758459,
+              "markerSpacingErrorPx": 0.08318915758459156
             },
             {
               "index": 5,
               "ms": 417,
               "file": "s005.png",
               "measured": {
-                "x": 255.75806451612902,
-                "y": 522.6290322580645,
-                "rotation": 2.215645143667104
+                "x": 258.75,
+                "y": 529.53125,
+                "rotation": 0.9947803041080708
               },
               "independent": {
-                "x": 255.5,
-                "y": 522.5,
-                "rotation": 2.2058230621852104
+                "x": 259,
+                "y": 529.5,
+                "rotation": 0.9944211062037129
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.2885249003225453,
-              "rotationErrorRad": 0.009822081481893452,
-              "markerSpacingPx": 23.60084744241189,
-              "markerSpacingErrorPx": 0.39915255758810986
+              "errorPx": 0.25194555463432966,
+              "rotationErrorRad": 0.00035919790435789967,
+              "markerSpacingPx": 23.853720883753127,
+              "markerSpacingErrorPx": 0.1462791162468733
             },
             {
               "index": 6,
               "ms": 500,
               "file": "s006.png",
               "measured": {
-                "x": 255.1969696969697,
-                "y": 522.3181818181819,
-                "rotation": 2.0415380279109323
+                "x": 259.3,
+                "y": 528.7,
+                "rotation": 0.8192899427091871
               },
               "independent": {
-                "x": 255.5,
-                "y": 522.5,
-                "rotation": 2.0533096218173736
+                "x": 259.5,
+                "y": 528.5,
+                "rotation": 0.8288490587889791
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.353391023929999,
-              "rotationErrorRad": 0.011771593906441336,
-              "markerSpacingPx": 23.706539182259394,
-              "markerSpacingErrorPx": 0.2934608177406055
+              "errorPx": 0.2828427124746431,
+              "rotationErrorRad": 0.009559116079791985,
+              "markerSpacingPx": 24.41823089414956,
+              "markerSpacingErrorPx": 0.41823089414955916
             },
             {
               "index": 7,
               "ms": 583,
               "file": "s007.png",
               "measured": {
-                "x": 246.56060606060606,
-                "y": 501.74242424242425,
-                "rotation": 1.8805474571417788
+                "x": 251.75806451612902,
+                "y": 507.3709677419355,
+                "rotation": 0.6563519690864739
               },
               "independent": {
-                "x": 246.5,
-                "y": 501.5,
-                "rotation": 1.8662371639386166
+                "x": 251.5,
+                "y": 507.5,
+                "rotation": 0.6393859056861729
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.24988518943138047,
-              "rotationErrorRad": 0.014310293203162239,
-              "markerSpacingPx": 24.041630560342615,
-              "markerSpacingErrorPx": 0.041630560342614586
+              "errorPx": 0.2885249003225453,
+              "rotationErrorRad": 0.016966063400300935,
+              "markerSpacingPx": 24.300205760445735,
+              "markerSpacingErrorPx": 0.3002057604457349
             },
             {
               "index": 8,
               "ms": 667,
               "file": "s008.png",
               "measured": {
-                "x": 236.5857142857143,
-                "y": 480.4142857142857,
-                "rotation": 1.824170855175992
+                "x": 242.11290322580646,
+                "y": 485.758064516129,
+                "rotation": 0.602261367104378
               },
               "independent": {
-                "x": 236.5,
-                "y": 480.5,
-                "rotation": 1.8259787174157152
+                "x": 242,
+                "y": 485.5,
+                "rotation": 0.6107259643892086
               },
-              "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.12121830534626989,
-              "rotationErrorRad": 0.0018078622397230681,
-              "markerSpacingPx": 23.769728648009423,
-              "markerSpacingErrorPx": 0.23027135199057724
+              "peakOpaqueChannelDifference": 0,
+              "errorPx": 0.2816814386544006,
+              "rotationErrorRad": 0.00846459728483051,
+              "markerSpacingPx": 24.413111231467404,
+              "markerSpacingErrorPx": 0.41311123146740414
             },
             {
               "index": 9,
               "ms": 750,
               "file": "s009.png",
               "measured": {
-                "x": 224.8125,
-                "y": 457.8125,
-                "rotation": 1.9351169877978658
+                "x": 229.75,
+                "y": 463.75,
+                "rotation": 0.7120008374958366
               },
               "independent": {
-                "x": 224.5,
-                "y": 457.5,
-                "rotation": 1.9055331641117113
+                "x": 230,
+                "y": 463.5,
+                "rotation": 0.7266423406817256
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.4419417382415922,
-              "rotationErrorRad": 0.02958382368615453,
-              "markerSpacingPx": 24.351591323771842,
-              "markerSpacingErrorPx": 0.3515913237718422
+              "errorPx": 0.3535533905932738,
+              "rotationErrorRad": 0.014641503185888971,
+              "markerSpacingPx": 24.08318915758459,
+              "markerSpacingErrorPx": 0.08318915758459156
             },
             {
               "index": 10,
               "ms": 833,
               "file": "s010.png",
               "measured": {
-                "x": 212.24193548387098,
-                "y": 434.11290322580646,
-                "rotation": 2.156576711778211
+                "x": 215.6290322580645,
+                "y": 440.98387096774195,
+                "rotation": 0.9334879228981375
               },
               "independent": {
-                "x": 212.5,
-                "y": 434,
-                "rotation": 2.15314927293888
+                "x": 215.5,
+                "y": 441,
+                "rotation": 0.9357695914045828
               },
               "peakOpaqueChannelDifference": 0,
-              "errorPx": 0.2816814386544006,
-              "rotationErrorRad": 0.003427438839330943,
-              "markerSpacingPx": 24.545875417267155,
-              "markerSpacingErrorPx": 0.5458754172671547
+              "errorPx": 0.13003641529513243,
+              "rotationErrorRad": 0.002281668506445289,
+              "markerSpacingPx": 23.60084744241189,
+              "markerSpacingErrorPx": 0.39915255758810986
             },
             {
               "index": 11,
               "ms": 917,
               "file": "s011.png",
               "measured": {
-                "x": 246.56060606060606,
-                "y": 501.74242424242425,
-                "rotation": 1.8805474571417788
+                "x": 251.75806451612902,
+                "y": 507.3709677419355,
+                "rotation": 0.6563519690864739
               },
               "independent": {
-                "x": 246.5,
-                "y": 501.5,
-                "rotation": 1.8662371639386166
+                "x": 251.5,
+                "y": 507.5,
+                "rotation": 0.6393859056861729
               },
               "peakOpaqueChannelDifference": 1,
-              "errorPx": 0.24988518943138047,
-              "rotationErrorRad": 0.014310293203162239,
-              "markerSpacingPx": 24.041630560342615,
-              "markerSpacingErrorPx": 0.041630560342614586
+              "errorPx": 0.2885249003225453,
+              "rotationErrorRad": 0.016966063400300935,
+              "markerSpacingPx": 24.300205760445735,
+              "markerSpacingErrorPx": 0.3002057604457349
             }
           ]
         }
@@ -965,39 +965,39 @@
         "gripL": [
           {
             "key": 0,
-            "sha256": "65057c556d781429e609cbc3372ec25b3fa1e2906937d3293e2430d686785dae"
+            "sha256": "66991af29fff1ca8b0c40759dcaf3c5ebc321b2908717701102614510ae16203"
           },
           {
             "key": 1,
-            "sha256": "8cf2ee18e0d4c0dc9d2fc1a0675f5ac48d1c87401a37dcfec961a8f1517ec5d2"
+            "sha256": "57b294075a149629bb510011b7cadb35280a0f57da0e9d0d08ace9f1bd318ca6"
           },
           {
             "key": 2,
-            "sha256": "6d99c19cc931249005fc549ba6dcb66dea5ef441899657ffea0edfdfbf02b0da"
+            "sha256": "a911a123f94ac407106a4173bff9c4f639768d0dbcb7a1f429d08fb03cb1315f"
           },
           {
             "key": 3,
-            "sha256": "165154f8e26570ac9c46cd163bafd7f2bd1d98741a36238439f5e64e78eb7119"
+            "sha256": "d8009576b07c7dbd855666a831fe66c17181ccc0892b2e03a6065de568567f77"
           },
           {
             "key": 4,
-            "sha256": "48ede0dfd24ff4ee31869ef961b6d6d7ccdf727837d366c5db7bbc0a8214fc3f"
+            "sha256": "c83f63a02ff08806c8922e0f2d914d122aedb9f18d7389a22710b831f3e58d35"
           },
           {
             "key": 5,
-            "sha256": "a5e3d2b4276ecd93c78c47321e3460449b7b5816dd3d11704d98b89a1674ff81"
+            "sha256": "a11cbea65369c94e2997bc05fb3da3b12e6734a8ef97766e1bfde3657da2fcc3"
           },
           {
             "key": 6,
-            "sha256": "7b43046e31dc19d9a66ad45b11e63388be20e1ed9e25ab2f3939ac7d0ab83576"
+            "sha256": "c7713162aab1df5cfb80c2c1a03a65f4186e6a7124f029d15c74e52978ab3b6a"
           },
           {
             "key": 7,
-            "sha256": "14dc91b865e7dee7dc82dbf9fb27ba5f0ade9528b35a9982f486f0207b6a50b0"
+            "sha256": "c9a59b881bf30690b75e556286c3ccacde81a74c3c82faad31cc61aef94b41a6"
           },
           {
             "key": 8,
-            "sha256": "fa465ce1d2336a6652d49ac1e88061b7eefee7e2cd9e3d73cb4a2ae9e4a99075"
+            "sha256": "d5a0de9f9c5dbd12952dbd654cb77ee0ebd767b2805bc858b5b3080145d7c81d"
           }
         ]
       }
@@ -1967,8 +1967,8 @@
     "width": 1280,
     "height": 720,
     "file": "docs/native/grips/reach.mp4",
-    "bytes": 2353776,
-    "sha256": "7026ff2ee2c9cf91f991e5b8e92111e2fc9cb7bd053fc926e80654f4e03d7c27",
+    "bytes": 2352018,
+    "sha256": "30ad58e86a7124c90836c8cfd466cabfedc208fdbee8e19335a5d8dbf540ebe9",
     "weights": [
       0,
       0,
@@ -2014,8 +2014,8 @@
   },
   "socketsSheet": {
     "file": "docs/native/grips/sockets.png",
-    "bytes": 3116416,
-    "sha256": "637e65d6bfb2752d7610048800238bf55131ca980c0e58441e9e548323a62d95",
+    "bytes": 3146916,
+    "sha256": "710e29a9b7bd127f71f8c65104c8b9c9b58bfb3bf4400434a2f562ba3e7a25ce",
     "width": 1280,
     "height": 2668,
     "tilesPerRigAndSide": 12,
@@ -2033,7 +2033,7 @@
         "project": "rive-projects/duck",
         "source": "rive-projects/duck/check_pip.py",
         "dest": "build/grip-regression/duck",
-        "elapsedMs": 28856,
+        "elapsedMs": 28275,
         "counts": {
           "expectedScreenshots": 197,
           "uniqueScreenshots": 197,
@@ -2055,7 +2055,7 @@
         "project": "rive-projects/koala",
         "source": "rive-projects/koala/check_milo.py + milo_qa.txt",
         "dest": "build/grip-regression/koala",
-        "elapsedMs": 18811,
+        "elapsedMs": 19108,
         "counts": {
           "expectedScreenshots": 127,
           "uniqueScreenshots": 127,

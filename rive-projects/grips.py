@@ -103,7 +103,9 @@ def install(scene, actor):
                   f'<RotationConstraint targetId="0:{bone}"/>')
         transform = ('rotation="2.6586" scaleY="-1"' if i else 'rotation="-2.6586"') if duck else 'x="10" rotation="0.61"'
         if not duck and i:
-            transform = 'x="10" rotation="0.61" scaleY="-1"'
+            # Reflect the grip angle as well as the art. Center the painted
+            # wrist on the left cuff, whose mesh is offset from WristLNode.
+            transform = 'x="10" y="7" rotation="-0.61" scaleY="-1"'
         image = 'x="-31.8" y="35" scaleX="0.62" scaleY="0.54"' if duck else 'scaleX="0.44" scaleY="0.44"'
         # One selector for legacy vs grip and one for the registered bank.
         selector('GripMode'+side, 66+i, solo, [options[0]]+[(k, anchor) for k in range(9)])
