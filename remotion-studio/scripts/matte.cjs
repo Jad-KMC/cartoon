@@ -15,7 +15,14 @@ function nativeBatch(batch) {
 function capture(project, dest, batch, owner) {
   const names = [...batch.matchAll(/^screenshot (.+)$/gm)].map(m=>m[1]);
   if (!names.length || names.some(n=>!/^[-\w]+\.png$/.test(n))) throw Error('Expected local PNG names');
-  const source = fs.readFileSync(path.join(project,'scene.rml'),'utf8');
+  let source = fs.readFileSync(path.join(project,'scene.rml'),'utf8');
+  if (source.includes('name="waddle_walk"') && /^data locomotionState=1$/m.test(batch)) {
+    const copy = spawnSync('python3', ['-I', path.join(__dirname, 'walk-clock.py')],
+      {input:source, encoding:'utf8', maxBuffer:32*1024*1024});
+    if (copy.status !== 0) throw copy.error ?? Error(copy.stderr);
+    source = copy.stdout;
+    batch = require('./walk-clock.cjs').clockBatch(batch);
+  }
   const shadow = /<Shape [^>]*name="GroundShadow"[^>]*>[\s\S]*?<\/Shape>/;
   if (!shadow.test(source)) throw Error('Missing ground shadow');
   const tmp = fs.mkdtempSync(path.join(dest,'matte-'));

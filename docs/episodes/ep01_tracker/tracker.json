@@ -1654,9 +1654,9 @@
         12,
         13
       ],
-      "where": "gemini/ep01-world-kit-p1b-concepts · world-kit/characters/dippa/seated_34/sketch_v2.png",
-      "next": "Todd reviews Dippa seated_34 sketch_v2 (exact 3/4 left-facing angle) before Phase 4 cut-out parts & assembled fit_preview.png.",
-      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch).",
+      "where": "gemini/ep01-world-kit-dippa-seated-34 · world-kit/characters/dippa/seated_34/",
+      "next": "Todd reviews final Dippa seated_34 parts + 3/4 & frontal-bill fit previews; next character art is satchel_states (Step 3) after hollow_int (Step 2).",
+      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill).",
       "owner": "Gemini",
       "updated": "2026-12-17",
       "lead": "Gemini"
@@ -2734,6 +2734,12 @@
       "who": "Claude · thread \"List every move Episode 1 needs\"",
       "did": "Paused full-scene tests (Todd). Wrote the Episode 1 move list (105 moves, Claude Doc https://claude.ai/artifact/4WoqKAsJKc5b125ecncHA9), Astra section 6 (stillness, seated arm, review reel of no-clip moves) and Gemini brief 2 (character art for the move list, incl. Dozlo views). Added ART-DOZLO-VIEWS.",
       "next": "Todd merges the briefs PR, then pastes the Astra and Gemini prompts. Todd films reference clips for the rest."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 2 Step 1 (Dippa seated_34)",
+      "did": "Delivered final Dippa seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground) matched to rig parts, updated parts.json pivots, assembled 3/4 fit_preview.png and frontal-bill fit_preview_front_bill.png, passed check_kit.py and refreshed contact_sheet.png.",
+      "next": "Proceed to brief 2 Step 2 (Phase 2 final layered plate hollow_int)."
     },
     {
       "date": "2026-12-17",
