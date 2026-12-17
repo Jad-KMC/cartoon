@@ -1,3 +1,5 @@
+import type { WorldFxItem } from '../lib/world/fx';
+
 export type CharacterId = 'koala' | 'duck';
 
 export type LocomotionState =
@@ -145,6 +147,7 @@ export interface EpisodeScene {
   props?: SceneProp[];
   dialogue?: DialogueLine[];
   fx?: SceneFX;
+  worldFx?: WorldFxItem[];
 }
 
 export interface EpisodeScript {
