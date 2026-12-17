@@ -86,7 +86,7 @@ export interface PlanOptions {
    * continuous channels. Off by default until PIPE-BIND forwards the new controls; without it
    * only explicit overrides are lowered, exactly as before.
    */
-  mixer?: boolean | Pick<MixerOptions, 'personas' | 'variation' | 'reach'>;
+  mixer?: boolean | Pick<MixerOptions, 'personas' | 'variation' | 'reach' | 'gazeLock' | 'calm' | 'fxAt'>;
 }
 
 const smooth = (t: number) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);

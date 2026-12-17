@@ -131,12 +131,18 @@ export interface ScenePlateConfig {
   layers?: Array<{ sec: number; name: string; visible: boolean }>;
 }
 
+export interface MixerFlags {gazeLock?: true; calm?: true}
+
 export interface EpisodeScene {
   sfx?: SceneSfx[];
   drawLine?: DrawLine;
   dippaSpeech?: 'speech-curve-2'; // 36 px, exact rest, 30 fps native capture
-  /** Opt in to the performance engine's layer mixer (idle, eyes-head-body timing, blinks, faces). */
-  mixer?: true;
+  /**
+   * Opt in to the performance engine's layer mixer (idle, eyes-head-body timing, blinks, faces).
+   * Probe-only extras: gazeLock (H7: eyes stay on the target, moving targets included) and calm
+   * (F5: Astra's calm idle base, calmIdle=1 at rest, plus the engine's breath drive).
+   */
+  mixer?: true | MixerFlags;
   id: string;
   title: string;
   durationSec: number;

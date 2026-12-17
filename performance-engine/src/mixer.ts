@@ -46,7 +46,21 @@ export interface MixerOptions {
   variation?: number;
   /** Learned IK target -> grip socket maps and reach envelopes (default: contract/reach-calibration.json). */
   reach?: ReachCalibration;
+  /**
+   * H7 gaze lock (probe only until Astra's native check and Todd's approval): the eyes carry whatever part
+   * of a look the head cannot show (a head channel this mode does not lower, or past its contract aimRange),
+   * looks at one target with a gap shorter than the release are bridged, and every hold is checked
+   * (W_GAZE_LOCK) so the eyes stay on the target for the whole look.
+   */
+  gazeLock?: boolean;
+  /** F5 calm base (probe only): lower the breath channel (slow rise and release, an inhale before each line). */
+  calm?: boolean;
+  /** H15: where a scene's world effect (scene.worldFx id) is at a time, in world px. Supplied by the renderer. */
+  fxAt?: (id: string, ms: number) => Point | undefined;
 }
+
+/** Gaze units the eyes may miss a held target by before W_GAZE_LOCK (0.05 = about 20 px at Dozlo's range). */
+export const GAZE_LOCK_TOLERANCE = 0.05;
 
 export interface Mark {ms: number; why: string}
 
@@ -66,13 +80,18 @@ export interface ActorCurves {
   lower(ms: number): Record<string, number>;
   /** Times the manifest must sample (motion starts, arrivals, blink peaks). */
   marks: Mark[];
+  /**
+   * Where the eyes point (gaze plus the part of the head turn and pitch the rig shows), and where the active
+   * look wants them, in screen gaze units. `want` is undefined outside a look.
+   */
+  aimAt(ms: number): {shown: Point; want?: Point; look?: string};
 }
 
 export interface MixResult {
   actors: Partial<Record<ActorId, ActorCurves>>;
   diagnostics: Diagnostic[];
   /** What the manifest records so a render can be traced to its acting settings. */
-  acting: {mixerVersion: number; personaDigest: string; randomAlgorithm: string; variation: number};
+  acting: {mixerVersion: number; personaDigest: string; randomAlgorithm: string; variation: number; gazeLock?: true; calm?: true};
   /** Which hand holds each tracked prop, from each time on (initial owners hold in R). */
   propHands: PropHands;
 }
@@ -94,6 +113,9 @@ export function propHandsOf(scene: PerformanceScene, resolved: Resolved): PropHa
   }
   return out;
 }
+
+/** F5 breath around speech: inhale over inhaleMs before a line, let out to spokenOut of the depth over outMs, recover after. */
+const BREATH = {inhaleMs: 600, outMs: 3000, spokenOut: 0.15, recoverMs: 800};
 
 const smooth = (p: number) => p <= 0 ? 0 : p >= 1 ? 1 : p * p * (3 - 2 * p);
 const clamp = (v: number, lo: number, hi: number) => v < lo ? lo : v > hi ? hi : v;
@@ -148,6 +170,26 @@ export function placementAt(keys: CharacterKeyframe[], ms: number): Placement {
   return {x: lerp(a.x, b.x), y: lerp(a.y, b.y), scale: lerp(a.scale ?? 1, b.scale ?? 1), flipX: a.flipX};
 }
 
+/** A path target's position: Catmull-Rom through its keys (passes through each), held before the first and after the last. */
+export function pathAt(keys: Array<{ms: number; x: number; y: number}>, ms: number): Point {
+  if (ms <= keys[0].ms) return {x: keys[0].x, y: keys[0].y};
+  const n = keys.length;
+  if (ms >= keys[n - 1].ms) return {x: keys[n - 1].x, y: keys[n - 1].y};
+  let i = 0;
+  while (keys[i + 1].ms <= ms) i++;
+  const p0 = keys[Math.max(0, i - 1)], p1 = keys[i], p2 = keys[i + 1], p3 = keys[Math.min(n - 1, i + 2)];
+  const t = (ms - p1.ms) / (p2.ms - p1.ms);
+  // Tangents scaled to each segment's duration, so uneven key spacing does not overshoot.
+  const d = p2.ms - p1.ms;
+  const tan = (a: typeof p0, b: typeof p0, c: typeof p0, k: 'x' | 'y') => (c[k] - a[k]) / Math.max(1, c.ms - a.ms) * d;
+  const h = (k: 'x' | 'y') => {
+    const m1 = tan(p0, p1, p2, k), m2 = tan(p1, p2, p3, k);
+    const t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * p1[k] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2[k] + (t3 - t2) * m2;
+  };
+  return {x: h('x'), y: h('y')};
+}
+
 function propAt(scene: PerformanceScene, id: string, ms: number): Point | undefined {
   const keys = scene.props?.find(p => p.id === id)?.keyframes;
   if (!keys?.length) return undefined;
@@ -169,6 +211,10 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
   const actors: Partial<Record<ActorId, ActorCurves>> = {};
   const durationMs = resolved.durationMs;
   const propHands = propHandsOf(scene, resolved);
+  const gazeLock = !!opts.gazeLock, calm = !!opts.calm;
+  if (mode === 'production') for (const [on, name] of [[gazeLock, 'gazeLock'], [calm, 'calm']] as const) if (on)
+    diagnostics.push({scene: resolved.scene, code: 'E_UNSUPPORTED', field: 'mixer.' + name,
+      message: `${name} is probe-only until Astra's native check and Todd's approval.`, fix: 'Render it with --mode=probe.'});
 
   const anchorWorld = (actor: ActorId, anchor: keyof typeof ANCHORS['koala'], ms: number) =>
     localToWorld(ANCHORS[actor][anchor], placementAt(scene.characters[actor], ms), foot(actor, contract));
@@ -176,8 +222,14 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     if (t.kind === 'point') return {x: t.x, y: t.y};
     if (t.kind === 'actor') return anchorWorld(t.id, t.anchor, ms);
     if (t.kind === 'prop') return propAt(scene, t.id, ms);
+    if (t.kind === 'path') return pathAt(t.keys, ms);
+    if (t.kind === 'fx') return opts.fxAt?.(t.id, ms);
     return undefined;
   };
+  if (!opts.fxAt) for (const e of resolved.events) if (e.target?.kind === 'fx')
+    diagnostics.push({scene: resolved.scene, actor: e.actor, event: e.id, timeMs: e.startMs, code: 'E_TARGET', field: 'target.id',
+      message: `"${e.id}" looks at world effect "${e.target.id}", but no effect positions were supplied to the mixer.`,
+      fix: 'Plan through remotion-studio (rig.ts passes the scene\'s worldFx positions), or use a path target.'});
 
   // Feet must not slide: a character only travels while a locomotion with a known stride plays, at that stride's pace.
   const STATIONARY = new Set(['idle_stand', 'seated', 'sit_down', 'stand_up']);
@@ -265,7 +317,8 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       const same = g && canonical({...g.target, mode: undefined}) === canonical({...e.target!, mode: undefined});
       // Looks at the same target that touch end to start are one look: releasing to rest at the seam would
       // pull the eyes off the target while the head stays on it (the eyes then look away from the target).
-      if (g && (e.startMs < g.end || (same && e.startMs === g.end))) {
+      // With gaze lock, a short gap between looks at one target is bridged too (the eyes would drop toward the viewer).
+      if (g && (e.startMs < g.end || (same && (e.startMs === g.end || (gazeLock && e.startMs - g.end < P.releaseMs))))) {
         if (!same) {
           diagnostics.push({scene: resolved.scene, actor, event: e.id, timeMs: e.startMs, code: 'E_ATTENTION_CONFLICT', field: 'target',
             message: `"${g.ids.at(-1)}" and "${e.id}" ask ${actor} to look at different things between ${e.startMs} and ${Math.min(g.end, e.endMs)} ms.`,
@@ -281,6 +334,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     }
 
     const eyeX = new Track(), eyeY = new Track(), head = new Track(), pitch = new Track(), lean = new Track();
+    const aims: Array<{start: number; end: number; arrive: number; id: string; aim: (ms: number) => Point}> = [];
     const viewerSpans: Array<[number, number]> = [];
     const turnBlinks: number[] = [];
     let prevAim = {x: 0, y: 0};
@@ -319,6 +373,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       for (const [t, why] of [[g.start, 'start'], [tE, 'eyes'], [tE + P.eyeMs, 'eyes-arrive'], [tH, 'head'], [tH + P.headMs, 'head-arrive'],
         [tB, 'body'], [rel, 'release'], [rel + P.releaseMs, 'rest']] as Array<[number, string]>) mark(t, `${why}:${id}`);
       if (viewer) viewerSpans.push([g.start, g.end]);
+      aims.push({start: g.start, end: g.end, arrive: tE + P.eyeMs, id, aim});
       const a = aim(g.start);
       if (!viewer && g.kind === 'look_at' && Math.hypot(a.x - prevAim.x, a.y - prevAim.y) > P.blink.turnThreshold
           && (variation === 0 ? P.blink.turnChance >= 0.5 : rng('turn-blink:' + id, 0)() < P.blink.turnChance))
@@ -493,13 +548,39 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     }
 
     const breathPhase = variation * P.idle.breathPeriodMs * rng('breath', 0)();
+    // F5: a slow rise and release; before each line a fuller inhale, let out while speaking, then back to the cycle.
+    const breathAt = (ms: number): [number, string] => {
+      const depth = P.idle.breathDepth;
+      let v = depth * (0.5 - 0.5 * Math.cos(2 * Math.PI * (ms + breathPhase) / P.idle.breathPeriodMs));
+      let best = 0, at = 0;
+      for (const [s, e] of lines) {
+        let w = 0, x = 0;
+        if (ms >= s - BREATH.inhaleMs && ms < s) { w = smooth((ms - s + BREATH.inhaleMs) / BREATH.inhaleMs); x = depth; }
+        else if (ms >= s && ms < e) { w = 1; x = depth * (1 - (1 - BREATH.spokenOut) * smooth((ms - s) / Math.min(e - s, BREATH.outMs))); }
+        else if (ms >= e && ms < e + BREATH.recoverMs) { w = 1 - smooth((ms - e) / BREATH.recoverMs); x = depth * BREATH.spokenOut; }
+        if (w > best) { best = w; at = x; }
+      }
+      v += (at - v) * best;
+      return [v, best >= 0.5 ? 'speech' : 'idle'];
+    };
 
+    // Breath is lowered only on the calm base: the legacy idles (and seated_idle) breathe on their own.
+    const lowered = channels.filter(c => meets(capability(actor, c, contract)!.status, mode) && (c !== 'breath' || calm));
+    /** The part of a head channel the rig shows, in the channel's screen units: 0 when not lowered, else clamped to aimRange (rig space). */
+    const shown = (ch: 'headTurn' | 'headPitch', value: number, ms: number) => {
+      if (!lowered.includes(ch)) return 0;
+      const cap = capability(actor, ch, contract)!;
+      const [lo, hi] = cap.aimRange ?? cap.range ?? [-1, 1];
+      const flip = ch === 'headTurn' && placementAt(scene.characters[actor], ms).flipX ? -1 : 1;
+      return flip * clamp(flip * value, lo, hi);
+    };
     const raw = (ms: number) => {
       const v: Record<string, number> = {}, own: Record<string, string> = {};
       const rest = restGate(ms);
       const sac = saccadeAt(ms);
       const h = head.value(ms);
       v.headTurn = h; own.headTurn = head.source(ms);
+      // Mixer v1: the eyes assume the head shows its whole turn and pitch (gaze lock recomputes them below).
       v.gazeX = eyeX.value(ms) - h + rest * sac.x;
       v.gazeY = eyeY.value(ms) - pitch.value(ms) + rest * sac.y;
       const eyeSrc = eyeX.source(ms);
@@ -509,8 +590,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       v.headTilt = faceAt('headTilt', ms); own.headTilt = faceSrc('headTilt', ms);
       v.bodyLean = lean.value(ms) + faceAt('bodyLean', ms);
       own.bodyLean = faceAt('bodyLean', ms) ? faceSrc('bodyLean', ms) : lean.source(ms);
-      v.breath = P.idle.breathDepth * (0.5 - 0.5 * Math.cos(2 * Math.PI * (ms + breathPhase) / P.idle.breathPeriodMs));
-      own.breath = 'idle';
+      [v.breath, own.breath] = breathAt(ms);
       const [blink, bsrc] = blinkAt(ms);
       for (const ch of ['lidL', 'lidR'] as const) {
         const f = faceAt(ch, ms);
@@ -542,6 +622,11 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
         const w = Math.min(up, down);
         v[o.channel] = v[o.channel] + (o.value - v[o.channel]) * w;
         if (w > 0) own[o.channel] = 'override:' + e.id;
+      }
+      // Gaze lock: the eyes counter the head as finally shown, authored head overrides included (unless the gaze itself is overridden).
+      if (gazeLock) {
+        if (!own.gazeX.startsWith('override:')) v.gazeX = eyeX.value(ms) - shown('headTurn', v.headTurn, ms) + rest * sac.x;
+        if (!own.gazeY.startsWith('override:')) v.gazeY = eyeY.value(ms) - shown('headPitch', v.headPitch, ms) + rest * sac.y;
       }
       return {v, own};
     };
@@ -575,7 +660,6 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       }
       return out;
     };
-    const lowered = channels.filter(c => meets(capability(actor, c, contract)!.status, mode));
     const curves: ActorCurves = {
       actor, channels: [...channels], skipped: channels.filter(c => !lowered.includes(c)),
       valueAt,
@@ -589,7 +673,29 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       },
       marks: marks.sort((a, b) => a.ms - b.ms || a.why.localeCompare(b.why)),
       goalAt,
+      aimAt: ms => {
+        const v = valueAt(ms);
+        const sx = shown('headTurn', v.headTurn ?? 0, ms), sy = shown('headPitch', v.headPitch ?? 0, ms);
+        const a = aims.find(x => x.start <= ms && ms < x.end);
+        return {shown: {x: (v.gazeX ?? 0) + sx, y: (v.gazeY ?? 0) + sy}, ...(a ? {want: a.aim(ms), look: a.id} : {})};
+      },
     };
+    // H7: once the eyes have arrived, they must stay on the target for the rest of the look.
+    if (gazeLock) for (const a of aims) {
+      let worst = 0, worstMs = -1;
+      for (let ms = Math.ceil(a.arrive / 10) * 10; ms < a.end; ms += 10) {
+        const r = curves.aimAt(ms);
+        if (!r.want || r.look !== a.id) continue;
+        const err = Math.hypot(r.shown.x - r.want.x, r.shown.y - r.want.y);
+        if (err > worst) { worst = err; worstMs = ms; }
+      }
+      if (worst > GAZE_LOCK_TOLERANCE) {
+        const r = curves.aimAt(worstMs);
+        diagnostics.push({scene: resolved.scene, actor, event: a.id, timeMs: worstMs, code: 'W_GAZE_LOCK', field: 'target',
+          message: `${actor}'s eyes miss "${a.id}" by ${worst.toFixed(2)} gaze units at ${worstMs} ms (want ${r.want!.x.toFixed(2)}, ${r.want!.y.toFixed(2)}; shown ${r.shown.x.toFixed(2)}, ${r.shown.y.toFixed(2)}).`,
+          fix: 'The target is past what the eyes and head can show: stage the characters closer together or put the target nearer the eye line.'});
+      }
+    }
     // Evaluate once over the scene so saturation is reported at plan time, not first use.
     for (let ms = 0; ms < durationMs; ms += 10) valueAt(ms);
     // A goal past the arm's envelope cannot be fixed by calibration: say how far to move.
@@ -618,7 +724,8 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     }
     actors[actor] = curves;
   }
-  return {actors, diagnostics, propHands, acting: {mixerVersion: MIXER_VERSION, personaDigest: personaDigest(personas), randomAlgorithm: RANDOM_ALGORITHM, variation}};
+  return {actors, diagnostics, propHands, acting: {mixerVersion: MIXER_VERSION, personaDigest: personaDigest(personas), randomAlgorithm: RANDOM_ALGORITHM, variation,
+    ...(gazeLock ? {gazeLock: true as const} : {}), ...(calm ? {calm: true as const} : {})}};
 }
 
 /** Digest of a whole curve set sampled every `stepMs`, for determinism checks. */
