@@ -148,6 +148,7 @@ export interface EpisodeScene {
   dialogue?: DialogueLine[];
   fx?: SceneFX;
   worldFx?: WorldFxItem[];
+  animaticNotes?: Array<{ sec: number; text: string }>;
 }
 
 export interface EpisodeScript {

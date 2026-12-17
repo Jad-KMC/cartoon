@@ -1,0 +1,2418 @@
+{
+  "episodeNumber": 1,
+  "title": "Where's Yellow? (Timed Animatic)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "id": "ep01_s01_the_knock",
+      "title": "01 · The knock",
+      "durationSec": 25,
+      "backgroundPath": "",
+      "plate": {
+        "id": "hollow_ext",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_doorstep"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "run_excited",
+            "mark": "walk_off"
+          },
+          {
+            "sec": 1.2,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_viewer"
+          },
+          {
+            "sec": 8.5,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_knock"
+          },
+          {
+            "sec": 13.0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_knock"
+          },
+          {
+            "sec": 20.0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_knock"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s01_01_duck",
+          "speaker": "duck",
+          "startSec": 0.0,
+          "endSec": 0.98,
+          "text": "Oh! You’re here!",
+          "audioFile": "audio/animatic/s01_01_duck.wav"
+        },
+        {
+          "id": "s01_02_duck",
+          "speaker": "duck",
+          "startSec": 3.0,
+          "endSec": 5.65,
+          "text": "Dozlo’s still sleeping. Will you help me wake him up?",
+          "audioFile": "audio/animatic/s01_02_duck.wav"
+        },
+        {
+          "id": "s01_03_duck",
+          "speaker": "duck",
+          "startSec": 8.0,
+          "endSec": 8.44,
+          "text": "Ready?",
+          "audioFile": "audio/animatic/s01_03_duck.wav"
+        },
+        {
+          "id": "s01_04_duck",
+          "speaker": "duck",
+          "startSec": 9.0,
+          "endSec": 10.49,
+          "text": "Knock. Knock. Knock.",
+          "audioFile": "audio/animatic/s01_04_duck.wav"
+        },
+        {
+          "id": "s01_05_koala",
+          "speaker": "koala",
+          "startSec": 13.0,
+          "endSec": 14.5,
+          "text": "Is it tomorrow already?",
+          "audioFile": "audio/animatic/s01_05_koala.wav"
+        },
+        {
+          "id": "s01_06_duck",
+          "speaker": "duck",
+          "startSec": 15.0,
+          "endSec": 15.69,
+          "text": "It’s today!",
+          "audioFile": "audio/animatic/s01_06_duck.wav"
+        },
+        {
+          "id": "s01_07_koala",
+          "speaker": "koala",
+          "startSec": 16.0,
+          "endSec": 17.08,
+          "text": "Oh, good.",
+          "audioFile": "audio/animatic/s01_07_koala.wav"
+        },
+        {
+          "id": "s01_08_duck",
+          "speaker": "duck",
+          "startSec": 20.0,
+          "endSec": 21.43,
+          "text": "…Dozlo.",
+          "audioFile": "audio/animatic/s01_08_duck.wav"
+        },
+        {
+          "id": "s01_09_koala",
+          "speaker": "koala",
+          "startSec": 22.0,
+          "endSec": 22.87,
+          "text": "I’m getting up.",
+          "audioFile": "audio/animatic/s01_09_koala.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "A2 patter past door · double back · H5/H6 look at viewer"
+        },
+        {
+          "sec": 3,
+          "text": "Snore rattles mail slot · whisper to viewer"
+        },
+        {
+          "sec": 8,
+          "text": "V1 invitation · P10 knock x3 (1s apart)"
+        },
+        {
+          "sec": 13,
+          "text": "Mail slot squeak · Dozlo sleepy eye (E13)"
+        },
+        {
+          "sec": 18,
+          "text": "Slot clicks shut · 2s silent hold"
+        },
+        {
+          "sec": 22,
+          "text": "Slot eye reappears lower · Dozlo gets up"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s02_theme",
+      "title": "02 · Theme",
+      "durationSec": 15,
+      "backgroundPath": "",
+      "plate": {
+        "id": "hollow_ext",
+        "crop": "wide",
+        "layers": [
+          {
+            "sec": 0,
+            "name": "set_door_closed",
+            "visible": false
+          },
+          {
+            "sec": 0,
+            "name": "set_door_open",
+            "visible": true
+          }
+        ]
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_doorstep"
+          },
+          {
+            "sec": 4,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "dozlo_doorstep"
+          },
+          {
+            "sec": 13.5,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "walk_off"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "hop",
+            "mark": "dippa_knock"
+          },
+          {
+            "sec": 5,
+            "x": 0,
+            "y": 0,
+            "locomotion": "hop",
+            "mark": "dippa_viewer"
+          },
+          {
+            "sec": 13.5,
+            "x": 0,
+            "y": 0,
+            "locomotion": "hop",
+            "mark": "walk_off"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s02_01_duck",
+          "speaker": "duck",
+          "startSec": 1.0,
+          "endSec": 3.48,
+          "text": "Knock, knock, knock, come take a peek.",
+          "audioFile": "audio/animatic/s02_01_duck.wav"
+        },
+        {
+          "id": "s02_02_koala",
+          "speaker": "koala",
+          "startSec": 4.0,
+          "endSec": 5.85,
+          "text": "Morning down at Wattle Creek.",
+          "audioFile": "audio/animatic/s02_02_koala.wav"
+        },
+        {
+          "id": "s02_03_both",
+          "speaker": "duck",
+          "startSec": 8.0,
+          "endSec": 9.85,
+          "text": "Dozlo steps and Dippa hops.",
+          "audioFile": "audio/animatic/s02_03_both.wav"
+        },
+        {
+          "id": "s02_04_both",
+          "speaker": "duck",
+          "startSec": 11.0,
+          "endSec": 12.99,
+          "text": "One more hop when Dozlo stops!",
+          "audioFile": "audio/animatic/s02_04_both.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "Door opens into sunlight · theme song"
+        },
+        {
+          "sec": 8,
+          "text": "A10 Dozlo walk · A8 Dippa hop"
+        },
+        {
+          "sec": 14,
+          "text": "A3 stop · one extra hop -> pencil tap"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s03_hold_still",
+      "title": "03 · Hold still",
+      "durationSec": 60,
+      "backgroundPath": "",
+      "plate": {
+        "id": "hollow_int",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "seated",
+            "mark": "dozlo_table"
+          },
+          {
+            "sec": 29,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "dozlo_table"
+          },
+          {
+            "sec": 32,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "pantry"
+          },
+          {
+            "sec": 56,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "pantry"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_sit",
+            "mark": "dippa_cushion"
+          },
+          {
+            "sec": 19,
+            "x": 0,
+            "y": 0,
+            "locomotion": "run_excited",
+            "mark": "dippa_cushion"
+          },
+          {
+            "sec": 23,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_across"
+          },
+          {
+            "sec": 32,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_cushion"
+          },
+          {
+            "sec": 37,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "window"
+          },
+          {
+            "sec": 48,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_cushion"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s03_01_koala",
+          "speaker": "koala",
+          "startSec": 0.0,
+          "endSec": 1.34,
+          "text": "A little to the left.",
+          "audioFile": "audio/animatic/s03_01_koala.wav"
+        },
+        {
+          "id": "s03_02_koala",
+          "speaker": "koala",
+          "startSec": 3.0,
+          "endSec": 4.02,
+          "text": "Half a little.",
+          "audioFile": "audio/animatic/s03_02_koala.wav"
+        },
+        {
+          "id": "s03_03_koala",
+          "speaker": "koala",
+          "startSec": 6.0,
+          "endSec": 7.92,
+          "text": "Perfect. Hold still.",
+          "audioFile": "audio/animatic/s03_03_koala.wav"
+        },
+        {
+          "id": "s03_04_duck",
+          "speaker": "duck",
+          "startSec": 9.0,
+          "endSec": 9.87,
+          "text": "Even my feet?",
+          "audioFile": "audio/animatic/s03_04_duck.wav"
+        },
+        {
+          "id": "s03_05_koala",
+          "speaker": "koala",
+          "startSec": 11.0,
+          "endSec": 12.49,
+          "text": "Especially your feet.",
+          "audioFile": "audio/animatic/s03_05_koala.wav"
+        },
+        {
+          "id": "s03_06_duck",
+          "speaker": "duck",
+          "startSec": 15.0,
+          "endSec": 16.87,
+          "text": "Try again. I’m being very still.",
+          "audioFile": "audio/animatic/s03_06_duck.wav"
+        },
+        {
+          "id": "s03_07_duck",
+          "speaker": "duck",
+          "startSec": 24.0,
+          "endSec": 24.87,
+          "text": "Have you finished?",
+          "audioFile": "audio/animatic/s03_07_duck.wav"
+        },
+        {
+          "id": "s03_08_koala",
+          "speaker": "koala",
+          "startSec": 27.0,
+          "endSec": 27.59,
+          "text": "Nearly.",
+          "audioFile": "audio/animatic/s03_08_koala.wav"
+        },
+        {
+          "id": "s03_09_koala",
+          "speaker": "koala",
+          "startSec": 29.0,
+          "endSec": 31.02,
+          "text": "I’ll get a leaf for breakfast.",
+          "audioFile": "audio/animatic/s03_09_koala.wav"
+        },
+        {
+          "id": "s03_10_duck",
+          "speaker": "duck",
+          "startSec": 33.0,
+          "endSec": 33.64,
+          "text": "Who’s that?",
+          "audioFile": "audio/animatic/s03_10_duck.wav"
+        },
+        {
+          "id": "s03_11_duck",
+          "speaker": "duck",
+          "startSec": 37.0,
+          "endSec": 39.51,
+          "text": "Red leaves. Blue sky. Yellow flowers!",
+          "audioFile": "audio/animatic/s03_11_duck.wav"
+        },
+        {
+          "id": "s03_12_duck",
+          "speaker": "duck",
+          "startSec": 41.0,
+          "endSec": 43.92,
+          "text": "Dozlo’s picture needs some colors. I’ll find all three!",
+          "audioFile": "audio/animatic/s03_12_duck.wav"
+        },
+        {
+          "id": "s03_13_duck",
+          "speaker": "duck",
+          "startSec": 46.0,
+          "endSec": 46.91,
+          "text": "It’s a surprise.",
+          "audioFile": "audio/animatic/s03_13_duck.wav"
+        },
+        {
+          "id": "s03_14_koala",
+          "speaker": "koala",
+          "startSec": 55.0,
+          "endSec": 56.59,
+          "text": "Ah. This one.",
+          "audioFile": "audio/animatic/s03_14_koala.wav"
+        },
+        {
+          "id": "s03_15_duck",
+          "speaker": "duck",
+          "startSec": 57.0,
+          "endSec": 57.46,
+          "text": "Walk?",
+          "audioFile": "audio/animatic/s03_15_duck.wav"
+        },
+        {
+          "id": "s03_16_koala",
+          "speaker": "koala",
+          "startSec": 57.76,
+          "endSec": 59.52,
+          "text": "…Slowly.",
+          "audioFile": "audio/animatic/s03_16_koala.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "A15/A16 seated · P7 draw · Dippa poses on cushion"
+        },
+        {
+          "sec": 19,
+          "text": "A2 patter across room · Dozlo looks up at empty cushion"
+        },
+        {
+          "sec": 29,
+          "text": "P4 put down pencil · A10 walk to pantry"
+        },
+        {
+          "sec": 33,
+          "text": "P19 hold board · touches curl · moves to round window"
+        },
+        {
+          "sec": 48,
+          "text": "Wing to beak · P19 hide board behind back"
+        },
+        {
+          "sec": 51,
+          "text": "H5/H6 Dozlo glance at viewer · P3 pick up gum leaf · hide board behind cushion"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s04_runaway_leaf",
+      "title": "04 · The runaway leaf",
+      "durationSec": 55,
+      "backgroundPath": "",
+      "plate": {
+        "id": "trail",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "log_wait"
+          },
+          {
+            "sec": 6,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "stone_step"
+          },
+          {
+            "sec": 49,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "stone_step"
+          },
+          {
+            "sec": 52,
+            "x": 0,
+            "y": 0,
+            "locomotion": "reach_grab",
+            "mark": "branch_lift"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "log_wait"
+          },
+          {
+            "sec": 8,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "stone_step"
+          },
+          {
+            "sec": 16,
+            "x": 0,
+            "y": 0,
+            "locomotion": "run_excited",
+            "mark": "leaf_chase_left"
+          },
+          {
+            "sec": 21,
+            "x": 0,
+            "y": 0,
+            "locomotion": "run_excited",
+            "mark": "leaf_chase_right"
+          },
+          {
+            "sec": 25,
+            "x": 0,
+            "y": 0,
+            "locomotion": "hop",
+            "mark": "leaf_chase_left"
+          },
+          {
+            "sec": 50,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "branch_lift"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s04_01_duck",
+          "speaker": "duck",
+          "startSec": 0.0,
+          "endSec": 0.69,
+          "text": "Wait for me!",
+          "audioFile": "audio/animatic/s04_01_duck.wav"
+        },
+        {
+          "id": "s04_02_koala",
+          "speaker": "koala",
+          "startSec": 10.0,
+          "endSec": 12.18,
+          "text": "You know you can walk beside me.",
+          "audioFile": "audio/animatic/s04_02_koala.wav"
+        },
+        {
+          "id": "s04_03_duck",
+          "speaker": "duck",
+          "startSec": 13.0,
+          "endSec": 14.04,
+          "text": "I like it back here.",
+          "audioFile": "audio/animatic/s04_03_duck.wav"
+        },
+        {
+          "id": "s04_04_duck",
+          "speaker": "duck",
+          "startSec": 15.0,
+          "endSec": 16.15,
+          "text": "Ooh! A red one!",
+          "audioFile": "audio/animatic/s04_04_duck.wav"
+        },
+        {
+          "id": "s04_05_duck",
+          "speaker": "duck",
+          "startSec": 19.0,
+          "endSec": 20.89,
+          "text": "This way… that way… stay!",
+          "audioFile": "audio/animatic/s04_05_duck.wav"
+        },
+        {
+          "id": "s04_06_duck",
+          "speaker": "duck",
+          "startSec": 25.0,
+          "endSec": 25.59,
+          "text": "Got you!",
+          "audioFile": "audio/animatic/s04_06_duck.wav"
+        },
+        {
+          "id": "s04_07_duck",
+          "speaker": "duck",
+          "startSec": 30.0,
+          "endSec": 31.29,
+          "text": "Where did the red leaf go?",
+          "audioFile": "audio/animatic/s04_07_duck.wav"
+        },
+        {
+          "id": "s04_08_koala",
+          "speaker": "koala",
+          "startSec": 35.0,
+          "endSec": 35.89,
+          "text": "A little higher.",
+          "audioFile": "audio/animatic/s04_08_koala.wav"
+        },
+        {
+          "id": "s04_09_duck",
+          "speaker": "duck",
+          "startSec": 38.0,
+          "endSec": 38.41,
+          "text": "Here?",
+          "audioFile": "audio/animatic/s04_09_duck.wav"
+        },
+        {
+          "id": "s04_10_koala",
+          "speaker": "koala",
+          "startSec": 38.71,
+          "endSec": 39.88,
+          "text": "A little closer.",
+          "audioFile": "audio/animatic/s04_10_koala.wav"
+        },
+        {
+          "id": "s04_11_duck",
+          "speaker": "duck",
+          "startSec": 42.0,
+          "endSec": 43.18,
+          "text": "It’s tickling my nose!",
+          "audioFile": "audio/animatic/s04_11_duck.wav"
+        },
+        {
+          "id": "s04_12_duck",
+          "speaker": "duck",
+          "startSec": 46.0,
+          "endSec": 46.58,
+          "text": "Found it!",
+          "audioFile": "audio/animatic/s04_12_duck.wav"
+        },
+        {
+          "id": "s04_13_duck",
+          "speaker": "duck",
+          "startSec": 48.0,
+          "endSec": 49.57,
+          "text": "One red leaf. In you go.",
+          "audioFile": "audio/animatic/s04_13_duck.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "A10 Dozlo walk · A1 Dippa waddle behind"
+        },
+        {
+          "sec": 3,
+          "text": "Step over stone · mirror ear scratch · A3 soft bump"
+        },
+        {
+          "sec": 15,
+          "text": "Red gum leaf drifts · P14 cup wings · chase left/right"
+        },
+        {
+          "sec": 25,
+          "text": "A8 hop · empty wings · leaf lands on head"
+        },
+        {
+          "sec": 30,
+          "text": "V2 H5/H6 look at viewer · 3s hold · check under wing"
+        },
+        {
+          "sec": 42,
+          "text": "A4 turn round · leaf slips onto beak (E12) · P21 satchel"
+        },
+        {
+          "sec": 51,
+          "text": "Dozlo lifts prickly branch · creek in earshot"
+        }
+      ],
+      "worldFx": [
+        {
+          "id": "s04_red_leaf",
+          "kind": "driftingLeaf",
+          "seed": 401,
+          "startSec": 15,
+          "endSec": 26,
+          "hideAfterSec": 48,
+          "start": [
+            740,
+            140
+          ],
+          "end": [
+            680,
+            560
+          ],
+          "swayPx": 130,
+          "swayCycles": 2.4,
+          "endRotation": -10,
+          "scale": 1.15
+        }
+      ]
+    },
+    {
+      "id": "ep01_s05_careful_plan",
+      "title": "05 · A very careful plan",
+      "durationSec": 40,
+      "backgroundPath": "",
+      "plate": {
+        "id": "creek_bend",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_bank"
+          },
+          {
+            "sec": 30,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "dozlo_bank"
+          },
+          {
+            "sec": 34,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_bank_far_side"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "pebble_spot"
+          },
+          {
+            "sec": 14,
+            "x": 0,
+            "y": 0,
+            "locomotion": "wade_water",
+            "mark": "dippa_shallows"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s05_01_duck",
+          "speaker": "duck",
+          "startSec": 0.0,
+          "endSec": 2.8,
+          "text": "Look! A little piece of blue. Just like the sky!",
+          "audioFile": "audio/animatic/s05_01_duck.wav"
+        },
+        {
+          "id": "s05_02_duck",
+          "speaker": "duck",
+          "startSec": 6.0,
+          "endSec": 6.7,
+          "text": "It’s a pebble!",
+          "audioFile": "audio/animatic/s05_02_duck.wav"
+        },
+        {
+          "id": "s05_03_duck",
+          "speaker": "duck",
+          "startSec": 10.0,
+          "endSec": 10.46,
+          "text": "Got it—",
+          "audioFile": "audio/animatic/s05_03_duck.wav"
+        },
+        {
+          "id": "s05_04_duck",
+          "speaker": "duck",
+          "startSec": 13.0,
+          "endSec": 14.12,
+          "text": "Oop. Slippery.",
+          "audioFile": "audio/animatic/s05_04_duck.wav"
+        },
+        {
+          "id": "s05_05_duck",
+          "speaker": "duck",
+          "startSec": 16.0,
+          "endSec": 17.76,
+          "text": "I can move it. I can’t hold it!",
+          "audioFile": "audio/animatic/s05_05_duck.wav"
+        },
+        {
+          "id": "s05_06_koala",
+          "speaker": "koala",
+          "startSec": 21.0,
+          "endSec": 24.54,
+          "text": "Hmm. Let me think. We could make a little boat.",
+          "audioFile": "audio/animatic/s05_06_koala.wav"
+        },
+        {
+          "id": "s05_07_koala",
+          "speaker": "koala",
+          "startSec": 27.0,
+          "endSec": 29.61,
+          "text": "I’ll push it out. You roll the pebble on.",
+          "audioFile": "audio/animatic/s05_07_koala.wav"
+        },
+        {
+          "id": "s05_08_koala",
+          "speaker": "koala",
+          "startSec": 32.0,
+          "endSec": 33.99,
+          "text": "Then we bring it all the way back—",
+          "audioFile": "audio/animatic/s05_08_koala.wav"
+        },
+        {
+          "id": "s05_09_duck",
+          "speaker": "duck",
+          "startSec": 36.0,
+          "endSec": 36.88,
+          "text": "Bye, boat.",
+          "audioFile": "audio/animatic/s05_09_duck.wav"
+        },
+        {
+          "id": "s05_10_koala",
+          "speaker": "koala",
+          "startSec": 37.18,
+          "endSec": 38.15,
+          "text": "We need a scoop.",
+          "audioFile": "audio/animatic/s05_10_koala.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "Blue sky ripples in creek · spot blue pebble"
+        },
+        {
+          "sec": 10,
+          "text": "P3 pinch pebble · slips into shallows"
+        },
+        {
+          "sec": 16,
+          "text": "Wade in shallows · tail up, beak down · plop"
+        },
+        {
+          "sec": 21,
+          "text": "Dozlo pulls toe dry · bark boat + twig"
+        },
+        {
+          "sec": 32,
+          "text": "Dozlo changes sides · boat sails past · both track"
+        }
+      ],
+      "worldFx": [
+        {
+          "id": "s05_sky_ripple",
+          "kind": "ripple",
+          "seed": 501,
+          "startSec": 1,
+          "durationSec": 2.4,
+          "x": 980,
+          "y": 930,
+          "maxRadius": 130,
+          "ringCount": 2
+        },
+        {
+          "id": "s05_pebble_slip",
+          "kind": "ripple",
+          "seed": 502,
+          "startSec": 13,
+          "durationSec": 1.8,
+          "x": 1020,
+          "y": 945,
+          "maxRadius": 110,
+          "ringCount": 2
+        },
+        {
+          "id": "s05_boat_launch",
+          "kind": "ripple",
+          "seed": 503,
+          "startSec": 27,
+          "durationSec": 2.2,
+          "x": 920,
+          "y": 935,
+          "maxRadius": 140,
+          "ringCount": 3
+        }
+      ]
+    },
+    {
+      "id": "ep01_s06_treasure_satchel",
+      "title": "06 · Dippa's Treasure Satchel",
+      "durationSec": 57,
+      "backgroundPath": "",
+      "plate": {
+        "id": "creek_bend",
+        "crop": "wide",
+        "camera": [
+          {
+            "sec": 0,
+            "crop": "wide"
+          },
+          {
+            "sec": 34,
+            "crop": "two_shot"
+          },
+          {
+            "sec": 48,
+            "crop": "wide"
+          }
+        ]
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_bank"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_shallows"
+          },
+          {
+            "sec": 18,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "pebble_spot"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s06_01_koala",
+          "speaker": "koala",
+          "startSec": 0.0,
+          "endSec": 1.88,
+          "text": "Have you got anything in your bag?",
+          "audioFile": "audio/animatic/s06_01_koala.wav"
+        },
+        {
+          "id": "s06_02_duck",
+          "speaker": "duck",
+          "startSec": 3.0,
+          "endSec": 3.87,
+          "text": "Let’s have a peep!",
+          "audioFile": "audio/animatic/s06_02_duck.wav"
+        },
+        {
+          "id": "s06_03_both",
+          "speaker": "duck",
+          "startSec": 6.0,
+          "endSec": 10.68,
+          "text": "Shake it once, shake it twice. What’s inside? Let’s take a peep!",
+          "audioFile": "audio/animatic/s06_03_both.wav"
+        },
+        {
+          "id": "s06_04_duck",
+          "speaker": "duck",
+          "startSec": 16.0,
+          "endSec": 17.05,
+          "text": "Oh, there it is!",
+          "audioFile": "audio/animatic/s06_04_duck.wav"
+        },
+        {
+          "id": "s06_05_koala",
+          "speaker": "koala",
+          "startSec": 23.0,
+          "endSec": 24.68,
+          "text": "Why do you have a spoon?",
+          "audioFile": "audio/animatic/s06_05_koala.wav"
+        },
+        {
+          "id": "s06_06_duck",
+          "speaker": "duck",
+          "startSec": 26.0,
+          "endSec": 26.89,
+          "text": "Just in case.",
+          "audioFile": "audio/animatic/s06_06_duck.wav"
+        },
+        {
+          "id": "s06_07_koala",
+          "speaker": "koala",
+          "startSec": 29.0,
+          "endSec": 30.2,
+          "text": "In case of what?",
+          "audioFile": "audio/animatic/s06_07_koala.wav"
+        },
+        {
+          "id": "s06_08_duck",
+          "speaker": "duck",
+          "startSec": 32.0,
+          "endSec": 32.43,
+          "text": "Soup.",
+          "audioFile": "audio/animatic/s06_08_duck.wav"
+        },
+        {
+          "id": "s06_09_duck",
+          "speaker": "duck",
+          "startSec": 38.0,
+          "endSec": 39.91,
+          "text": "Which one can Dozlo use from the bank?",
+          "audioFile": "audio/animatic/s06_09_duck.wav"
+        },
+        {
+          "id": "s06_10_koala",
+          "speaker": "koala",
+          "startSec": 45.0,
+          "endSec": 47.2,
+          "text": "Look how far this handle goes.",
+          "audioFile": "audio/animatic/s06_10_koala.wav"
+        },
+        {
+          "id": "s06_11_duck",
+          "speaker": "duck",
+          "startSec": 47.5,
+          "endSec": 47.96,
+          "text": "The net!",
+          "audioFile": "audio/animatic/s06_11_duck.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "H5/H6 Dippa turns to viewer · P21 satchel wiggles"
+        },
+        {
+          "sec": 6,
+          "text": "10s satchel chant (shake once, shake twice)"
+        },
+        {
+          "sec": 16,
+          "text": "P21 net, cup, giant wooden spoon rise out"
+        },
+        {
+          "sec": 34,
+          "text": "Overhead fan of 3 tools · V3 invitation (3s hold)"
+        },
+        {
+          "sec": 49,
+          "text": "P3 Dozlo lifts net · P4 Dippa packs cup & spoon"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s07_staying_dry",
+      "title": "07 · Staying dry",
+      "durationSec": 40,
+      "backgroundPath": "",
+      "plate": {
+        "id": "creek_bend",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "reach_grab",
+            "mark": "dozlo_bank"
+          },
+          {
+            "sec": 24,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_bank"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "wade_water",
+            "mark": "dippa_shallows"
+          },
+          {
+            "sec": 10,
+            "x": 0,
+            "y": 0,
+            "locomotion": "wade_water",
+            "mark": "net_rim"
+          },
+          {
+            "sec": 26,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_shallows"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s07_01_koala",
+          "speaker": "koala",
+          "startSec": 0.0,
+          "endSec": 2.79,
+          "text": "Slowly… oh. It keeps sliding.",
+          "audioFile": "audio/animatic/s07_01_koala.wav"
+        },
+        {
+          "id": "s07_02_duck",
+          "speaker": "duck",
+          "startSec": 6.0,
+          "endSec": 7.75,
+          "text": "You hold it there. I’ll go round!",
+          "audioFile": "audio/animatic/s07_02_duck.wav"
+        },
+        {
+          "id": "s07_03_koala",
+          "speaker": "koala",
+          "startSec": 10.0,
+          "endSec": 12.27,
+          "text": "Right down on the bottom. Ready.",
+          "audioFile": "audio/animatic/s07_03_koala.wav"
+        },
+        {
+          "id": "s07_04_duck",
+          "speaker": "duck",
+          "startSec": 15.0,
+          "endSec": 16.77,
+          "text": "In you go… just a little push…",
+          "audioFile": "audio/animatic/s07_04_duck.wav"
+        },
+        {
+          "id": "s07_05_duck",
+          "speaker": "duck",
+          "startSec": 20.0,
+          "endSec": 20.43,
+          "text": "Lift!",
+          "audioFile": "audio/animatic/s07_05_duck.wav"
+        },
+        {
+          "id": "s07_06_duck",
+          "speaker": "duck",
+          "startSec": 22.0,
+          "endSec": 22.89,
+          "text": "One blue pebble!",
+          "audioFile": "audio/animatic/s07_06_duck.wav"
+        },
+        {
+          "id": "s07_07_duck",
+          "speaker": "duck",
+          "startSec": 26.0,
+          "endSec": 27.38,
+          "text": "My feathers keep me dry!",
+          "audioFile": "audio/animatic/s07_07_duck.wav"
+        },
+        {
+          "id": "s07_08_koala",
+          "speaker": "koala",
+          "startSec": 31.0,
+          "endSec": 32.97,
+          "text": "I was trying to stay dry.",
+          "audioFile": "audio/animatic/s07_08_koala.wav"
+        },
+        {
+          "id": "s07_09_duck",
+          "speaker": "duck",
+          "startSec": 34.0,
+          "endSec": 34.52,
+          "text": "You did!",
+          "audioFile": "audio/animatic/s07_09_duck.wav"
+        },
+        {
+          "id": "s07_10_duck",
+          "speaker": "duck",
+          "startSec": 38.0,
+          "endSec": 39.03,
+          "text": "For a little while.",
+          "audioFile": "audio/animatic/s07_10_duck.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "P22 net extended from bank · stone slides"
+        },
+        {
+          "sec": 10,
+          "text": "A1 waddle around stone in shallows · steady net rim"
+        },
+        {
+          "sec": 15,
+          "text": "Nudge blue pebble into net · lift together"
+        },
+        {
+          "sec": 26,
+          "text": "P5 tip pebble into satchel · B5 mighty shake dry"
+        },
+        {
+          "sec": 36,
+          "text": "Single drop off Dozlo's nose (plip) · laugh"
+        }
+      ],
+      "worldFx": [
+        {
+          "id": "s07_wade_ripple",
+          "kind": "ripple",
+          "seed": 701,
+          "startSec": 10,
+          "durationSec": 2.0,
+          "x": 980,
+          "y": 950,
+          "maxRadius": 115,
+          "ringCount": 2
+        },
+        {
+          "id": "s07_nose_plip",
+          "kind": "drop",
+          "seed": 702,
+          "startSec": 36,
+          "fallDurationSec": 0.5,
+          "splashDurationSec": 0.45,
+          "start": [
+            635,
+            620
+          ],
+          "end": [
+            635,
+            955
+          ],
+          "scale": 1.35
+        }
+      ]
+    },
+    {
+      "id": "ep01_s08_wheres_yellow",
+      "title": "08 · Where's yellow?",
+      "durationSec": 45,
+      "backgroundPath": "",
+      "plate": {
+        "id": "glade",
+        "crop": "wide",
+        "camera": [
+          {
+            "sec": 0,
+            "crop": "wide"
+          },
+          {
+            "sec": 8,
+            "crop": "wattle"
+          },
+          {
+            "sec": 21,
+            "crop": "canopy"
+          }
+        ]
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "hug",
+            "mark": "hug_tree"
+          },
+          {
+            "sec": 20,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "hug_tree"
+          },
+          {
+            "sec": 24,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "canopy"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "behind_log"
+          },
+          {
+            "sec": 8,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "wattle"
+          },
+          {
+            "sec": 21,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "canopy"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s08_01_koala",
+          "speaker": "koala",
+          "startSec": 0.0,
+          "endSec": 2.04,
+          "text": "Ah. Nice dry tree.",
+          "audioFile": "audio/animatic/s08_01_koala.wav"
+        },
+        {
+          "id": "s08_02_duck",
+          "speaker": "duck",
+          "startSec": 4.0,
+          "endSec": 6.44,
+          "text": "Red leaf. Blue pebble. Now… yellow!",
+          "audioFile": "audio/animatic/s08_02_duck.wav"
+        },
+        {
+          "id": "s08_03_duck",
+          "speaker": "duck",
+          "startSec": 8.0,
+          "endSec": 9.99,
+          "text": "Yellow flowers! Just like at home!",
+          "audioFile": "audio/animatic/s08_03_duck.wav"
+        },
+        {
+          "id": "s08_04_duck",
+          "speaker": "duck",
+          "startSec": 15.0,
+          "endSec": 16.36,
+          "text": "The bee is having breakfast.",
+          "audioFile": "audio/animatic/s08_04_duck.wav"
+        },
+        {
+          "id": "s08_05_duck",
+          "speaker": "duck",
+          "startSec": 18.0,
+          "endSec": 19.03,
+          "text": "I’ll leave these for you.",
+          "audioFile": "audio/animatic/s08_05_duck.wav"
+        },
+        {
+          "id": "s08_06_duck",
+          "speaker": "duck",
+          "startSec": 21.0,
+          "endSec": 22.65,
+          "text": "Maybe it’s yellow on the other side.",
+          "audioFile": "audio/animatic/s08_06_duck.wav"
+        },
+        {
+          "id": "s08_07_koala",
+          "speaker": "koala",
+          "startSec": 25.0,
+          "endSec": 26.04,
+          "text": "Still green.",
+          "audioFile": "audio/animatic/s08_07_koala.wav"
+        },
+        {
+          "id": "s08_08_koala",
+          "speaker": "koala",
+          "startSec": 27.0,
+          "endSec": 29.44,
+          "text": "I don’t think it’s going to change.",
+          "audioFile": "audio/animatic/s08_08_koala.wav"
+        },
+        {
+          "id": "s08_09_duck",
+          "speaker": "duck",
+          "startSec": 30.0,
+          "endSec": 30.72,
+          "text": "Give it a minute.",
+          "audioFile": "audio/animatic/s08_09_duck.wav"
+        },
+        {
+          "id": "s08_10_duck",
+          "speaker": "duck",
+          "startSec": 33.0,
+          "endSec": 34.32,
+          "text": "Can you see anything yellow?",
+          "audioFile": "audio/animatic/s08_10_duck.wav"
+        },
+        {
+          "id": "s08_11_duck",
+          "speaker": "duck",
+          "startSec": 38.0,
+          "endSec": 38.67,
+          "text": "Behind me?",
+          "audioFile": "audio/animatic/s08_11_duck.wav"
+        },
+        {
+          "id": "s08_12_duck",
+          "speaker": "duck",
+          "startSec": 40.0,
+          "endSec": 40.64,
+          "text": "Over here?",
+          "audioFile": "audio/animatic/s08_12_duck.wav"
+        },
+        {
+          "id": "s08_13_duck",
+          "speaker": "duck",
+          "startSec": 42.0,
+          "endSec": 43.35,
+          "text": "It keeps moving when I move!",
+          "audioFile": "audio/animatic/s08_13_duck.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "Dozlo hugs gum tree to dry · P21 check treasures behind log"
+        },
+        {
+          "sec": 8,
+          "text": "Wattle corner · bee having breakfast · leave flowers"
+        },
+        {
+          "sec": 21,
+          "text": "Canopy corner (zero yellow) · P3 flip green leaf x2"
+        },
+        {
+          "sec": 33,
+          "text": "V4 H5/H6 look at viewer (3s hold) · H14 look over both shoulders"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s09_first_flight",
+      "title": "09 · First flight",
+      "durationSec": 55,
+      "backgroundPath": "",
+      "plate": {
+        "id": "glade",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "log_low"
+          },
+          {
+            "sec": 21,
+            "x": 0,
+            "y": 0,
+            "locomotion": "crouch",
+            "mark": "log_low"
+          },
+          {
+            "sec": 33,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "log_low"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "behind_log"
+          },
+          {
+            "sec": 22,
+            "x": 0,
+            "y": 0,
+            "locomotion": "hop",
+            "mark": "log_high"
+          },
+          {
+            "sec": 31,
+            "x": 570,
+            "y": 640,
+            "scale": 0.78,
+            "flipX": true,
+            "locomotion": "duck_fly"
+          },
+          {
+            "sec": 34,
+            "x": 570,
+            "y": 510,
+            "scale": 0.78,
+            "flipX": true,
+            "locomotion": "duck_fly"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s09_01_duck",
+          "speaker": "duck",
+          "startSec": 0.0,
+          "endSec": 0.49,
+          "text": "Yellow.",
+          "audioFile": "audio/animatic/s09_01_duck.wav"
+        },
+        {
+          "id": "s09_02_duck",
+          "speaker": "duck",
+          "startSec": 0.79,
+          "endSec": 2.24,
+          "text": "Oh, you’ve got wings too!",
+          "audioFile": "audio/animatic/s09_02_duck.wav"
+        },
+        {
+          "id": "s09_03_duck",
+          "speaker": "duck",
+          "startSec": 6.0,
+          "endSec": 7.34,
+          "text": "You do it. I’ll do it.",
+          "audioFile": "audio/animatic/s09_03_duck.wav"
+        },
+        {
+          "id": "s09_04_duck",
+          "speaker": "duck",
+          "startSec": 13.0,
+          "endSec": 13.83,
+          "text": "Can you do this?",
+          "audioFile": "audio/animatic/s09_04_duck.wav"
+        },
+        {
+          "id": "s09_05_koala",
+          "speaker": "koala",
+          "startSec": 21.0,
+          "endSec": 21.86,
+          "text": "Up you go.",
+          "audioFile": "audio/animatic/s09_05_koala.wav"
+        },
+        {
+          "id": "s09_06_duck",
+          "speaker": "duck",
+          "startSec": 28.0,
+          "endSec": 28.69,
+          "text": "Wait for me!",
+          "audioFile": "audio/animatic/s09_06_duck.wav"
+        },
+        {
+          "id": "s09_07_duck",
+          "speaker": "duck",
+          "startSec": 36.0,
+          "endSec": 37.4,
+          "text": "Dozlo! I’m flying!",
+          "audioFile": "audio/animatic/s09_07_duck.wav"
+        },
+        {
+          "id": "s09_08_koala",
+          "speaker": "koala",
+          "startSec": 40.0,
+          "endSec": 40.56,
+          "text": "Dippa.",
+          "audioFile": "audio/animatic/s09_08_koala.wav"
+        },
+        {
+          "id": "s09_09_duck",
+          "speaker": "duck",
+          "startSec": 42.0,
+          "endSec": 42.72,
+          "text": "I’m flying!",
+          "audioFile": "audio/animatic/s09_09_duck.wav"
+        },
+        {
+          "id": "s09_10_koala",
+          "speaker": "koala",
+          "startSec": 44.0,
+          "endSec": 45.65,
+          "text": "You’re standing on my head.",
+          "audioFile": "audio/animatic/s09_10_koala.wav"
+        },
+        {
+          "id": "s09_11_duck",
+          "speaker": "duck",
+          "startSec": 49.0,
+          "endSec": 50.12,
+          "text": "How did you get up here?",
+          "audioFile": "audio/animatic/s09_11_duck.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "Yellow butterfly lands on log · wing mimic"
+        },
+        {
+          "sec": 16,
+          "text": "B7 flutter x3 · butterfly circles Dippa"
+        },
+        {
+          "sec": 21,
+          "text": "Dozlo crouch at log_low · A8 hop to log_high · B12 head as a step"
+        },
+        {
+          "sec": 31,
+          "text": "Track rise against sky · Dozlo stands up · B7 flying!"
+        },
+        {
+          "sec": 44,
+          "text": "Pull back reveal on Dozlo's head · butterfly sails across creek"
+        }
+      ],
+      "worldFx": [
+        {
+          "id": "s09_butterfly",
+          "kind": "butterfly",
+          "seed": 909,
+          "wingHz": 6,
+          "scale": 1.15,
+          "waypoints": [
+            {
+              "sec": 0,
+              "x": 1440,
+              "y": 460,
+              "hold": true
+            },
+            {
+              "sec": 6,
+              "x": 1440,
+              "y": 460
+            },
+            {
+              "sec": 12,
+              "x": 1240,
+              "y": 540
+            },
+            {
+              "sec": 16,
+              "x": 1000,
+              "y": 560,
+              "orbit": {
+                "cx": 1000,
+                "cy": 640,
+                "radius": 110,
+                "turns": 1
+              }
+            },
+            {
+              "sec": 21,
+              "x": 1000,
+              "y": 560
+            },
+            {
+              "sec": 31,
+              "x": 920,
+              "y": 240
+            },
+            {
+              "sec": 52,
+              "x": 1820,
+              "y": 210
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ep01_s10_disappointment",
+      "title": "10 · A little disappointment",
+      "durationSec": 25,
+      "backgroundPath": "",
+      "plate": {
+        "id": "puddle_bend",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "sniff_leaves"
+          },
+          {
+            "sec": 6,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "bend_exit"
+          },
+          {
+            "sec": 18,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "bend_exit"
+          },
+          {
+            "sec": 21,
+            "x": 0,
+            "y": 0,
+            "locomotion": "seated",
+            "mark": "dozlo_puddle"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_puddle"
+          },
+          {
+            "sec": 12,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_sit",
+            "mark": "dippa_puddle"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s10_01_duck",
+          "speaker": "duck",
+          "startSec": 0.0,
+          "endSec": 0.97,
+          "text": "Bye, yellow.",
+          "audioFile": "audio/animatic/s10_01_duck.wav"
+        },
+        {
+          "id": "s10_02_duck",
+          "speaker": "duck",
+          "startSec": 6.0,
+          "endSec": 8.05,
+          "text": "I just wanted to make him something nice.",
+          "audioFile": "audio/animatic/s10_02_duck.wav"
+        },
+        {
+          "id": "s10_03_duck",
+          "speaker": "duck",
+          "startSec": 15.0,
+          "endSec": 15.62,
+          "text": "Peep-peep…",
+          "audioFile": "audio/animatic/s10_03_duck.wav"
+        },
+        {
+          "id": "s10_04_koala",
+          "speaker": "koala",
+          "startSec": 21.0,
+          "endSec": 21.88,
+          "text": "Hmm-hmm.",
+          "audioFile": "audio/animatic/s10_04_koala.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "Watch far bank · Dozlo sniffs leaves beyond bend"
+        },
+        {
+          "sec": 6,
+          "text": "H5/H6 confide to viewer · open empty wing"
+        },
+        {
+          "sec": 12,
+          "text": "A16 sit by puddle · satchel beside · quiet peep-peep"
+        },
+        {
+          "sec": 18,
+          "text": "A10 Dozlo returns · A15 sit beside · B14 lean on arm"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s11_someone_in_water",
+      "title": "11 · Someone in the water",
+      "durationSec": 55,
+      "backgroundPath": "",
+      "plate": {
+        "id": "puddle_bend",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "seated",
+            "mark": "dozlo_puddle"
+          },
+          {
+            "sec": 50,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "dozlo_puddle"
+          },
+          {
+            "sec": 55,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "bend_exit"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_sit",
+            "mark": "dippa_puddle"
+          },
+          {
+            "sec": 43,
+            "x": 0,
+            "y": 0,
+            "locomotion": "flutter",
+            "mark": "dippa_puddle"
+          },
+          {
+            "sec": 51,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "dippa_puddle"
+          },
+          {
+            "sec": 55,
+            "x": 0,
+            "y": 0,
+            "locomotion": "walk_calm",
+            "mark": "bend_exit"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s11_01_koala",
+          "speaker": "koala",
+          "startSec": 0.0,
+          "endSec": 1.54,
+          "text": "I know something yellow.",
+          "audioFile": "audio/animatic/s11_01_koala.wav"
+        },
+        {
+          "id": "s11_02_duck",
+          "speaker": "duck",
+          "startSec": 3.0,
+          "endSec": 3.52,
+          "text": "You do?",
+          "audioFile": "audio/animatic/s11_02_duck.wav"
+        },
+        {
+          "id": "s11_03_koala",
+          "speaker": "koala",
+          "startSec": 5.0,
+          "endSec": 6.12,
+          "text": "Something little.",
+          "audioFile": "audio/animatic/s11_03_koala.wav"
+        },
+        {
+          "id": "s11_04_duck",
+          "speaker": "duck",
+          "startSec": 8.0,
+          "endSec": 8.89,
+          "text": "A little something?",
+          "audioFile": "audio/animatic/s11_04_duck.wav"
+        },
+        {
+          "id": "s11_05_koala",
+          "speaker": "koala",
+          "startSec": 10.0,
+          "endSec": 11.27,
+          "text": "Something fluffy.",
+          "audioFile": "audio/animatic/s11_05_koala.wav"
+        },
+        {
+          "id": "s11_06_duck",
+          "speaker": "duck",
+          "startSec": 11.57,
+          "endSec": 12.31,
+          "text": "How fluffy?",
+          "audioFile": "audio/animatic/s11_06_duck.wav"
+        },
+        {
+          "id": "s11_07_koala",
+          "speaker": "koala",
+          "startSec": 12.61,
+          "endSec": 13.22,
+          "text": "Very.",
+          "audioFile": "audio/animatic/s11_07_koala.wav"
+        },
+        {
+          "id": "s11_08_koala",
+          "speaker": "koala",
+          "startSec": 15.0,
+          "endSec": 17.39,
+          "text": "Something that wakes me up very early.",
+          "audioFile": "audio/animatic/s11_08_koala.wav"
+        },
+        {
+          "id": "s11_09_duck",
+          "speaker": "duck",
+          "startSec": 23.0,
+          "endSec": 23.64,
+          "text": "Who’s that?",
+          "audioFile": "audio/animatic/s11_09_duck.wav"
+        },
+        {
+          "id": "s11_10_duck",
+          "speaker": "duck",
+          "startSec": 30.0,
+          "endSec": 31.18,
+          "text": "…Me?",
+          "audioFile": "audio/animatic/s11_10_duck.wav"
+        },
+        {
+          "id": "s11_11_duck",
+          "speaker": "duck",
+          "startSec": 32.0,
+          "endSec": 32.6,
+          "text": "Dozlo!",
+          "audioFile": "audio/animatic/s11_11_duck.wav"
+        },
+        {
+          "id": "s11_12_koala",
+          "speaker": "koala",
+          "startSec": 32.9,
+          "endSec": 33.51,
+          "text": "Hmm?",
+          "audioFile": "audio/animatic/s11_12_koala.wav"
+        },
+        {
+          "id": "s11_13_duck",
+          "speaker": "duck",
+          "startSec": 36.0,
+          "endSec": 37.87,
+          "text": "I’ve been carrying yellow this whole time!",
+          "audioFile": "audio/animatic/s11_13_duck.wav"
+        },
+        {
+          "id": "s11_14_duck",
+          "speaker": "duck",
+          "startSec": 40.0,
+          "endSec": 41.63,
+          "text": "That’s what you were trying to tell me!",
+          "audioFile": "audio/animatic/s11_14_duck.wav"
+        },
+        {
+          "id": "s11_15_duck",
+          "speaker": "duck",
+          "startSec": 48.0,
+          "endSec": 49.05,
+          "text": "You go in the picture!",
+          "audioFile": "audio/animatic/s11_15_duck.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "A15/A16 seated · three clues by puddle"
+        },
+        {
+          "sec": 15,
+          "text": "Puddle ripple spreads & fades · lean over water"
+        },
+        {
+          "sec": 23,
+          "text": "V5 H5/H6 look at viewer (3s hold) · P13 raise one wing"
+        },
+        {
+          "sec": 43,
+          "text": "B7 delighted flutter · P14 cup wings · tiny yellow feather"
+        },
+        {
+          "sec": 51,
+          "text": "A10 Dozlo makes room · walk home side by side"
+        }
+      ],
+      "worldFx": [
+        {
+          "id": "s11_puddle_ring",
+          "kind": "ripple",
+          "seed": 1101,
+          "startSec": 15,
+          "durationSec": 2.2,
+          "x": 760,
+          "y": 905,
+          "maxRadius": 125,
+          "ringCount": 2
+        },
+        {
+          "id": "s11_yellow_feather",
+          "kind": "driftingLeaf",
+          "seed": 1102,
+          "startSec": 43,
+          "endSec": 47,
+          "start": [
+            680,
+            560
+          ],
+          "end": [
+            680,
+            740
+          ],
+          "swayPx": 45,
+          "swayCycles": 1.6,
+          "scale": 0.75
+        }
+      ]
+    },
+    {
+      "id": "ep01_s12_now_its_home",
+      "title": "12 · Now it's home",
+      "durationSec": 60,
+      "backgroundPath": "",
+      "plate": {
+        "id": "hollow_int",
+        "variant": "golden",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "seated",
+            "mark": "dozlo_table"
+          },
+          {
+            "sec": 40,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_table"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_sit",
+            "mark": "dippa_cushion"
+          },
+          {
+            "sec": 40,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_cushion"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s12_01_duck",
+          "speaker": "duck",
+          "startSec": 0.0,
+          "endSec": 0.92,
+          "text": "You can look now.",
+          "audioFile": "audio/animatic/s12_01_duck.wav"
+        },
+        {
+          "id": "s12_02_duck",
+          "speaker": "duck",
+          "startSec": 4.0,
+          "endSec": 4.59,
+          "text": "Down here!",
+          "audioFile": "audio/animatic/s12_02_duck.wav"
+        },
+        {
+          "id": "s12_03_duck",
+          "speaker": "duck",
+          "startSec": 7.0,
+          "endSec": 8.65,
+          "text": "I brought outside… inside!",
+          "audioFile": "audio/animatic/s12_03_duck.wav"
+        },
+        {
+          "id": "s12_04_duck",
+          "speaker": "duck",
+          "startSec": 11.0,
+          "endSec": 12.21,
+          "text": "A red leaf for our tree…",
+          "audioFile": "audio/animatic/s12_04_duck.wav"
+        },
+        {
+          "id": "s12_05_koala",
+          "speaker": "koala",
+          "startSec": 12.51,
+          "endSec": 13.77,
+          "text": "And there’s our creek.",
+          "audioFile": "audio/animatic/s12_05_koala.wav"
+        },
+        {
+          "id": "s12_06_duck",
+          "speaker": "duck",
+          "startSec": 17.0,
+          "endSec": 18.08,
+          "text": "Is this where I go?",
+          "audioFile": "audio/animatic/s12_06_duck.wav"
+        },
+        {
+          "id": "s12_07_koala",
+          "speaker": "koala",
+          "startSec": 21.0,
+          "endSec": 22.91,
+          "text": "I’ve been saving you a spot.",
+          "audioFile": "audio/animatic/s12_07_koala.wav"
+        },
+        {
+          "id": "s12_08_koala",
+          "speaker": "koala",
+          "startSec": 24.0,
+          "endSec": 25.31,
+          "text": "Can you hold still?",
+          "audioFile": "audio/animatic/s12_08_koala.wav"
+        },
+        {
+          "id": "s12_09_duck",
+          "speaker": "duck",
+          "startSec": 25.61,
+          "endSec": 26.24,
+          "text": "I can.",
+          "audioFile": "audio/animatic/s12_09_duck.wav"
+        },
+        {
+          "id": "s12_10_duck",
+          "speaker": "duck",
+          "startSec": 27.0,
+          "endSec": 28.55,
+          "text": "My feet are trying really hard.",
+          "audioFile": "audio/animatic/s12_10_duck.wav"
+        },
+        {
+          "id": "s12_11_koala",
+          "speaker": "koala",
+          "startSec": 28.85,
+          "endSec": 30.13,
+          "text": "I can see that.",
+          "audioFile": "audio/animatic/s12_11_koala.wav"
+        },
+        {
+          "id": "s12_12_koala",
+          "speaker": "koala",
+          "startSec": 37.0,
+          "endSec": 37.54,
+          "text": "There.",
+          "audioFile": "audio/animatic/s12_12_koala.wav"
+        },
+        {
+          "id": "s12_13_duck",
+          "speaker": "duck",
+          "startSec": 37.84,
+          "endSec": 38.77,
+          "text": "Can I move now?",
+          "audioFile": "audio/animatic/s12_13_duck.wav"
+        },
+        {
+          "id": "s12_14_koala",
+          "speaker": "koala",
+          "startSec": 39.07,
+          "endSec": 39.82,
+          "text": "Yes.",
+          "audioFile": "audio/animatic/s12_14_koala.wav"
+        },
+        {
+          "id": "s12_15_duck",
+          "speaker": "duck",
+          "startSec": 43.0,
+          "endSec": 44.32,
+          "text": "What colors did we find?",
+          "audioFile": "audio/animatic/s12_15_duck.wav"
+        },
+        {
+          "id": "s12_16_duck",
+          "speaker": "duck",
+          "startSec": 45.0,
+          "endSec": 45.61,
+          "text": "Red leaf.",
+          "audioFile": "audio/animatic/s12_16_duck.wav"
+        },
+        {
+          "id": "s12_17_koala",
+          "speaker": "koala",
+          "startSec": 49.0,
+          "endSec": 49.89,
+          "text": "Blue pebble.",
+          "audioFile": "audio/animatic/s12_17_koala.wav"
+        },
+        {
+          "id": "s12_18_duck",
+          "speaker": "duck",
+          "startSec": 53.0,
+          "endSec": 53.49,
+          "text": "Yellow…",
+          "audioFile": "audio/animatic/s12_18_duck.wav"
+        },
+        {
+          "id": "s12_19_koala",
+          "speaker": "koala",
+          "startSec": 54.0,
+          "endSec": 54.56,
+          "text": "Dippa.",
+          "audioFile": "audio/animatic/s12_19_koala.wav"
+        },
+        {
+          "id": "s12_20_duck",
+          "speaker": "duck",
+          "startSec": 57.0,
+          "endSec": 57.93,
+          "text": "Now it’s finished!",
+          "audioFile": "audio/animatic/s12_20_duck.wav"
+        },
+        {
+          "id": "s12_21_koala",
+          "speaker": "koala",
+          "startSec": 59.0,
+          "endSec": 60.04,
+          "text": "Now it’s home.",
+          "audioFile": "audio/animatic/s12_21_koala.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "P19 retrieve board · lift between them · P21 open satchel"
+        },
+        {
+          "sec": 11,
+          "text": "Press red leaf & blue pebble onto board"
+        },
+        {
+          "sec": 17,
+          "text": "P5 hand over yellow feather · touch curled line"
+        },
+        {
+          "sec": 24,
+          "text": "P7 pick up pencil · A16 hold still · P13 raise one wing"
+        },
+        {
+          "sec": 40,
+          "text": "B7 flutter · hang finished board on peg above cushion"
+        },
+        {
+          "sec": 43,
+          "text": "V6 colors recap (holds at leaf, pebble, feather)"
+        }
+      ]
+    },
+    {
+      "id": "ep01_s13_come_knock_again",
+      "title": "13 · Come knock again",
+      "durationSec": 25,
+      "backgroundPath": "",
+      "plate": {
+        "id": "hollow_int",
+        "variant": "golden",
+        "crop": "wide"
+      },
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dozlo_table"
+          },
+          {
+            "sec": 16,
+            "x": 0,
+            "y": 0,
+            "locomotion": "wave",
+            "mark": "dozlo_table"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 0,
+            "y": 0,
+            "locomotion": "idle_stand",
+            "mark": "dippa_cushion"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "s13_01_koala",
+          "speaker": "koala",
+          "startSec": 4.0,
+          "endSec": 5.69,
+          "text": "Time for a little rest.",
+          "audioFile": "audio/animatic/s13_01_koala.wav"
+        },
+        {
+          "id": "s13_02_duck",
+          "speaker": "duck",
+          "startSec": 7.0,
+          "endSec": 7.95,
+          "text": "I’m not tired.",
+          "audioFile": "audio/animatic/s13_02_duck.wav"
+        },
+        {
+          "id": "s13_03_koala",
+          "speaker": "koala",
+          "startSec": 14.0,
+          "endSec": 14.94,
+          "text": "Of course.",
+          "audioFile": "audio/animatic/s13_03_koala.wav"
+        },
+        {
+          "id": "s13_04_koala",
+          "speaker": "koala",
+          "startSec": 16.0,
+          "endSec": 19.44,
+          "text": "Bye-bye, friend. Come knock again soon.",
+          "audioFile": "audio/animatic/s13_04_koala.wav"
+        }
+      ],
+      "animaticNotes": [
+        {
+          "sec": 0,
+          "text": "4s quiet hold beside picture in golden light"
+        },
+        {
+          "sec": 4,
+          "text": "Dozlo yawn · Dippa eyes close swaying upright"
+        },
+        {
+          "sec": 9,
+          "text": "B14 cheek settles against Dozlo's arm"
+        },
+        {
+          "sec": 16,
+          "text": "H5/H6 goodbye wave to viewer · drift to picture · fade at 9:17"
+        }
+      ]
+    }
+  ]
+}

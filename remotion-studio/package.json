@@ -19,8 +19,10 @@
     "sync:plates": "node scripts/world/sync-plates.cjs",
     "render:plates": "remotion render src/index.ts PlatePreview ../docs/world-kit-previews/plate-preview.mp4 --codec=h264 --crf=18",
     "render:fx": "remotion render src/index.ts FxPreview ../docs/world-kit-previews/fx-preview.mp4 --codec=h264 --crf=18",
+    "render:animatic": "remotion render src/index.ts Ep01Animatic ../docs/world-kit-previews/ep01-animatic.mp4 --codec=h264 --crf=22 --scale=0.5",
     "test:plates": "tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .world src/lib/world/plate.ts && node scripts/world/plate.test.cjs && rm -rf .world",
     "test:fx": "tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .world-fx src/lib/world/fx/index.ts && node scripts/world/fx.test.cjs && rm -rf .world-fx",
+    "test:animatic": "node scripts/animatic/animatic.test.cjs",
     "build:engine": "cd ../performance-engine && (test -d node_modules || npm ci --no-audit --no-fund) && npm run build"
   },
   "dependencies": {
