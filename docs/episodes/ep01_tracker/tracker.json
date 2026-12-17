@@ -1654,9 +1654,9 @@
     12,
     13
    ],
-   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/characters/dippa/seated_34/sketch_v1.png",
-   "next": "Todd reviews Dippa seated_34 sketch_v1 before Phase 4 layered cut-out parts.",
-   "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her).",
+   "where": "gemini/ep01-world-kit-p1b-concepts \u00b7 world-kit/characters/dippa/seated_34/sketch_v2.png",
+   "next": "Todd reviews Dippa seated_34 sketch_v2 (exact 3/4 left-facing angle) before Phase 4 cut-out parts & assembled fit_preview.png.",
+   "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch).",
    "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
@@ -1672,9 +1672,9 @@
     1,
     2
    ],
-   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/hollow_ext/concept_v1.png",
-   "next": "Todd reviews Phase 1 concept_v1 before final 2880x1620 layers.",
-   "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+   "where": "gemini/ep01-world-kit-p1b-concepts \u00b7 world-kit/plates/ep01/hollow_ext/concept_v2.png",
+   "next": "Todd reviews Phase 1b concept_v2 (~545 px tall door + round wooden knob + separatePieces) before final layers.",
+   "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py. Phase 1b concept_v2 + concept_v2_marks delivered: door scaled to ~545 px tall (~10% taller than 495 px Dozlo), round wooden door knob added opposite hinges, separatePieces added & outlined.",
    "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
@@ -1691,9 +1691,9 @@
     12,
     13
    ],
-   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/hollow_int/concept_v1.png",
-   "next": "Todd reviews Phase 1 concept_v1 (curved hollow + red/blue/yellow window view) before final layers.",
-   "notes": "bg_playroom.jpg exists but is a playroom, not the hollow. Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+   "where": "gemini/ep01-world-kit-p1b-concepts \u00b7 world-kit/plates/ep01/hollow_int/concept_v2.png \u00b7 concept_golden_v1.png",
+   "next": "Todd reviews Phase 1b concept_v2 (cushion beside table, clear sightline) and concept_golden_v1 before final layers.",
+   "notes": "bg_playroom.jpg exists but is a playroom, not the hollow. Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py. Phase 1b concept_v2 + concept_golden_v1 + concept_v2_marks delivered: cushion moved clearly beside low table with unobstructed sightline, golden late-afternoon variant delivered, separatePieces added & outlined.",
    "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
@@ -1746,9 +1746,9 @@
     8,
     9
    ],
-   "where": "gemini/ep01-world-kit-p1-concepts \u00b7 world-kit/plates/ep01/glade/concept_v1.png",
-   "next": "Todd reviews Phase 1 concept_v1 (wattle corner isolated right, canopy corner 0.185% yellow < 0.2%) before final layers.",
-   "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; canopy yellow share 0.185% passes check_kit.py.",
+   "where": "gemini/ep01-world-kit-p1b-concepts \u00b7 world-kit/plates/ep01/glade/concept_v2.png",
+   "next": "Todd reviews Phase 1b concept_v2 (steeply sloping ~480 px log + reachable 0.000% yellow canopy) before final layers.",
+   "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; canopy yellow share 0.185% passes check_kit.py. Phase 1b concept_v2 + concept_v2_marks delivered: steeply sloping log (~475-480 px rise), low reachable cool blue-green canopy corner measuring 0.000% yellow (down from 0.185%), separatePieces added & outlined.",
    "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
@@ -2696,6 +2696,12 @@
    "who": "Gemini \u00b7 world-kit Phase 1",
    "did": "Delivered Phase 1 concepts on gemini/ep01-world-kit-p1-concepts: 6 flat 1920x1080 location concepts + concept_v1_marks overlays, Dippa seated_34 sketch_v1, finished sample prop blue_pebble (1x, @2x, edge, wet), first STYLE_GUIDE.md with palette/lighting visuals, and updated contact_sheet.png. All check_kit.py checks pass (glade.concept.canopy 0.185% yellow, puddle_bend.concept 0.000% yellow).",
    "next": "Todd reviews Phase 1 concepts, Dippa sketch, blue_pebble sample, and STYLE_GUIDE.md before Phase 2 final 2880x1620 layered plates begin."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Gemini \u00b7 world-kit Phase 1b",
+   "did": "Delivered Phase 1b concept revisions on gemini/ep01-world-kit-p1b-concepts: hollow_ext concept_v2 (~545 px tall round green door + round wooden knob), hollow_int concept_v2 (cushion clearly beside table) + concept_golden_v1 (late-afternoon variant), glade concept_v2 (steeply sloping ~480 px log + reachable cool canopy measuring 0.000% yellow), Dippa seated_34 sketch_v2 (exact 3/4 left angle; fit_preview restored to assembly placeholder), and separatePieces added to all 6 plate.json files + outlined on concept_v2_marks.png and enforced in check_kit.py.",
+   "next": "Todd reviews Phase 1b v2 concepts, golden variant, and Dippa sketch_v2 before Phase 2 final layered plates begin."
   }
  ]
 }

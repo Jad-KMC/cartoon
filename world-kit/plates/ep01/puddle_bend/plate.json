@@ -167,5 +167,19 @@
   ],
   "concept": "concept_v1.png",
   "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+  "separatePieces": [
+    {
+      "id": "puddle_water",
+      "kind": "set_layer",
+      "layerOrProp": "masks/water.png",
+      "interaction": "mirror-still shallow puddle surface (~520x120) for Dippa's reflection reveal"
+    },
+    {
+      "id": "yellow_feather",
+      "kind": "prop",
+      "layerOrProp": "yellow_feather",
+      "interaction": "Dippa's tiny loose down feather passed to Dozlo"
+    }
+  ]
 }
