@@ -346,6 +346,15 @@
 <ImageAsset file="assets/eye_sleepy_near_lid_095.png" name="eye_sleepy_near_lid_095" id="0:52137"/>
 <ImageAsset file="assets/eye_sleepy_near_pupil.png" name="eye_sleepy_near_pupil" id="0:52138"/>
 <ImageAsset file="assets/eye_sleepy_near_white.png" name="eye_sleepy_near_white" id="0:52139"/>
+    <ImageAsset file="assets/grip_keys/duck_body0.png" name="duck_body0" id="0:60002"/>
+    <ImageAsset file="assets/grip_keys/duck_body1.png" name="duck_body1" id="0:60003"/>
+    <ImageAsset file="assets/grip_keys/duck_body2.png" name="duck_body2" id="0:60004"/>
+    <ImageAsset file="assets/grip_keys/duck_body3.png" name="duck_body3" id="0:60005"/>
+    <ImageAsset file="assets/grip_keys/duck_body4.png" name="duck_body4" id="0:60006"/>
+    <ImageAsset file="assets/grip_keys/duck_body5.png" name="duck_body5" id="0:60007"/>
+    <ImageAsset file="assets/grip_keys/duck_body6.png" name="duck_body6" id="0:60008"/>
+    <ImageAsset file="assets/grip_keys/duck_body7.png" name="duck_body7" id="0:60009"/>
+    <ImageAsset file="assets/grip_keys/duck_body8.png" name="duck_body8" id="0:60010"/>
     <ViewModel defaultInstanceId="0:41" name="DuckRigVM" id="0:40">
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
         <ViewModelPropertyNumber name="emotionState" id="0:43"/>
@@ -364,6 +373,16 @@
 <ViewModelPropertyNumber name="browL" id="0:57"/>
 <ViewModelPropertyNumber name="browDrop" id="0:58"/>
         <ViewModelPropertyNumber name="bodyLean" id="0:70"/>
+        <ViewModelPropertyNumber name="reachRX" id="0:60"/>
+        <ViewModelPropertyNumber name="reachRY" id="0:61"/>
+        <ViewModelPropertyNumber name="reachRWeight" id="0:62"/>
+        <ViewModelPropertyNumber name="reachLX" id="0:63"/>
+        <ViewModelPropertyNumber name="reachLY" id="0:64"/>
+        <ViewModelPropertyNumber name="reachLWeight" id="0:65"/>
+        <ViewModelPropertyNumber name="gripR" id="0:66"/>
+        <ViewModelPropertyNumber name="gripL" id="0:67"/>
+        <ViewModelPropertyNumber name="hideNativeProps" id="0:68"/>
+        <ViewModelPropertyNumber name="socketPass" id="0:69"/>
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
@@ -381,17 +400,30 @@
 <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:57"/>
 <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:58"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:70"/>
+            <ViewModelInstanceNumber propertyValue="422.0" viewModelPropertyId="0:60"/>
+            <ViewModelInstanceNumber propertyValue="516.0" viewModelPropertyId="0:61"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:62"/>
+            <ViewModelInstanceNumber propertyValue="274.0" viewModelPropertyId="0:63"/>
+            <ViewModelInstanceNumber propertyValue="512.0" viewModelPropertyId="0:64"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:65"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="0:66"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="0:67"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:68"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:69"/>
         </ViewModelInstance>
     </ViewModel>
 
     <Artboard defaultStateMachineId="0:700" viewModelId="0:40" viewModelInstanceId="0:41" styleId="0:5" width="720" height="720" name="DuckRig" id="0:2">
+        <Solo id="0:60000" activeComponentId="0:60001"><Node id="0:60001"/><Node id="0:60065" name="gripR"><TranslationConstraint targetId="0:60024"/><RotationConstraint targetId="0:60024"/><Node rotation="-2.6586"><Shape x="-82" y="43"><Rectangle width="7" height="7"/><Fill><SolidColor colorValue="FFFF00FF"/></Fill></Shape><Shape x="-58" y="43"><Rectangle width="7" height="7"/><Fill><SolidColor colorValue="FF00FFFF"/></Fill></Shape></Node></Node><Node id="0:60129" name="gripL"><TranslationConstraint targetId="0:60079"/><RotationConstraint targetId="0:60079"/><Node rotation="2.6586" scaleY="-1"><Shape x="-82" y="43"><Rectangle width="7" height="7"/><Fill><SolidColor colorValue="FFFF00FF"/></Fill></Shape><Shape x="-58" y="43"><Rectangle width="7" height="7"/><Fill><SolidColor colorValue="FF00FFFF"/></Fill></Shape></Node></Node></Solo>
         <LayoutComponentStyle name="Artboard Style" id="0:5"/>
         <!-- 1. SKELETON -->
         <Node x="0" y="0" name="RigRoot" id="0:210">
             <Node x="310.0" y="615.0" name="FootTargetL" id="0:220"/>
             <Node x="398.0" y="621.0" name="FootTargetR" id="0:221"/>
-            <Node x="274.0" y="512.0" name="WingTargetL" id="0:222"/>
-            <Node x="422.0" y="516.0" name="WingTargetR" id="0:223"/>
+            <Node x="274.0" y="512.0" name="WingTargetL" id="0:222"><TranslationConstraint targetId="0:60066" strength="0"><DataBindContext sourcePathIds="0:40-0:65" propertyKey="172"/></TranslationConstraint></Node>
+            <Node name="ReachTargetL" id="0:60066" x="274.0" y="512.0"><DataBindContext sourcePathIds="0:40-0:63" propertyKey="13"/><DataBindContext sourcePathIds="0:40-0:64" propertyKey="14"/></Node>
+            <Node x="422.0" y="516.0" name="WingTargetR" id="0:223"><TranslationConstraint targetId="0:60011" strength="0"><DataBindContext sourcePathIds="0:40-0:62" propertyKey="172"/></TranslationConstraint></Node>
+            <Node name="ReachTargetR" id="0:60011" x="422.0" y="516.0"><DataBindContext sourcePathIds="0:40-0:60" propertyKey="13"/><DataBindContext sourcePathIds="0:40-0:61" propertyKey="14"/></Node>
 
             <RootBone x="356.0" y="504.0" length="74.0" rotation="-1.5707963" name="PelvisBone" id="0:230">
                 <RootBone x="28.00" y="-40.00" length="72.0" rotation="3.1415927" name="ThighLBone" id="0:240">
@@ -414,14 +446,14 @@
                 <Bone length="140.0" rotation="0" name="TorsoBone" id="0:231">
                     <RootBone x="34.00" y="58.00" length="96" rotation="1.570796" name="GrabArmBone" id="0:265"/>
 
-                    <RootBone x="34.00" y="58.00" length="61.61" rotation="2.912361" name="UpperWingRBone" id="0:260">
+                    <RootBone x="34.00" y="58.00" length="61.61" rotation="2.912361" name="UpperWingRBone" id="0:260"><Node id="0:60024"/>
                         <Bone length="60.30" rotation="0.328901" name="ForeWingRBone" id="0:261">
                             <IKConstraint targetId="0:223" parentBoneCount="1" invertDirection="true" name="WingRIK" id="0:262"/>
                             <Node x="60.30" y="0" rotation="0" name="WingTipRNode" id="0:263"/>
                         </Bone>
                     </RootBone>
 
-                    <RootBone x="34.00" y="-68.00" length="59.67" rotation="3.378441" name="UpperWingLBone" id="0:270">
+                    <RootBone x="34.00" y="-68.00" length="59.67" rotation="3.378441" name="UpperWingLBone" id="0:270"><Node id="0:60079"><Node id="0:60080" rotation="2.423"/></Node>
                         <Bone length="58.00" rotation="-0.236849" name="ForeWingLBone" id="0:271">
                             <IKConstraint targetId="0:222" parentBoneCount="1" invertDirection="true" name="WingLIK" id="0:272"/>
                             <Node x="58.00" y="0" rotation="0" name="WingTipLNode" id="0:273"/>
@@ -440,7 +472,7 @@
 
 
         <!-- [LAYER 2] NEAR / RIGHT SOFT-MESH WING (IN FRONT OF SATCHEL STRAP & BANDANA!) -->
-        <Solo activeComponentId="0:310" name="WingNearModeSolo" id="0:309">
+        <Solo id="0:60012" activeComponentId="0:309"><Solo activeComponentId="0:310" name="WingNearModeSolo" id="0:309">
             <Image x="422" y="458" assetId="0:103" name="WingNearSoft" id="0:310">
                 <Mesh triangleIndexBytes="AAEQABAPAQIDAQMQDxARDxEOEAMEEAQRDhESDhINEQQFEQUSDRITDRMMEgUGEgYTDBMUDBQLEwYHEwcUCxQJCwkKFAcIFAgJ" name="WingRMesh" id="0:311">
     <ContourMeshVertex x="-47.88" y="-85.88" u="0" v="0"><Weight values="255" indices="1"/></ContourMeshVertex>
@@ -475,10 +507,10 @@
                     <TranslationConstraint targetId="0:265" strength="1" name="GrabPos"/>
                     <RotationConstraint targetId="0:265" strength="1" copyFactor="1" offset="true" name="GrabRot"/>
                     <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:152" name="WingThumbFrontImg" id="0:302"/>
-                    <Solo name="BlockOwnership" id="0:315" activeComponentId="0:316">
+                    <Solo id="0:60137" activeComponentId="0:60139"><Node id="0:60139"><Solo name="BlockOwnership" id="0:315" activeComponentId="0:316">
                         <Node name="Empty" id="0:316"/>
                         <Image x="-92.0" y="27.5" scaleX="0.60" scaleY="0.60" rotation="0.23" assetId="0:153" name="BlueTriangleBlockImg" id="0:306"/>
-                    </Solo>
+                    </Solo></Node><Node id="0:60138"/></Solo>
                     <Image x="-31.8" y="35.0" scaleX="0.62" scaleY="0.54" assetId="0:151" name="WingGripBodyImg" id="0:307"/>
                 </Node>
             </Node>
@@ -487,7 +519,7 @@
                 <RotationConstraint targetId="0:260" strength="0.72" copyFactor="1" offset="true" name="FlyWingRRot"/>
                 <Image x="58" y="-52" scaleX="0.82" scaleY="0.82" rotation="0.16" assetId="0:105" name="FlyWingRightImg" id="0:313"/>
             </Node>
-        </Solo>
+        </Solo><Node id="0:60014"><TranslationConstraint targetId="0:60024"/><RotationConstraint targetId="0:60024"/><Node rotation="-2.6586"><Solo x="-31.8" y="35" scaleX="0.62" scaleY="0.54" id="0:60013" activeComponentId="0:60015"><Image assetId="0:60002" id="0:60015" name="GripR0"/><Image assetId="0:60003" id="0:60016" name="GripR1"/><Image assetId="0:60004" id="0:60017" name="GripR2"/><Image assetId="0:60005" id="0:60018" name="GripR3"/><Image assetId="0:60006" id="0:60019" name="GripR4"/><Image assetId="0:60007" id="0:60020" name="GripR5"/><Image assetId="0:60008" id="0:60021" name="GripR6"/><Image assetId="0:60009" id="0:60022" name="GripR7"/><Image assetId="0:60010" id="0:60023" name="GripR8"/></Solo></Node></Node></Solo>
 
         <!-- [LAYER 3] HEAD VISUAL (+10% WIDER EYES, LOWER BEAK y=-1, RAISED +16px ABOVE NECK!) -->
         <Node x="0" y="0" rotation="1.5707963" name="HeadVisual" id="0:320">
@@ -1553,7 +1585,7 @@
         </Node>
 
         <!-- [LAYER 12] FAR / LEFT SOFT-MESH WING -->
-        <Solo activeComponentId="0:390" name="WingFarModeSolo" id="0:389">
+        <Solo id="0:60067" activeComponentId="0:389"><Solo activeComponentId="0:390" name="WingFarModeSolo" id="0:389">
             <Image x="278" y="458" assetId="0:102" name="WingFarSoft" id="0:390">
                 <Mesh triangleIndexBytes="AAEQABAPAQIDAQMQDxARDxEOEAMEEAQRDhESDhINEQQFEQUSDRITDRMMEgUGEgYTDBMUDBQLEwYHEwcUCxQJCwkKFAcIFAgJ" name="WingLMesh" id="0:391">
     <ContourMeshVertex x="-47.12" y="-82.08" u="0" v="0"><Weight values="255" indices="1"/></ContourMeshVertex>
@@ -1585,7 +1617,8 @@
             </Image>
             <Node name="WaveAnchor" id="0:394">
                 <TranslationConstraint targetId="0:270" strength="1" name="WaveShoulder"/>
-                <Image x="-40" y="-35" scaleX="0.90" scaleY="0.90" assetId="0:154" name="Wave" id="0:395"/>
+                <Solo id="0:60081" activeComponentId="0:395"><Image x="-40" y="-35" scaleX="0.90" scaleY="0.90" assetId="0:154" name="Wave" id="0:395"/><Node id="0:60082"><RotationConstraint targetId="0:60080" strength="0"><DataBindContext sourcePathIds="0:40-0:65" propertyKey="172"/></RotationConstraint><Image x="-40" y="-35" scaleX="0.90" scaleY="0.90" assetId="0:154" name="ReachingWave" id="0:60083" />
+            </Node></Solo>
             </Node>
             <Node name="PointAnchor" id="0:396">
                 <TranslationConstraint targetId="0:270" strength="1" name="PointShoulder"/>
@@ -1596,7 +1629,7 @@
                 <RotationConstraint targetId="0:270" strength="0.72" copyFactor="1" offset="true" name="FlyWingLRot"/>
                 <Image x="-76" y="-54" scaleX="0.82" scaleY="0.82" rotation="-0.18" assetId="0:104" name="FlyWingLeftImg" id="0:393"/>
             </Node>
-        </Solo>
+        </Solo><Node id="0:60069"><TranslationConstraint targetId="0:60079"/><RotationConstraint targetId="0:60079"/><Node rotation="2.6586" scaleY="-1"><Solo x="-31.8" y="35" scaleX="0.62" scaleY="0.54" id="0:60068" activeComponentId="0:60070"><Image assetId="0:60002" id="0:60070" name="GripL0"/><Image assetId="0:60003" id="0:60071" name="GripL1"/><Image assetId="0:60004" id="0:60072" name="GripL2"/><Image assetId="0:60005" id="0:60073" name="GripL3"/><Image assetId="0:60006" id="0:60074" name="GripL4"/><Image assetId="0:60007" id="0:60075" name="GripL5"/><Image assetId="0:60008" id="0:60076" name="GripL6"/><Image assetId="0:60009" id="0:60077" name="GripL7"/><Image assetId="0:60010" id="0:60078" name="GripL8"/></Solo></Node></Node></Solo>
 
         <!-- [LAYER 13 — VERY BOTTOM] GROUND CONTACT SHADOW -->
         <Shape x="352" y="656" name="GroundShadow" id="0:399">
@@ -46029,6 +46062,51 @@
 </LinearAnimation>
 
         <!-- ==================== STATE MACHINE (MainRig) ==================== -->
+        <LinearAnimation duration="1" name="GripModeR0" id="0:60026"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:309"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR1" id="0:60028"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR2" id="0:60030"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR3" id="0:60032"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR4" id="0:60034"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR5" id="0:60036"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR6" id="0:60038"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR7" id="0:60040"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR8" id="0:60042"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeR9" id="0:60044"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60014"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR0" id="0:60047"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60015"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR1" id="0:60049"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60016"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR2" id="0:60051"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60017"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR3" id="0:60053"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60018"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR4" id="0:60055"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60019"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR5" id="0:60057"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60020"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR6" id="0:60059"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60021"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR7" id="0:60061"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60022"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyR8" id="0:60063"><KeyedObject objectId="0:60013"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60023"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="WaveReach0" id="0:60085"><KeyedObject objectId="0:60081"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:395"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="WaveReach1" id="0:60087"><KeyedObject objectId="0:60081"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60082"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL0" id="0:60090"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:389"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL1" id="0:60092"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL2" id="0:60094"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL3" id="0:60096"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL4" id="0:60098"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL5" id="0:60100"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL6" id="0:60102"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL7" id="0:60104"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL8" id="0:60106"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripModeL9" id="0:60108"><KeyedObject objectId="0:60067"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60069"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL0" id="0:60111"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60070"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL1" id="0:60113"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60071"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL2" id="0:60115"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60072"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL3" id="0:60117"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60073"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL4" id="0:60119"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60074"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL5" id="0:60121"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60075"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL6" id="0:60123"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60076"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL7" id="0:60125"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60077"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="GripKeyL8" id="0:60127"><KeyedObject objectId="0:60068"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60078"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="SocketReplay0" id="0:60131"><KeyedObject objectId="0:60000"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60001"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="SocketReplay1" id="0:60133"><KeyedObject objectId="0:60000"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60065"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="SocketReplay2" id="0:60135"><KeyedObject objectId="0:60000"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60129"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="NativeProps0" id="0:60141"><KeyedObject objectId="0:60137"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60139"/></KeyedProperty></KeyedObject></LinearAnimation>
+        <LinearAnimation duration="1" name="NativeProps1" id="0:60143"><KeyedObject objectId="0:60137"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:60138"/></KeyedProperty></KeyedObject></LinearAnimation>
         <StateMachine name="MainRig" id="0:700">
             <StateMachineLayer name="LocomotionLayer">
                 <AnyState x="160" y="-140">
@@ -46443,6 +46521,550 @@
             <BlendAnimation1D value="-1" animationId="0:65011"/><BlendAnimation1D value="0" animationId="0:65012"/><BlendAnimation1D value="1" animationId="0:65013"/>
         </BlendState1DViewModel>
     </StateMachineLayer>
-        </StateMachine>
+        <StateMachineLayer name="GripModeR" id="0:60025">
+                <AnyState>
+                    <StateTransition stateToId="0:60027">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="-1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60029">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60031">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60033">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60035">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60037">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="4" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60039">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="5" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60041">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="6" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60043">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="7" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60045">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="8" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState>
+                    <StateTransition stateToId="0:60027" />
+                </EntryState>
+                <AnimationState animationId="0:60026" id="0:60027" x="0" y="100" />
+                <AnimationState animationId="0:60028" id="0:60029" x="150" y="100" />
+                <AnimationState animationId="0:60030" id="0:60031" x="300" y="100" />
+                <AnimationState animationId="0:60032" id="0:60033" x="450" y="100" />
+                <AnimationState animationId="0:60034" id="0:60035" x="600" y="100" />
+                <AnimationState animationId="0:60036" id="0:60037" x="750" y="100" />
+                <AnimationState animationId="0:60038" id="0:60039" x="900" y="100" />
+                <AnimationState animationId="0:60040" id="0:60041" x="1050" y="100" />
+                <AnimationState animationId="0:60042" id="0:60043" x="1200" y="100" />
+                <AnimationState animationId="0:60044" id="0:60045" x="1350" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="GripKeyR" id="0:60046">
+                <AnyState>
+                    <StateTransition stateToId="0:60048">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60050">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60052">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60054">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60056">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="4" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60058">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="5" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60060">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="6" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60062">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="7" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60064">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:66" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="8" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState>
+                    <StateTransition stateToId="0:60048" />
+                </EntryState>
+                <AnimationState animationId="0:60047" id="0:60048" x="0" y="100" />
+                <AnimationState animationId="0:60049" id="0:60050" x="150" y="100" />
+                <AnimationState animationId="0:60051" id="0:60052" x="300" y="100" />
+                <AnimationState animationId="0:60053" id="0:60054" x="450" y="100" />
+                <AnimationState animationId="0:60055" id="0:60056" x="600" y="100" />
+                <AnimationState animationId="0:60057" id="0:60058" x="750" y="100" />
+                <AnimationState animationId="0:60059" id="0:60060" x="900" y="100" />
+                <AnimationState animationId="0:60061" id="0:60062" x="1050" y="100" />
+                <AnimationState animationId="0:60063" id="0:60064" x="1200" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="WaveReach" id="0:60084">
+                <AnyState>
+                    <StateTransition stateToId="0:60086">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:65" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60088">
+                        <TransitionViewModelCondition opValue="notEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:65" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState>
+                    <StateTransition stateToId="0:60086" />
+                </EntryState>
+                <AnimationState animationId="0:60085" id="0:60086" x="0" y="100" />
+                <AnimationState animationId="0:60087" id="0:60088" x="150" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="GripModeL" id="0:60089">
+                <AnyState>
+                    <StateTransition stateToId="0:60091">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="-1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60093">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60095">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60097">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60099">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60101">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="4" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60103">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="5" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60105">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="6" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60107">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="7" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60109">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="8" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState>
+                    <StateTransition stateToId="0:60091" />
+                </EntryState>
+                <AnimationState animationId="0:60090" id="0:60091" x="0" y="100" />
+                <AnimationState animationId="0:60092" id="0:60093" x="150" y="100" />
+                <AnimationState animationId="0:60094" id="0:60095" x="300" y="100" />
+                <AnimationState animationId="0:60096" id="0:60097" x="450" y="100" />
+                <AnimationState animationId="0:60098" id="0:60099" x="600" y="100" />
+                <AnimationState animationId="0:60100" id="0:60101" x="750" y="100" />
+                <AnimationState animationId="0:60102" id="0:60103" x="900" y="100" />
+                <AnimationState animationId="0:60104" id="0:60105" x="1050" y="100" />
+                <AnimationState animationId="0:60106" id="0:60107" x="1200" y="100" />
+                <AnimationState animationId="0:60108" id="0:60109" x="1350" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="GripKeyL" id="0:60110">
+                <AnyState>
+                    <StateTransition stateToId="0:60112">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60114">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60116">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60118">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60120">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="4" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60122">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="5" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60124">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="6" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60126">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="7" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60128">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:67" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="8" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState>
+                    <StateTransition stateToId="0:60112" />
+                </EntryState>
+                <AnimationState animationId="0:60111" id="0:60112" x="0" y="100" />
+                <AnimationState animationId="0:60113" id="0:60114" x="150" y="100" />
+                <AnimationState animationId="0:60115" id="0:60116" x="300" y="100" />
+                <AnimationState animationId="0:60117" id="0:60118" x="450" y="100" />
+                <AnimationState animationId="0:60119" id="0:60120" x="600" y="100" />
+                <AnimationState animationId="0:60121" id="0:60122" x="750" y="100" />
+                <AnimationState animationId="0:60123" id="0:60124" x="900" y="100" />
+                <AnimationState animationId="0:60125" id="0:60126" x="1050" y="100" />
+                <AnimationState animationId="0:60127" id="0:60128" x="1200" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="SocketReplay" id="0:60130">
+                <AnyState>
+                    <StateTransition stateToId="0:60132">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:69" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60134">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:69" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60136">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:69" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState>
+                    <StateTransition stateToId="0:60132" />
+                </EntryState>
+                <AnimationState animationId="0:60131" id="0:60132" x="0" y="100" />
+                <AnimationState animationId="0:60133" id="0:60134" x="150" y="100" />
+                <AnimationState animationId="0:60135" id="0:60136" x="300" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="NativeProps" id="0:60140">
+                <AnyState>
+                    <StateTransition stateToId="0:60142">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:68" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:60144">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:68" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <EntryState>
+                    <StateTransition stateToId="0:60142" />
+                </EntryState>
+                <AnimationState animationId="0:60141" id="0:60142" x="0" y="100" />
+                <AnimationState animationId="0:60143" id="0:60144" x="150" y="100" />
+            </StateMachineLayer>
+            </StateMachine>
     </Artboard>
 </Rive>

@@ -1196,6 +1196,10 @@ def build_rml(output=OUT_RML):
     </Artboard>
 </Rive>
 '''
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from grips import install
+    rml = install(rml, "duck")
     with open(output, "w", encoding="utf-8") as f:
         f.write(rml)
     print(f"Wrote {output} ({len(rml.encode())} bytes)")

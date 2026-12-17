@@ -203,5 +203,9 @@ parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(la
 scene = (project / 'production.rml.in').read_text()
 for key, content in parts.items():
     scene = scene.replace('@'+key+'@', content)
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from grips import install
+scene = install(scene, "koala")
 ET.fromstring(scene)
 (project / 'scene.rml').write_text(scene)
