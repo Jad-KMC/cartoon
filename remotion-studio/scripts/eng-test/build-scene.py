@@ -77,6 +77,8 @@ scene = {
         P('d.spot', 'duck', 7600, 1800, 'look_at', target=pt(*pick), intensity=0.9),
         P('d.brows', 'duck', 7800, 2000, 'react', overrides=[{'channel': 'browL', 'value': 0.8, 'easeInMs': 250, 'easeOutMs': 400},
                                                              {'channel': 'browR', 'value': 0.8, 'easeInMs': 250, 'easeOutMs': 400}]),
+        # Lean in toward the feather (the automatic lean from a look is small, so author it): positive = toward her forward direction.
+        P('d.lean', 'duck', 7600, 2200, 'react', overrides=[{'channel': 'bodyLean', 'value': 0.7, 'easeInMs': 500, 'easeOutMs': 600}]),
         P('d.turn', 'duck', 9800, 8200, 'look_at', target=eyes('koala'), intensity=0.7),
         # 20-25 s: Dippa picks up the feather and presents it; 25-30 s: Dozlo takes it with his free (left) paw, thanks her,
         # then sets it back on the table. The pencil stays in his right paw.
@@ -91,7 +93,7 @@ scene = {
         P('d.dozlo', 'duck', 18000, 11800, 'hold_focus', target=eyes('koala')),
         # 30-35 s: a buzz from offscreen right. Dippa snaps eyes and head; Dozlo's eyes go first, head follows slowly.
         P('d.buzz', 'duck', BUZZ, 4200, 'look_at', target=pt(1700, 330), intensity=1.0),
-        P('k.buzz', 'koala', BUZZ, 4200, 'hold_focus', target=pt(1700, 330)),  # eyes only: Dozlo's head turn is not wired yet
+        P('k.buzz', 'koala', BUZZ + 450, 3750, 'hold_focus', target=pt(1700, 330)),  # eyes only: Dozlo's head turn is not wired yet
         # 35-40 s: Dippa turns to the viewer (the approved +0.35 look) and holds it.
         P('d.viewer', 'duck', 35000, 4900, 'hold_focus', target={'kind': 'viewer'})],
 }
