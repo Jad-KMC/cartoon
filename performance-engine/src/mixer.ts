@@ -25,6 +25,7 @@ import {REACH_CALIBRATION, ReachCalibration, ReachGoal, aim, beyondReach, postur
 import {ActorId, CharacterKeyframe, PerformanceScene} from './types';
 
 export const MIXER_VERSION = 1;
+const UNLEARNED_PX = 35;
 
 export const MIXER_CHANNELS = ['gazeX', 'gazeY', 'headTurn', 'headTilt', 'headPitch', 'bodyLean', 'breath',
   'lidL', 'lidR', 'browL', 'browR', 'mouthCurve',
@@ -89,7 +90,7 @@ export function propHandsOf(scene: PerformanceScene, resolved: Resolved): PropHa
     const give = resolved.events.find(e => e.id === h.event);
     if (h.support) (out[h.prop] ??= []).push({ms: h.support.pickup.ms, actor: h.from, side: give ? handSide(give) : 'R'});
     (out[h.prop] ??= []).push({ms: h.transferMs, actor: h.to, side: reaching ? handSide(reaching) : 'R'});
-    if (h.support) (out[h.prop] ??= []).push({ms: h.support.setDown.ms, actor: null, side: 'R'});
+    if (h.support?.setDown) (out[h.prop] ??= []).push({ms: h.support.setDown.ms, actor: null, side: 'R'});
   }
   return out;
 }
@@ -105,7 +106,9 @@ class Track {
   constructor(readonly rest = 0) {}
   add(t0: number, dur: number, to: number | ((t: number) => number), src: string, overshoot = 0) {
     this.segs.push({t0, dur: Math.max(1, dur), to: typeof to === 'number' ? () => to : to, overshoot, src});
-    this.segs.sort((a, b) => a.t0 - b.t0 || a.src.localeCompare(b.src));
+    // At the same instant a release goes first, so a look that starts as another ends wins.
+    const rank = (x: {src: string}) => x.src.startsWith('release:') ? 0 : 1;
+    this.segs.sort((a, b) => a.t0 - b.t0 || rank(a) - rank(b) || a.src.localeCompare(b.src));
     this.from.clear();
   }
   private index(t: number) {
@@ -176,6 +179,33 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     return undefined;
   };
 
+  // Feet must not slide: a character only travels while a locomotion with a known stride plays, at that stride's pace.
+  const STATIONARY = new Set(['idle_stand', 'seated', 'sit_down', 'stand_up']);
+  for (const actor of (['koala', 'duck'] as ActorId[])) {
+    const keys = scene.characters?.[actor] ?? [];
+    keys.forEach((a, i) => {
+      const b = keys[i + 1];
+      if (!b || b.sec <= a.sec) return;
+      const dist = Math.abs(b.x - a.x), secs = b.sec - a.sec, scale = a.scale ?? 1;
+      if (dist < 1) return;
+      const stride = contract.rigs[actor].stride?.[a.locomotion];
+      const code = mode === 'plan' ? 'W_FOOT_SLIDE' : 'E_FOOT_SLIDE';
+      if (STATIONARY.has(a.locomotion)) {
+        diagnostics.push({scene: resolved.scene, actor, timeMs: Math.round(a.sec * 1000), code, field: 'locomotion',
+          message: `${actor} moves ${Math.round(dist)} px between ${a.sec} s and ${b.sec} s while ${a.locomotion} plays, so its feet slide.`,
+          fix: 'Key a walking locomotion (walk_calm) on the key where the move starts, and idle on the key where it ends.'});
+      } else if (stride) {
+        const allowed = stride.pxPerSec * scale * 1.15;
+        if (dist / secs > allowed) {
+          const need = dist / (stride.pxPerSec * scale * 1.15);
+          diagnostics.push({scene: resolved.scene, actor, timeMs: Math.round(a.sec * 1000), code, field: 'locomotion',
+            message: `${actor} travels ${Math.round(dist / secs)} px/s during ${a.locomotion} (${a.sec} s to ${b.sec} s), but a cycle that keeps its planted foot still covers ${Math.round(stride.pxPerSec * scale)} px/s.`,
+            fix: `Make the walk at least ${need.toFixed(1)} s long, start it ${Math.round(dist - allowed * secs)} px closer, or accept foot slide with --mode plan.`});
+        }
+      }
+    });
+  }
+
   const cal = opts.reach ?? REACH_CALIBRATION;
   const postureAt = (actor: ActorId, ms: number) => postureOf(scene.characters[actor]?.filter(k => k.sec * 1000 <= ms).at(-1)?.locomotion);
 
@@ -233,7 +263,9 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     for (const e of looks) {
       const g = groups.at(-1);
       const same = g && canonical({...g.target, mode: undefined}) === canonical({...e.target!, mode: undefined});
-      if (g && e.startMs < g.end) {
+      // Looks at the same target that touch end to start are one look: releasing to rest at the seam would
+      // pull the eyes off the target while the head stays on it (the eyes then look away from the target).
+      if (g && (e.startMs < g.end || (same && e.startMs === g.end))) {
         if (!same) {
           diagnostics.push({scene: resolved.scene, actor, event: e.id, timeMs: e.startMs, code: 'E_ATTENTION_CONFLICT', field: 'target',
             message: `"${g.ids.at(-1)}" and "${e.id}" ask ${actor} to look at different things between ${e.startMs} and ${Math.min(g.end, e.endMs)} ms.`,
@@ -561,11 +593,20 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     // Evaluate once over the scene so saturation is reported at plan time, not first use.
     for (let ms = 0; ms < durationMs; ms += 10) valueAt(ms);
     // A goal past the arm's envelope cannot be fixed by calibration: say how far to move.
-    const unreachable = new Set<string>();
+    const unreachable = new Set<string>(), unlearned = new Set<string>();
     for (let ms = 0; ms < durationMs; ms += 10) for (const g of goalAt(ms)) {
       const past = beyondReach(cal, reachKey(actor, g.side, g.posture), g);
       const src = hands[g.side].weight.source(ms).replace(/^release:/, '');
       const id = g.side + ':' + src;
+      // A goal far from every measured socket on this arm is extrapolated: the capture loop may not converge there.
+      if (!unlearned.has(id) && aim(cal, reachKey(actor, g.side, g.posture), g).nearestPx > UNLEARNED_PX) {
+        unlearned.add(id);
+        const n = cal.rigs[reachKey(actor, g.side, g.posture)]?.pairs.length ?? 0;
+        diagnostics.push({scene: resolved.scene, actor, event: src, timeMs: ms, code: 'W_REACH_UNLEARNED', field: 'target',
+          message: n ? `${actor}'s ${g.side} goal at ${ms} ms is more than ${UNLEARNED_PX} px from any measured ${reachKey(actor, g.side, g.posture)} socket (${n} pairs), so the aim is extrapolated.`
+            : `There is no measured reach map for ${reachKey(actor, g.side, g.posture)}, so the first capture aims blind.`,
+          fix: 'Keep goals inside the region the calibration covers (the seated stroke region for Dozlo), or expect extra capture rounds.'});
+      }
       if (past > 0.5 && !unreachable.has(id)) {
         unreachable.add(id);
         const scale = placementAt(scene.characters[actor], ms).scale ?? 1;

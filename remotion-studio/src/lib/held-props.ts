@@ -59,14 +59,24 @@ export function heldProp(v: ValidatedResults, scene: EpisodeScene, prop: ScenePr
   if (!s) return s;
   const m = v.manifest;
   const t = Math.max(...ACTORS.map(a => sampleAt(m, a as ActorId, frame).ms));
-  const h = handoffsOf(m, prop.id).find(x => x.support && t >= x.support.pickup.ms && t < x.support.setDown.ms);
+  const h = handoffsOf(m, prop.id).find(x => x.support && t >= x.support.pickup.ms && (!x.support.setDown || t < x.support.setDown.ms));
   if (!h?.support) return s;
-  let rotation = s.rotation;
+  let rotation = s.rotation, x = s.x, y = s.y;
   const up = smooth((t - h.support.pickup.ms) / SUPPORT_TURN_MS);
-  if (up < 1) rotation = turnBetween(h.support.pickup.rotation, rotation, up);
-  const down = smooth((h.support.setDown.ms - t) / SUPPORT_TURN_MS);
-  if (down < 1) rotation = turnBetween(h.support.setDown.rotation, rotation, down);
-  return {...s, rotation};
+  if (up < 1) {
+    // The owner's grip point on the prop, where the prop lies, slides to the measured socket: any residual between the hand
+    // and the grip (an unconverged reach, a closing paw) shows as a short glide, never a jump.
+    rotation = turnBetween(h.support.pickup.rotation, rotation, up);
+    const k = prop.keyframes[0].scale ?? keyScale, p = h.support.pickup, g = s.anchor;
+    const dx = (g[0] - dims[0] / 2) * k, dy = (g[1] - dims[1] / 2) * k;
+    const wx = p.x + dx * Math.cos(p.rotation) - dy * Math.sin(p.rotation), wy = p.y + dx * Math.sin(p.rotation) + dy * Math.cos(p.rotation);
+    x = wx + (s.x - wx) * up; y = wy + (s.y - wy) * up;
+  }
+  if (h.support.setDown) {
+    const down = smooth((h.support.setDown.ms - t) / SUPPORT_TURN_MS);
+    if (down < 1) rotation = turnBetween(h.support.setDown.rotation, rotation, down);
+  }
+  return {...s, x, y, rotation};
 }
 
 function heldPropRaw(v: ValidatedResults, scene: EpisodeScene, prop: SceneProp, dims: [number, number], frame: number, fps: number,

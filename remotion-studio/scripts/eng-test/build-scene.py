@@ -9,7 +9,10 @@ HERE = Path(__file__).resolve().parent
 cues = json.loads((HERE / 'cues.json').read_text())
 
 KOALA_X, DUCK_X, KOALA_Y, DUCK_Y = 486, 810, 656, 656.2
-FEATHER = dict(x=747, y=498, scale=0.95)            # on the side table, 63 px left of Dippa (105 px put it 47 px past her reach)
+GIVE_X = 715          # Dippa steps in to here for the handoff: Dozlo's seated left arm reaches 158 px from its shoulder (world x436, y412),
+                      # hers 99 px from hers (x GIVE_X+43, y438), and the hands must end 105 px apart (the feather's grip span).
+WALK_FROM = 1350      # a waddle that does not slide covers 90 px/s (contract stride 112 px/s x 0.8), so she starts in the room, not offscreen
+FEATHER = dict(x=695, y=498, scale=0.95)            # on the side table, within Dippa's right-wing reach from GIVE_X
 FEATHER_GRIP = {'koala': [19, 146], 'duck': [84, 56]}
 FEATHER_SIZE = [136, 174]
 
@@ -18,13 +21,13 @@ def grip_world(g, pose):
     return (pose['x'] + (g[0] - FEATHER_SIZE[0] / 2) * s, pose['y'] + (g[1] - FEATHER_SIZE[1] / 2) * s)
 
 pick = grip_world(FEATHER_GRIP['duck'], FEATHER)               # Dippa's wing meets the quill's duck grip
-put = grip_world(FEATHER_GRIP['koala'], FEATHER)               # Dozlo returns the feather to the same spot
-PRESENT = (705.5, 455)                                         # where both grips meet: midpoint, hands 105 px apart
+PRESENT = (622.5, 440)                                         # where both grips meet: midpoint, hands 105 px apart
 HALF_SPAN = 52.7                                               # half the feather's grip span at scale 0.95 (REACH_SOLVE.md)
 
-# Leaf outline, as the pencil hand's goal points (sec, x, y). The tip lands about (+33, +35) from the hand.
-LEAF = [(0.8, 512, 492), (2.0, 538, 474), (3.4, 572, 466), (5.0, 604, 472), (6.4, 622, 488),
-        (8.5, 606, 502), (11.0, 572, 510), (12.8, 538, 505), (13.6, 514, 494)]
+# Leaf outline, as the pencil hand's goal points (sec, x, y): Dozlo's measured seated stroke region (hand x +80..+200 from him,
+# y 481..506). The tip lands about (+33, +35) from the hand, so the line is on the paper at x599-719, y513-542.
+LEAF = [(0.8, 566, 498), (2.0, 590, 484), (3.4, 620, 478), (5.0, 652, 482), (6.4, 686, 498),
+        (8.5, 660, 504), (11.0, 628, 507), (12.8, 596, 505), (13.6, 568, 499)]
 
 LINES = [  # id, speaker, start sec, cue id
     ('d.ooh', 'duck', 8.3, 'dippa_ooh'), ('d.look', 'duck', 10.5, 'dippa_look'),
@@ -40,8 +43,9 @@ P = lambda id, actor, at, dur, action, **kw: {'id': id, 'actor': actor, 'start':
 pt = lambda x, y: {'kind': 'point', 'x': round(x, 1), 'y': round(y, 1)}
 eyes = lambda a: {'kind': 'actor', 'id': a, 'anchor': 'eyes'}
 
-# Beat times (ms). Doc sections are 5 s each.
-DRAW_END, PICKUP, CONTACT, TRANSFER, SETDOWN = 13600, 20000, 24600, 25400, 29200
+# Beat times (ms). Doc sections are 5 s each. Dozlo keeps the feather after the take (no set-down: the engine only puts a prop
+# back for a recipient that is near the table, and his hand cannot reach it from the easel).
+DRAW_END, PICKUP, CONTACT, TRANSFER = 13600, 20000, 24600, 25400
 BUZZ = 30500
 
 scene = {
@@ -50,11 +54,12 @@ scene = {
     'performanceVersion': 1, 'seed': 40,
     'characters': {
         'koala': [{'sec': 0, 'x': KOALA_X, 'y': KOALA_Y, 'locomotion': 'seated'}],
-        'duck': [{'sec': 0, 'x': 2300, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'idle_stand'},
-                 {'sec': 4.6, 'x': 2300, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'walk_calm'},
+        'duck': [{'sec': 0, 'x': WALK_FROM, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'idle_stand'},
+                 {'sec': 2.0, 'x': WALK_FROM, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'walk_calm'},
                  {'sec': 8.0, 'x': DUCK_X, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'idle_stand'},
                  {'sec': 10.4, 'x': DUCK_X, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'hop'},
-                 {'sec': 17.6, 'x': DUCK_X, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'idle_stand'}]},
+                 {'sec': 16.8, 'x': DUCK_X, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'walk_calm'},
+                 {'sec': 17.8, 'x': GIVE_X, 'y': DUCK_Y, 'scale': 0.8, 'locomotion': 'idle_stand'}]},
     'props': [
         {'id': 'pencil', 'spritePath': 'props/eng_test/pencil.png', 'size': [150, 44], 'grips': {'koala': [60, 22]}, 'holdAngle': 0.82,
          'keyframes': [{'sec': 0, 'x': 560, 'y': 520, 'scale': 0.55}]},
@@ -85,15 +90,13 @@ scene = {
         P('d.pick', 'duck', 18800, 1800, 'reach', side='R', target=pt(*pick)),
         P('d.present', 'duck', 20600, 5200, 'reach', side='R', target=pt(PRESENT[0] + HALF_SPAN, PRESENT[1])),
         P('d.give', 'duck', CONTACT, TRANSFER - CONTACT, 'give', side='R', prop='feather', to='koala', approachStartMs=23800,
-          support={'pickup': {'ms': PICKUP, **{'x': FEATHER['x'], 'y': FEATHER['y']}, 'rotation': 0},
-                   'setDown': {'ms': SETDOWN, 'x': FEATHER['x'], 'y': FEATHER['y'], 'rotation': 0}}),
-        P('k.take', 'koala', 23800, 3800, 'reach', side='L', target=pt(PRESENT[0] - HALF_SPAN, PRESENT[1])),
-        P('k.put', 'koala', 27600, 2200, 'reach', side='L', target=pt(*put)),
+          support={'pickup': {'ms': PICKUP, **{'x': FEATHER['x'], 'y': FEATHER['y']}, 'rotation': 0}}),
+        P('k.take', 'koala', 23800, 4400, 'reach', side='L', target=pt(PRESENT[0] - HALF_SPAN, PRESENT[1])),
         P('k.dippa', 'koala', 20400, 9600, 'hold_focus', target=eyes('duck'), intensity=0.6),
         P('d.dozlo', 'duck', 18000, 11800, 'hold_focus', target=eyes('koala')),
         # 30-35 s: a buzz from offscreen right. Dippa snaps eyes and head; Dozlo's eyes go first, head follows slowly.
-        P('d.buzz', 'duck', BUZZ, 4200, 'look_at', target=pt(1700, 330), intensity=1.0),
-        P('k.buzz', 'koala', BUZZ + 450, 3750, 'hold_focus', target=pt(1700, 330)),  # eyes only: Dozlo's head turn is not wired yet
+        P('d.buzz', 'duck', BUZZ, 4200, 'look_at', target=pt(1600, 330), intensity=1.0),
+        P('k.buzz', 'koala', BUZZ + 450, 3750, 'hold_focus', target=pt(1600, 330)),  # eyes only: Dozlo's head turn is not wired yet
         # 35-40 s: Dippa turns to the viewer (the approved +0.35 look) and holds it.
         P('d.viewer', 'duck', 35000, 4900, 'hold_focus', target={'kind': 'viewer'})],
 }

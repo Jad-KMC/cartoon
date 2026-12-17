@@ -1248,7 +1248,13 @@
      "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": "Registered drawings rive-projects/duck/assets/grip_keys. The mixer sets it from reach/give/draw_stroke events and prop ownership; rounded to an integer."
     }
-   ]
+   ],
+   "stride": {
+    "walk_calm": {
+     "pxPerSec": 112,
+     "source": "rive-projects/duck waddle_walk: the planted foot travels 56 artboard px over 12 of 24 frames at 24 fps (FootTargetL 276->332, FootTargetR 422->366), so a walk that does not slide covers 112 px/s of artboard, times the actor scale"
+    }
+   }
   }
  },
  "emotionPresets": {

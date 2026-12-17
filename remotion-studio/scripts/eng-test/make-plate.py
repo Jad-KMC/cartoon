@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ENG-TEST test plate: a code-drawn hollow interior, 1920x1080. Free, good enough to judge acting only.
 The painted master plate (BG-INT) comes later. Geometry matches the approved staging:
-Dozlo (seated) x486, Dippa x810, feet on y~660; an easel with paper where Dozlo draws (x500-655, y420-570)
-and a low side table whose top is y582, where the blue feather stands at (705, 498).
+Dozlo (seated) x486, Dippa x810, feet on y~660; an easel with paper where Dozlo's pencil tip lands (paper x565-755, y455-575)
+and a low side table whose top is y582 (x640-760), where the blue feather stands at (695, 498).
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
@@ -34,13 +34,13 @@ d.ellipse(k(cx - 90, cy - 120, cx + 30, cy - 40), fill=(252, 246, 226))
 d.line(k(cx - r, cy, cx + r, cy), fill=(120, 82, 56), width=10 * S)
 d.line(k(cx, cy - r, cx, cy + r), fill=(120, 82, 56), width=10 * S)
 d.ellipse(k(cx - r, cy - r, cx + r, cy + r), outline=OL, width=5 * S)
-# Easel: paper on a board with two legs. Paper x500-655, y420-570.
-d.line(k(520, 570, 480, 650), fill=OL, width=9 * S); d.line(k(640, 570, 680, 650), fill=OL, width=9 * S)
-d.rectangle(k(486, 400, 670, 584), fill=(150, 104, 70), outline=OL, width=5 * S)
-d.rectangle(k(500, 420, 655, 570), fill=(252, 247, 232), outline=OL, width=3 * S)
-# Low side table, top y582, x650-770.
-d.rounded_rectangle(k(650, 582, 770, 604), 8 * S, fill=(176, 126, 84), outline=OL, width=4 * S)
-d.line(k(668, 604, 662, 650), fill=OL, width=8 * S); d.line(k(752, 604, 758, 650), fill=OL, width=8 * S)
+# Easel: paper on a board with two legs. Paper x565-755, y455-575.
+d.line(k(585, 590, 560, 650), fill=OL, width=9 * S); d.line(k(735, 590, 760, 650), fill=OL, width=9 * S)
+d.rectangle(k(551, 435, 769, 590), fill=(150, 104, 70), outline=OL, width=5 * S)
+d.rectangle(k(565, 455, 755, 575), fill=(252, 247, 232), outline=OL, width=3 * S)
+# Low side table, top y582, x640-760, in front of the easel's lower edge.
+d.rounded_rectangle(k(640, 582, 760, 604), 8 * S, fill=(176, 126, 84), outline=OL, width=4 * S)
+d.line(k(658, 604, 652, 650), fill=OL, width=8 * S); d.line(k(742, 604, 748, 650), fill=OL, width=8 * S)
 # Cushion on the floor under Dozlo.
 d.ellipse(k(410, 628, 590, 684), fill=(206, 98, 82), outline=OL, width=4 * S)
 d.ellipse(k(440, 626, 560, 654), fill=(226, 130, 108))
@@ -52,7 +52,7 @@ d.line(k(1000, 0, 1000, 120), fill=OL, width=4 * S)
 d.ellipse(k(960, 120, 1040, 210), fill=(250, 214, 120), outline=OL, width=4 * S)
 # Floor shadows.
 sh = Image.new('L', img.size, 0); sd = ImageDraw.Draw(sh)
-for (x0, x1) in [(400, 600), (640, 780), (130, 220)]:
+for (x0, x1) in [(400, 600), (630, 780), (130, 220)]:
     sd.ellipse(k(x0, 640, x1, 690), fill=70)
 sh = sh.filter(ImageFilter.GaussianBlur(14 * S))
 img = Image.composite(Image.new('RGB', img.size, (70, 46, 30)), img, sh)

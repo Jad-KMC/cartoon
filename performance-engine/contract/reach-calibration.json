@@ -1317,7 +1317,8 @@
     430,
     400
    ],
-   "source": "estimated from the Dec 17 seated probe (rest socket 24 px lower than standing, body leaning in); centre only, no reach check"
+   "source": "estimated from the Dec 17 seated probe (rest socket 24 px lower than standing, body leaning in); centre only, no reach check; maxPx = standing arm length (79+63 px bones)",
+   "maxPx": 158
   },
   "koala.R.standing": {
    "shoulder": [
@@ -1326,6 +1327,14 @@
    ],
    "maxPx": 158,
    "source": "production.rml.in ArmR shoulder 418,376; 79+63 px bones; socket 16 px past the wrist (Dec 17 probe)"
+  },
+  "koala.L.seated": {
+   "shoulder": [
+    310,
+    400
+   ],
+   "maxPx": 158,
+   "source": "derived: koala.L.standing shoulder 298,376 plus the seated shift of the R shoulder (+12,+24); same bones as standing. Replace with a measured value after a seated L capture"
   }
  }
 }

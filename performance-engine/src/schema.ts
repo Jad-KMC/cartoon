@@ -32,7 +32,8 @@ export interface Support {
   y: number;
   rotation: number;
 }
-export interface SupportedTransfer {pickup: Support; setDown: Support}
+/** A give from the world: `pickup` is where the prop lies when the giver lifts it; `setDown` (optional) is where the recipient puts it back. Without it the recipient keeps the prop. */
+export interface SupportedTransfer {pickup: Support; setDown?: Support}
 
 export interface Performance {
   support?: SupportedTransfer;
@@ -231,7 +232,7 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
         const {pickup, setDown} = p.support ?? {};
         if (p.support) extra(p.support,['pickup','setDown'],at);
         for (const t of [pickup,setDown]) if(t) extra(t,['ms','x','y','rotation'],at);
-        if (![pickup,setDown].every(t => t && Number.isInteger(t.ms) && t.ms > 0 && t.ms < durationMs &&
+        if (![pickup,...(setDown ? [setDown] : [])].every(t => t && Number.isInteger(t.ms) && t.ms > 0 && t.ms < durationMs &&
           [t.x,t.y,t.rotation].every(Number.isFinite)))
           err({...at, code:'E_SPAN', field:'support', message:'Expected finite world poses and interior pickup and set-down times.'});
       }
@@ -352,7 +353,7 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
     }
     const owner = owners.get(g.prop!) ?? null;
     if (g.support && (owner !== null || handoffs.some(h=>h.prop===g.prop) ||
-        !(g.support.pickup?.ms <= (g.approachStartMs ?? g.startMs) && g.support.setDown?.ms > g.endMs))) {
+        !(g.support.pickup?.ms <= (g.approachStartMs ?? g.startMs) && (g.support.setDown === undefined || g.support.setDown.ms > g.endMs)))) {
       err({event:g.id, actor:g.actor, code:'E_SPAN', field:'support', message:'A supported give needs world ownership and pickup before approach, set-down after transfer.'});
       continue;
     }

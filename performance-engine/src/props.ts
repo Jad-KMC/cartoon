@@ -30,7 +30,7 @@ export function ownerAtMs(m: Pick<FrameManifest, 'handoffs' | 'propOwners'>, pro
   for (const h of handoffsOf(m, prop)) {
     if (h.support) {
       if (ms < h.support.pickup.ms) return owner;
-      if (ms >= h.support.setDown.ms) { owner = 'world'; continue; }
+      if (h.support.setDown && ms >= h.support.setDown.ms) { owner = 'world'; continue; }
       return ms >= h.transferMs ? h.to : h.from;
     }
     if (ms >= h.transferMs) owner = h.to;
