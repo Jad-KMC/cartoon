@@ -1195,14 +1195,14 @@
    "title": "Drawing and writing (pencil)",
    "who": "Dozlo",
    "priority": "P2",
-   "status": "blocked",
+   "status": "partial",
    "scenes": [
     3,
     12
    ],
-   "where": "astra/seated · docs/native/seated/",
-   "next": "After section 4 merges, probe gripR seated and test the pencil stroke with reachR.",
-   "notes": "Includes sighting along the pencil.",
+   "where": "astra/seated-stroke · docs/native/seated/stroke.json and dozlo-sit.mp4",
+   "next": "Todd reviews wrist and grip contact. Claude attaches PR-PENCIL to measured gripR and derives the tip.",
+   "notes": "Includes sighting along the pencil. Seated gripR 5 holds a grey review bar through a measured 49 px stroke. Real pencil geometry, tip tracking and sighting remain open.",
    "owner": "",
    "updated": "2026-12-17",
    "lead": "Astra"
@@ -2591,6 +2591,12 @@
    "who": "Astra · section 5 seated",
    "did": "Built Dozlo sit, breathing and rise, plus continuous lean on both rigs. Both verified clean, 324 accepted hashes and 492 cold replay frames matched.",
    "next": "Todd reviews the clips. Section 5C waits for section 4 to merge."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Astra · section 5C",
+   "did": "Tested all nine seated right grips. Captured the key 5 placeholder stroke and measured gripR on the merged rig.",
+   "next": "Todd reviews wrist and grip contact. Claude attaches PR-PENCIL to measured gripR and derives the tip."
   }
  ]
 }
