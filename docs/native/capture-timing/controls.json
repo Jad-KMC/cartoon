@@ -11,7 +11,7 @@
     ],
     "units": "normalized lift",
     "sign": "Positive lifts anatomical right (screen left in front view)",
-    "notes": "Independent hinge. At full lift, rotates 0.052 rad in front and 0.050 rad in right three-quarter. Ease back to 0 to settle."
+    "notes": "The base stays fixed while the tip flexes in both drawn head views. Ease back to 0 to settle. See ../e9-ear-bases/E9.mp4."
   },
   {
     "rig": "koala",
@@ -25,6 +25,6 @@
     ],
     "units": "normalized lift",
     "sign": "Positive lifts anatomical left (screen right in front view)",
-    "notes": "Independent hinge. At full lift, rotates -0.052 rad in front and -0.046 rad in right three-quarter. Ease back to 0 to settle."
+    "notes": "The base stays fixed while the tip flexes in both drawn head views. Ease back to 0 to settle. See ../e9-ear-bases/E9.mp4."
   }
 ]

@@ -1,8 +1,10 @@
 """Build Dozlo from the approved production body and drawn head template plus the eye kit."""
+from base64 import b64decode, b64encode
 from copy import deepcopy
 from pathlib import Path
 import json
 import math
+import re
 import shutil
 import xml.etree.ElementTree as ET
 
@@ -153,11 +155,114 @@ for name, pid, base, target, key, gain, values in [
 
 
 
-# Each drawn view has its own hinge at the overlap with the skull.
-for side, pid, base, targets in [
-    ('R', 90, 75010, {75000: .052, 75002: .050}),
-    ('L', 91, 75020, {75001: -.052, 75003: -.046}),
-]:
+def pin_ear_meshes(scene, ears):
+    """Subdivide the outer triangles at a pin line without changing the UV mapping."""
+    root = ET.fromstring(scene)
+    motions = {'R': {}, 'L': {}}
+    selections = {'R': [], 'L': []}
+    projection_tracks = {}
+    for animation in root.iter('LinearAnimation'):
+        if animation.get('name').startswith(('drawnYaw', 'drawnTilt')):
+            projection_tracks[animation.get('id')] = {
+                (obj.get('objectId'), int(prop.get('propertyKey'))): float(prop[0].get('value'))
+                for obj in animation for prop in obj
+            }
+    projection_vertices = {aid: [] for aid in projection_tracks}
+
+    for index, (view, side, pin, lift) in enumerate(ears):
+        name = f'dozlo_{view}_ear{side}'
+        rest_image = root.find(f".//Image[@name='{name}']")
+        lift_image = deepcopy(rest_image)
+        solo_id = 75500+index*3
+        selections[side].append((solo_id, solo_id+1, solo_id+2))
+        rest_image.set('id', f'0:{solo_id+1}')
+        rest_image.tail = None
+        lift_image.set('id', f'0:{solo_id+2}')
+        lift_image.set('name', name+'_lift')
+        lift_image.tail = None
+        mesh = lift_image.find('Mesh')
+        mesh.set('name', name+'_lift_mesh')
+        vertices = list(mesh)
+        first_vertex_id = 75100+index*64
+        old_vertex_ids = [v.get('id') for v in vertices]
+        for i, vertex in enumerate(vertices):
+            vertex.set('id', f'0:{first_vertex_id+i}')
+        for aid, tracks in projection_tracks.items():
+            for i, original_id in enumerate(old_vertex_ids):
+                for key in (24, 25):
+                    if (original_id, key) in tracks:
+                        projection_vertices[aid].append((first_vertex_id+i, {key: tracks[original_id, key]}))
+        coords = [float(v.get('x')) for v in vertices]
+        direction = -1 if side == 'R' else 1
+        moving = {i for i, x in enumerate(coords) if direction*x > pin}
+        edge_vertices = {}
+
+        def pin_vertex(a, b):
+            edge = tuple(sorted((a, b)))
+            if edge in edge_vertices:
+                return edge_vertices[edge]
+            va, vb = (vertices[i] for i in edge)
+            xa, xb = (float(v.get('x')) for v in (va, vb))
+            t = (direction*pin-xa)/(xb-xa)
+            oid = f'0:{first_vertex_id+len(mesh)}'
+            terms = {k: float(va.get(k))*(1-t)+float(vb.get(k))*t for k in ('x', 'y', 'u', 'v')}
+            edge_vertices[edge] = len(mesh)
+            sub(mesh, 'MeshVertex', id=oid, **{k: f'{v:.9f}' for k, v in terms.items()})
+            for aid, tracks in projection_tracks.items():
+                for k, key in (('x', 24), ('y', 25)):
+                    av = (old_vertex_ids[edge[0]], key)
+                    bv = (old_vertex_ids[edge[1]], key)
+                    if av in tracks or bv in tracks:
+                        projected = tracks.get(av, float(va.get(k)))*(1-t) + tracks.get(bv, float(vb.get(k)))*t
+                        projection_vertices[aid].append((int(oid.split(':')[1]), {key: projected}))
+            return edge_vertices[edge]
+
+        old = b64decode(mesh.get('triangleIndexBytes'))
+        triangles = []
+        for offset in range(0, len(old), 3):
+            triangle = old[offset:offset+3]
+            for want_moving in (True, False):
+                polygon = []
+                for a, b in zip(triangle, triangle[1:]+triangle[:1]):
+                    if (a in moving) == want_moving:
+                        polygon.append(a)
+                    if (a in moving) != (b in moving):
+                        polygon.append(pin_vertex(a, b))
+                for i in range(1, len(polygon)-1):
+                    triangles.extend((polygon[0], polygon[i], polygon[i+1]))
+        mesh.set('triangleIndexBytes', b64encode(bytes(triangles)).decode())
+        for i in sorted(moving):
+            vertex = vertices[i]
+            y = float(vertex.get('y'))
+            # The top fur lifts most. The lower contour eases back toward rest.
+            strength = max(0, min(1, (86-y)/145))
+            motions[side][int(vertex.get('id').split(':')[1])] = (y, y-lift*strength)
+
+        # Retain the original triangulation at zero so rest pixels, including
+        # the pitched head, take exactly the same rasterization path.
+        solo = ET.Element('Solo', id=f'0:{solo_id}', name=name+'_mesh_choice',
+                          activeComponentId=rest_image.get('id'))
+        solo.extend((rest_image, lift_image))
+        output = xml([solo], 6).lstrip()
+        scene, replaced = re.subn(r'<Image [^>]*name="'+name+r'">.*?</Image>',
+                                 lambda _: output, scene, count=1, flags=re.S)
+        assert replaced == 1
+
+    for aid, extra in projection_vertices.items():
+        animation = ET.Element('LinearAnimation')
+        for target, values in extra:
+            track(animation, target, values)
+        scene = re.sub(r'<LinearAnimation [^>]*id="'+aid+r'"[^>]*>',
+                       lambda m: m[0]+'\n'+xml(list(animation), 3), scene, count=1)
+    return scene, motions, selections
+
+
+scene = (project / 'production.rml.in').read_text()
+scene, ear_motion, ear_selections = pin_ear_meshes(scene, [
+    ('front', 'R', 154, 9), ('front', 'L', 154, 9),
+    ('34', 'R', 126, 9), ('34', 'L', 159, 8),
+])
+for side, pid, base in [('R', 90, 75010), ('L', 91, 75020)]:
     name = 'ear' + side
     root, _ = layer(name, base)
     blend = sub(root, 'BlendState1DViewModel', id=f'0:{base}', x='160')
@@ -167,9 +272,23 @@ for side, pid, base, targets in [
         aid = f'0:{base+amount+1}'
         clip = ET.Element('LinearAnimation', name=f'{name}_{amount}', duration='1', id=aid)
         clips.append(clip)
-        for target, radians in targets.items():
-            track(clip, target, {15: amount*radians})
+        for target, heights in ear_motion[side].items():
+            track(clip, target, {25: heights[amount]})
         sub(blend, 'BlendAnimation1D', value=str(amount), animationId=aid)
+
+    selector_id = base+4
+    selector, transitions = layer(name+'Mesh', selector_id)
+    for active in (0, 1):
+        state = selector_id+active
+        transition = sub(transitions, 'StateTransition', stateToId=f'0:{state}')
+        condition(transition, pid, 0, 'greaterThan' if active else 'equal')
+        clip = ET.Element('LinearAnimation', name=f'{name}Mesh_{active}', duration='1',
+                          id=f'0:{selector_id+2+active}')
+        clips.append(clip)
+        for solo, rest, lift in ear_selections[side]:
+            track(clip, solo, {296: lift if active else rest})
+        sub(selector, 'AnimationState', id=f'0:{state}', animationId=clip.get('id'),
+            x=str(160*active), y='100')
 
 # The legacy rest plate contains baked ears. Expose the split head during
 # an ear cue, leaving the existing eye and expression selection independent.
@@ -197,7 +316,6 @@ def curve(clip, target, key, points, hold=False):
             interpolationType='hold' if hold else 'linear')
 
 
-scene = (project / 'production.rml.in').read_text()
 legacy_idle = ET.fromstring(scene).find(".//LinearAnimation[@id='0:800']")
 legacy_transition = ET.Element('StateTransition')
 condition(legacy_transition, 80, 0)
