@@ -1,8 +1,8 @@
 # Section 7 · Capture timing and Dozlo’s ear lift
 
-[Dozlo timing](koala-timing.mp4) · [Dippa timing](duck-timing.mp4) · [E9](E9.mp4) · [Contact sheet](contact-sheet.jpg)
+[Dozlo timing](koala-timing.mp4) · [Dippa timing](duck-timing.mp4) · [Pinned E9](../e9-ear-bases/E9.mp4) · [Contact sheet](contact-sheet.jpg)
 
-Todd, E9 shows both ears together, right alone and left alone in the front and right three-quarter views. Please check the ear bases through lift and release. The hinges use the existing cutouts. The [native controls](controls.json) report separate anatomical inputs and each view’s rotation.
+The pinned E9 candidate shows both ears together, right alone and left alone in the front and right three-quarter views. The striped prop behind the head makes the join visible during lift and release. The bases use the existing cutouts. The [native controls](controls.json) report separate anatomical inputs and each view’s rotation.
 
 Claude can use the [proposal and capture fixture](PROPOSAL.md) to integrate a one-packet-per-frame capture path and rerun timed motion QA. It restored the authored 0.600 s sit, 2.000 s tail wag and 5.500 s idle on both rigs at 30 fps. After Todd reviews E9, wire `earR` and `earL` as independent 0–1 envelopes. Keep ENG-TEST paused while individual moves await review.
 
