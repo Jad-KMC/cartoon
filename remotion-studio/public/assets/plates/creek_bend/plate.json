@@ -1,0 +1,257 @@
+{
+  "id": "creek_bend",
+  "title": "The creek bend: bank, shallows, reflecting water",
+  "scenes": [
+    5,
+    6,
+    7
+  ],
+  "canvas": [
+    2880,
+    1620
+  ],
+  "defaultCrop": "wide",
+  "light": "morning sun from upper left, soft shadows down-right",
+  "layers": [
+    {
+      "name": "sky",
+      "file": "layers/sky.png",
+      "z": -40,
+      "parallax": 0.1
+    },
+    {
+      "name": "far",
+      "file": "layers/far.png",
+      "z": -30,
+      "parallax": 0.3,
+      "note": "far bank and distant gums"
+    },
+    {
+      "name": "mid",
+      "file": "layers/mid.png",
+      "z": -20,
+      "parallax": 0.6,
+      "note": "leaning river red gum, reeds"
+    },
+    {
+      "name": "stage",
+      "file": "layers/stage.png",
+      "z": -10,
+      "parallax": 1.0,
+      "note": "bank, shallows, water surface, brown and grey creek stones"
+    },
+    {
+      "name": "set_waterline",
+      "file": "layers/set_waterline.png",
+      "z": 1,
+      "parallax": 1.0,
+      "note": "thin ripple band drawn over Dippa's ankles at dippa_shallows"
+    },
+    {
+      "name": "front",
+      "file": "layers/front.png",
+      "z": 10,
+      "parallax": 1.3,
+      "note": "grass tufts bottom-left corner only"
+    },
+    {
+      "name": "light",
+      "file": "layers/light.png",
+      "z": 20,
+      "parallax": 1.0,
+      "blend": "screen"
+    }
+  ],
+  "masks": {
+    "water": "masks/water.png"
+  },
+  "floorLine": [
+    [
+      0,
+      1245
+    ],
+    [
+      1180,
+      1230
+    ],
+    [
+      1500,
+      1236
+    ],
+    [
+      2880,
+      1250
+    ]
+  ],
+  "depthScale": {
+    "y0": 1230,
+    "s0": 1.0,
+    "y1": 1000,
+    "s1": 0.78
+  },
+  "marks": [
+    {
+      "id": "dozlo_bank",
+      "x": 1080,
+      "y": 1231,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "right",
+      "scenes": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "dozlo_bank_far_side",
+      "x": 1820,
+      "y": 1239,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "left",
+      "scenes": [
+        5
+      ],
+      "note": "he changes sides to follow the boat"
+    },
+    {
+      "id": "dippa_shallows",
+      "x": 1520,
+      "y": 1236,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "inWater": true,
+      "scenes": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": "pebble_spot",
+      "x": 1440,
+      "y": 1242,
+      "who": "either",
+      "pose": "stand",
+      "facing": "camera",
+      "scenes": [
+        5,
+        7
+      ],
+      "note": "gap among brown stones for blue pebble prop"
+    },
+    {
+      "id": "net_rim",
+      "x": 1460,
+      "y": 1243,
+      "who": "either",
+      "pose": "stand",
+      "facing": "camera",
+      "scenes": [
+        7
+      ],
+      "note": "net hoop touches creek bed here"
+    }
+  ],
+  "pivots": {},
+  "crops": {
+    "wide": [
+      480,
+      270,
+      1920,
+      1080
+    ],
+    "portrait": [
+      1000,
+      270,
+      608,
+      1080
+    ],
+    "two_shot": [
+      780,
+      520,
+      1280,
+      720
+    ]
+  },
+  "inserts": [
+    {
+      "id": "insert_tools_overhead",
+      "size": [
+        1920,
+        1080
+      ],
+      "files": {
+        "base": "inserts/insert_tools_overhead/base.png",
+        "water_mask": "inserts/insert_tools_overhead/water.png"
+      },
+      "scenes": [
+        6
+      ],
+      "note": "top-down grass and bank edge, water gap on right third"
+    }
+  ],
+  "colourRules": [
+    "No bright blue except the sky reflection; stones brown and grey (README 5.3)"
+  ],
+  "concept": "concept_v1.png",
+  "approvedBy": "",
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+  "separatePieces": [
+    {
+      "id": "waterline",
+      "kind": "set_layer",
+      "layerOrProp": "set_waterline",
+      "interaction": "drawn in front of Dippa's ankles when standing in shallows"
+    },
+    {
+      "id": "creek_water",
+      "kind": "set_layer",
+      "layerOrProp": "masks/water.png",
+      "interaction": "reflecting water surface for sky/cloud reflection and ripples"
+    },
+    {
+      "id": "blue_pebble",
+      "kind": "prop",
+      "layerOrProp": "blue_pebble",
+      "interaction": "rests in gap among brown stones; nudged into net and lifted"
+    },
+    {
+      "id": "brown_stones",
+      "kind": "prop",
+      "layerOrProp": "brown_stones",
+      "interaction": "creek stones in shallows; one nudged away by net"
+    },
+    {
+      "id": "bark_boat",
+      "kind": "prop",
+      "layerOrProp": "bark_boat",
+      "interaction": "slid into creek current by Dozlo"
+    },
+    {
+      "id": "twig",
+      "kind": "prop",
+      "layerOrProp": "twig",
+      "interaction": "balanced across bark boat and used to steer"
+    },
+    {
+      "id": "net",
+      "kind": "prop",
+      "layerOrProp": "net",
+      "interaction": "held flat on creek bed by Dozlo to scoop blue pebble"
+    },
+    {
+      "id": "cup",
+      "kind": "prop",
+      "layerOrProp": "cup",
+      "interaction": "pulled from satchel; rolls into net hoop"
+    },
+    {
+      "id": "spoon",
+      "kind": "prop",
+      "layerOrProp": "spoon",
+      "interaction": "comically huge spoon pulled from satchel"
+    }
+  ]
+}

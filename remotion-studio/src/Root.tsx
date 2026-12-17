@@ -1,6 +1,8 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { EpisodeComposition } from './components/EpisodeComposition';
+import { PlatePreview, PLATE_PREVIEW_SEC_PER_PLATE } from './components/world/PlatePreview';
+import { getAllPlateData } from './components/world/WorldPlate';
 import ep01Data from './episodes/ep01_woods_colors.json';
 import handsProbeData from './episodes/hands_posture_probe.json';
 import engTestData from './episodes/eng_test.json';
@@ -43,6 +45,14 @@ export const RemotionRoot: React.FC = () => {
         width={engTest.width}
         height={engTest.height}
         defaultProps={{ script: engTest }}
+      />
+      <Composition
+        id="PlatePreview"
+        component={PlatePreview}
+        durationInFrames={Math.max(1, getAllPlateData().length) * PLATE_PREVIEW_SEC_PER_PLATE * 30}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );

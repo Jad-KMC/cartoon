@@ -44,6 +44,7 @@ export interface CharacterKeyframe {
   yawn?: boolean;
   gazeX?: number; // -1 (left) to +1 (right)
   gazeY?: number; // -1 (up) to +1 (down)
+  mark?: string;  // optional world-plate mark id (resolved via resolveMarks)
 }
 
 export interface PropKeyframe {
@@ -120,6 +121,14 @@ export interface DrawLine {
   zIndex?: number;
 }
 
+export interface ScenePlateConfig {
+  id: string;
+  variant?: string;
+  crop?: string;
+  camera?: Array<{ sec: number; crop: string | [number, number, number, number] }>;
+  layers?: Array<{ sec: number; name: string; visible: boolean }>;
+}
+
 export interface EpisodeScene {
   sfx?: SceneSfx[];
   drawLine?: DrawLine;
@@ -130,6 +139,7 @@ export interface EpisodeScene {
   title: string;
   durationSec: number;
   backgroundPath: string; // e.g. "backgrounds/bg_woodland_trail_log.jpg"
+  plate?: ScenePlateConfig;
   camera?: CameraKeyframe[];
   characters: Record<CharacterId, CharacterKeyframe[]>;
   props?: SceneProp[];
