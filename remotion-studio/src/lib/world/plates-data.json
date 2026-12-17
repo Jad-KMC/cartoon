@@ -1,0 +1,1502 @@
+{
+  "creek_bend": {
+    "id": "creek_bend",
+    "title": "The creek bend: bank, shallows, reflecting water",
+    "scenes": [
+      5,
+      6,
+      7
+    ],
+    "canvas": [
+      2880,
+      1620
+    ],
+    "defaultCrop": "wide",
+    "light": "morning sun from upper left, soft shadows down-right",
+    "layers": [
+      {
+        "name": "sky",
+        "file": "layers/sky.png",
+        "z": -40,
+        "parallax": 0.1
+      },
+      {
+        "name": "far",
+        "file": "layers/far.png",
+        "z": -30,
+        "parallax": 0.3,
+        "note": "far bank and distant gums"
+      },
+      {
+        "name": "mid",
+        "file": "layers/mid.png",
+        "z": -20,
+        "parallax": 0.6,
+        "note": "leaning river red gum, reeds"
+      },
+      {
+        "name": "stage",
+        "file": "layers/stage.png",
+        "z": -10,
+        "parallax": 1,
+        "note": "bank, shallows, water surface, brown and grey creek stones"
+      },
+      {
+        "name": "set_waterline",
+        "file": "layers/set_waterline.png",
+        "z": 1,
+        "parallax": 1,
+        "note": "thin ripple band drawn over Dippa's ankles at dippa_shallows"
+      },
+      {
+        "name": "front",
+        "file": "layers/front.png",
+        "z": 10,
+        "parallax": 1.3,
+        "note": "grass tufts bottom-left corner only"
+      },
+      {
+        "name": "light",
+        "file": "layers/light.png",
+        "z": 20,
+        "parallax": 1,
+        "blend": "screen"
+      }
+    ],
+    "masks": {
+      "water": "masks/water.png"
+    },
+    "floorLine": [
+      [
+        0,
+        1245
+      ],
+      [
+        1180,
+        1230
+      ],
+      [
+        1500,
+        1236
+      ],
+      [
+        2880,
+        1250
+      ]
+    ],
+    "depthScale": {
+      "y0": 1230,
+      "s0": 1,
+      "y1": 1000,
+      "s1": 0.78
+    },
+    "marks": [
+      {
+        "id": "dozlo_bank",
+        "x": 1080,
+        "y": 1231,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": "dozlo_bank_far_side",
+        "x": 1820,
+        "y": 1239,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "left",
+        "scenes": [
+          5
+        ],
+        "note": "he changes sides to follow the boat"
+      },
+      {
+        "id": "dippa_shallows",
+        "x": 1520,
+        "y": 1236,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "left",
+        "inWater": true,
+        "scenes": [
+          5,
+          7
+        ]
+      },
+      {
+        "id": "pebble_spot",
+        "x": 1440,
+        "y": 1242,
+        "who": "either",
+        "pose": "stand",
+        "facing": "camera",
+        "scenes": [
+          5,
+          7
+        ],
+        "note": "gap among brown stones for blue pebble prop"
+      },
+      {
+        "id": "net_rim",
+        "x": 1460,
+        "y": 1243,
+        "who": "either",
+        "pose": "stand",
+        "facing": "camera",
+        "scenes": [
+          7
+        ],
+        "note": "net hoop touches creek bed here"
+      }
+    ],
+    "pivots": {},
+    "crops": {
+      "wide": [
+        480,
+        270,
+        1920,
+        1080
+      ],
+      "portrait": [
+        1000,
+        270,
+        608,
+        1080
+      ],
+      "two_shot": [
+        780,
+        520,
+        1280,
+        720
+      ]
+    },
+    "inserts": [
+      {
+        "id": "insert_tools_overhead",
+        "size": [
+          1920,
+          1080
+        ],
+        "files": {
+          "base": "inserts/insert_tools_overhead/base.png",
+          "water_mask": "inserts/insert_tools_overhead/water.png"
+        },
+        "scenes": [
+          6
+        ],
+        "note": "top-down grass and bank edge, water gap on right third"
+      }
+    ],
+    "colourRules": [
+      "No bright blue except the sky reflection; stones brown and grey (README 5.3)"
+    ],
+    "concept": "concept_v1.png",
+    "approvedBy": "",
+    "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+    "separatePieces": [
+      {
+        "id": "waterline",
+        "kind": "set_layer",
+        "layerOrProp": "set_waterline",
+        "interaction": "drawn in front of Dippa's ankles when standing in shallows"
+      },
+      {
+        "id": "creek_water",
+        "kind": "set_layer",
+        "layerOrProp": "masks/water.png",
+        "interaction": "reflecting water surface for sky/cloud reflection and ripples"
+      },
+      {
+        "id": "blue_pebble",
+        "kind": "prop",
+        "layerOrProp": "blue_pebble",
+        "interaction": "rests in gap among brown stones; nudged into net and lifted"
+      },
+      {
+        "id": "brown_stones",
+        "kind": "prop",
+        "layerOrProp": "brown_stones",
+        "interaction": "creek stones in shallows; one nudged away by net"
+      },
+      {
+        "id": "bark_boat",
+        "kind": "prop",
+        "layerOrProp": "bark_boat",
+        "interaction": "slid into creek current by Dozlo"
+      },
+      {
+        "id": "twig",
+        "kind": "prop",
+        "layerOrProp": "twig",
+        "interaction": "balanced across bark boat and used to steer"
+      },
+      {
+        "id": "net",
+        "kind": "prop",
+        "layerOrProp": "net",
+        "interaction": "held flat on creek bed by Dozlo to scoop blue pebble"
+      },
+      {
+        "id": "cup",
+        "kind": "prop",
+        "layerOrProp": "cup",
+        "interaction": "pulled from satchel; rolls into net hoop"
+      },
+      {
+        "id": "spoon",
+        "kind": "prop",
+        "layerOrProp": "spoon",
+        "interaction": "comically huge spoon pulled from satchel"
+      }
+    ]
+  },
+  "glade": {
+    "id": "glade",
+    "title": "The gum and the fallen log by the creek",
+    "scenes": [
+      8,
+      9
+    ],
+    "canvas": [
+      2880,
+      1620
+    ],
+    "defaultCrop": "wide",
+    "light": "clearer, stronger morning sun from upper left with crisp dappled light; canopy crop kept cool and zero-yellow",
+    "layers": [
+      {
+        "name": "sky",
+        "file": "layers/sky.png",
+        "z": -40,
+        "parallax": 0.1
+      },
+      {
+        "name": "far",
+        "file": "layers/far.png",
+        "z": -30,
+        "parallax": 0.3,
+        "note": "distant creek and gums"
+      },
+      {
+        "name": "mid",
+        "file": "layers/mid.png",
+        "z": -20,
+        "parallax": 0.6
+      },
+      {
+        "name": "stage",
+        "file": "layers/stage.png",
+        "z": -10,
+        "parallax": 1,
+        "note": "glade ground, canopy corner on left"
+      },
+      {
+        "name": "set_wattle",
+        "file": "layers/set_wattle.png",
+        "z": -8,
+        "parallax": 1,
+        "note": "golden wattle corner beyond log, can be hidden"
+      },
+      {
+        "name": "set_hug_tree",
+        "file": "layers/set_hug_tree.png",
+        "z": -5,
+        "parallax": 1,
+        "note": "smooth pale huggable gum trunk ~260 px wide"
+      },
+      {
+        "name": "set_log",
+        "file": "layers/set_log.png",
+        "z": -3,
+        "parallax": 1,
+        "note": "sloping fallen log, raised end ~480 px above ground"
+      },
+      {
+        "name": "front",
+        "file": "layers/front.png",
+        "z": 10,
+        "parallax": 1.3
+      },
+      {
+        "name": "light",
+        "file": "layers/light.png",
+        "z": 20,
+        "parallax": 1,
+        "blend": "screen"
+      }
+    ],
+    "masks": {},
+    "floorLine": [
+      [
+        0,
+        1225
+      ],
+      [
+        1440,
+        1225
+      ],
+      [
+        2880,
+        1225
+      ]
+    ],
+    "depthScale": {
+      "y0": 1230,
+      "s0": 1,
+      "y1": 1000,
+      "s1": 0.8
+    },
+    "marks": [
+      {
+        "id": "hug_tree",
+        "x": 1205,
+        "y": 985,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "offFloor": true,
+        "scale": 0.9,
+        "scenes": [
+          8
+        ],
+        "note": "standing beside smooth pale gum trunk with Hardenbergia vines at base"
+      },
+      {
+        "id": "log_low",
+        "x": 1050,
+        "y": 1225,
+        "who": "dozlo",
+        "pose": "crouch",
+        "facing": "right",
+        "scenes": [
+          9
+        ],
+        "note": "low end of side-on ramp log resting on ground"
+      },
+      {
+        "id": "log_high",
+        "x": 1925,
+        "y": 745,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "left",
+        "offFloor": true,
+        "scale": 1,
+        "scenes": [
+          9
+        ],
+        "note": "exact top of bark at raised end of log, 480 px above floorLine (level with Dozlo's 495 px head)"
+      },
+      {
+        "id": "behind_log",
+        "x": 1480,
+        "y": 1220,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "left",
+        "scenes": [
+          8
+        ]
+      },
+      {
+        "id": "wattle",
+        "x": 2080,
+        "y": 1222,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          8
+        ]
+      },
+      {
+        "id": "canopy",
+        "x": 800,
+        "y": 1222,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "left",
+        "scenes": [
+          8
+        ],
+        "note": "directly under low overhanging cool blue-green gum leaves within Dippa's reach"
+      }
+    ],
+    "pivots": {},
+    "crops": {
+      "wide": [
+        480,
+        270,
+        1920,
+        1080
+      ],
+      "portrait": [
+        1120,
+        270,
+        608,
+        1080
+      ],
+      "wattle": [
+        1860,
+        380,
+        540,
+        920
+      ],
+      "canopy": [
+        480,
+        270,
+        820,
+        1080
+      ]
+    },
+    "inserts": [
+      {
+        "id": "insert_sky_track",
+        "size": [
+          1920,
+          3240
+        ],
+        "files": {
+          "base": "inserts/insert_sky_track/base.png"
+        },
+        "scenes": [
+          9
+        ],
+        "note": "tall sky strip (3 screens high) with gum-leaf tips at bottom for Dippa's flight"
+      }
+    ],
+    "colourRules": [
+      "Golden wattle only in wattle corner (set_wattle)",
+      "Canopy corner has zero yellow (README 5.3)"
+    ],
+    "concept": "concept_v3.png",
+    "approvedBy": "",
+    "notes": "Phase 1c concept_v3 ready for Todd's review: side-on ramp log on sturdy stump (top of bark 480 px above floorLine, Dozlo standee height-proven), vibrant Australian native accents (Hardenbergia, Scaevola, pink Leptospermum), canopy yellow <0.1%.",
+    "separatePieces": [
+      {
+        "id": "canopy_branch",
+        "kind": "set_layer",
+        "layerOrProp": "set_canopy_branch",
+        "interaction": "low overhanging cool blue-green gum leaves within Dippa's reach (zero yellow)",
+        "bbox": [
+          480,
+          270,
+          690,
+          770
+        ]
+      },
+      {
+        "id": "hug_tree",
+        "kind": "set_layer",
+        "layerOrProp": "set_hug_tree",
+        "interaction": "smooth pale gum trunk Dozlo hugs to dry off, with purple Hardenbergia vines at base",
+        "bbox": [
+          1110,
+          270,
+          250,
+          740
+        ]
+      },
+      {
+        "id": "sloping_log",
+        "kind": "set_layer",
+        "layerOrProp": "set_log",
+        "interaction": "side-on ramp log + sturdy mossy supporting stump and boulder with purple Hardenbergia vines; top of bark at raised end is 480 px above floorLine",
+        "bbox": [
+          1015,
+          735,
+          1020,
+          505
+        ]
+      },
+      {
+        "id": "wattle_corner",
+        "kind": "set_layer",
+        "layerOrProp": "set_wattle",
+        "interaction": "isolated golden wattle bush in far-right corner; hidden in canopy shots",
+        "bbox": [
+          2005,
+          540,
+          395,
+          560
+        ]
+      },
+      {
+        "id": "wattle_branch",
+        "kind": "prop",
+        "layerOrProp": "wattle_branch",
+        "interaction": "close-up golden wattle sprig Dippa inspects (with bee state)"
+      },
+      {
+        "id": "canopy_leaf",
+        "kind": "prop",
+        "layerOrProp": "canopy_leaf",
+        "interaction": "green gum leaf Dippa flips under canopy"
+      },
+      {
+        "id": "bee",
+        "kind": "prop",
+        "layerOrProp": "bee",
+        "interaction": "feeds in golden wattle bloom"
+      },
+      {
+        "id": "butterfly",
+        "kind": "prop",
+        "layerOrProp": "butterfly",
+        "interaction": "lands on raised end of sloping log and sails across creek"
+      }
+    ]
+  },
+  "hollow_ext": {
+    "id": "hollow_ext",
+    "title": "Hollow exterior: the round green door",
+    "scenes": [
+      1,
+      2
+    ],
+    "canvas": [
+      2880,
+      1620
+    ],
+    "defaultCrop": "wide",
+    "light": "morning sun from upper left, soft shadows down-right",
+    "layers": [
+      {
+        "name": "sky",
+        "file": "layers/sky.png",
+        "z": -40,
+        "parallax": 0.1
+      },
+      {
+        "name": "far",
+        "file": "layers/far.png",
+        "z": -30,
+        "parallax": 0.3,
+        "note": "distant bush valley"
+      },
+      {
+        "name": "mid",
+        "file": "layers/mid.png",
+        "z": -20,
+        "parallax": 0.6,
+        "note": "surrounding gums and ferns"
+      },
+      {
+        "name": "stage",
+        "file": "layers/stage.png",
+        "z": -10,
+        "parallax": 1,
+        "note": "big old gum trunk, doorstep, morning path"
+      },
+      {
+        "name": "set_door_closed",
+        "file": "layers/set_door_closed.png",
+        "z": -5,
+        "parallax": 1,
+        "visible": true,
+        "note": "round green wooden door closed with dark mail slot cutout"
+      },
+      {
+        "name": "set_door_open",
+        "file": "layers/set_door_open.png",
+        "z": -5,
+        "parallax": 1,
+        "visible": false,
+        "note": "door swung inward showing warm sunlit interior glimpse"
+      },
+      {
+        "name": "set_slot_flap",
+        "file": "layers/set_slot_flap.png",
+        "z": -4,
+        "parallax": 1,
+        "visible": true,
+        "note": "hinged mail slot flap ~330 px above doorstep"
+      },
+      {
+        "name": "front",
+        "file": "layers/front.png",
+        "z": 10,
+        "parallax": 1.3,
+        "note": "foreground grass edges only"
+      },
+      {
+        "name": "light",
+        "file": "layers/light.png",
+        "z": 20,
+        "parallax": 1,
+        "blend": "screen"
+      }
+    ],
+    "masks": {},
+    "floorLine": [
+      [
+        0,
+        1135
+      ],
+      [
+        1230,
+        1095
+      ],
+      [
+        1640,
+        1140
+      ],
+      [
+        2880,
+        1180
+      ]
+    ],
+    "depthScale": {
+      "y0": 1230,
+      "s0": 1,
+      "y1": 1000,
+      "s1": 0.8
+    },
+    "marks": [
+      {
+        "id": "dippa_knock",
+        "x": 1030,
+        "y": 1105,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          1
+        ],
+        "note": "beside tall round door, wing reaches lower panel"
+      },
+      {
+        "id": "dippa_viewer",
+        "x": 1440,
+        "y": 1118,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "camera",
+        "scenes": [
+          1
+        ],
+        "note": "faces camera, tall green door behind"
+      },
+      {
+        "id": "dozlo_doorstep",
+        "x": 1240,
+        "y": 1095,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          2
+        ],
+        "note": "walks upright through ~545 px tall door opening (10% taller than 495 px Dozlo)"
+      },
+      {
+        "id": "walk_off",
+        "x": 2080,
+        "y": 1158,
+        "who": "either",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          2
+        ],
+        "note": "path exit screen-right"
+      }
+    ],
+    "pivots": {
+      "set_slot_flap": [
+        1235,
+        920
+      ]
+    },
+    "crops": {
+      "wide": [
+        480,
+        270,
+        1920,
+        1080
+      ],
+      "portrait": [
+        1080,
+        270,
+        608,
+        1080
+      ]
+    },
+    "inserts": [
+      {
+        "id": "insert_slot",
+        "size": [
+          1920,
+          1080
+        ],
+        "files": {
+          "door": "inserts/insert_slot/insert_slot_door.png",
+          "flap": "inserts/insert_slot/insert_slot_flap.png"
+        },
+        "pivots": {
+          "flap": [
+            960,
+            440
+          ]
+        },
+        "scenes": [
+          1
+        ],
+        "note": "close-up of mail slot and surrounding green wooden door"
+      }
+    ],
+    "colourRules": [
+      "No yellow flowers or strong yellow objects near where Dippa stands (README 5.3)"
+    ],
+    "concept": "concept_v2.png",
+    "approvedBy": "",
+    "notes": "Phase 1b concept_v2 ready for Todd's review: ~545 px tall round green door + round wooden door knob opposite hinges.",
+    "separatePieces": [
+      {
+        "id": "door",
+        "kind": "set_layer",
+        "layerOrProp": "set_door_closed / set_door_open",
+        "interaction": "opens inward for Dozlo to walk out upright (~545 px tall opening)",
+        "bbox": [
+          960,
+          520,
+          550,
+          545
+        ]
+      },
+      {
+        "id": "door_knob",
+        "kind": "set_layer",
+        "layerOrProp": "set_door_knob",
+        "interaction": "round wooden door knob on right side opposite hinges (added per Todd's v2 note)",
+        "bbox": [
+          1395,
+          790,
+          62,
+          62
+        ]
+      },
+      {
+        "id": "slot_flap",
+        "kind": "set_layer",
+        "layerOrProp": "set_slot_flap",
+        "interaction": "hinged mail slot flap ~330 px above doorstep; Dozlo's eye appears behind it",
+        "bbox": [
+          1175,
+          875,
+          130,
+          44
+        ]
+      },
+      {
+        "id": "doorstep",
+        "kind": "set_layer",
+        "layerOrProp": "stage",
+        "interaction": "stone-and-wood doorstep characters stand on at hollow entrance",
+        "bbox": [
+          1010,
+          1060,
+          460,
+          82
+        ]
+      }
+    ]
+  },
+  "hollow_int": {
+    "id": "hollow_int",
+    "title": "Inside the hollow",
+    "scenes": [
+      3,
+      12,
+      13
+    ],
+    "canvas": [
+      2880,
+      1620
+    ],
+    "defaultCrop": "wide",
+    "light": "morning sun through round window from upper left",
+    "layers": [
+      {
+        "name": "sky",
+        "file": "layers/sky.png",
+        "z": -40,
+        "parallax": 0.1,
+        "note": "opaque exterior sky behind window"
+      },
+      {
+        "name": "window_view",
+        "file": "layers/window_view.png",
+        "z": -30,
+        "parallax": 0.2,
+        "note": "red gum leaves, clean blue sky, golden wattle"
+      },
+      {
+        "name": "stage",
+        "file": "layers/stage.png",
+        "z": -10,
+        "parallax": 1,
+        "note": "curved warm gum-tree interior, round window frame, honey-wood floor"
+      },
+      {
+        "name": "set_pantry",
+        "file": "layers/set_pantry.png",
+        "z": -5,
+        "parallax": 1,
+        "note": "pantry nook with bundles of gum leaves"
+      },
+      {
+        "name": "set_peg",
+        "file": "layers/set_peg.png",
+        "z": -4,
+        "parallax": 1,
+        "note": "wooden peg on wall above cushion with empty space for 380x270 board"
+      },
+      {
+        "name": "set_cushion",
+        "file": "layers/set_cushion.png",
+        "z": 1,
+        "parallax": 1,
+        "note": "cushion Dippa sits on; board hides behind it"
+      },
+      {
+        "name": "set_table",
+        "file": "layers/set_table.png",
+        "z": 2,
+        "parallax": 1,
+        "note": "low drawing table; seated Dozlo's legs go behind"
+      },
+      {
+        "name": "light",
+        "file": "layers/light.png",
+        "z": 20,
+        "parallax": 1,
+        "blend": "screen"
+      }
+    ],
+    "masks": {},
+    "variants": {
+      "golden": {
+        "window_view": "variants/golden/window_view.png",
+        "light": "variants/golden/light.png"
+      }
+    },
+    "floorLine": [
+      [
+        0,
+        1140
+      ],
+      [
+        1440,
+        1140
+      ],
+      [
+        2880,
+        1140
+      ]
+    ],
+    "depthScale": {
+      "y0": 1230,
+      "s0": 1,
+      "y1": 1060,
+      "s1": 0.72
+    },
+    "marks": [
+      {
+        "id": "dozlo_table",
+        "x": 1030,
+        "y": 1140,
+        "who": "dozlo",
+        "pose": "sit",
+        "facing": "right",
+        "scenes": [
+          3,
+          12,
+          13
+        ],
+        "note": "seated at low drawing table with clear sightline right toward cushion"
+      },
+      {
+        "id": "dippa_cushion",
+        "x": 1740,
+        "y": 1135,
+        "who": "dippa",
+        "pose": "sit",
+        "facing": "left",
+        "scenes": [
+          3,
+          12,
+          13
+        ],
+        "note": "seated on cushion clearly beside table (unobstructed line of sight)"
+      },
+      {
+        "id": "dippa_across",
+        "x": 2240,
+        "y": 1060,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "left",
+        "offFloor": true,
+        "scenes": [
+          3
+        ],
+        "note": "far across the room on open right floor"
+      },
+      {
+        "id": "pantry",
+        "x": 740,
+        "y": 1132,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "left",
+        "scenes": [
+          3
+        ]
+      },
+      {
+        "id": "window",
+        "x": 1960,
+        "y": 1136,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "away",
+        "scenes": [
+          3
+        ],
+        "note": "looking out round window at red leaves, blue sky, golden wattle"
+      }
+    ],
+    "pivots": {},
+    "crops": {
+      "wide": [
+        480,
+        270,
+        1920,
+        1080
+      ],
+      "portrait": [
+        1060,
+        270,
+        608,
+        1080
+      ]
+    },
+    "inserts": [
+      {
+        "id": "insert_board_table",
+        "size": [
+          1920,
+          1080
+        ],
+        "files": {
+          "base": "inserts/insert_board_table/base.png"
+        },
+        "scenes": [
+          3,
+          12
+        ],
+        "note": "top-down / close tabletop view for drawing close-ups"
+      }
+    ],
+    "colourRules": [
+      "Window view must clearly show red leaves, blue sky and yellow flowers (README 5.3)"
+    ],
+    "concept": "concept_v2.png",
+    "approvedBy": "",
+    "notes": "Phase 1b concept_v2 (cushion clearly beside table with open sightline) + concept_golden_v1 (late-afternoon variant) ready for Todd's review.",
+    "separatePieces": [
+      {
+        "id": "table",
+        "kind": "set_layer",
+        "layerOrProp": "set_table",
+        "interaction": "low drawing table (z +2); seated Dozlo's legs go behind it; holds drawing_board prop",
+        "bbox": [
+          720,
+          895,
+          670,
+          380
+        ]
+      },
+      {
+        "id": "cushion",
+        "kind": "set_layer",
+        "layerOrProp": "set_cushion",
+        "interaction": "Dippa sits on it beside table in clear view; drawing_board hides behind it",
+        "bbox": [
+          1550,
+          915,
+          390,
+          215
+        ]
+      },
+      {
+        "id": "pantry",
+        "kind": "set_layer",
+        "layerOrProp": "set_pantry",
+        "interaction": "pantry nook with breakfast gum-leaf bundles Dozlo fetches from",
+        "bbox": [
+          520,
+          420,
+          400,
+          670
+        ]
+      },
+      {
+        "id": "peg",
+        "kind": "set_layer",
+        "layerOrProp": "set_peg",
+        "interaction": "wooden wall peg above cushion where finished drawing_board hangs",
+        "bbox": [
+          1615,
+          535,
+          70,
+          85
+        ]
+      },
+      {
+        "id": "window_view",
+        "kind": "set_layer",
+        "layerOrProp": "window_view",
+        "interaction": "layered exterior view behind round window frame (morning + golden variants)",
+        "bbox": [
+          1800,
+          355,
+          515,
+          550
+        ]
+      },
+      {
+        "id": "drawing_board",
+        "kind": "prop",
+        "layerOrProp": "drawing_board",
+        "interaction": "sits on table, hidden behind cushion, hung on peg"
+      },
+      {
+        "id": "gum_leaf_a",
+        "kind": "prop",
+        "layerOrProp": "gum_leaf_a",
+        "interaction": "fetched from pantry by Dozlo"
+      },
+      {
+        "id": "gum_leaf_b",
+        "kind": "prop",
+        "layerOrProp": "gum_leaf_b",
+        "interaction": "fetched from pantry and bitten by Dozlo"
+      }
+    ],
+    "conceptGolden": "concept_golden_v1.png"
+  },
+  "puddle_bend": {
+    "id": "puddle_bend",
+    "title": "The path bend and the puddle",
+    "scenes": [
+      10,
+      11
+    ],
+    "canvas": [
+      2880,
+      1620
+    ],
+    "defaultCrop": "wide",
+    "light": "soft quiet morning light from upper left, slightly cooler, zero yellow",
+    "layers": [
+      {
+        "name": "sky",
+        "file": "layers/sky.png",
+        "z": -40,
+        "parallax": 0.1
+      },
+      {
+        "name": "far",
+        "file": "layers/far.png",
+        "z": -30,
+        "parallax": 0.3,
+        "note": "small distant creek"
+      },
+      {
+        "name": "mid",
+        "file": "layers/mid.png",
+        "z": -20,
+        "parallax": 0.6,
+        "note": "bushes hiding path bend"
+      },
+      {
+        "name": "stage",
+        "file": "layers/stage.png",
+        "z": -10,
+        "parallax": 1,
+        "note": "path bend and 520x120 mirror-still puddle"
+      },
+      {
+        "name": "front",
+        "file": "layers/front.png",
+        "z": 10,
+        "parallax": 1.3
+      },
+      {
+        "name": "light",
+        "file": "layers/light.png",
+        "z": 20,
+        "parallax": 1,
+        "blend": "screen"
+      }
+    ],
+    "masks": {
+      "water": "masks/water.png"
+    },
+    "floorLine": [
+      [
+        0,
+        1155
+      ],
+      [
+        1440,
+        1155
+      ],
+      [
+        2880,
+        1155
+      ]
+    ],
+    "depthScale": {
+      "y0": 1230,
+      "s0": 1,
+      "y1": 1000,
+      "s1": 0.78
+    },
+    "marks": [
+      {
+        "id": "dippa_puddle",
+        "x": 1160,
+        "y": 1155,
+        "who": "dippa",
+        "pose": "sit",
+        "facing": "right",
+        "scenes": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": "dozlo_puddle",
+        "x": 920,
+        "y": 1155,
+        "who": "dozlo",
+        "pose": "sit",
+        "facing": "right",
+        "scenes": [
+          10,
+          11
+        ]
+      },
+      {
+        "id": "bend_exit",
+        "x": 1680,
+        "y": 890,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "offFloor": true,
+        "scale": 0.72,
+        "scenes": [
+          10
+        ],
+        "note": "farther along path bend toward bushes"
+      },
+      {
+        "id": "sniff_leaves",
+        "x": 1960,
+        "y": 980,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "offFloor": true,
+        "scale": 0.82,
+        "scenes": [
+          10
+        ],
+        "note": "by low bushes right of path"
+      }
+    ],
+    "pivots": {},
+    "crops": {
+      "wide": [
+        480,
+        270,
+        1920,
+        1080
+      ],
+      "portrait": [
+        960,
+        270,
+        608,
+        1080
+      ]
+    },
+    "inserts": [
+      {
+        "id": "insert_reflection",
+        "size": [
+          1920,
+          1080
+        ],
+        "files": {
+          "base": "inserts/insert_reflection/base.png",
+          "water_mask": "inserts/insert_reflection/water.png"
+        },
+        "scenes": [
+          11
+        ],
+        "note": "close high view of empty puddle surface and rim for reflection close-up"
+      }
+    ],
+    "colourRules": [
+      "Zero yellow anywhere in the whole plate (README 5.3)"
+    ],
+    "concept": "concept_v1.png",
+    "approvedBy": "",
+    "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+    "separatePieces": [
+      {
+        "id": "puddle_water",
+        "kind": "set_layer",
+        "layerOrProp": "masks/water.png",
+        "interaction": "mirror-still shallow puddle surface (~520x120) for Dippa's reflection reveal"
+      },
+      {
+        "id": "yellow_feather",
+        "kind": "prop",
+        "layerOrProp": "yellow_feather",
+        "interaction": "Dippa's tiny loose down feather passed to Dozlo"
+      }
+    ]
+  },
+  "trail": {
+    "id": "trail",
+    "title": "The woodland trail",
+    "scenes": [
+      4,
+      11
+    ],
+    "canvas": [
+      2880,
+      1620
+    ],
+    "defaultCrop": "wide",
+    "light": "morning sun from upper left, dappled through gum canopy",
+    "layers": [
+      {
+        "name": "sky",
+        "file": "layers/sky.png",
+        "z": -40,
+        "parallax": 0.1
+      },
+      {
+        "name": "far",
+        "file": "layers/far.png",
+        "z": -30,
+        "parallax": 0.3
+      },
+      {
+        "name": "mid",
+        "file": "layers/mid.png",
+        "z": -20,
+        "parallax": 0.6,
+        "note": "gums, ferns, overhead branch for red leaf drop"
+      },
+      {
+        "name": "stage",
+        "file": "layers/stage.png",
+        "z": -10,
+        "parallax": 1,
+        "note": "winding dirt path across full 2880 width"
+      },
+      {
+        "name": "set_log",
+        "file": "layers/set_log.png",
+        "z": -4,
+        "parallax": 1,
+        "note": "fallen log beside path"
+      },
+      {
+        "name": "set_stone",
+        "file": "layers/set_stone.png",
+        "z": -3,
+        "parallax": 1,
+        "note": "stepping stone on path"
+      },
+      {
+        "name": "front",
+        "file": "layers/front.png",
+        "z": 10,
+        "parallax": 1.3
+      },
+      {
+        "name": "light",
+        "file": "layers/light.png",
+        "z": 20,
+        "parallax": 1,
+        "blend": "screen"
+      }
+    ],
+    "masks": {},
+    "floorLine": [
+      [
+        0,
+        1236
+      ],
+      [
+        960,
+        1230
+      ],
+      [
+        1920,
+        1234
+      ],
+      [
+        2880,
+        1240
+      ]
+    ],
+    "depthScale": {
+      "y0": 1230,
+      "s0": 1,
+      "y1": 1000,
+      "s1": 0.78
+    },
+    "marks": [
+      {
+        "id": "log_wait",
+        "x": 920,
+        "y": 1230,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          4
+        ]
+      },
+      {
+        "id": "stone_step",
+        "x": 1340,
+        "y": 1232,
+        "who": "either",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          4
+        ]
+      },
+      {
+        "id": "leaf_chase_left",
+        "x": 1160,
+        "y": 1231,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "left",
+        "scenes": [
+          4
+        ]
+      },
+      {
+        "id": "leaf_chase_right",
+        "x": 1760,
+        "y": 1233,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          4
+        ]
+      },
+      {
+        "id": "branch_lift",
+        "x": 1960,
+        "y": 1234,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          4
+        ]
+      },
+      {
+        "id": "walk_pair_dozlo",
+        "x": 1440,
+        "y": 1232,
+        "who": "dozlo",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          11
+        ]
+      },
+      {
+        "id": "walk_pair_dippa",
+        "x": 1620,
+        "y": 1233,
+        "who": "dippa",
+        "pose": "stand",
+        "facing": "right",
+        "scenes": [
+          11
+        ]
+      }
+    ],
+    "pivots": {},
+    "crops": {
+      "wide": [
+        480,
+        270,
+        1920,
+        1080
+      ],
+      "portrait": [
+        1140,
+        270,
+        608,
+        1080
+      ]
+    },
+    "inserts": [],
+    "colourRules": [
+      "Plate leaves stay green and brown, no red accents near the stage (README 5.3)"
+    ],
+    "concept": "concept_v1.png",
+    "approvedBy": "",
+    "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+    "separatePieces": [
+      {
+        "id": "fallen_log",
+        "kind": "set_layer",
+        "layerOrProp": "set_log",
+        "interaction": "Dozlo waits beside it; characters pass in front/behind"
+      },
+      {
+        "id": "stepping_stone",
+        "kind": "set_layer",
+        "layerOrProp": "set_stone",
+        "interaction": "Dozlo and Dippa step over it on the path"
+      },
+      {
+        "id": "red_leaf",
+        "kind": "prop",
+        "layerOrProp": "red_leaf",
+        "interaction": "drifts down from overhead branch; Dippa chases and catches it"
+      },
+      {
+        "id": "prickly_branch",
+        "kind": "prop",
+        "layerOrProp": "prickly_branch",
+        "interaction": "blocks trail; Dozlo lifts it out of Dippa's path"
+      }
+    ]
+  }
+}

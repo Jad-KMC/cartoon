@@ -1,0 +1,285 @@
+{
+  "id": "hollow_int",
+  "title": "Inside the hollow",
+  "scenes": [
+    3,
+    12,
+    13
+  ],
+  "canvas": [
+    2880,
+    1620
+  ],
+  "defaultCrop": "wide",
+  "light": "morning sun through round window from upper left",
+  "layers": [
+    {
+      "name": "sky",
+      "file": "layers/sky.png",
+      "z": -40,
+      "parallax": 0.1,
+      "note": "opaque exterior sky behind window"
+    },
+    {
+      "name": "window_view",
+      "file": "layers/window_view.png",
+      "z": -30,
+      "parallax": 0.2,
+      "note": "red gum leaves, clean blue sky, golden wattle"
+    },
+    {
+      "name": "stage",
+      "file": "layers/stage.png",
+      "z": -10,
+      "parallax": 1.0,
+      "note": "curved warm gum-tree interior, round window frame, honey-wood floor"
+    },
+    {
+      "name": "set_pantry",
+      "file": "layers/set_pantry.png",
+      "z": -5,
+      "parallax": 1.0,
+      "note": "pantry nook with bundles of gum leaves"
+    },
+    {
+      "name": "set_peg",
+      "file": "layers/set_peg.png",
+      "z": -4,
+      "parallax": 1.0,
+      "note": "wooden peg on wall above cushion with empty space for 380x270 board"
+    },
+    {
+      "name": "set_cushion",
+      "file": "layers/set_cushion.png",
+      "z": 1,
+      "parallax": 1.0,
+      "note": "cushion Dippa sits on; board hides behind it"
+    },
+    {
+      "name": "set_table",
+      "file": "layers/set_table.png",
+      "z": 2,
+      "parallax": 1.0,
+      "note": "low drawing table; seated Dozlo's legs go behind"
+    },
+    {
+      "name": "light",
+      "file": "layers/light.png",
+      "z": 20,
+      "parallax": 1.0,
+      "blend": "screen"
+    }
+  ],
+  "masks": {},
+  "variants": {
+    "golden": {
+      "window_view": "variants/golden/window_view.png",
+      "light": "variants/golden/light.png"
+    }
+  },
+  "floorLine": [
+    [
+      0,
+      1140
+    ],
+    [
+      1440,
+      1140
+    ],
+    [
+      2880,
+      1140
+    ]
+  ],
+  "depthScale": {
+    "y0": 1230,
+    "s0": 1.0,
+    "y1": 1060,
+    "s1": 0.72
+  },
+  "marks": [
+    {
+      "id": "dozlo_table",
+      "x": 1030,
+      "y": 1140,
+      "who": "dozlo",
+      "pose": "sit",
+      "facing": "right",
+      "scenes": [
+        3,
+        12,
+        13
+      ],
+      "note": "seated at low drawing table with clear sightline right toward cushion"
+    },
+    {
+      "id": "dippa_cushion",
+      "x": 1740,
+      "y": 1135,
+      "who": "dippa",
+      "pose": "sit",
+      "facing": "left",
+      "scenes": [
+        3,
+        12,
+        13
+      ],
+      "note": "seated on cushion clearly beside table (unobstructed line of sight)"
+    },
+    {
+      "id": "dippa_across",
+      "x": 2240,
+      "y": 1060,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "offFloor": true,
+      "scenes": [
+        3
+      ],
+      "note": "far across the room on open right floor"
+    },
+    {
+      "id": "pantry",
+      "x": 740,
+      "y": 1132,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "left",
+      "scenes": [
+        3
+      ]
+    },
+    {
+      "id": "window",
+      "x": 1960,
+      "y": 1136,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "away",
+      "scenes": [
+        3
+      ],
+      "note": "looking out round window at red leaves, blue sky, golden wattle"
+    }
+  ],
+  "pivots": {},
+  "crops": {
+    "wide": [
+      480,
+      270,
+      1920,
+      1080
+    ],
+    "portrait": [
+      1060,
+      270,
+      608,
+      1080
+    ]
+  },
+  "inserts": [
+    {
+      "id": "insert_board_table",
+      "size": [
+        1920,
+        1080
+      ],
+      "files": {
+        "base": "inserts/insert_board_table/base.png"
+      },
+      "scenes": [
+        3,
+        12
+      ],
+      "note": "top-down / close tabletop view for drawing close-ups"
+    }
+  ],
+  "colourRules": [
+    "Window view must clearly show red leaves, blue sky and yellow flowers (README 5.3)"
+  ],
+  "concept": "concept_v2.png",
+  "approvedBy": "",
+  "notes": "Phase 1b concept_v2 (cushion clearly beside table with open sightline) + concept_golden_v1 (late-afternoon variant) ready for Todd's review.",
+  "separatePieces": [
+    {
+      "id": "table",
+      "kind": "set_layer",
+      "layerOrProp": "set_table",
+      "interaction": "low drawing table (z +2); seated Dozlo's legs go behind it; holds drawing_board prop",
+      "bbox": [
+        720,
+        895,
+        670,
+        380
+      ]
+    },
+    {
+      "id": "cushion",
+      "kind": "set_layer",
+      "layerOrProp": "set_cushion",
+      "interaction": "Dippa sits on it beside table in clear view; drawing_board hides behind it",
+      "bbox": [
+        1550,
+        915,
+        390,
+        215
+      ]
+    },
+    {
+      "id": "pantry",
+      "kind": "set_layer",
+      "layerOrProp": "set_pantry",
+      "interaction": "pantry nook with breakfast gum-leaf bundles Dozlo fetches from",
+      "bbox": [
+        520,
+        420,
+        400,
+        670
+      ]
+    },
+    {
+      "id": "peg",
+      "kind": "set_layer",
+      "layerOrProp": "set_peg",
+      "interaction": "wooden wall peg above cushion where finished drawing_board hangs",
+      "bbox": [
+        1615,
+        535,
+        70,
+        85
+      ]
+    },
+    {
+      "id": "window_view",
+      "kind": "set_layer",
+      "layerOrProp": "window_view",
+      "interaction": "layered exterior view behind round window frame (morning + golden variants)",
+      "bbox": [
+        1800,
+        355,
+        515,
+        550
+      ]
+    },
+    {
+      "id": "drawing_board",
+      "kind": "prop",
+      "layerOrProp": "drawing_board",
+      "interaction": "sits on table, hidden behind cushion, hung on peg"
+    },
+    {
+      "id": "gum_leaf_a",
+      "kind": "prop",
+      "layerOrProp": "gum_leaf_a",
+      "interaction": "fetched from pantry by Dozlo"
+    },
+    {
+      "id": "gum_leaf_b",
+      "kind": "prop",
+      "layerOrProp": "gum_leaf_b",
+      "interaction": "fetched from pantry and bitten by Dozlo"
+    }
+  ],
+  "conceptGolden": "concept_golden_v1.png"
+}

@@ -332,7 +332,7 @@
       "title": "Waddle walk",
       "who": "Dippa",
       "priority": "have",
-      "status": "built",
+      "status": "done",
       "scenes": [
         1,
         3,
@@ -342,9 +342,9 @@
       ],
       "where": "production/pip c214db2 · rive-projects/duck/scene.rml",
       "next": "Check it in an Ep 1 scene render once the scene is blocked.",
-      "notes": "Accepted on its branch with QA captures. Not merged to main yet.",
+      "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17: Todd approved Astra's new waddle (built from his duck-waddle reference video). Move A1 passed.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-17"
     },
     {
       "id": "P-HOP",
@@ -1797,7 +1797,7 @@
       "title": "Separate foreground, middle-ground and background layers for all four",
       "who": "—",
       "priority": "P1",
-      "status": "todo",
+      "status": "partial",
       "scenes": [
         1,
         2,
@@ -1813,10 +1813,10 @@
         12,
         13
       ],
-      "where": "",
-      "next": "Paint/generate the master plate, then split into layers.",
-      "notes": "Plus extra artwork around the edges for camera moves and 9:16 crops. Brief: docs/handoffs/gemini/README.md.",
-      "owner": "",
+      "where": "gemini/remotion-plates · remotion-studio/src/components/world/WorldPlate.tsx · src/lib/world/plate.ts · docs/world-kit-previews/plate-preview.mp4",
+      "next": "Merge Part A (Remotion layered plate renderer), then sync final painted Phase 2 layers as they land (starting with hollow_int).",
+      "notes": "Plus extra artwork around the edges for camera moves and 9:16 crops. Brief: docs/handoffs/gemini/README.md. Brief 3 Part A built: sync-plates.cjs, pure plate.ts maths, WorldPlate (back/front parallax + variants + layer visibility), EpisodeComposition hook, PlatePreview mp4, and plate.test.cjs passing.",
+      "owner": "Gemini",
       "updated": "2026-12-17",
       "lead": "Gemini"
     },
@@ -2740,6 +2740,18 @@
       "who": "Gemini · brief 2 Step 1 (Dippa seated_34)",
       "did": "Delivered final Dippa seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground) matched to rig parts, updated parts.json pivots, assembled 3/4 fit_preview.png and frontal-bill fit_preview_front_bill.png, passed check_kit.py and refreshed contact_sheet.png.",
       "next": "Proceed to brief 2 Step 2 (Phase 2 final layered plate hollow_int)."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 3 Part A (Remotion world plates)",
+      "did": "Built Remotion layered world-plate pipeline on gemini/remotion-plates: sync-plates.cjs, pure plate.ts maths, WorldPlate.tsx (back/front z-split, parallax, variants, layer visibility), minimal EpisodeComposition.tsx hook, PlatePreview composition + rendered docs/world-kit-previews/plate-preview.mp4, and plate.test.cjs. typecheck, test:plates, and test:rig all pass.",
+      "next": "Todd reviews and merges Part A PR, then proceed to Brief 3 Part B (tracked effects) or resume Phase 2 art once image-gen quota resets."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Claude · thread \"List every move Episode 1 needs\"",
+      "did": "Todd approved Dippa's new waddle (move A1 passed; P-WADDLE done).",
+      "next": "Astra's remaining section 6 clips; Gemini brief 3 Part B."
     },
     {
       "date": "2026-12-17",

@@ -16,6 +16,9 @@
     "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs && (test -f ../performance-engine/.oracle/REVISION || npm --prefix ../performance-engine run -s oracle) && node scripts/manifest.test.cjs && node scripts/dippa-attention.test.cjs && node scripts/dozlo-attention.test.cjs && node scripts/hands-posture.test.cjs && node scripts/held-props.test.cjs && node scripts/reach-solve.test.cjs && node scripts/eng-test.test.cjs",
     "capture:ep01": "npm run build:rig && node scripts/capture.cjs src/episodes/ep01_woods_colors.json",
     "prerender:ep01": "npm run capture:ep01",
+    "sync:plates": "node scripts/world/sync-plates.cjs",
+    "render:plates": "remotion render src/index.ts PlatePreview ../docs/world-kit-previews/plate-preview.mp4 --codec=h264 --crf=18",
+    "test:plates": "tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .world src/lib/world/plate.ts && node scripts/world/plate.test.cjs && rm -rf .world",
     "build:engine": "cd ../performance-engine && (test -d node_modules || npm ci --no-audit --no-fund) && npm run build"
   },
   "dependencies": {

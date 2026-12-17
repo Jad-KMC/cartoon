@@ -10,6 +10,8 @@ import { CharacterKeyframe, EpisodeScene, EpisodeScript, PropKeyframe } from '..
 import { getPhonemeAtTime } from '../lib/rhubarb';
 import { RivePuppet } from './RivePuppet';
 import { WaterAndWeatherFX } from './WaterAndWeatherFX';
+import { WorldPlate, getPlateData } from './world/WorldPlate';
+import { resolveMarks } from '../lib/world/plate';
 
 function sampleCharacter(keys: CharacterKeyframe[], sec: number) {
   if (keys.length === 1 || sec <= keys[0].sec) return keys[0];
@@ -52,8 +54,15 @@ function sampleProp(keys: PropKeyframe[], sec: number) {
 
 const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const sec = frame / fps;
+
+  const resolvedScene = scene.plate
+    ? (() => {
+        const pd = getPlateData(scene.plate.id);
+        return pd ? resolveMarks(scene, pd, [width, height]) : scene;
+      })()
+    : scene;
 
   // Smooth camera zoom/pan interpolation
   let zoom = 1, panX = 0, panY = 0;
@@ -69,8 +78,8 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
     }
   }
 
-  const koalaPose = sampleCharacter(scene.characters.koala, sec);
-  const duckPose = sampleCharacter(scene.characters.duck, sec);
+  const koalaPose = sampleCharacter(resolvedScene.characters.koala, sec);
+  const duckPose = sampleCharacter(resolvedScene.characters.duck, sec);
   const koalaLip = getPhonemeAtTime(scene.dialogue, 'koala', sec);
   const duckLip = getPhonemeAtTime(scene.dialogue, 'duck', sec);
   const {manifest} = useCapture();
@@ -85,12 +94,16 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           transformOrigin: '50% 50%',
         }}
       >
-        {/* Static High-Fidelity Location Plate */}
-        <Img
-          src={staticFile(`assets/${scene.backgroundPath}`)}
-          alt={scene.title}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
-        />
+        {/* Static High-Fidelity Location Plate (or Layered WorldPlate back) */}
+        {scene.plate ? (
+          <WorldPlate plate={scene.plate} side="back" />
+        ) : (
+          <Img
+            src={staticFile(`assets/${scene.backgroundPath}`)}
+            alt={scene.title}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0 }}
+          />
+        )}
 
         {/* Characters (Sequential Rive captures) */}
         <RivePuppet
@@ -142,6 +155,9 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
 
         {manifest.route === 'performance' && scene.drawLine && <DrawnLine scene={scene}/>}
         {manifest.route === 'performance' && <GripOverlays scene={scene}/>}
+
+        {/* Layered WorldPlate foreground (z > 0) */}
+        {scene.plate ? <WorldPlate plate={scene.plate} side="front" /> : null}
 
         {/* Deterministic Water, Rain, Splash, Dust & Firefly FX */}
         <WaterAndWeatherFX fx={scene.fx} />
