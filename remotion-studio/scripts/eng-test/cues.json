@@ -1,0 +1,441 @@
+{
+ "dippa_ooh": {
+  "text": "Ooh!",
+  "durationSec": 0.6,
+  "mouthCues": [
+   {
+    "start": 0.0,
+    "end": 0.24,
+    "value": "D"
+   },
+   {
+    "start": 0.24,
+    "end": 0.32,
+    "value": "C"
+   },
+   {
+    "start": 0.32,
+    "end": 0.6,
+    "value": "X"
+   }
+  ]
+ },
+ "dippa_look": {
+  "text": "Dozlo! Dozlo! Look!",
+  "durationSec": 2.36,
+  "mouthCues": [
+   {
+    "start": 0.0,
+    "end": 0.07,
+    "value": "C"
+   },
+   {
+    "start": 0.07,
+    "end": 0.23,
+    "value": "D"
+   },
+   {
+    "start": 0.23,
+    "end": 0.56,
+    "value": "C"
+   },
+   {
+    "start": 0.56,
+    "end": 0.89,
+    "value": "A"
+   },
+   {
+    "start": 0.89,
+    "end": 0.96,
+    "value": "C"
+   },
+   {
+    "start": 0.96,
+    "end": 1.13,
+    "value": "D"
+   },
+   {
+    "start": 1.13,
+    "end": 1.46,
+    "value": "C"
+   },
+   {
+    "start": 1.46,
+    "end": 1.78,
+    "value": "A"
+   },
+   {
+    "start": 1.78,
+    "end": 1.91,
+    "value": "C"
+   },
+   {
+    "start": 1.91,
+    "end": 2.04,
+    "value": "D"
+   },
+   {
+    "start": 2.04,
+    "end": 2.1,
+    "value": "C"
+   },
+   {
+    "start": 2.1,
+    "end": 2.14,
+    "value": "A"
+   },
+   {
+    "start": 2.14,
+    "end": 2.36,
+    "value": "X"
+   }
+  ]
+ },
+ "dozlo_what": {
+  "text": "Hmm... what did you find?",
+  "durationSec": 2.52,
+  "mouthCues": [
+   {
+    "start": 0.0,
+    "end": 0.06,
+    "value": "B"
+   },
+   {
+    "start": 0.06,
+    "end": 0.14,
+    "value": "C"
+   },
+   {
+    "start": 0.14,
+    "end": 0.22,
+    "value": "D"
+   },
+   {
+    "start": 0.22,
+    "end": 0.31,
+    "value": "C"
+   },
+   {
+    "start": 0.31,
+    "end": 0.41,
+    "value": "E"
+   },
+   {
+    "start": 0.41,
+    "end": 0.48,
+    "value": "C"
+   },
+   {
+    "start": 0.48,
+    "end": 1.0,
+    "value": "A"
+   },
+   {
+    "start": 1.0,
+    "end": 1.08,
+    "value": "D"
+   },
+   {
+    "start": 1.08,
+    "end": 1.13,
+    "value": "C"
+   },
+   {
+    "start": 1.13,
+    "end": 1.33,
+    "value": "A"
+   },
+   {
+    "start": 1.33,
+    "end": 1.46,
+    "value": "D"
+   },
+   {
+    "start": 1.46,
+    "end": 1.54,
+    "value": "C"
+   },
+   {
+    "start": 1.54,
+    "end": 1.55,
+    "value": "A"
+   },
+   {
+    "start": 1.55,
+    "end": 1.73,
+    "value": "C"
+   },
+   {
+    "start": 1.73,
+    "end": 1.8,
+    "value": "A"
+   },
+   {
+    "start": 1.8,
+    "end": 1.88,
+    "value": "C"
+   },
+   {
+    "start": 1.88,
+    "end": 2.0,
+    "value": "D"
+   },
+   {
+    "start": 2.0,
+    "end": 2.18,
+    "value": "C"
+   },
+   {
+    "start": 2.18,
+    "end": 2.34,
+    "value": "E"
+   },
+   {
+    "start": 2.34,
+    "end": 2.52,
+    "value": "X"
+   }
+  ]
+ },
+ "dippa_treasure": {
+  "text": "A treasure! For you!",
+  "durationSec": 1.99,
+  "mouthCues": [
+   {
+    "start": 0.0,
+    "end": 0.07,
+    "value": "C"
+   },
+   {
+    "start": 0.07,
+    "end": 0.12,
+    "value": "A"
+   },
+   {
+    "start": 0.12,
+    "end": 0.17,
+    "value": "B"
+   },
+   {
+    "start": 0.17,
+    "end": 0.26,
+    "value": "A"
+   },
+   {
+    "start": 0.26,
+    "end": 0.42,
+    "value": "D"
+   },
+   {
+    "start": 0.42,
+    "end": 0.69,
+    "value": "C"
+   },
+   {
+    "start": 0.69,
+    "end": 1.27,
+    "value": "A"
+   },
+   {
+    "start": 1.27,
+    "end": 1.44,
+    "value": "C"
+   },
+   {
+    "start": 1.44,
+    "end": 1.58,
+    "value": "D"
+   },
+   {
+    "start": 1.58,
+    "end": 1.72,
+    "value": "C"
+   },
+   {
+    "start": 1.72,
+    "end": 1.99,
+    "value": "X"
+   }
+  ]
+ },
+ "dozlo_thanks": {
+  "text": "Thank you, Dippa.",
+  "durationSec": 1.82,
+  "mouthCues": [
+   {
+    "start": 0.0,
+    "end": 0.16,
+    "value": "X"
+   },
+   {
+    "start": 0.16,
+    "end": 0.25,
+    "value": "D"
+   },
+   {
+    "start": 0.25,
+    "end": 0.39,
+    "value": "C"
+   },
+   {
+    "start": 0.39,
+    "end": 0.52,
+    "value": "F"
+   },
+   {
+    "start": 0.52,
+    "end": 0.62,
+    "value": "A"
+   },
+   {
+    "start": 0.62,
+    "end": 0.88,
+    "value": "C"
+   },
+   {
+    "start": 0.88,
+    "end": 1.2,
+    "value": "A"
+   },
+   {
+    "start": 1.2,
+    "end": 1.25,
+    "value": "C"
+   },
+   {
+    "start": 1.25,
+    "end": 1.43,
+    "value": "D"
+   },
+   {
+    "start": 1.43,
+    "end": 1.48,
+    "value": "A"
+   },
+   {
+    "start": 1.48,
+    "end": 1.68,
+    "value": "C"
+   },
+   {
+    "start": 1.68,
+    "end": 1.82,
+    "value": "X"
+   }
+  ]
+ },
+ "dippa_bee": {
+  "text": "It's the bee. She's having breakfast.",
+  "durationSec": 2.9,
+  "mouthCues": [
+   {
+    "start": 0.0,
+    "end": 0.07,
+    "value": "D"
+   },
+   {
+    "start": 0.07,
+    "end": 0.15,
+    "value": "A"
+   },
+   {
+    "start": 0.15,
+    "end": 0.25,
+    "value": "B"
+   },
+   {
+    "start": 0.25,
+    "end": 0.56,
+    "value": "C"
+   },
+   {
+    "start": 0.56,
+    "end": 0.71,
+    "value": "D"
+   },
+   {
+    "start": 0.71,
+    "end": 0.86,
+    "value": "C"
+   },
+   {
+    "start": 0.86,
+    "end": 1.29,
+    "value": "A"
+   },
+   {
+    "start": 1.29,
+    "end": 1.46,
+    "value": "B"
+   },
+   {
+    "start": 1.46,
+    "end": 1.57,
+    "value": "C"
+   },
+   {
+    "start": 1.57,
+    "end": 1.68,
+    "value": "A"
+   },
+   {
+    "start": 1.68,
+    "end": 1.76,
+    "value": "D"
+   },
+   {
+    "start": 1.76,
+    "end": 1.86,
+    "value": "C"
+   },
+   {
+    "start": 1.86,
+    "end": 1.94,
+    "value": "D"
+   },
+   {
+    "start": 1.94,
+    "end": 2.03,
+    "value": "E"
+   },
+   {
+    "start": 2.03,
+    "end": 2.12,
+    "value": "A"
+   },
+   {
+    "start": 2.12,
+    "end": 2.27,
+    "value": "D"
+   },
+   {
+    "start": 2.27,
+    "end": 2.34,
+    "value": "C"
+   },
+   {
+    "start": 2.34,
+    "end": 2.59,
+    "value": "A"
+   },
+   {
+    "start": 2.59,
+    "end": 2.67,
+    "value": "B"
+   },
+   {
+    "start": 2.67,
+    "end": 2.73,
+    "value": "A"
+   },
+   {
+    "start": 2.73,
+    "end": 2.9,
+    "value": "X"
+   }
+  ]
+ },
+ "buzz": {
+  "durationSec": 1.6
+ }
+}

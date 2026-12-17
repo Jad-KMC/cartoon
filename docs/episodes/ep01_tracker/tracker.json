@@ -1142,13 +1142,13 @@
    "title": "GATE: 40-second animation quality test with the real rigs",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [],
-   "where": "",
-   "next": "Build the test once the P1 rig inputs and ENG-SCHEMA/LAYERS/TIMING exist; Todd reviews it.",
+   "where": "remotion-studio/src/episodes/eng_test.json (scene), scripts/eng-test/ (plate, voices, builder, plan-check), composition EngTest, docs/performance_engine/ENG_TEST_ASTRA_PROMPT.md",
+   "next": "Astra: run the ENG-TEST prompt (capture, render, contact sheet) and commit the clip for Todd. Todd passes or fails it.",
    "notes": "GATE (Todd, Dec 15): full Ep 1 scene animation does not start until Todd passes this test. Beats: 0-5s Dozlo sits drawing, eyes follow pencil; 5-10s Dippa enters eagerly, notices something; 10-15s Dippa interrupts, Dozlo finishes his stroke before looking up; 15-20s dialogue with distinct reactions; 20-25s Dippa picks up an object and presents it; 25-30s Dozlo reaches and takes it; 30-35s both react offscreen; 35-40s Dippa turns to the viewer for a comedic beat. Prerequisites before assembly (final plan): seated idle, drawing grip, pencil and line path, both actors' attention and head controls, entrance, speech with fixed scratch audio, reaction presets, shared prop, contact masks, viewer pose, usable staging. Todd records his verdict against the exact film hash.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "lead": "Claude + Astra",
    "depends": [
     "ENG-SCHEMA",
@@ -2684,6 +2684,12 @@
    "who": "Claude · thread \"Write Gemini handoff for Episode 1 world kit\"",
    "did": "Wrote the Gemini world-kit brief (docs/handoffs/gemini/: plates, props with grip format, Dippa parts, viewer, checker, style guide). Set lead Gemini on BG and PR rows (not PR-PENCIL), split BG-GLADE and BG-PUDDLE out of BG-TRAIL/BG-CREEK, added ART-DIPPA-KIT, added Gemini to tracker leads.",
    "next": "Todd hands the brief to Gemini. Gemini Phase 0-1 (viewer, checker, concepts) on gemini/* branches; Todd reviews concepts before final plates."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Claude · thread \"Build the 40-second test scene\"",
+   "did": "Built the ENG-TEST scene: code-drawn hollow plate, espeak stand-in voices with audio-derived mouth cues, buzz, drawn pencil line under the tip, EngTest composition, and eng_test.json (Dozlo seated, pencil in R paw, feather taken with L paw and set back; supported give). Plans with no out-of-reach goals; supported gives now close the giver hand at pickup and free the recipient hand at set-down; held feather turns over 300 ms at pickup and set-down. Script doc updated (right-facing staging, pencil kept, left paw takes).",
+   "next": "Astra renders it (docs/performance_engine/ENG_TEST_ASTRA_PROMPT.md). Not wired yet: Dozlo head turn and tilt (buzz reaction is eyes only)."
   }
  ]
 }

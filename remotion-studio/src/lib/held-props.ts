@@ -45,8 +45,31 @@ const frameAtMs = (m: FrameManifest, actor: ActorId, ms: number) => {
   return i < 0 ? frames.length - 1 : i;
 };
 
-/** Sprites for one tracked prop on a display frame; undefined when it is in the world (draw its keyframes). */
+const SUPPORT_TURN_MS = 300;
+const turnBetween = (from: number, to: number, w: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * w;
+
+/**
+ * Sprites for one tracked prop on a display frame; undefined when it is in the world (draw its keyframes).
+ * A prop lifted from or put back on a support turns between the world rotation and the hand's over 300 ms
+ * around the pickup and the set-down, about the grip point, so it does not snap upright or tilted.
+ */
 export function heldProp(v: ValidatedResults, scene: EpisodeScene, prop: SceneProp, dims: [number, number], frame: number, fps: number,
+  keyScale = 1, z = 20): Sprite | undefined {
+  const s = heldPropRaw(v, scene, prop, dims, frame, fps, keyScale, z);
+  if (!s) return s;
+  const m = v.manifest;
+  const t = Math.max(...ACTORS.map(a => sampleAt(m, a as ActorId, frame).ms));
+  const h = handoffsOf(m, prop.id).find(x => x.support && t >= x.support.pickup.ms && t < x.support.setDown.ms);
+  if (!h?.support) return s;
+  let rotation = s.rotation;
+  const up = smooth((t - h.support.pickup.ms) / SUPPORT_TURN_MS);
+  if (up < 1) rotation = turnBetween(h.support.pickup.rotation, rotation, up);
+  const down = smooth((h.support.setDown.ms - t) / SUPPORT_TURN_MS);
+  if (down < 1) rotation = turnBetween(h.support.setDown.rotation, rotation, down);
+  return {...s, rotation};
+}
+
+function heldPropRaw(v: ValidatedResults, scene: EpisodeScene, prop: SceneProp, dims: [number, number], frame: number, fps: number,
   keyScale = 1, z = 20): Sprite | undefined {
   const m = v.manifest;
   const t = Math.max(...ACTORS.map(a => sampleAt(m, a as ActorId, frame).ms));

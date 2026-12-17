@@ -96,7 +96,33 @@ export interface CameraKeyframe {
   panY: number; // px offset
 }
 
+/** A sound effect on the scene's timeline (no mouth, no speaker). */
+export interface SceneSfx {
+  id: string;
+  startSec: number;
+  audioFile: string; // staticFile path e.g. "audio/eng_test/buzz.wav"
+  volume?: number;
+}
+
+/**
+ * A line drawn under a held prop's tip (performance route). The component records the tip's world
+ * position on every frame between startMs and endMs from the measured grip socket, so the line
+ * always appears under the tip, and reveals it frame by frame.
+ */
+export interface DrawLine {
+  prop: string;     // the held prop (must be tracked in the plan, with size)
+  actor: CharacterId;
+  startMs: number;
+  endMs: number;
+  tip: [number, number]; // the tip, in prop sprite px
+  color: string;
+  width: number;
+  zIndex?: number;
+}
+
 export interface EpisodeScene {
+  sfx?: SceneSfx[];
+  drawLine?: DrawLine;
   dippaSpeech?: 'speech-curve-2'; // 36 px, exact rest, 30 fps native capture
   /** Opt in to the performance engine's layer mixer (idle, eyes-head-body timing, blinks, faces). */
   mixer?: true;
