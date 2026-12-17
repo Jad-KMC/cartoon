@@ -740,7 +740,7 @@
    "title": "General grip and release (any prop)",
    "who": "Both",
    "priority": "P1",
-   "status": "partial",
+   "status": "blocked",
    "scenes": [
     3,
     4,
@@ -750,9 +750,9 @@
     8,
     12
    ],
-   "where": "native/transfer-matrix · docs/native/matrix/README.md",
-   "next": "Astra section 4 (docs/handoffs/astra/4-grips-and-sockets.md): production reach, left grips, measured gripR/gripL sockets.",
-   "notes": "Nine registered opaque right-grip keys per actor. Reversible native closure and foreground digits verified in the probe.",
+   "where": "native/transfer-matrix · docs/native/matrix/README.md · docs/native/grips/missing-art.md · docs/native/grips/CLAUDE_HANDOFF.md",
+   "next": "Todd/Astra supply the existing approved grip key bank (duck/koala body0..8 and front0..8; no new drawings), then implement section 4 production reach, left grips and measured gripR/gripL sockets.",
+   "notes": "Nine registered opaque right-grip keys per actor. Reversible native closure and foreground digits verified in the probe. Dec 16: section 4 stopped before implementation per Todd (no art generation). No prebuilt duck/koala body0..8 or matching front keys in production assets; no body0 in build/native/matrix or Drive search. Base hand/wing grip and thumb cuts present; grip-keys.cjs generates derived art and was not run. Blocked on existing approved bank. Left mirror untested. results.ts expects radians vs section degrees; dashboard refresh pending.",
    "owner": "",
    "updated": "2026-12-16",
    "lead": "Astra",
@@ -2573,6 +2573,12 @@
    "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Rewrote Astra handoffs 4 (grips, reach, sockets) and 5 (sit, lean, pencil) for cold starts: files, sheets, results format, checks, reserved id ranges so both run in parallel.",
    "next": "Astra sections 4 and 5 in two fresh chats; 5's pencil stroke waits for 4. Claude: pencil sprite, socket-probe wiring into capture.cjs after 4."
+  },
+  {
+   "date": "2026-12-16",
+   "who": "Astra · section 4 (grips and sockets)",
+   "did": "Stopped section 4 before implementation per Todd (no art generation). Confirmed no prebuilt duck/koala body0..8 or matching front keys in production assets; no body0 in build/native/matrix or Drive search. Wrote docs/native/grips/missing-art.md and CLAUDE_HANDOFF.md; set P1-GRIP blocked pending an existing approved bank. Left mirror untested; results.ts expects radians vs section degrees; dashboard refresh pending.",
+   "next": "Todd/Astra supply the existing approved grip key bank (no new drawings) to unblock P1-GRIP. Claude: align radians/degrees and refresh the dashboard."
   }
  ]
 }
