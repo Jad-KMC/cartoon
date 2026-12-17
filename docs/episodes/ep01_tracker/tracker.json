@@ -1662,6 +1662,26 @@
    "lead": "Gemini"
   },
   {
+   "id": "ART-DOZLO-VIEWS",
+   "track": "p3",
+   "title": "Dozlo art: front, side and rear 3/4 body parts; mirror check for the opposite 3/4",
+   "who": "Dozlo",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    4,
+    5,
+    11,
+    13
+   ],
+   "where": "",
+   "next": "Gemini, brief docs/handoffs/gemini/2-move-list-art.md step 5.",
+   "notes": "Art only; Astra rigs it afterwards. Feeds P3-FRONT, P3-SIDE, P3-REAR34, P3-OPP34 for Dozlo (move list V1-V4).",
+   "owner": "",
+   "updated": "2026-12-17",
+   "lead": "Gemini"
+  },
+  {
    "id": "BG-EXT",
    "track": "bg",
    "title": "Hollow exterior: round green door, mail slot, doorstep, nearby trees",
@@ -2708,6 +2728,12 @@
    "who": "Gemini \u00b7 world-kit Phase 1c (glade v3)",
    "did": "Delivered glade concept_v3 + concept_v3_marks on gemini/ep01-world-kit-p1c-glade-v3: side-on ramp log resting on mossy stump (bark top 480 px above floorLine, verified against Dozlo 495 px standee; stump outlined in set_log), vibrant Australian native accents (Hardenbergia coral pea, Scaevola fan-flower, soft-pink Leptospermum tea-tree, fresh spring greens), canopy yellow 0.067% (<0.1%), and listed new glade accents in STYLE_GUIDE.md.",
    "next": "Todd reviews glade concept_v3 before Phase 2 final layered plates."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Claude \u00b7 thread \"List every move Episode 1 needs\"",
+   "did": "Paused full-scene tests (Todd). Wrote the Episode 1 move list (105 moves, Claude Doc https://claude.ai/artifact/4WoqKAsJKc5b125ecncHA9), Astra section 6 (stillness, seated arm, review reel of no-clip moves) and Gemini brief 2 (character art for the move list, incl. Dozlo views). Added ART-DOZLO-VIEWS.",
+   "next": "Todd merges the briefs PR, then pastes the Astra and Gemini prompts. Todd films reference clips for the rest."
   }
  ]
 }

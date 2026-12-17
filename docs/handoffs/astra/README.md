@@ -5,6 +5,9 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 
 ## Where things stand (Dec 17, 2026)
 
+- **Dec 17 change:** full-scene tests are paused. Every Episode 1 move gets its own 3–5 s test clip that Todd passes,
+  and the 40-second scene runs again only when all its moves pass (move IDs F/A/H/E/P/B/V from Todd's
+  "Episode 1 move list and filming guide" doc). Moves that need Todd's reference video wait for it.
 - **Goal:** pass the 40-second quality test (`ENG-TEST` in the Ep 1 tracker) with the real rigs. Todd must pass it
   before any Episode 1 scene animation starts. Beats are in `ENG-TEST`'s notes in `docs/episodes/ep01_tracker/tracker.json`.
 - **Roles.** Astra (Codex, Todd's Mac, Rive CLI 1.14.1 + Metal): RML, generators, artwork in Rive, all native evidence.
@@ -33,9 +36,10 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 | 1 | [Dozlo attention: painted blink, head turn, talking check](1-dozlo-attention.md) | — | Done (drawn two-view turn, #26/#28/#30) |
 | 2 | [Dippa production attention](2-dippa-production-attention.md) | — | Done (#27) |
 | 3 | [Dozlo production rig on main, with attention](3-dozlo-production-rig.md) | — | Done (#31), wired and verified (#32–#34) |
-| 4 | [Production grips, reach and sockets](4-grips-and-sockets.md) | now | not started |
-| 5 | [Sit, seated idle, lean, pencil grip](5-sit-lean-draw.md) | now (pencil stroke after 4 merges) | not started |
-| 6 | ENG-TEST native render (Claude writes this file when 1–5 pass) | after 5 | not started |
+| 4 | [Production grips, reach and sockets](4-grips-and-sockets.md) | — | Done (#36, #37) |
+| 5 | [Sit, seated idle, lean, pencil grip](5-sit-lean-draw.md) | — | Done (#38, #39) |
+| — | ENG-TEST native render | — | Rendered twice (PRs #44, #48); failed. Full scenes paused, see below |
+| 6 | [Stillness, rest pose and the no-clip review reel](6-stillness-and-rest-pose.md) | now | not started |
 
 ## Running 4 and 5 at the same time
 
