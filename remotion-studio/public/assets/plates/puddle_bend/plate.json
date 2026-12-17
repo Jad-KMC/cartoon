@@ -1,0 +1,185 @@
+{
+  "id": "puddle_bend",
+  "title": "The path bend and the puddle",
+  "scenes": [
+    10,
+    11
+  ],
+  "canvas": [
+    2880,
+    1620
+  ],
+  "defaultCrop": "wide",
+  "light": "soft quiet morning light from upper left, slightly cooler, zero yellow",
+  "layers": [
+    {
+      "name": "sky",
+      "file": "layers/sky.png",
+      "z": -40,
+      "parallax": 0.1
+    },
+    {
+      "name": "far",
+      "file": "layers/far.png",
+      "z": -30,
+      "parallax": 0.3,
+      "note": "small distant creek"
+    },
+    {
+      "name": "mid",
+      "file": "layers/mid.png",
+      "z": -20,
+      "parallax": 0.6,
+      "note": "bushes hiding path bend"
+    },
+    {
+      "name": "stage",
+      "file": "layers/stage.png",
+      "z": -10,
+      "parallax": 1.0,
+      "note": "path bend and 520x120 mirror-still puddle"
+    },
+    {
+      "name": "front",
+      "file": "layers/front.png",
+      "z": 10,
+      "parallax": 1.3
+    },
+    {
+      "name": "light",
+      "file": "layers/light.png",
+      "z": 20,
+      "parallax": 1.0,
+      "blend": "screen"
+    }
+  ],
+  "masks": {
+    "water": "masks/water.png"
+  },
+  "floorLine": [
+    [
+      0,
+      1155
+    ],
+    [
+      1440,
+      1155
+    ],
+    [
+      2880,
+      1155
+    ]
+  ],
+  "depthScale": {
+    "y0": 1230,
+    "s0": 1.0,
+    "y1": 1000,
+    "s1": 0.78
+  },
+  "marks": [
+    {
+      "id": "dippa_puddle",
+      "x": 1160,
+      "y": 1155,
+      "who": "dippa",
+      "pose": "sit",
+      "facing": "right",
+      "scenes": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "dozlo_puddle",
+      "x": 920,
+      "y": 1155,
+      "who": "dozlo",
+      "pose": "sit",
+      "facing": "right",
+      "scenes": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "bend_exit",
+      "x": 1680,
+      "y": 890,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "right",
+      "offFloor": true,
+      "scale": 0.72,
+      "scenes": [
+        10
+      ],
+      "note": "farther along path bend toward bushes"
+    },
+    {
+      "id": "sniff_leaves",
+      "x": 1960,
+      "y": 980,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "right",
+      "offFloor": true,
+      "scale": 0.82,
+      "scenes": [
+        10
+      ],
+      "note": "by low bushes right of path"
+    }
+  ],
+  "pivots": {},
+  "crops": {
+    "wide": [
+      480,
+      270,
+      1920,
+      1080
+    ],
+    "portrait": [
+      960,
+      270,
+      608,
+      1080
+    ]
+  },
+  "inserts": [
+    {
+      "id": "insert_reflection",
+      "size": [
+        1920,
+        1080
+      ],
+      "files": {
+        "base": "inserts/insert_reflection/base.png",
+        "water_mask": "inserts/insert_reflection/water.png"
+      },
+      "scenes": [
+        11
+      ],
+      "note": "close high view of empty puddle surface and rim for reflection close-up"
+    }
+  ],
+  "colourRules": [
+    "Zero yellow anywhere in the whole plate (README 5.3)"
+  ],
+  "concept": "concept_v1.png",
+  "approvedBy": "",
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+  "separatePieces": [
+    {
+      "id": "puddle_water",
+      "kind": "set_layer",
+      "layerOrProp": "masks/water.png",
+      "interaction": "mirror-still shallow puddle surface (~520x120) for Dippa's reflection reveal"
+    },
+    {
+      "id": "yellow_feather",
+      "kind": "prop",
+      "layerOrProp": "yellow_feather",
+      "interaction": "Dippa's tiny loose down feather passed to Dozlo"
+    }
+  ]
+}
