@@ -11,6 +11,7 @@ import { getPhonemeAtTime } from '../lib/rhubarb';
 import { RivePuppet } from './RivePuppet';
 import { WaterAndWeatherFX } from './WaterAndWeatherFX';
 import { WorldPlate, getPlateData } from './world/WorldPlate';
+import { WorldFxLayer } from './world/fx/WorldFxLayer';
 import { resolveMarks } from '../lib/world/plate';
 
 function sampleCharacter(keys: CharacterKeyframe[], sec: number) {
@@ -161,6 +162,7 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
 
         {/* Deterministic Water, Rain, Splash, Dust & Firefly FX */}
         <WaterAndWeatherFX fx={scene.fx} />
+        {scene.worldFx?.length ? <WorldFxLayer items={scene.worldFx} /> : null}
       </AbsoluteFill>
 
       {/* Dialogue Audio Clips */}
