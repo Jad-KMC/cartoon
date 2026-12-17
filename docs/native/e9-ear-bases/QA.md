@@ -1,11 +1,9 @@
-# E9 · Pinned ear bases
+# E9 · Stronger independent ear wiggle
 
 [Watch the striped-prop clip](E9.mp4)
 
-The front and right three-quarter meshes pin the cutout across the skull overlap. Only the outside of the ear flexes during the lift. Each ear has its own control. Zero lift selects the original mesh and preserves the neutral rasterization. The clip uses the existing Dozlo cutouts and a temporary striped test prop.
+The upper pin line now follows the skull overlap more closely so more of each cutout flexes. At full lift, each outer mesh edge travels 5 additional pixels on the 720 px artboard compared with the first pinned candidate. The ear bases stay fixed and each ear keeps its existing independent control. In the review clip both ears wiggle together, then the right and left ears wiggle on their own in each view.
 
-The two-matte check replayed 68 frames in each view and measured each ear join. In the original rigid candidate, up to 74 front-right, 68 front-left, 65 three-quarter-right and 34 three-quarter-left pixels inside the test regions became clearly exposed. All four corrected joins measured zero clearly exposed pixels on every frame. The wider three-quarter-right measurement region detected up to three partially transparent pixels at the outer lower tuft. At native scale inspection placed all three on the moving outside silhouette, away from the join.
+The wider motion exposed zero prop pixels through the four ear joins across 80 frames per view. The wider three-quarter-right test region recorded up to four partially covered pixels in a frame on the moving outer lower tuft, outside the join. The inactive ear crop was pixel-identical across the solo comparisons in both head views. All six neutral PNGs and all 160 cold replay frames matched byte for byte.
 
-The six neutral head renders across both views and three pitches matched the original byte for byte. Both cold striped-prop replays matched all 136 source PNGs. Both Rive projects verified clean. The production test compared 324 PNGs with the saved main baseline and the accepted manifest. The 24 Dippa walk differences from the older accepted manifest were already present on main.
-
-[Measurements by view, ear and frame](coverage.json)
+[Travel and frame-by-frame coverage measurements](coverage.json)

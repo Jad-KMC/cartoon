@@ -169,7 +169,7 @@ def pin_ear_meshes(scene, ears):
             }
     projection_vertices = {aid: [] for aid in projection_tracks}
 
-    for index, (view, side, pin, lift) in enumerate(ears):
+    for index, (view, side, pin_profile, previous_lift) in enumerate(ears):
         name = f'dozlo_{view}_ear{side}'
         rest_image = root.find(f".//Image[@name='{name}']")
         lift_image = deepcopy(rest_image)
@@ -192,9 +192,16 @@ def pin_ear_meshes(scene, ears):
                 for key in (24, 25):
                     if (original_id, key) in tracks:
                         projection_vertices[aid].append((first_vertex_id+i, {key: tracks[original_id, key]}))
-        coords = [float(v.get('x')) for v in vertices]
         direction = -1 if side == 'R' else 1
-        moving = {i for i, x in enumerate(coords) if direction*x > pin}
+        rows = sorted({float(v.get('y')) for v in vertices})
+        pins = dict(zip(rows, pin_profile, strict=True))
+        distance = [
+            direction*float(v.get('x'))-pins[float(v.get('y'))] for v in vertices
+        ]
+        moving = {i for i, d in enumerate(distance) if d > 0}
+        # Lift is keyed in image-local units. Preserve the requested five
+        # additional pixels after the image's artboard scale is applied.
+        lift = previous_lift + 5/float(lift_image.get('scaleY'))
         edge_vertices = {}
 
         def pin_vertex(a, b):
@@ -202,8 +209,7 @@ def pin_ear_meshes(scene, ears):
             if edge in edge_vertices:
                 return edge_vertices[edge]
             va, vb = (vertices[i] for i in edge)
-            xa, xb = (float(v.get('x')) for v in (va, vb))
-            t = (direction*pin-xa)/(xb-xa)
+            t = distance[edge[0]]/(distance[edge[0]]-distance[edge[1]])
             oid = f'0:{first_vertex_id+len(mesh)}'
             terms = {k: float(va.get(k))*(1-t)+float(vb.get(k))*t for k in ('x', 'y', 'u', 'v')}
             edge_vertices[edge] = len(mesh)
@@ -235,7 +241,7 @@ def pin_ear_meshes(scene, ears):
             vertex = vertices[i]
             y = float(vertex.get('y'))
             # The top fur lifts most. The lower contour eases back toward rest.
-            strength = max(0, min(1, (86-y)/145))
+            strength = max(0, min(1, (80-y)/100))
             motions[side][int(vertex.get('id').split(':')[1])] = (y, y-lift*strength)
 
         # Retain the original triangulation at zero so rest pixels, including
@@ -259,8 +265,12 @@ def pin_ear_meshes(scene, ears):
 
 scene = (project / 'production.rml.in').read_text()
 scene, ear_motion, ear_selections = pin_ear_meshes(scene, [
-    ('front', 'R', 154, 9), ('front', 'L', 154, 9),
-    ('34', 'R', 126, 9), ('34', 'L', 159, 8),
+    # Each profile runs from the crown to the bottom of the cutout. The
+    # crown can flex farther inward while the lower join keeps its overlap.
+    ('front', 'R', (105, 129, 154, 154, 154), 9),
+    ('front', 'L', (105, 129, 154, 154, 154), 9),
+    ('34', 'R', (70, 100, 126, 126, 126), 9),
+    ('34', 'L', (110, 127, 159, 159, 159), 8),
 ])
 for side, pid, base in [('R', 90, 75010), ('L', 91, 75020)]:
     name = 'ear' + side
