@@ -7,6 +7,7 @@ import { getAllPlateData } from './components/world/WorldPlate';
 import ep01Data from './episodes/ep01_woods_colors.json';
 import handsProbeData from './episodes/hands_posture_probe.json';
 import engTestData from './episodes/eng_test.json';
+import gazeBreathData from './episodes/gaze_breath_probe.json';
 import { EpisodeScript } from './types/episode';
 
 const ep01 = ep01Data as unknown as EpisodeScript;
@@ -16,6 +17,7 @@ const ep01Frames = frames(ep01);
 const handsProbe = handsProbeData as unknown as EpisodeScript;
 // ENG-TEST: run capture:eng-test first (native renders happen on the Mac), then render:eng-test.
 const engTest = engTestData as unknown as EpisodeScript;
+const gazeBreath = gazeBreathData as unknown as EpisodeScript;
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -46,6 +48,15 @@ export const RemotionRoot: React.FC = () => {
         width={engTest.width}
         height={engTest.height}
         defaultProps={{ script: engTest }}
+      />
+      <Composition
+        id="GazeBreathProbe"
+        component={EpisodeComposition}
+        durationInFrames={frames(gazeBreath)}
+        fps={gazeBreath.fps}
+        width={gazeBreath.width}
+        height={gazeBreath.height}
+        defaultProps={{ script: gazeBreath }}
       />
       <Composition
         id="PlatePreview"

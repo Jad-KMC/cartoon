@@ -14,7 +14,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "oracle": "bash scripts/stage-oracle.sh",
     "test": "npm run oracle && npm run build && node --test dist/test/*.test.js",
-    "inventory": "python3 -I ../tools/rig_inventory.py --from-git 88f4d7c2c6d223c434a03d997ec36b04658c1bc2:rive-projects/duck/scene.rml contract/inventory/duck.json --rig duck && python3 -I ../tools/rig_inventory.py --from-git 88f4d7c2c6d223c434a03d997ec36b04658c1bc2:rive-projects/koala/scene.rml contract/inventory/koala.json --rig koala",
+    "inventory": "python3 -I ../tools/rig_inventory.py --from-git 1d243f46c0ae27eaab70a098c934aa49a407fb1a:rive-projects/duck/scene.rml contract/inventory/duck.json --rig duck && python3 -I ../tools/rig_inventory.py --from-git 1d243f46c0ae27eaab70a098c934aa49a407fb1a:rive-projects/koala/scene.rml contract/inventory/koala.json --rig koala",
     "contract:doc": "npm run build && node dist/scripts/contract-doc.js",
     "example-results": "npm run build && node dist/scripts/example-results.js",
     "curves": "npm run build && node dist/scripts/curves.js ../docs/performance_engine/preview/curves.html"

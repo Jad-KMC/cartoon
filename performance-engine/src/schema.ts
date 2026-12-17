@@ -20,7 +20,13 @@ export type Target =
   | {kind: 'point'; x: number; y: number; mode?: TargetMode}
   | {kind: 'actor'; id: ActorId; anchor: 'eyes' | 'head' | 'hand' | 'body'; mode?: TargetMode}
   | {kind: 'prop'; id: string; socket?: string; mode?: TargetMode}
-  | {kind: 'viewer'};
+  | {kind: 'viewer'}
+  /** H15: a moving point in world px, through keys at absolute scene ms (Catmull-Rom; held before and after). */
+  | {kind: 'path'; keys: Array<{ms: number; x: number; y: number}>}
+  /** H15: a world effect from scene.worldFx (leaf, butterfly, ripple, drop), tracked where it is at each time. */
+  | {kind: 'fx'; id: string};
+/** Target kinds that move on their own: probe-only until Astra's native check and Todd's approval. */
+export const MOVING_TARGETS = ['path', 'fx'] as const;
 
 export type Start = {atMs: number} | {after: string; offsetMs?: number};
 
@@ -101,7 +107,7 @@ const FIELDS = {
   marker: ['id', 'atMs'],
   performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'support', 'overrides'],
   override: ['channel', 'value', 'easeInMs', 'easeOutMs'],
-  target: {point: ['kind', 'x', 'y', 'mode'], actor: ['kind', 'id', 'anchor', 'mode'], prop: ['kind', 'id', 'socket', 'mode'], viewer: ['kind']},
+  target: {point: ['kind', 'x', 'y', 'mode'], actor: ['kind', 'id', 'anchor', 'mode'], prop: ['kind', 'id', 'socket', 'mode'], viewer: ['kind'], path: ['kind', 'keys'], fx: ['kind', 'id']},
 };
 
 export function hasPerformances(scene: PerformanceScene) {
@@ -205,7 +211,7 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
     if (p.target) {
       const t = p.target as Target;
       const allowed = (FIELDS.target as Record<string, string[]>)[t.kind];
-      if (!allowed) err({...at, code: 'E_TARGET', field: 'target.kind', message: `Unknown target kind "${String(t.kind)}".`, fix: 'Use point, actor, prop or viewer.'});
+      if (!allowed) err({...at, code: 'E_TARGET', field: 'target.kind', message: `Unknown target kind "${String(t.kind)}".`, fix: 'Use point, actor, prop, viewer, path or fx.'});
       else {
         extra(t, allowed, at);
         if ('mode' in t && t.mode !== undefined && t.mode !== 'snapshot' && t.mode !== 'track')
@@ -219,6 +225,24 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
         }
         if (t.kind === 'prop' && !props.has(t.id)) err({...at, code: 'E_TARGET', field: 'target.id', message: `Target prop "${t.id}" is not in scene.props.`});
         if (t.kind === 'viewer' && p.action === 'reach') err({...at, code: 'E_TARGET', field: 'target.kind', message: 'Cannot reach toward the viewer.'});
+        if (t.kind === 'path' || t.kind === 'fx') {
+          if (p.action !== 'look_at' && p.action !== 'hold_focus')
+            err({...at, code: 'E_TARGET', field: 'target.kind', message: `A ${t.kind} target is for looking (look_at, hold_focus), not ${p.action}.`});
+          if (mode === 'production')
+            err({...at, code: 'E_UNSUPPORTED', field: 'target.kind', message: `Moving look targets (${t.kind}) are probe-only until Astra's native check and Todd's approval.`, fix: 'Render with --mode=probe.'});
+        }
+        if (t.kind === 'path') {
+          const keys = Array.isArray(t.keys) ? t.keys : [];
+          if (keys.length < 2) err({...at, code: 'E_TARGET', field: 'target.keys', message: 'A path target needs at least 2 keys {ms, x, y}.'});
+          keys.forEach((k, i) => {
+            extra(k, ['ms', 'x', 'y'], at);
+            if (int(k.ms, `target.keys[${i}].ms`, at, 0) && i && k.ms <= keys[i - 1].ms)
+              err({...at, code: 'E_TARGET', field: `target.keys[${i}].ms`, message: 'Path key times must increase.'});
+            if (!(Number.isFinite(k.x) && Number.isFinite(k.y))) err({...at, code: 'E_NONFINITE', field: `target.keys[${i}]`, message: 'Path keys need finite x and y (world pixels).'});
+          });
+        }
+        if (t.kind === 'fx' && !(scene.worldFx ?? []).some(f => f.id === t.id))
+          err({...at, code: 'E_TARGET', field: 'target.id', message: `Target effect "${t.id}" is not in scene.worldFx.`});
       }
     }
 

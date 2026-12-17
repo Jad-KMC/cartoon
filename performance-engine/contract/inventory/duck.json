@@ -1,8 +1,8 @@
 {
  "inventoryVersion": 1,
  "rig": "duck",
- "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
- "source": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2:rive-projects/duck/scene.rml",
+ "revision": "1d243f46c0ae27eaab70a098c934aa49a407fb1a",
+ "source": "1d243f46c0ae27eaab70a098c934aa49a407fb1a:rive-projects/duck/scene.rml",
  "artboard": {
   "name": "DuckRig",
   "width": 720,
@@ -120,6 +120,14 @@
    "values": {},
    "transitionMs": []
   },
+  "breath": {
+   "property": "0:81",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
   "browDrop": {
    "property": "0:58",
    "type": "number",
@@ -138,6 +146,14 @@
   },
   "browR": {
    "property": "0:56",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "calmIdle": {
+   "property": "0:80",
    "type": "number",
    "default": 0.0,
    "layer": null,
@@ -330,7 +346,7 @@
    "default": 0.0,
    "layer": "LocomotionLayer",
    "values": {
-    "0": "idle_talk",
+    "0": "tail_wag",
     "1": "waddle_walk",
     "2": "bouncy_hop",
     "3": "grab_block",
@@ -440,6 +456,14 @@
    "transitionMs": [
     0
    ]
+  },
+  "tailWag": {
+   "property": "0:82",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
   }
  },
  "dataBindings": [
@@ -628,6 +652,12 @@
    "propertyKey": 636,
    "meaning": "viewModelNumber",
    "on": "bodyLean"
+  },
+  {
+   "property": "breath",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "breath"
   }
  ],
  "animations": [
@@ -1387,6 +1417,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1397,6 +1428,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1449,6 +1481,28 @@
     "WingTargetR": [
      "x",
      "y"
+    ]
+   }
+  },
+  {
+   "name": "breath_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "ChestRise": [
+     "rootBoneX"
+    ]
+   }
+  },
+  {
+   "name": "breath_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "ChestRise": [
+     "rootBoneX"
     ]
    }
   },
@@ -1525,6 +1579,89 @@
    }
   },
   {
+   "name": "calm_idle",
+   "fps": 24,
+   "frames": 132,
+   "loop": "loop",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "rotation",
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "rotation",
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
    "name": "dabble",
    "fps": 24,
    "frames": 36,
@@ -1540,6 +1677,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1550,6 +1688,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1686,6 +1825,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1696,6 +1836,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1767,6 +1908,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1777,6 +1919,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1848,6 +1991,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -1858,6 +2002,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -2889,6 +3034,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -2899,6 +3045,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -4955,6 +5102,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -4965,6 +5113,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -5064,6 +5213,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -5074,6 +5224,90 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
+     "scaleX",
+     "scaleY"
+    ],
+    "FootTargetL": [
+     "x",
+     "y"
+    ],
+    "FootTargetR": [
+     "x",
+     "y"
+    ],
+    "GrabArmBone": [
+     "rotation"
+    ],
+    "GroundShadow": [
+     "opacity",
+     "scaleX",
+     "scaleY"
+    ],
+    "HeadBone": [
+     "rotation"
+    ],
+    "PelvisBone": [
+     "rootBoneX",
+     "rootBoneY",
+     "rotation"
+    ],
+    "PointAnchor": [
+     "rotation"
+    ],
+    "TailBone": [
+     "rotation"
+    ],
+    "TorsoBone": [
+     "rotation"
+    ],
+    "WaveAnchor": [
+     "rotation"
+    ],
+    "WingFarModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingNearModeSolo": [
+     "soloActiveComponentId"
+    ],
+    "WingTargetL": [
+     "x",
+     "y"
+    ],
+    "WingTargetR": [
+     "x",
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "tail_wag",
+   "fps": 24,
+   "frames": 48,
+   "loop": "oneShot",
+   "keys": {
+    "BlockOwnership": [
+     "soloActiveComponentId"
+    ],
+    "FootLRotFollow": [
+     "constraintStrength"
+    ],
+    "FootLShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootLVisual": [
+     "rotation",
+     "scaleX",
+     "scaleY"
+    ],
+    "FootRRotFollow": [
+     "constraintStrength"
+    ],
+    "FootRShapeSolo": [
+     "soloActiveComponentId"
+    ],
+    "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -5132,7 +5366,7 @@
   {
    "name": "waddle_walk",
    "fps": 24,
-   "frames": 24,
+   "frames": 16,
    "loop": "loop",
    "keys": {
     "BlockOwnership": [
@@ -5145,6 +5379,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -5155,6 +5390,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -5226,6 +5462,7 @@
      "soloActiveComponentId"
     ],
     "FootLVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -5236,6 +5473,7 @@
      "soloActiveComponentId"
     ],
     "FootRVisual": [
+     "rotation",
      "scaleX",
      "scaleY"
     ],
@@ -5391,6 +5629,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5398,6 +5637,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5412,6 +5652,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5419,6 +5660,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5433,6 +5675,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5440,6 +5683,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5454,6 +5698,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5461,6 +5706,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5475,6 +5721,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5482,6 +5729,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5496,6 +5744,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5503,6 +5752,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5571,6 +5821,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5578,6 +5829,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5592,6 +5844,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5599,6 +5852,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5613,6 +5867,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5620,6 +5875,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5634,6 +5890,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5641,6 +5898,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5655,6 +5913,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5662,6 +5921,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5676,6 +5936,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5683,6 +5944,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5697,6 +5959,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5704,6 +5967,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5718,6 +5982,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5725,6 +5990,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5779,6 +6045,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5786,6 +6053,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5800,6 +6068,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5807,6 +6076,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5914,6 +6184,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5921,6 +6192,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5935,6 +6207,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5942,6 +6215,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5956,6 +6230,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5963,6 +6238,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -5977,6 +6253,7 @@
    "strength": 1.0,
    "targetKeyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -5984,6 +6261,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6020,6 +6298,7 @@
    ],
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6027,6 +6306,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6048,6 +6328,7 @@
    ],
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6055,6 +6336,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6810,6 +7092,7 @@
    ],
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6817,6 +7100,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6832,6 +7116,7 @@
    ],
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6839,6 +7124,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6864,6 +7150,7 @@
    ],
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6871,6 +7158,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6904,6 +7192,13 @@
  ],
  "bones": [
   {
+   "name": "ChestRise",
+   "keyedBy": [
+    "breath_0",
+    "breath_1"
+   ]
+  },
+  {
    "name": "ForeWingLBone",
    "keyedBy": []
   },
@@ -6915,6 +7210,7 @@
    "name": "GrabArmBone",
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6922,6 +7218,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6930,6 +7227,7 @@
    "name": "HeadBone",
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6937,6 +7235,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6953,6 +7252,7 @@
    "name": "PelvisBone",
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6960,6 +7260,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6976,6 +7277,7 @@
    "name": "TailBone",
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -6983,6 +7285,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]
@@ -6999,6 +7302,7 @@
    "name": "TorsoBone",
    "keyedBy": [
     "bouncy_hop",
+    "calm_idle",
     "dabble",
     "flap_fly",
     "giggle",
@@ -7006,6 +7310,7 @@
     "idle_talk",
     "point",
     "release_block",
+    "tail_wag",
     "waddle_walk",
     "wave"
    ]

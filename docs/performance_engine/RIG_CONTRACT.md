@@ -8,7 +8,7 @@ Composition 1280×720 at 30 fps; native sampling 12 Hz.
 
 ## Dozlo (rig id `koala`)
 
-Revision `0795ce1ad829ec120603ed6c20d71fb21eac468b` · artboard 720×720 · foot 644 · 5 ViewModel inputs, 24 animations, 4 IK chains, 0 clipping shapes in the RML.
+Revision `1d243f46c0ae27eaab70a098c934aa49a407fb1a` · artboard 720×720 · foot 644 · 29 ViewModel inputs, 138 animations, 4 IK chains, 5 clipping shapes in the RML.
 
 | Channel | Status | Native property | Range / values | Sign · space | Evidence or calibration |
 | --- | --- | --- | --- | --- | --- |
@@ -16,51 +16,77 @@ Revision `0795ce1ad829ec120603ed6c20d71fb21eac468b` · artboard 720×720 · foot
 | emotion | verified | emotionState | happy, giggle, worried, sleepy, blink |  | scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac |
 | outfit | verified | outfitId | default, raincoat, pajamas |  | scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac |
 | mouth | verified | mouthPhoneme | rhubarb |  | scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac |
-| gazeX | proposed | — | -1…1 normalized (neutral 0) | positive = screen right · screen, before mirroring | missing: Dozlo layered eye art (ART-EYES, after Dippa is proven) |
-| gazeY | proposed | — | -1…1 normalized (neutral 0) | positive = screen down · screen, before mirroring | missing: Dozlo layered eye art (ART-EYES, after Dippa is proven) |
+| gazeX | verified | — | -1…1 normalized (neutral 0) | positive screen right · screen, before mirroring | Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dozlo-production/attention-probe.mp4, commit a33abda, after PR #33). |
+| gazeY | verified | — | -1…1 normalized (neutral 0) | positive down · screen, before mirroring | Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dozlo-production/attention-probe.mp4, commit a33abda, after PR #33). |
 | headTurn | proposed | — | -1…1 normalized (neutral 0) | positive = screen right · screen, before mirroring | pending: ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin) |
 | headTilt | proposed | — | -1…1 normalized (neutral 0) | positive = clockwise · screen, before mirroring | pending: ENG-PROBE-ATTN |
-| headPitch | proposed | — | -1…1 normalized (neutral 0) | positive = chin down · rig | pending: ENG-PROBE-ATTN |
-| bodyLean | proposed | — | -1…1 normalized (neutral 0) | positive = toward the character's forward direction · rig | Audit existing breathing before layering. |
-| breath | proposed | — | 0…1 normalized (neutral 0) | positive = chest rise · rig |  |
-| lidL | proposed | — | 0…1 closure (neutral 0) | 1 = closed · anatomical left | missing: Dozlo lid and brow layers |
-| lidR | proposed | — | 0…1 closure (neutral 0) | 1 = closed · anatomical right | missing: Dozlo lid and brow layers |
-| browL | proposed | — | -1…1 normalized (neutral 0) | positive = lift · anatomical left | missing: Dozlo lid and brow layers |
-| browR | proposed | — | -1…1 normalized (neutral 0) | positive = lift · anatomical right | missing: Dozlo lid and brow layers |
+| headPitch | wired | — | -1…1 normalized (neutral 0) | positive = chin down · rig | Native headTilt is a small vertical pitch (positive down). Wired by Claude; not yet reviewed natively from the engine. |
+| bodyLean | wired | bodyLean | -1…1 normalized (neutral 0) | positive = toward the character's forward direction · rig | Section 5 (PRs #38, #39): docs/native/seated/ (dozlo-sit.mp4, lean.mp4); mapping docs/native/seated/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| breath | wired | breath | 0…1 normalized (neutral 0) | positive = chest rise · rig | Astra section 6 (PR #56, 1d243f4): native breath 0:71 (existing); a 4 s 0->1->0 probe measured about 2 px standing and 3 px seated. Lowered only on the calm base (mixer calm, probe-only); the legacy idles breathe on their own. |
+| lidL | verified | lidL | 0…1 closure (neutral 0) | positive closes · anatomical left | Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dozlo-production/attention-probe.mp4, commit a33abda, after PR #33). |
+| lidR | verified | lidR | 0…1 closure (neutral 0) | positive closes · anatomical right | Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dozlo-production/attention-probe.mp4, commit a33abda, after PR #33). |
+| browL | verified | browL | -1…1 normalized lift (neutral 0) | positive lifts · anatomical left | Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dozlo-production/attention-probe.mp4, commit a33abda, after PR #33). |
+| browR | verified | browR | -1…1 normalized lift (neutral 0) | positive lifts · anatomical right | Todd reviewed section 3 and merged PR #31 (docs/native/dozlo-production/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 808/808 cold replay; 127/127 Dozlo and 197/197 Dippa defaults). Native 0:47..57 on rive-projects/koala @72b2c32; mapping docs/native/dozlo-production/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dozlo-production/attention-probe.mp4, commit a33abda, after PR #33). |
 | mouthCurve | proposed | — | -1…1 normalized (neutral 0) | positive = smile · rig | Optional, default off; must be compatible with every phoneme. |
 | earL | proposed | — | -1…1 normalized (neutral 0) | positive = lift · anatomical left |  |
 | earR | proposed | — | -1…1 normalized (neutral 0) | positive = lift · anatomical right |  |
-| reachLX | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard right · rig local | pending: ENG-PROBE-XFER |
-| reachLY | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard down · rig local | pending: ENG-PROBE-XFER |
-| reachLWeight | proposed | — | 0…1 influence (neutral 0) | 1 = target fully applied · rig | pending: ENG-PROBE-XFER |
-| reachRX | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard right · rig local | pending: ENG-PROBE-XFER |
-| reachRY | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard down · rig local | pending: ENG-PROBE-XFER |
-| reachRWeight | proposed | — | 0…1 influence (neutral 0) | 1 = target fully applied · rig | pending: ENG-PROBE-XFER |
+| reachLX | wired | reachLX | 0…720 artboard px (neutral 266) | positive = artboard right · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachLY | wired | reachLY | 0…720 artboard px (neutral 514) | positive = artboard down · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachLWeight | wired | reachLWeight | 0…1 influence (neutral 0) | 1 = target fully applied · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachRX | wired | reachRX | 0…720 artboard px (neutral 450) | positive = artboard right · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachRY | wired | reachRY | 0…720 artboard px (neutral 514) | positive = artboard down · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachRWeight | wired | reachRWeight | 0…1 influence (neutral 0) | 1 = target fully applied · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| gripR | wired | gripR | -1…8 grip key (integer) (neutral -1) | -1 = live action, 0 open .. 8 closed (5 = pencil) · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| gripL | wired | gripL | -1…8 grip key (integer) (neutral -1) | -1 = live action, 0 open .. 8 closed (5 = pencil) · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
 
 **Inputs in the RML**
 
 | Input | Layer | Values → animation |
 | --- | --- | --- |
+| bodyLean | none (not read by any layer) | — |
+| breath | none (not read by any layer) | — |
+| browL | PreserveRest | 0→attentionMode1 |
+| browR | PreserveRest | 0→attentionMode1 |
+| calmIdle | LocomotionLayer | 0→idle_stand |
 | emotionState | EmotionEyesLayer | 0→eyes_open, 1→eyes_laugh, 2→eyes_worried, 3→eyes_sleepy, 4→slow_blink |
+| farPupilX | PreserveRest | 0→attentionMode1 |
+| farPupilY | PreserveRest | 0→attentionMode1 |
+| gripL | GripModeL | 0→GripKeyL0, 1→GripKeyL1, 2→GripKeyL2, 3→GripKeyL3, 4→GripKeyL4, 5→GripKeyL5, 6→GripKeyL6, 7→GripKeyL7, 8→GripKeyL8, -1→GripModeL0 |
+| gripR | GripModeR | 0→GripKeyR0, 1→GripKeyR1, 2→GripKeyR2, 3→GripKeyR3, 4→GripKeyR4, 5→GripKeyR5, 6→GripKeyR6, 7→GripKeyR7, 8→GripKeyR8, -1→GripModeR0 |
 | handPose | none (not read by any layer) | — |
-| locomotionState | LocomotionLayer | 0→idle_stand, 1→walk_calm, 2→reach_grab, 3→wave_happy, 4→hold_feather, 5→release_feather, 6→point, 7→crouch, 8→hug |
+| headTilt | PreserveRest | 0→attentionMode1 |
+| headYaw | PaintedView | 0→frontPlate, 1→attentionMode1 |
+| hideNativeProps | NativeProps | 0→NativeProps0, 1→NativeProps1 |
+| lidL | lidL | 0→attentionMode1, 1→lidL_1, 2→lidL_2, 3→lidL_3, 4→lidL_4, 5→lidL_5, 6→lidL_6, 7→lidL_7, 8→lidL_8, 9→lidL_9, 10→lidL_10, 11→lidL_11, 12→lidL_12, 13→lidL_13, 14→lidL_14, 15→lidL_15, 16→lidL_16, 17→lidL_17, 18→lidL_18, 19→lidL_19, 20→lidL_20 |
+| lidR | lidR | 0→attentionMode1, 1→lidR_1, 2→lidR_2, 3→lidR_3, 4→lidR_4, 5→lidR_5, 6→lidR_6, 7→lidR_7, 8→lidR_8, 9→lidR_9, 10→lidR_10, 11→lidR_11, 12→lidR_12, 13→lidR_13, 14→lidR_14, 15→lidR_15, 16→lidR_16, 17→lidR_17, 18→lidR_18, 19→lidR_19, 20→lidR_20 |
+| locomotionState | LocomotionLayer | 0→calm_seated_base, 1→walk_calm, 2→reach_grab, 3→wave_happy, 4→hold_feather, 5→release_feather, 6→point, 7→crouch, 8→hug |
 | mouthPhoneme | MouthLayer | 0→mouth_smile, 1→mouth_ah, 2→mouth_oh, 3→mouth_ee, 4→mouth_frown, 5→mouth_blow, 6→yawn |
+| nearPupilX | PreserveRest | 0→attentionMode1 |
+| nearPupilY | PreserveRest | 0→attentionMode1 |
 | outfitId | OutfitLayer | 0→outfit_cardigan, 1→outfit_raincoat, 2→outfit_pajamas |
+| posture | Posture | 0→standing, 1→sit_down, 2→calm_seated, 3→stand_up |
+| reachLWeight | none (not read by any layer) | — |
+| reachLX | none (not read by any layer) | — |
+| reachLY | none (not read by any layer) | — |
+| reachRWeight | none (not read by any layer) | — |
+| reachRX | none (not read by any layer) | — |
+| reachRY | none (not read by any layer) | — |
+| socketPass | SocketReplay | 0→SocketReplay0, 1→SocketReplay1, 2→SocketReplay2 |
 
 **IK chains**
 
 | Constraint | Target | Target keyed by |
 | --- | --- | --- |
-| LegLIK | FootTargetL | 9 animations |
-| LegRIK | FootTargetR | 9 animations |
-| ArmLIK | HandTargetL | 9 animations |
-| ArmRIK | HandTargetR | 9 animations |
+| LegLIK | FootTargetL | 13 animations |
+| LegRIK | FootTargetR | 13 animations |
+| ArmLIK | HandTargetL | 15 animations |
+| ArmRIK | HandTargetR | 15 animations |
 
 **Emotion presets**: happy (verified), giggle (verified), worried (verified), sleepy (verified), curious (proposed), surprised (proposed), thinking (proposed), disappointed (proposed)
 
 ## Dippa (rig id `duck`)
 
-Revision `c214db2524b245544069ba2f28b8a00a31d4e6c1` · artboard 720×720 · foot 669 · 4 ViewModel inputs, 25 animations, 4 IK chains, 0 clipping shapes in the RML.
+Revision `1d243f46c0ae27eaab70a098c934aa49a407fb1a` · artboard 720×720 · foot 669 · 29 ViewModel inputs, 226 animations, 4 IK chains, 12 clipping shapes in the RML.
 
 | Channel | Status | Native property | Range / values | Sign · space | Evidence or calibration |
 | --- | --- | --- | --- | --- | --- |
@@ -68,42 +94,69 @@ Revision `c214db2524b245544069ba2f28b8a00a31d4e6c1` · artboard 720×720 · foot
 | emotion | verified | emotionState | happy, giggle, worried, sleepy, blink |  | scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac |
 | outfit | verified | outfitId | default, bandana, satchel |  | scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac |
 | mouth | verified | beakPhoneme | rhubarb |  | scripts/production-qa.sh pinned run: rive --verify, check_milo.py / check_pip.py (324 rig checks) and the 120-seek playroom benchmark on the Mac |
-| gazeX | proposed | — | -1…1 normalized (neutral 0) | positive = screen right · screen, before mirroring | ART-EYES Dippa kit: art/eye_kit/duck/manifest.json gazeEnvelope (per eye, 24 directions, 80% of the pupil inside the aperture) |
-| gazeY | proposed | — | -1…1 normalized (neutral 0) | positive = screen down · screen, before mirroring | ART-EYES Dippa kit: art/eye_kit/duck/manifest.json gazeEnvelope (per eye, 24 directions, 80% of the pupil inside the aperture) |
-| headTurn | proposed | — | -1…1 normalized (neutral 0) | positive = screen right · screen, before mirroring | pending: ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin) |
+| gazeX | verified | — | -1…1 normalized (neutral 0) | positive screen right · screen, before mirroring | Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dippa-attention/attention-probe.mp4, commit a33abda, after PR #33). |
+| gazeY | verified | — | -1…1 normalized (neutral 0) | positive down · screen, before mirroring | Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dippa-attention/attention-probe.mp4, commit a33abda, after PR #33). |
+| headTurn | wired | — | -1…1 normalized (neutral 0) | positive = screen right · screen, before mirroring | Production duck headYaw (-1 original three-quarter, 0 frontal bill, PR #27). Adapter: headYaw = -1 + max(0, rig-space turn). Wired by Claude; not yet reviewed natively from the engine. |
 | headTilt | proposed | — | -1…1 normalized (neutral 0) | positive = clockwise · screen, before mirroring | pending: ENG-PROBE-ATTN |
-| headPitch | proposed | — | -1…1 normalized (neutral 0) | positive = chin down · rig | pending: ENG-PROBE-ATTN |
-| bodyLean | proposed | — | -1…1 normalized (neutral 0) | positive = toward the character's forward direction · rig | Audit existing breathing before layering. |
-| breath | proposed | — | 0…1 normalized (neutral 0) | positive = chest rise · rig |  |
-| lidL | proposed | — | 0…1 closure (neutral 0) | 1 = closed · anatomical left | art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near |
-| lidR | proposed | — | 0…1 closure (neutral 0) | 1 = closed · anatomical right | art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near |
-| browL | proposed | — | -1…1 normalized (neutral 0) | positive = lift · anatomical left | art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near |
-| browR | proposed | — | -1…1 normalized (neutral 0) | positive = lift · anatomical right | art/eye_kit/duck lid_005..lid_100 (20 steps), brow_far/brow_near |
+| headPitch | wired | — | -1…1 normalized (neutral 0) | positive = chin down · rig | Native headTilt is a small vertical pitch (positive down). Wired by Claude; not yet reviewed natively from the engine. |
+| bodyLean | wired | bodyLean | -1…1 normalized (neutral 0) | positive = toward the character's forward direction · rig | Section 5 (PRs #38, #39): docs/native/seated/ (dozlo-sit.mp4, lean.mp4); mapping docs/native/seated/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| breath | wired | breath | 0…1 normalized (neutral 0) | positive = chest rise · rig | Astra section 6 (PR #56, 1d243f4): native breath 0:81 (new); a 4 s 0->1->0 probe measured about 2 px, chest and shoulders only. Lowered only on the calm base (mixer calm, probe-only); the legacy idles breathe on their own. |
+| lidL | verified | lidL | 0…1 closure (neutral 0) | positive closes · anatomical left | Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dippa-attention/attention-probe.mp4, commit a33abda, after PR #33). |
+| lidR | verified | lidR | 0…1 closure (neutral 0) | positive closes · anatomical right | Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dippa-attention/attention-probe.mp4, commit a33abda, after PR #33). |
+| browL | verified | browL | -1…1 normalized lift (neutral 0) | positive lifts · anatomical left | Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dippa-attention/attention-probe.mp4, commit a33abda, after PR #33). |
+| browR | verified | browR | -1…1 normalized lift (neutral 0) | positive lifts · anatomical right | Todd approved the look in PR #27 (docs/native/dippa-attention/: gaze.mp4, blink.mp4, brows.mp4, sheet.png; 884 cold-replay frames identical; 197/197 default PNGs). Native 0:50..58 on rive-projects/duck @87bc981; mapping docs/native/dippa-attention/controls.json. Verified: Todd approved the native engine-planned probe (docs/native/dippa-attention/attention-probe.mp4, commit a33abda, after PR #33). |
 | mouthCurve | proposed | — | -1…1 normalized (neutral 0) | positive = smile · rig | Optional, default off; must be compatible with every phoneme. |
-| reachLX | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard right · rig local | pending: ENG-PROBE-XFER |
-| reachLY | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard down · rig local | pending: ENG-PROBE-XFER |
-| reachLWeight | proposed | — | 0…1 influence (neutral 0) | 1 = target fully applied · rig | pending: ENG-PROBE-XFER |
-| reachRX | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard right · rig local | diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER |
-| reachRY | proposed | — | 0…720 artboard px (neutral rest target) | positive = artboard down · rig local | diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER |
-| reachRWeight | proposed | — | 0…1 influence (neutral 0) | 1 = target fully applied · rig | diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER |
+| reachLX | wired | reachLX | 0…720 artboard px (neutral 274) | positive = artboard right · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachLY | wired | reachLY | 0…720 artboard px (neutral 512) | positive = artboard down · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachLWeight | wired | reachLWeight | 0…1 influence (neutral 0) | 1 = target fully applied · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachRX | wired | reachRX | 0…720 artboard px (neutral 422) | positive = artboard right · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachRY | wired | reachRY | 0…720 artboard px (neutral 516) | positive = artboard down · rig local | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| reachRWeight | wired | reachRWeight | 0…1 influence (neutral 0) | 1 = target fully applied · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| gripR | wired | gripR | -1…8 grip key (integer) (neutral -1) | -1 = live action, 0 open .. 8 closed (5 = pencil) · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
+| gripL | wired | gripL | -1…8 grip key (integer) (neutral -1) | -1 = live action, 0 open .. 8 closed (5 = pencil) · rig | Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe. |
 
 **Inputs in the RML**
 
 | Input | Layer | Values → animation |
 | --- | --- | --- |
-| beakPhoneme | BeakLipSyncLayer | 0→beak_quack, 1→beak_smile, 2→beak_ah, 3→beak_oh, 4→beak_grin, 5→beak_worried, 6→beak_blow |
-| emotionState | EmotionLayer | 0→emo_open, 1→emo_giggle, 2→emo_worried, 3→emo_sleepy, 4→blink |
-| locomotionState | LocomotionLayer | 0→idle_talk, 1→waddle_walk, 2→bouncy_hop, 3→grab_block, 4→flap_fly, 5→release_block, 6→dabble, 7→wave, 8→point, 9→giggle |
+| beakPhoneme | BeakLipSyncLayer | 0→beak_quack, 1→beak_smile, 2→beak_ah, 3→beak_oh, 4→beak_grin, 5→beak_worried, 6→beak_blow, 7→billView_1, 8→jaw01_r000, 9→jaw02_r000, 10→jaw03_r000, 11→jaw04_r000, 12→jaw05_r000, 13→jaw06_r000, 14→jaw07_r000, 15→jaw08_r000, 16→jaw09_r000, 17→jaw10_r000, 18→jaw11_r000, 19→jaw12_r000, 20→jaw13_r000, 21→jaw14_r000, 22→jaw15_r000, 23→jaw16_r000, 24→jaw17_r000, 25→jaw18_r000, 26→jaw19_r000, 27→jaw20_r000, 28→jaw21_r000, 29→jaw22_r000, 30→jaw23_r000, 31→jaw24_r000, 32→jaw25_r000, 33→jaw26_r000, 34→jaw27_r000, 35→jaw28_r000, 36→jaw29_r000, 37→jaw30_r000, 38→jaw31_r000, 39→jaw32_r000, 40→jaw33_r000, 41→jaw34_r000, 42→jaw35_r000, 43→jaw36_r000, 44→jaw00_r050, 45→jaw01_r050, 46→jaw02_r050, 47→jaw03_r050, 48→jaw04_r050, 49→jaw05_r050, 50→jaw06_r050, 51→jaw07_r050, 52→jaw08_r050, 53→jaw09_r050, 54→jaw10_r050, 55→jaw11_r050, 56→jaw12_r050, 57→jaw13_r050, 58→jaw14_r050, 59→jaw15_r050, 60→jaw16_r050, 61→jaw17_r050, 62→jaw18_r050, 63→jaw19_r050, 64→jaw20_r050, 65→jaw21_r050, 66→jaw22_r050, 67→jaw23_r050, 68→jaw00_r100, 69→jaw01_r100, 70→jaw02_r100, 71→jaw03_r100, 72→jaw04_r100, 73→jaw05_r100, 74→jaw06_r100, 75→jaw07_r100, 76→jaw08_r100, 77→jaw09_r100, 78→jaw10_r100, 79→jaw11_r100, 80→jaw12_r100, 81→jaw13_r100, 82→jaw14_r100, 83→jaw15_r100, 84→jaw16_r100, 85→jaw17_r100, 86→jaw18_r100, 87→jaw19_r100, 88→jaw20_r100, 89→jaw21_r100, 90→jaw22_r100, 91→jaw23_r100 |
+| bodyLean | none (not read by any layer) | — |
+| breath | none (not read by any layer) | — |
+| browDrop | none (not read by any layer) | — |
+| browL | none (not read by any layer) | — |
+| browR | none (not read by any layer) | — |
+| calmIdle | none (not read by any layer) | — |
+| emotionState | EmotionLayer | 0→emo_open, 1→attention_1, 2→emo_worried, 3→emo_sleepy, 4→attention_0 |
+| farPupilX | EyeSource | 0→attention_0 |
+| farPupilY | none (not read by any layer) | — |
+| gripL | GripModeL | 0→GripKeyL0, 1→GripKeyL1, 2→GripKeyL2, 3→GripKeyL3, 4→GripKeyL4, 5→GripKeyL5, 6→GripKeyL6, 7→GripKeyL7, 8→GripKeyL8, -1→GripModeL0 |
+| gripR | GripModeR | 0→GripKeyR0, 1→GripKeyR1, 2→GripKeyR2, 3→GripKeyR3, 4→GripKeyR4, 5→GripKeyR5, 6→GripKeyR6, 7→GripKeyR7, 8→GripKeyR8, -1→GripModeR0 |
+| headTilt | PortraitSampling | 0→portrait_1 |
+| headYaw | PortraitSampling | 0→billView_0, -1→portrait_1 |
+| hideNativeProps | NativeProps | 0→NativeProps0, 1→NativeProps1 |
+| lidL | lidL | 0→lidL_0, 1→lidL_1, 2→lidL_2, 3→lidL_3, 4→lidL_4, 5→lidL_5, 6→lidL_6, 7→lidL_7, 8→lidL_8, 9→lidL_9, 10→lidL_10, 11→lidL_11, 12→lidL_12, 13→lidL_13, 14→lidL_14, 15→lidL_15, 16→lidL_16, 17→lidL_17, 18→lidL_18, 19→lidL_19, 20→lidL_20 |
+| lidR | lidR | 0→lidR_0, 1→lidR_1, 2→lidR_2, 3→lidR_3, 4→lidR_4, 5→lidR_5, 6→lidR_6, 7→lidR_7, 8→lidR_8, 9→lidR_9, 10→lidR_10, 11→lidR_11, 12→lidR_12, 13→lidR_13, 14→lidR_14, 15→lidR_15, 16→lidR_16, 17→lidR_17, 18→lidR_18, 19→lidR_19, 20→lidR_20 |
+| locomotionState | LocomotionLayer | 0→tail_wag, 1→waddle_walk, 2→bouncy_hop, 3→grab_block, 4→flap_fly, 5→release_block, 6→dabble, 7→wave, 8→point, 9→giggle |
+| nearPupilX | none (not read by any layer) | — |
+| nearPupilY | none (not read by any layer) | — |
 | outfitId | OutfitLayer | 0→outfit_both, 1→outfit_bandana, 2→outfit_satchel |
+| reachLWeight | WaveReach | 0→WaveReach1 |
+| reachLX | none (not read by any layer) | — |
+| reachLY | none (not read by any layer) | — |
+| reachRWeight | none (not read by any layer) | — |
+| reachRX | none (not read by any layer) | — |
+| reachRY | none (not read by any layer) | — |
+| socketPass | SocketReplay | 0→SocketReplay0, 1→SocketReplay1, 2→SocketReplay2 |
+| tailWag | none (not read by any layer) | — |
 
 **IK chains**
 
 | Constraint | Target | Target keyed by |
 | --- | --- | --- |
-| LegLIK | FootTargetL | 10 animations |
-| LegRIK | FootTargetR | 10 animations |
-| WingRIK | WingTargetR | 10 animations |
-| WingLIK | WingTargetL | 10 animations |
+| LegLIK | FootTargetL | 12 animations |
+| LegRIK | FootTargetR | 12 animations |
+| WingRIK | WingTargetR | 12 animations |
+| WingLIK | WingTargetL | 12 animations |
 
 **Emotion presets**: happy (verified), giggle (verified), worried (verified), sleepy (verified), curious (proposed), surprised (proposed), thinking (proposed), disappointed (proposed)
 
