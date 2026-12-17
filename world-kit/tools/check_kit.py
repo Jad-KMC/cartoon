@@ -278,7 +278,7 @@ def validate_plate(plate_path: Path, problems: list, yellow_report: list):
         if strict and pct >= 0.2:
             problems.append(f"{pid}.{cname}: yellow pixel share {pct:.3f}% >= 0.2% limit (section 5.3)")
 
-    # If a Phase 1 concept exists, check it exists and check yellow on puddle_bend
+    # If a Phase 1 concept exists, check it exists and check yellow on glade.canopy and puddle_bend
     if plate.get("concept"):
         cpath = pdir / plate["concept"]
         cimg = check_png(cpath, [1920, 1080], problems, f"{pid}/{plate['concept']}", check_alpha_fringe=False)
@@ -287,6 +287,16 @@ def validate_plate(plate_path: Path, problems: list, yellow_report: list):
             yellow_report.append((pid, "concept", pct, True))
             if pct >= 0.2:
                 problems.append(f"{pid}.concept: yellow pixel share {pct:.3f}% >= 0.2% limit (section 5.3)")
+        if cimg is not None and pid == "glade" and "canopy" in plate["crops"] and plate["defaultCrop"] in plate["crops"]:
+            wx, wy, _, _ = plate["crops"][plate["defaultCrop"]]
+            cx, cy, cw, ch = plate["crops"]["canopy"]
+            rx0, ry0 = max(0, cx - wx), max(0, cy - wy)
+            rx1, ry1 = min(1920, rx0 + cw), min(1080, ry0 + ch)
+            if rx1 > rx0 and ry1 > ry0:
+                pct = measure_yellow_share(cimg.crop((rx0, ry0, rx1, ry1))) * 100.0
+                yellow_report.append((pid, "concept.canopy", pct, True))
+                if pct >= 0.2:
+                    problems.append(f"{pid}.concept.canopy: yellow pixel share {pct:.3f}% >= 0.2% limit (section 5.3)")
 
     return {"id": pid, "title": plate["title"], "preview": preview_img}
 
