@@ -1766,9 +1766,9 @@
     8,
     9
    ],
-   "where": "gemini/ep01-world-kit-p1b-concepts \u00b7 world-kit/plates/ep01/glade/concept_v2.png",
-   "next": "Todd reviews Phase 1b concept_v2 (steeply sloping ~480 px log + reachable 0.000% yellow canopy) before final layers.",
-   "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; canopy yellow share 0.185% passes check_kit.py. Phase 1b concept_v2 + concept_v2_marks delivered: steeply sloping log (~475-480 px rise), low reachable cool blue-green canopy corner measuring 0.000% yellow (down from 0.185%), separatePieces added & outlined.",
+   "where": "gemini/ep01-world-kit-p1c-glade-v3 \u00b7 world-kit/plates/ep01/glade/concept_v3.png",
+   "next": "Todd reviews glade concept_v3 (side-on ramp log on stump 480 px high + vibrant native glade accents, canopy yellow 0.067% < 0.1%) before final layers.",
+   "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; canopy yellow share 0.185% passes check_kit.py. Phase 1b concept_v2 + concept_v2_marks delivered: steeply sloping log (~475-480 px rise), low reachable cool blue-green canopy corner measuring 0.000% yellow (down from 0.185%), separatePieces added & outlined. Phase 1c concept_v3 + concept_v3_marks delivered: side-on ramp log on mossy stump (bark top 480 px above floorLine, Dozlo 495 px standee height-proven), Hardenbergia/Scaevola/pink Leptospermum accents, canopy yellow 0.067% (<0.1%).",
    "owner": "Gemini",
    "updated": "2026-12-17",
    "lead": "Gemini"
@@ -2722,6 +2722,12 @@
    "who": "Gemini \u00b7 world-kit Phase 1b",
    "did": "Delivered Phase 1b concept revisions on gemini/ep01-world-kit-p1b-concepts: hollow_ext concept_v2 (~545 px tall round green door + round wooden knob), hollow_int concept_v2 (cushion clearly beside table) + concept_golden_v1 (late-afternoon variant), glade concept_v2 (steeply sloping ~480 px log + reachable cool canopy measuring 0.000% yellow), Dippa seated_34 sketch_v2 (exact 3/4 left angle; fit_preview restored to assembly placeholder), and separatePieces added to all 6 plate.json files + outlined on concept_v2_marks.png and enforced in check_kit.py.",
    "next": "Todd reviews Phase 1b v2 concepts, golden variant, and Dippa sketch_v2 before Phase 2 final layered plates begin."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Gemini \u00b7 world-kit Phase 1c (glade v3)",
+   "did": "Delivered glade concept_v3 + concept_v3_marks on gemini/ep01-world-kit-p1c-glade-v3: side-on ramp log resting on mossy stump (bark top 480 px above floorLine, verified against Dozlo 495 px standee; stump outlined in set_log), vibrant Australian native accents (Hardenbergia coral pea, Scaevola fan-flower, soft-pink Leptospermum tea-tree, fresh spring greens), canopy yellow 0.067% (<0.1%), and listed new glade accents in STYLE_GUIDE.md.",
+   "next": "Todd reviews glade concept_v3 before Phase 2 final layered plates."
   },
   {
    "date": "2026-12-17",

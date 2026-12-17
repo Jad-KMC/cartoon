@@ -10,7 +10,7 @@
     1620
   ],
   "defaultCrop": "wide",
-  "light": "morning sun from upper left, soft shade in canopy corner",
+  "light": "clearer, stronger morning sun from upper left with crisp dappled light; canopy crop kept cool and zero-yellow",
   "layers": [
     {
       "name": "sky",
@@ -77,15 +77,15 @@
   "floorLine": [
     [
       0,
-      1210
+      1225
     ],
     [
       1440,
-      1210
+      1225
     ],
     [
       2880,
-      1210
+      1225
     ]
   ],
   "depthScale": {
@@ -97,8 +97,8 @@
   "marks": [
     {
       "id": "hug_tree",
-      "x": 1200,
-      "y": 980,
+      "x": 1205,
+      "y": 985,
       "who": "dozlo",
       "pose": "stand",
       "facing": "right",
@@ -107,24 +107,24 @@
       "scenes": [
         8
       ],
-      "note": "standing beside smooth pale gum trunk"
+      "note": "standing beside smooth pale gum trunk with Hardenbergia vines at base"
     },
     {
       "id": "log_low",
-      "x": 1180,
-      "y": 1205,
+      "x": 1050,
+      "y": 1225,
       "who": "dozlo",
       "pose": "crouch",
       "facing": "right",
       "scenes": [
         9
       ],
-      "note": "low end of sloping log near ground"
+      "note": "low end of side-on ramp log resting on ground"
     },
     {
       "id": "log_high",
-      "x": 1910,
-      "y": 730,
+      "x": 1925,
+      "y": 745,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -133,12 +133,12 @@
       "scenes": [
         9
       ],
-      "note": "raised end of steeply sloping log ~480 px above floorLine (level with Dozlo's head)"
+      "note": "exact top of bark at raised end of log, 480 px above floorLine (level with Dozlo's 495 px head)"
     },
     {
       "id": "behind_log",
-      "x": 1490,
-      "y": 1205,
+      "x": 1480,
+      "y": 1220,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -148,8 +148,8 @@
     },
     {
       "id": "wattle",
-      "x": 2060,
-      "y": 1205,
+      "x": 2080,
+      "y": 1222,
       "who": "dippa",
       "pose": "stand",
       "facing": "right",
@@ -159,8 +159,8 @@
     },
     {
       "id": "canopy",
-      "x": 810,
-      "y": 1205,
+      "x": 800,
+      "y": 1222,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -185,9 +185,9 @@
       1080
     ],
     "wattle": [
-      1840,
+      1860,
       380,
-      560,
+      540,
       920
     ],
     "canopy": [
@@ -217,15 +217,15 @@
     "Golden wattle only in wattle corner (set_wattle)",
     "Canopy corner has zero yellow (README 5.3)"
   ],
-  "concept": "concept_v2.png",
+  "concept": "concept_v3.png",
   "approvedBy": "",
-  "notes": "Phase 1b concept_v2 ready for Todd's review: steeply sloping ~480 px log + low reachable cool blue-green canopy corner (zero yellow).",
+  "notes": "Phase 1c concept_v3 ready for Todd's review: side-on ramp log on sturdy stump (top of bark 480 px above floorLine, Dozlo standee height-proven), vibrant Australian native accents (Hardenbergia, Scaevola, pink Leptospermum), canopy yellow <0.1%.",
   "separatePieces": [
     {
       "id": "canopy_branch",
       "kind": "set_layer",
       "layerOrProp": "set_canopy_branch",
-      "interaction": "low overhanging green gum leaves within Dippa's reach (zero yellow; added per Todd's v2 note)",
+      "interaction": "low overhanging cool blue-green gum leaves within Dippa's reach (zero yellow)",
       "bbox": [
         480,
         270,
@@ -237,7 +237,7 @@
       "id": "hug_tree",
       "kind": "set_layer",
       "layerOrProp": "set_hug_tree",
-      "interaction": "smooth pale gum trunk Dozlo hugs to dry off (~260 px wide)",
+      "interaction": "smooth pale gum trunk Dozlo hugs to dry off, with purple Hardenbergia vines at base",
       "bbox": [
         1110,
         270,
@@ -249,12 +249,12 @@
       "id": "sloping_log",
       "kind": "set_layer",
       "layerOrProp": "set_log",
-      "interaction": "steeply sloping fallen log (low end near ground, raised end ~480 px high)",
+      "interaction": "side-on ramp log + sturdy mossy supporting stump and boulder with purple Hardenbergia vines; top of bark at raised end is 480 px above floorLine",
       "bbox": [
-        1010,
-        725,
-        995,
-        515
+        1015,
+        735,
+        1020,
+        505
       ]
     },
     {
@@ -263,10 +263,10 @@
       "layerOrProp": "set_wattle",
       "interaction": "isolated golden wattle bush in far-right corner; hidden in canopy shots",
       "bbox": [
-        1995,
-        550,
-        405,
-        540
+        2005,
+        540,
+        395,
+        560
       ]
     },
     {

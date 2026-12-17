@@ -51,6 +51,12 @@ Keep large background areas **less saturated than the characters** so Dozlo and 
 
 ## 5. Australian Bush Flora (Wattle Creek)
 - **Use:** River red gums and smooth pale-trunked eucalyptus trees with peeling bark strips, sickle-shaped blue-green gum leaves (selectively turning red only where allowed), golden wattle (fluffy round yellow pompom clusters on feathery green foliage, **only where allowed**), tree ferns and soft ferns, mat-rush, tussock grass, smooth flat brown/grey river stones, fallen bark curls.
+- **Glade Accents (vibrant native bush highlights — `glade` plate):**
+  - **Purple coral pea (*Hardenbergia violacea*):** rich purple-violet trailing pea-flower vines twining up stumps and gum-tree bases.
+  - **Purple fan-flower (*Scaevola*):** small clumps of lavender-purple fan-shaped blossoms tucked into foreground grass.
+  - **Soft-pink flowering tea-tree (*Leptospermum*):** delicate pastel-pink blossoms behind the log.
+  - **Spring greens:** fresh spring-green grass/moss and bright lime-green new growth on select gum tips (always keeping the `canopy` crop strictly free of yellow, `< 0.1%`).
+  - *No extra red, blue, or yellow flowers beyond the existing far-right golden wattle corner.*
 - **Avoid:** Pine, birch, oak, maple, autumn-orange European woods, and stray yellow flowers anywhere near character marks.
 
 ## 6. Episode 1 Story Colour Rules (Hard Rules)
