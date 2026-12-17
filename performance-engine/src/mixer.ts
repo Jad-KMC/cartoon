@@ -19,14 +19,21 @@ import {Diagnostic} from './diagnostics';
 import {canonical, digest} from './hash';
 import {ANCHORS, FACE_PRESETS, FaceChannel, PERSONAS, Persona, personaDigest} from './persona';
 import {RANDOM_ALGORITHM, stream} from './random';
-import type {Resolved, Target} from './schema';
-import {Placement, Point, localToWorld} from './transform';
+import type {Resolved, ResolvedEvent, Target} from './schema';
+import {Placement, Point, localToWorld, worldToLocal} from './transform';
 import {ActorId, CharacterKeyframe, PerformanceScene} from './types';
 
 export const MIXER_VERSION = 1;
 
 export const MIXER_CHANNELS = ['gazeX', 'gazeY', 'headTurn', 'headTilt', 'headPitch', 'bodyLean', 'breath',
-  'lidL', 'lidR', 'browL', 'browR', 'mouthCurve'] as const;
+  'lidL', 'lidR', 'browL', 'browR', 'mouthCurve',
+  'reachRX', 'reachRY', 'reachRWeight', 'reachLX', 'reachLY', 'reachLWeight', 'gripR', 'gripL'] as const;
+/** Hand channels: only an actor with reach, give or draw_stroke events writes them (no extra native writes elsewhere). */
+const HAND_CHANNELS = new Set<string>(['reachRX', 'reachRY', 'reachRWeight', 'reachLX', 'reachLY', 'reachLWeight', 'gripR', 'gripL']);
+const HAND_ACTIONS = new Set(['reach', 'give', 'draw_stroke']);
+/** Reach weight ease in/out (ms), capped at 40% of the event. Grip keys: 0 open, 5 pencil, 8 closed, -1 the live action. */
+const REACH_EASE_MS = 350;
+const GRIP = {open: 0, pencil: 5, closed: 8, live: -1};
 export type MixerChannel = typeof MIXER_CHANNELS[number];
 
 export interface MixerOptions {
@@ -152,7 +159,9 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       const r = Math.round(ms);
       if (r >= 0 && r <= durationMs) marks.push({ms: r, why});
     };
-    const channels = MIXER_CHANNELS.filter(c => capability(actor, c, contract)?.kind === 'continuous');
+    const handEvents = events.filter(e => HAND_ACTIONS.has(e.action));
+    const channels = MIXER_CHANNELS.filter(c => capability(actor, c, contract)?.kind === 'continuous'
+      && (!HAND_CHANNELS.has(c) || handEvents.length > 0));
 
     // --- Attention: group overlapping looks at the same target; different targets conflict.
     const looks = events.filter(e => ATTENTION.has(e.action) && e.target);
@@ -324,6 +333,64 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       return g;
     };
 
+    // --- Hands (ENG-IK): reach targets in rig-local artboard px, weight eased in and out, grip keys.
+    // reach and give use their side; draw_stroke draws with R. Targets follow moving actors and props.
+    const sideOf = (e: ResolvedEvent): 'R' | 'L' => e.action === 'draw_stroke' ? 'R' : (e.side ?? 'R');
+    const placeAt = (ms: number) => placementAt(scene.characters[actor], ms);
+    // Which hand holds each prop: initial owners hold in R; a recipient holds in the side reaching at transfer.
+    const holdChanges: Array<{ms: number; prop: string; owner: ActorId | null; side: 'R' | 'L'}> = [];
+    for (const [prop, owner] of Object.entries(scene.propOwners ?? {})) holdChanges.push({ms: -1, prop, owner, side: 'R'});
+    for (const h of resolved.handoffs) {
+      const reaching = handEvents.filter(e => e.startMs <= h.transferMs && h.transferMs <= e.endMs).at(-1);
+      holdChanges.push({ms: h.transferMs, prop: h.prop, owner: h.to, side: h.to === actor && reaching ? sideOf(reaching) : 'R'});
+      if (h.to === actor) mark(h.transferMs, 'transfer:' + h.event);
+    }
+    holdChanges.sort((a, b) => a.ms - b.ms);
+    const holdsOn = (side: 'R' | 'L', ms: number) => {
+      const owner = new Map<string, {owner: ActorId | null; side: 'R' | 'L'}>();
+      for (const c of holdChanges) if (c.ms <= ms) owner.set(c.prop, {owner: c.owner, side: c.side});
+      return [...owner.values()].some(o => o.owner === actor && o.side === side);
+    };
+    const contactFor = (ms: number) => resolved.handoffs.some(h => h.to === actor && h.contactMs <= ms && ms < h.transferMs);
+    const hands = {} as Record<'R' | 'L', {weight: Track; target: (ms: number) => Point | undefined; grip: (ms: number) => number}>;
+    for (const side of ['R', 'L'] as const) {
+      const evs = handEvents.filter(e => sideOf(e) === side);
+      const weight = new Track();
+      const ease = (e: ResolvedEvent) => Math.max(1, Math.min(REACH_EASE_MS, Math.round(e.durationMs * 0.4)));
+      for (const e of evs) {
+        weight.add(e.startMs, ease(e), 1, e.id);
+        const covered = evs.some(o => o !== e && o.startMs <= e.endMs && o.endMs > e.endMs);
+        if (!covered) weight.add(e.endMs, ease(e), 0, 'release:' + e.id);
+        mark(e.startMs, 'reach:' + e.id); mark(e.startMs + ease(e), 'reach-arrive:' + e.id);
+        if (!covered) { mark(e.endMs, 'reach-release:' + e.id); mark(e.endMs + ease(e), 'reach-rest:' + e.id); }
+      }
+      const governing = (ms: number) => {
+        const started = evs.filter(e => e.startMs <= ms);
+        const last = started.at(-1);
+        if (!last || ms > Math.max(...started.map(e => e.endMs + ease(e)))) return undefined;
+        return [...started].reverse().find(e => e.target);
+      };
+      const target = (ms: number) => {
+        const e = governing(ms);
+        const w = e && targetWorld(e.target!, ms);
+        return w && worldToLocal(w, placeAt(ms), foot(actor, contract));
+      };
+      const keyed = evs.map(e => ({e, key: e.action === 'draw_stroke' ? GRIP.pencil : undefined}));
+      const grip = (ms: number) => {
+        const active = keyed.filter(k => k.e.startMs <= ms && ms < k.e.endMs).at(-1);
+        const before = keyed.filter(k => k.e.endMs <= ms).at(-1);
+        // A held prop keeps the key of the last event on this hand (a pencil stays in the pencil grip).
+        // Before any event it takes the key of the next one (Dozlo holds his pencil in the pencil grip).
+        const lastKey = before?.key ?? keyed.find(k => k.e.startMs > ms)?.key ?? GRIP.closed;
+        if (active) {
+          if (active.key !== undefined) return active.key;
+          return holdsOn(side, ms) || contactFor(ms) ? GRIP.closed : GRIP.open;
+        }
+        return holdsOn(side, ms) ? lastKey : GRIP.live;
+      };
+      hands[side] = {weight, target, grip};
+    }
+
     const breathPhase = variation * P.idle.breathPeriodMs * rng('breath', 0)();
 
     const raw = (ms: number) => {
@@ -354,6 +421,18 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       v.mouthCurve = faceAt('mouthCurve', ms) * (1 - sg);
       own.mouthCurve = sg > 0 ? 'speech' : faceSrc('mouthCurve', ms);
 
+      if (handEvents.length) for (const side of ['R', 'L'] as const) {
+        const hnd = hands[side];
+        const t = hnd.target(ms);
+        const rest = (ch: string) => capability(actor, ch, contract)?.neutral ?? 0;
+        v['reach' + side + 'X'] = t ? t.x : rest('reach' + side + 'X');
+        v['reach' + side + 'Y'] = t ? t.y : rest('reach' + side + 'Y');
+        v['reach' + side + 'Weight'] = t ? hnd.weight.value(ms) : 0;
+        v['grip' + side] = hnd.grip(ms);
+        for (const ch of ['X', 'Y', 'Weight']) own['reach' + side + ch] = t ? hnd.weight.source(ms) : 'rest';
+        own['grip' + side] = v['grip' + side] === GRIP.live ? 'rest' : 'hand';
+      }
+
       // Authored overrides on top, eased against the live value underneath.
       for (const e of events) for (const o of e.overrides ?? []) {
         if (!(o.channel in v) || ms < e.startMs || ms >= e.endMs) continue;
@@ -380,7 +459,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
             message: `${ch} wanted ${v[ch].toFixed(3)} (owner ${own[ch]}) and was held at ${x}.`,
             fix: 'Move the target closer, lower intensity, or stage the actor so the look is within range.'});
         }
-        out[ch] = x;
+        out[ch] = HAND_CHANNELS.has(ch) && ch.startsWith('grip') ? Math.round(x) : x;
       }
       return out;
     };

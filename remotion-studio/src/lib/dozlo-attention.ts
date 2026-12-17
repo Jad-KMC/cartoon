@@ -60,5 +60,7 @@ export function lowerDozlo(data:Record<string, number>, at:DozloAt) {
   for (const brow of ['browL','browR'] as const)
     if (brow in data) out[brow] = attends ? round6(clamp(data[brow], -1, 1)) : 0;
   out.headYaw = DOZLO_YAW[at.view];
+  // Head pitch (wired, not verified) -> native headTilt (positive down). His turn is the drawn view.
+  if ('headPitch' in data) { delete out.headPitch; out.headTilt = round6(clamp(data.headPitch, -1, 1)); }
   return out;
 }

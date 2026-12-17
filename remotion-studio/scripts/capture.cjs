@@ -3,6 +3,7 @@ const path = require('node:path');
 const {capture} = require('./matte.cjs');
 const {PNG} = require('pngjs');
 const {bind,planScene} = require('../.rig/lib/rig');
+const socketProbe = require('./socket-probe.cjs');
 const {passRecord,resultsFile,validateResults,checkManifest,serialize,logicalOwnership,trackedProps} = require('@wattle/performance-engine');
 
 function asset(root, name) {
@@ -102,16 +103,21 @@ function captureScene(scene, m, grip=null) {
       for (const name of fs.readdirSync(work)) if (name.endsWith('.png')) fs.renameSync(path.join(work,name),path.join(actorDir,name));
       const donors = pass.dependsOn.map(d=>records.find(r=>r.pass===d));
       const logical = trackedProps(m).length > 0;
+      // Production sockets (section 4): an actor whose plan selects a grip key gets both sockets
+      // measured from two marker replays of the same commands, on every sample of the pass.
+      const usesGrip = !grip && m.actors[id].samples.some(s=>(s.data.gripR??-1)>=0 || (s.data.gripL??-1)>=0);
+      const sockets = usesGrip ? socketProbe.measure(m,pass,path.join(work,'sockets')) : null;
       const measure = grip ? grip.measure(m,pass,work) : s => {
-        if (!held && !logical) return undefined;
+        if (!held && !logical && !sockets) return undefined;
         const ownership = logical ? logicalOwnership(m,id,s.ms) : {};
         if (held) {
           if (owner.id in ownership) throw Error('Prop '+owner.id+' is both heldBy and tracked by the plan');
           ownership[owner.id] = held[s.ms];
         }
-        return {ownership};
+        return {...(held || logical ? {ownership} : {}), ...(sockets ? sockets(s) : {})};
       };
-      const extra = grip ? {calibration:{revision:m.probeCalibration[id],method:'Rive two-marker 24px gripR'}} : {};
+      const extra = grip ? {calibration:{revision:m.probeCalibration[id],method:'Rive two-marker 24px gripR'}}
+        : sockets ? {calibration:socketProbe.calibration(id)} : {};
       const record = passRecord(m,pass,measure,donors,extra);
       fs.rmSync(work,{recursive:true,force:true});
       records.push(record);

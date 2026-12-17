@@ -11,7 +11,9 @@ export type LocomotionState =
   | 'duck_fly'
   | 'jump_puddle'
   | 'wade_water'
-  | 'reach_grab';
+  | 'reach_grab'
+  // Dozlo posture (section 5): locomotionState 0 + posture 1/2/3. Pick the next state explicitly.
+  | 'sit_down' | 'seated' | 'stand_up';
 
 export type ViewAngle = 'three_quarter' | 'front' | 'side';
 export type OutfitId = 'default' | 'raincoat' | 'pajamas' | 'bandana' | 'satchel';
