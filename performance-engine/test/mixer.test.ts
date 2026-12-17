@@ -6,6 +6,7 @@ import {plan, checkManifest} from '../src/manifest';
 import {ANCHORS, PERSONAS} from '../src/persona';
 import {CONTRACT} from '../src/contract';
 import {localToWorld, worldToLocal} from '../src/transform';
+import {REACH_CALIBRATION, aim} from '../src/reach';
 import type {PerformanceScene} from '../src/types';
 import {adapters, fixture, strip} from './helpers';
 
@@ -238,7 +239,11 @@ test('hands: reach targets are rig-local, weight eases in and releases, grips fo
   assert.ok(mid.reachRWeight > 0.99);
   const kHand = localToWorld(ANCHORS.koala.hand, s.characters.koala[0], CONTRACT.rigs.koala.foot);
   const local = worldToLocal(kHand, {...s.characters.duck[1]}, CONTRACT.rigs.duck.foot);
-  assert.ok(Math.abs(mid.reachRX - local.x) < 1e-6 && Math.abs(mid.reachRY - local.y) < 1e-6);
+  // That is the socket's goal; the IK target is aimed through the learned calibration.
+  const goal = duck.goalAt(3200).find(g => g.side === 'R')!;
+  assert.ok(Math.abs(goal.x - local.x) < 1e-3 && Math.abs(goal.y - local.y) < 1e-3);
+  const aimed = aim(REACH_CALIBRATION, 'duck.R.standing', goal).target;
+  assert.ok(Math.abs(mid.reachRX - aimed.x) < 1e-6 && Math.abs(mid.reachRY - aimed.y) < 1e-6);
   // The give ends at transfer (5100 ms): Dippa opens, Dozlo closes from contact.
   assert.equal(duck.valueAt(4000).gripR, 8);
   const koala = run(s, 0).actors.koala!;
@@ -257,4 +262,34 @@ test('hands: draw_stroke uses the pencil key and channels are written only by ac
   const stroke = resolve(s).events.find(e => e.action === 'draw_stroke')!;
   const at = (stroke.startMs + stroke.endMs) / 2;
   assert.equal(m.actors[stroke.actor]!.valueAt(at).gripR, 5);
+});
+
+test('hands: a handoff puts each hand on its own grip of the prop, the grip span apart and level', () => {
+  const s: PerformanceScene = {
+    id: 'grips', durationSec: 6, performanceVersion: 1, seed: 1,
+    characters: {koala: [{sec: 0, x: 800, y: 660, locomotion: 'idle_stand'}], duck: [{sec: 0, x: 1100, y: 660, scale: 0.8, locomotion: 'idle_stand'}]},
+    props: [{id: 'feather', spritePath: 'x.png', size: [136, 174], grips: {koala: [19, 146], duck: [84, 56]}, keyframes: [{sec: 0, x: 1000, y: 520, scale: 0.95}]}],
+    propOwners: {feather: 'duck'},
+    performances: [
+      {id: 'offer', actor: 'duck', start: {atMs: 600}, durationMs: 2400, action: 'reach', side: 'R', target: {kind: 'point', x: 1020, y: 455}},
+      {id: 'give', actor: 'duck', start: {atMs: 2200}, durationMs: 600, action: 'give', side: 'R', prop: 'feather', to: 'koala', approachStartMs: 1400},
+      {id: 'take', actor: 'koala', start: {atMs: 1400}, durationMs: 2600, action: 'reach', side: 'R', target: {kind: 'prop', id: 'feather'}},
+    ],
+  } as PerformanceScene;
+  const m = run(s, 0);
+  const world = (a: 'koala' | 'duck', ms: number) => {
+    const g = m.actors[a]!.goalAt(ms).find(x => x.side === 'R')!;
+    return localToWorld(g, s.characters[a][0], CONTRACT.rigs[a].foot);
+  };
+  const k = world('koala', 2500), d = world('duck', 2500);
+  const span = 0.95 * Math.hypot(84 - 19, 56 - 146);
+  assert.ok(Math.abs(Math.hypot(d.x - k.x, d.y - k.y) - span) < 0.01, 'the hands are exactly the scaled grip span apart');
+  assert.ok(Math.abs(d.y - k.y) < 0.01 && d.x > k.x, 'level, giver (on the right) holding the right-hand grip');
+  assert.ok(Math.abs((k.x + d.x) / 2 - 1020) < 0.01 && Math.abs(k.y - 455) < 0.01, 'the grips straddle the presented point');
+  // Out of reach: Dippa staged far away fails the capture plan with how far to move.
+  const far = JSON.parse(JSON.stringify(s));
+  far.characters.duck[0].x = 1400;
+  const {diagnostics} = plan(far, {fps: 30, hz: 12, adapters: adapters(), mode: 'probe', mixer: true});
+  const e = diagnostics.find(x => x.code === 'E_REACH');
+  assert.ok(e && /px closer/.test(e.fix ?? ''), JSON.stringify(diagnostics.map(x => x.code)));
 });

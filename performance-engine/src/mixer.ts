@@ -21,6 +21,7 @@ import {ANCHORS, FACE_PRESETS, FaceChannel, PERSONAS, Persona, personaDigest} fr
 import {RANDOM_ALGORITHM, stream} from './random';
 import type {Resolved, ResolvedEvent, Target} from './schema';
 import {Placement, Point, localToWorld, worldToLocal} from './transform';
+import {REACH_CALIBRATION, ReachCalibration, ReachGoal, aim, beyondReach, postureOf, reachKey} from './reach';
 import {ActorId, CharacterKeyframe, PerformanceScene} from './types';
 
 export const MIXER_VERSION = 1;
@@ -42,6 +43,8 @@ export interface MixerOptions {
   personas?: Record<ActorId, Persona>;
   /** 0 = no idle randomness (blinks at the mean interval, no eye wander); 1 = full. */
   variation?: number;
+  /** Learned IK target -> grip socket maps and reach envelopes (default: contract/reach-calibration.json). */
+  reach?: ReachCalibration;
 }
 
 export interface Mark {ms: number; why: string}
@@ -56,6 +59,8 @@ export interface ActorCurves {
   valueAt(ms: number): Record<string, number>;
   /** Source owning each channel at ms: rest, idle, blink, speech, an event id, or override:<id>. */
   ownerAt(ms: number): Record<string, string>;
+  /** Where each full-weight grip socket must land (rig-local px); empty while a hand is easing or resting. */
+  goalAt(ms: number): ReachGoal[];
   /** Native data for the lowered channels (nativeProperty -> value), rounded to 1e-6. */
   lower(ms: number): Record<string, number>;
   /** Times the manifest must sample (motion starts, arrivals, blink peaks). */
@@ -166,6 +171,44 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     if (t.kind === 'prop') return propAt(scene, t.id, ms);
     return undefined;
   };
+
+  const cal = opts.reach ?? REACH_CALIBRATION;
+  const postureAt = (actor: ActorId, ms: number) => postureOf(scene.characters[actor]?.filter(k => k.sec * 1000 <= ms).at(-1)?.locomotion);
+
+  // Handoff geometry: when the prop names where each character holds it, the giver presents the
+  // midpoint between the two grips at its target, and each hand's goal is its own grip point on
+  // the prop (the hands end up exactly the prop's grip span apart, so both can hold it at once).
+  const geometry = new Map<string, {anchor: ResolvedEvent; offset: Point}>();
+  const handEventsAll = resolved.events.filter(e => HAND_ACTIONS.has(e.action));
+  for (const h of resolved.handoffs) {
+    const prop = scene.props?.find(p => p.id === h.prop);
+    const gf = prop?.grips?.[h.from], gt = prop?.grips?.[h.to];
+    if (!prop || !gf || !gt || h.support) continue;
+    const give = resolved.events.find(e => e.id === h.event);
+    const gSide = give ? handSide(give) : 'R';
+    const anchor = handEventsAll.filter(e => e.actor === h.from && handSide(e) === gSide && e.target && e.startMs <= h.contactMs && h.contactMs <= e.endMs).at(-1);
+    if (!anchor) {
+      diagnostics.push({scene: resolved.scene, actor: h.from, event: h.event, timeMs: h.contactMs, code: 'W_HANDOFF_POINT', field: 'target',
+        message: `${h.from} has no reach with a target on its ${gSide} hand at contact, so the hands are not placed on the prop's grips.`,
+        fix: `Add a reach on side ${gSide} whose target is where the prop is presented, covering ${h.contactMs} ms.`});
+      continue;
+    }
+    const rSide = propHands[h.prop]?.find(c => c.actor === h.to && c.ms === h.transferMs)?.side ?? 'R';
+    const k = prop.keyframes.filter(f => f.sec * 1000 <= h.contactMs).at(-1) ?? prop.keyframes[0];
+    const scale = k?.scale ?? 1;
+    const vx = gf[0] - gt[0], vy = gf[1] - gt[1];
+    const giverRight = placementAt(scene.characters[h.from], h.contactMs).x >= placementAt(scene.characters[h.to], h.contactMs).x;
+    const theta = prop.handoffRotation ?? Math.atan2(0, giverRight ? 1 : -1) - Math.atan2(vy, vx);
+    const cx = (gf[0] + gt[0]) / 2, cy = (gf[1] + gt[1]) / 2;
+    const off = (g: [number, number]): Point => {
+      const x = (g[0] - cx) * scale, y = (g[1] - cy) * scale;
+      return {x: x * Math.cos(theta) - y * Math.sin(theta), y: x * Math.sin(theta) + y * Math.cos(theta)};
+    };
+    for (const e of handEventsAll) {
+      if (e.actor === h.from && handSide(e) === gSide && e.startMs < h.transferMs && e.endMs > h.contactMs) geometry.set(e.id, {anchor, offset: off(gf)});
+      if (e.actor === h.to && handSide(e) === rSide && e.startMs <= h.transferMs && h.transferMs <= e.endMs) geometry.set(e.id, {anchor, offset: off(gt)});
+    }
+  }
 
   for (const actor of (['koala', 'duck'] as ActorId[]).filter(a => scene.characters?.[a]?.length)) {
     const P = personas[actor];
@@ -362,7 +405,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       return [...owner.values()].some(o => o.actor === actor && o.side === side);
     };
     const contactFor = (ms: number) => resolved.handoffs.some(h => h.to === actor && h.contactMs <= ms && ms < h.transferMs);
-    const hands = {} as Record<'R' | 'L', {weight: Track; target: (ms: number) => Point | undefined; grip: (ms: number) => number}>;
+    const hands = {} as Record<'R' | 'L', {weight: Track; target: (ms: number) => Point | undefined; grip: (ms: number) => number; goal: (ms: number) => Point | undefined}>;
     for (const side of ['R', 'L'] as const) {
       const evs = handEvents.filter(e => sideOf(e) === side);
       const weight = new Track();
@@ -380,10 +423,22 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
         if (!last || ms > Math.max(...started.map(e => e.endMs + ease(e)))) return undefined;
         return [...started].reverse().find(e => e.target);
       };
-      const target = (ms: number) => {
+      // goal: where the grip socket must be (rig-local). target: the IK input that puts it there.
+      const goal = (ms: number) => {
         const e = governing(ms);
-        const w = e && targetWorld(e.target!, ms);
+        if (!e) return undefined;
+        const g = geometry.get(e.id);
+        let w: Point | undefined;
+        if (g) {
+          const M = targetWorld(g.anchor.target!, ms);
+          w = M && {x: M.x + g.offset.x, y: M.y + g.offset.y};
+        } else w = targetWorld(e.target!, ms);
         return w && worldToLocal(w, placeAt(ms), foot(actor, contract));
+      };
+      const target = (ms: number) => {
+        const g = goal(ms);
+        const posture = postureAt(actor, ms);
+        return g && (posture === 'moving' ? g : aim(cal, reachKey(actor, side, posture), g).target);
       };
       const keyed = evs.map(e => ({e, key: e.action === 'draw_stroke' ? GRIP.pencil : undefined}));
       const grip = (ms: number) => {
@@ -398,7 +453,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
         }
         return holdsOn(side, ms) ? lastKey : GRIP.live;
       };
-      hands[side] = {weight, target, grip};
+      hands[side] = {weight, target, grip, goal};
     }
 
     const breathPhase = variation * P.idle.breathPeriodMs * rng('breath', 0)();
@@ -473,6 +528,17 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       }
       return out;
     };
+    const goalAt = (ms: number): ReachGoal[] => {
+      if (!handEvents.length) return [];
+      const out: ReachGoal[] = [];
+      for (const side of ['R', 'L'] as const) {
+        const posture = postureAt(actor, ms);
+        if (posture === 'moving' || hands[side].weight.value(ms) < 0.999) continue;
+        const g = hands[side].goal(ms);
+        if (g) out.push({ms, side, x: Math.round(g.x * 1e3) / 1e3, y: Math.round(g.y * 1e3) / 1e3, posture});
+      }
+      return out;
+    };
     const lowered = channels.filter(c => meets(capability(actor, c, contract)!.status, mode));
     const curves: ActorCurves = {
       actor, channels: [...channels], skipped: channels.filter(c => !lowered.includes(c)),
@@ -486,9 +552,25 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
         return Object.fromEntries(lowered.map(c => [capability(actor, c, contract)!.nativeProperty ?? c, Math.round(v[c] * 1e6) / 1e6]));
       },
       marks: marks.sort((a, b) => a.ms - b.ms || a.why.localeCompare(b.why)),
+      goalAt,
     };
     // Evaluate once over the scene so saturation is reported at plan time, not first use.
     for (let ms = 0; ms < durationMs; ms += 10) valueAt(ms);
+    // A goal past the arm's envelope cannot be fixed by calibration: say how far to move.
+    const unreachable = new Set<string>();
+    for (let ms = 0; ms < durationMs; ms += 10) for (const g of goalAt(ms)) {
+      const past = beyondReach(cal, reachKey(actor, g.side, g.posture), g);
+      const src = hands[g.side].weight.source(ms).replace(/^release:/, '');
+      const id = g.side + ':' + src;
+      if (past > 0.5 && !unreachable.has(id)) {
+        unreachable.add(id);
+        const scale = placementAt(scene.characters[actor], ms).scale ?? 1;
+        // A draft plan warns; anything that will be captured stops here.
+        diagnostics.push({scene: resolved.scene, actor, event: src, timeMs: ms, code: mode === 'plan' ? 'W_REACH' : 'E_REACH', field: 'target',
+          message: `${actor}'s ${g.side} hand cannot reach its goal at ${ms} ms: ${Math.ceil(past)} px past its reach (${Math.ceil(past * scale)} px on screen).`,
+          fix: `Stage the characters ${Math.ceil(past * scale)} px closer, or move the target toward the ${g.side} shoulder.`});
+      }
+    }
     actors[actor] = curves;
   }
   return {actors, diagnostics, propHands, acting: {mixerVersion: MIXER_VERSION, personaDigest: personaDigest(personas), randomAlgorithm: RANDOM_ALGORITHM, variation}};

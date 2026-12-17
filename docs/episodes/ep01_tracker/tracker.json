@@ -2603,6 +2603,12 @@
    "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Wired sections 4 and 5 into the engine and adapters (wired, not verified): reach/grip curves from reach, give and draw_stroke, socket measuring in capture.cjs, Dozlo posture, lean, head pitch, Dippa head turn, built-in prop hiding. Probe episode hands_posture_probe.json. Drafted the ENG-TEST script for Todd.",
    "next": "Astra: native render of the hands probe for Todd. Claude: held-prop compositor, test plate, scratch voices, ENG-TEST scene after Todd OKs the script."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Claude",
+   "did": "Reach solve (PR 41): hand goals are grip-socket positions aimed through a learned calibration (performance-engine/contract/reach-calibration.json, seeded from Astra's Dec 17 probe). Handoffs put each hand on its own grip of the prop, E_REACH stops out-of-reach plans, capture.cjs re-captures until sockets are within 3 px and saves what it learned, and the compositor blends the prop across the contact window. Docs: docs/performance_engine/REACH_SOLVE.md.",
+   "next": "Astra: capture the hands probe (round 3), commit the updated reach-calibration.json and reach-report.json, render HandsPostureProbe for Todd."
   }
  ]
 }

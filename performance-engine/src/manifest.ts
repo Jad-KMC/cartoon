@@ -71,6 +71,8 @@ export interface FrameManifest {
   propOwners?: Record<string, ActorId | null>;
   /** Which hand holds each tracked prop over time (mixer scenes only); the compositor reads the matching socket. */
   propHands?: import('./mixer').PropHands;
+  /** Where each full-weight grip socket must land (rig-local px), per actor sample; capture checks these. */
+  reachGoals?: Partial<Record<ActorId, import('./reach').ReachGoal[]>>;
   /** Present only when the layer mixer ran: versions and settings behind the continuous channels. */
   acting?: MixResult['acting'] & {skipped: Partial<Record<ActorId, string[]>>};
   passes: Pass[];
@@ -84,7 +86,7 @@ export interface PlanOptions {
    * continuous channels. Off by default until PIPE-BIND forwards the new controls; without it
    * only explicit overrides are lowered, exactly as before.
    */
-  mixer?: boolean | Pick<MixerOptions, 'personas' | 'variation'>;
+  mixer?: boolean | Pick<MixerOptions, 'personas' | 'variation' | 'reach'>;
 }
 
 const smooth = (t: number) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
@@ -251,6 +253,8 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
           fix: 'Lengthen it to at least one display frame or move it onto one.'});
     }
 
+    const goals = curves ? samples.flatMap(x => curves.goalAt(x.ms)) : [];
+    if (goals.length) (manifest.reachGoals ??= {})[actor] = goals;
     manifest.actors[actor] = {actor, samples, frames, commands: {}};
   }
 

@@ -55,23 +55,56 @@ export function heldProp(v: ValidatedResults, scene: EpisodeScene, prop: ScenePr
   if (hp.owner === 'world' || !hp.pose) return undefined;
   const owner = hp.owner as CharacterId;
   const S = socketWorld(v, scene, owner, side(owner as ActorId, prop.id), frame, fps);
-  const anchor = grip(prop, owner, dims);
   const list = handoffsOf(m, prop.id);
-  let rotation: number, scaleY = keyScale;
   if (!list.length) {
-    rotation = S.rotation + S.mirror * (prop.holdAngle ?? 0);
-    scaleY = keyScale * S.mirror;
-  } else {
-    // The handoff nearest in time sets the angle; outside its contact window, turn with the owner's socket.
-    const h = [...list].sort((a, b) => Math.abs(a.contactMs - t) - Math.abs(b.contactMs - t))[0];
-    if (t >= h.contactMs && t < h.transferMs) rotation = contactRotation(v, scene, prop, dims, h, frame, fps);
-    else {
-      const edge = t < h.contactMs ? frameAtMs(m, h.from as ActorId, h.contactMs) : Math.max(0, frameAtMs(m, h.to as ActorId, h.transferMs) - 1);
-      const ref = socketWorld(v, scene, owner, side(owner as ActorId, prop.id), edge, fps);
-      rotation = contactRotation(v, scene, prop, dims, h, edge, fps) + (S.rotation - ref.rotation);
-    }
+    const r = smoothedRotation(v, scene, owner, side(owner as ActorId, prop.id), frame, fps);
+    return {src: 'assets/' + prop.spritePath, x: S.x, y: S.y, rotation: r + S.mirror * (prop.holdAngle ?? 0),
+      scaleX: keyScale, scaleY: keyScale * S.mirror, anchor: grip(prop, owner, dims), z};
   }
-  return {src: 'assets/' + prop.spritePath, x: S.x, y: S.y, rotation, scaleX: keyScale, scaleY, anchor, z};
+  // The handoff nearest in time sets the angle; outside its contact window, turn with the owner's
+  // (smoothed) socket from the angle at the window's edge, so nothing pops at either edge.
+  const h = [...list].sort((a, b) => Math.abs(a.contactMs - t) - Math.abs(b.contactMs - t))[0];
+  if (t >= h.contactMs && t < h.transferMs) {
+    // Both hands hold it: the held point slides from the giver's grip on the giver's socket to the
+    // recipient's grip on the recipient's socket across the window, so the switch is continuous
+    // even when the measured hands are not exactly the grip span apart.
+    const ms = Math.max(t, h.transferMs);
+    const giver = h.from as CharacterId, taker = h.to as CharacterId;
+    const A = socketWorld(v, scene, giver, handFor(m, giver as ActorId, prop.id, h.contactMs), frame, fps);
+    const B = socketWorld(v, scene, taker, handFor(m, taker as ActorId, prop.id, ms), frame, fps);
+    const w = smooth((t - h.contactMs) / (h.transferMs - h.contactMs));
+    const [ga, gb] = [grip(prop, giver, dims), grip(prop, taker, dims)];
+    return {src: 'assets/' + prop.spritePath, x: A.x + (B.x - A.x) * w, y: A.y + (B.y - A.y) * w,
+      rotation: contactRotation(v, scene, prop, dims, h, frame, fps), scaleX: keyScale, scaleY: keyScale,
+      anchor: [ga[0] + (gb[0] - ga[0]) * w, ga[1] + (gb[1] - ga[1]) * w], z};
+  }
+  const edge = t < h.contactMs ? frameAtMs(m, h.from as ActorId, h.contactMs) : Math.max(0, frameAtMs(m, h.to as ActorId, h.transferMs) - 1);
+  const s0 = side(owner as ActorId, prop.id);
+  const turn = smoothedRotation(v, scene, owner, s0, frame, fps) - smoothedRotation(v, scene, owner, s0, edge, fps);
+  return {src: 'assets/' + prop.spritePath, x: S.x, y: S.y, rotation: contactRotation(v, scene, prop, dims, h, edge, fps) + turn,
+    scaleX: keyScale, scaleY: keyScale, anchor: grip(prop, owner, dims), z};
+}
+
+const smooth = (p: number) => p <= 0 ? 0 : p >= 1 ? 1 : p * p * (3 - 2 * p);
+
+/**
+ * The socket's world rotation averaged over about +-100 ms (Gaussian, sigma 2 display frames).
+ * Measured wrist angles step with each native sample and snap when a reach releases; a held prop
+ * follows this instead, so it turns with the hand without the steps.
+ */
+function smoothedRotation(v: ValidatedResults, scene: EpisodeScene, actor: CharacterId, side: SocketName, frame: number, fps: number) {
+  const last = v.manifest.durationFrames - 1;
+  const ref = socketWorld(v, scene, actor, side, frame, fps).rotation;
+  let sum = 0, wsum = 0;
+  for (let d = -6; d <= 6; d++) {
+    const f = Math.min(last, Math.max(0, frame + d));
+    let r: number;
+    try { r = socketWorld(v, scene, actor, side, f, fps).rotation; } catch { continue; }
+    const w = Math.exp(-(d * d) / (2 * 2 * 2));
+    sum += w * Math.atan2(Math.sin(r - ref), Math.cos(r - ref));
+    wsum += w;
+  }
+  return ref + sum / wsum;
 }
 
 /** The front grip key over every hand that holds a tracked prop on this frame (contact included). */
