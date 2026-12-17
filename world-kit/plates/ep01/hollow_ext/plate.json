@@ -1,0 +1,204 @@
+{
+  "id": "hollow_ext",
+  "title": "Hollow exterior: the round green door",
+  "scenes": [
+    1,
+    2
+  ],
+  "canvas": [
+    2880,
+    1620
+  ],
+  "defaultCrop": "wide",
+  "light": "morning sun from upper left, soft shadows down-right",
+  "layers": [
+    {
+      "name": "sky",
+      "file": "layers/sky.png",
+      "z": -40,
+      "parallax": 0.1
+    },
+    {
+      "name": "far",
+      "file": "layers/far.png",
+      "z": -30,
+      "parallax": 0.3,
+      "note": "distant bush valley"
+    },
+    {
+      "name": "mid",
+      "file": "layers/mid.png",
+      "z": -20,
+      "parallax": 0.6,
+      "note": "surrounding gums and ferns"
+    },
+    {
+      "name": "stage",
+      "file": "layers/stage.png",
+      "z": -10,
+      "parallax": 1.0,
+      "note": "big old gum trunk, doorstep, morning path"
+    },
+    {
+      "name": "set_door_closed",
+      "file": "layers/set_door_closed.png",
+      "z": -5,
+      "parallax": 1.0,
+      "visible": true,
+      "note": "round green wooden door closed with dark mail slot cutout"
+    },
+    {
+      "name": "set_door_open",
+      "file": "layers/set_door_open.png",
+      "z": -5,
+      "parallax": 1.0,
+      "visible": false,
+      "note": "door swung inward showing warm sunlit interior glimpse"
+    },
+    {
+      "name": "set_slot_flap",
+      "file": "layers/set_slot_flap.png",
+      "z": -4,
+      "parallax": 1.0,
+      "visible": true,
+      "note": "hinged mail slot flap ~330 px above doorstep"
+    },
+    {
+      "name": "front",
+      "file": "layers/front.png",
+      "z": 10,
+      "parallax": 1.3,
+      "note": "foreground grass edges only"
+    },
+    {
+      "name": "light",
+      "file": "layers/light.png",
+      "z": 20,
+      "parallax": 1.0,
+      "blend": "screen"
+    }
+  ],
+  "masks": {},
+  "floorLine": [
+    [
+      0,
+      1235
+    ],
+    [
+      1200,
+      1230
+    ],
+    [
+      1600,
+      1230
+    ],
+    [
+      2880,
+      1240
+    ]
+  ],
+  "depthScale": {
+    "y0": 1230,
+    "s0": 1.0,
+    "y1": 1000,
+    "s1": 0.8
+  },
+  "marks": [
+    {
+      "id": "dippa_knock",
+      "x": 1200,
+      "y": 1230,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "right",
+      "scenes": [
+        1
+      ],
+      "note": "beside round door, wing reaches lower panel"
+    },
+    {
+      "id": "dippa_viewer",
+      "x": 1440,
+      "y": 1230,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "camera",
+      "scenes": [
+        1
+      ],
+      "note": "faces camera, door behind"
+    },
+    {
+      "id": "dozlo_doorstep",
+      "x": 1350,
+      "y": 1230,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "right",
+      "scenes": [
+        2
+      ]
+    },
+    {
+      "id": "walk_off",
+      "x": 2160,
+      "y": 1234,
+      "who": "either",
+      "pose": "stand",
+      "facing": "right",
+      "scenes": [
+        2
+      ],
+      "note": "path exit screen-right"
+    }
+  ],
+  "pivots": {
+    "set_slot_flap": [
+      1320,
+      900
+    ]
+  },
+  "crops": {
+    "wide": [
+      480,
+      270,
+      1920,
+      1080
+    ],
+    "portrait": [
+      1080,
+      270,
+      608,
+      1080
+    ]
+  },
+  "inserts": [
+    {
+      "id": "insert_slot",
+      "size": [
+        1920,
+        1080
+      ],
+      "files": {
+        "door": "inserts/insert_slot/insert_slot_door.png",
+        "flap": "inserts/insert_slot/insert_slot_flap.png"
+      },
+      "pivots": {
+        "flap": [
+          960,
+          440
+        ]
+      },
+      "scenes": [
+        1
+      ],
+      "note": "close-up of mail slot and surrounding green wooden door"
+    }
+  ],
+  "colourRules": [
+    "No yellow flowers or strong yellow objects near where Dippa stands (README 5.3)"
+  ],
+  "concept": "",
+  "approvedBy": "",
+  "notes": "Phase 0 placeholder."
+}

@@ -1,0 +1,202 @@
+{
+  "id": "hollow_int",
+  "title": "Inside the hollow",
+  "scenes": [
+    3,
+    12,
+    13
+  ],
+  "canvas": [
+    2880,
+    1620
+  ],
+  "defaultCrop": "wide",
+  "light": "morning sun through round window from upper left",
+  "layers": [
+    {
+      "name": "sky",
+      "file": "layers/sky.png",
+      "z": -40,
+      "parallax": 0.1,
+      "note": "opaque exterior sky behind window"
+    },
+    {
+      "name": "window_view",
+      "file": "layers/window_view.png",
+      "z": -30,
+      "parallax": 0.2,
+      "note": "red gum leaves, clean blue sky, golden wattle"
+    },
+    {
+      "name": "stage",
+      "file": "layers/stage.png",
+      "z": -10,
+      "parallax": 1.0,
+      "note": "curved warm gum-tree interior, round window frame, honey-wood floor"
+    },
+    {
+      "name": "set_pantry",
+      "file": "layers/set_pantry.png",
+      "z": -5,
+      "parallax": 1.0,
+      "note": "pantry nook with bundles of gum leaves"
+    },
+    {
+      "name": "set_peg",
+      "file": "layers/set_peg.png",
+      "z": -4,
+      "parallax": 1.0,
+      "note": "wooden peg on wall above cushion with empty space for 380x270 board"
+    },
+    {
+      "name": "set_cushion",
+      "file": "layers/set_cushion.png",
+      "z": 1,
+      "parallax": 1.0,
+      "note": "cushion Dippa sits on; board hides behind it"
+    },
+    {
+      "name": "set_table",
+      "file": "layers/set_table.png",
+      "z": 2,
+      "parallax": 1.0,
+      "note": "low drawing table; seated Dozlo's legs go behind"
+    },
+    {
+      "name": "light",
+      "file": "layers/light.png",
+      "z": 20,
+      "parallax": 1.0,
+      "blend": "screen"
+    }
+  ],
+  "masks": {},
+  "variants": {
+    "golden": {
+      "window_view": "variants/golden/window_view.png",
+      "light": "variants/golden/light.png"
+    }
+  },
+  "floorLine": [
+    [
+      0,
+      1230
+    ],
+    [
+      1440,
+      1230
+    ],
+    [
+      2880,
+      1230
+    ]
+  ],
+  "depthScale": {
+    "y0": 1230,
+    "s0": 1.0,
+    "y1": 1060,
+    "s1": 0.72
+  },
+  "marks": [
+    {
+      "id": "dozlo_table",
+      "x": 1100,
+      "y": 1230,
+      "who": "dozlo",
+      "pose": "sit",
+      "facing": "right",
+      "scenes": [
+        3,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "dippa_cushion",
+      "x": 1540,
+      "y": 1230,
+      "who": "dippa",
+      "pose": "sit",
+      "facing": "left",
+      "scenes": [
+        3,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "dippa_across",
+      "x": 2160,
+      "y": 1110,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "offFloor": true,
+      "scenes": [
+        3
+      ],
+      "note": "far across the room, deeper than front floorLine"
+    },
+    {
+      "id": "pantry",
+      "x": 760,
+      "y": 1226,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "left",
+      "scenes": [
+        3
+      ]
+    },
+    {
+      "id": "window",
+      "x": 1760,
+      "y": 1226,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "away",
+      "scenes": [
+        3
+      ],
+      "note": "looking out round window at red, blue, yellow"
+    }
+  ],
+  "pivots": {},
+  "crops": {
+    "wide": [
+      480,
+      270,
+      1920,
+      1080
+    ],
+    "portrait": [
+      1060,
+      270,
+      608,
+      1080
+    ]
+  },
+  "inserts": [
+    {
+      "id": "insert_board_table",
+      "size": [
+        1920,
+        1080
+      ],
+      "files": {
+        "base": "inserts/insert_board_table/base.png"
+      },
+      "scenes": [
+        3,
+        12
+      ],
+      "note": "top-down / close tabletop view for drawing close-ups"
+    }
+  ],
+  "colourRules": [
+    "Window view must clearly show red leaves, blue sky and yellow flowers (README 5.3)"
+  ],
+  "concept": "",
+  "approvedBy": "",
+  "notes": "Phase 0 placeholder."
+}

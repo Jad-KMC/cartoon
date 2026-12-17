@@ -1,0 +1,169 @@
+{
+  "set": "seated_34",
+  "view": "34L",
+  "scaleReference": "head_blank_34.png width 296, torso_naked_34.png width 332",
+  "reuses": [
+    "head_blank_34.png",
+    "wing_left.png",
+    "wing_right.png",
+    "bandana_front.png",
+    "bandana_back.png",
+    "duck_tail.png"
+  ],
+  "parts": [
+    {
+      "name": "torso_seated_34",
+      "file": "parts/torso_seated_34.png",
+      "size": [
+        340,
+        380
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          165,
+          36
+        ],
+        "shoulderL": [
+          110,
+          135
+        ],
+        "shoulderR": [
+          235,
+          140
+        ],
+        "hipL": [
+          120,
+          290
+        ],
+        "hipR": [
+          210,
+          295
+        ],
+        "tailRoot": [
+          300,
+          260
+        ],
+        "bandanaAnchor": [
+          165,
+          80
+        ],
+        "satchelAnchor": [
+          180,
+          175
+        ],
+        "seatContact": [
+          170,
+          368
+        ]
+      },
+      "note": "Phase 0 placeholder seated torso"
+    },
+    {
+      "name": "leg_seated_far",
+      "file": "parts/leg_seated_far.png",
+      "size": [
+        120,
+        110
+      ],
+      "z": -2,
+      "pivots": {
+        "hip": [
+          95,
+          40
+        ],
+        "ankle": [
+          24,
+          82
+        ]
+      },
+      "attachTo": {
+        "part": "torso_seated_34",
+        "pivot": "hipL"
+      },
+      "note": "Phase 0 placeholder far seated leg"
+    },
+    {
+      "name": "foot_seated_far",
+      "file": "parts/foot_seated_far.png",
+      "size": [
+        150,
+        140
+      ],
+      "z": -1,
+      "pivots": {
+        "ankle": [
+          90,
+          55
+        ]
+      },
+      "attachTo": {
+        "part": "leg_seated_far",
+        "pivot": "ankle"
+      },
+      "note": "Phase 0 placeholder far seated foot"
+    },
+    {
+      "name": "leg_seated_near",
+      "file": "parts/leg_seated_near.png",
+      "size": [
+        120,
+        110
+      ],
+      "z": 1,
+      "pivots": {
+        "hip": [
+          95,
+          40
+        ],
+        "ankle": [
+          24,
+          82
+        ]
+      },
+      "attachTo": {
+        "part": "torso_seated_34",
+        "pivot": "hipR"
+      },
+      "note": "Phase 0 placeholder near seated leg"
+    },
+    {
+      "name": "foot_seated_near",
+      "file": "parts/foot_seated_near.png",
+      "size": [
+        150,
+        140
+      ],
+      "z": 2,
+      "pivots": {
+        "ankle": [
+          90,
+          55
+        ]
+      },
+      "attachTo": {
+        "part": "leg_seated_near",
+        "pivot": "ankle"
+      },
+      "note": "Phase 0 placeholder near seated foot"
+    },
+    {
+      "name": "satchel_ground",
+      "file": "parts/satchel_ground.png",
+      "size": [
+        260,
+        210
+      ],
+      "z": 3,
+      "pivots": {
+        "restContact": [
+          130,
+          198
+        ]
+      },
+      "note": "Phase 0 placeholder satchel resting on ground beside Dippa"
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "Phase 0 placeholder set. Sketch delivered in Phase 1; final painted parts in Phase 4."
+}

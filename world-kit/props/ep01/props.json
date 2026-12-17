@@ -1,0 +1,91 @@
+{
+  "props": [
+    {
+      "id": "blue_pebble",
+      "title": "Thin flat blue pebble",
+      "file": "blue_pebble.png",
+      "spritePath": "props/ep01/blue_pebble.png",
+      "size": [
+        42,
+        26
+      ],
+      "grips": {
+        "duck": [
+          21,
+          13
+        ],
+        "koala": [
+          21,
+          13
+        ]
+      },
+      "passed": true,
+      "restPoint": [
+        21,
+        24
+      ],
+      "handleAxis": [
+        [
+          4,
+          13
+        ],
+        [
+          38,
+          13
+        ]
+      ],
+      "states": {
+        "edge": "blue_pebble_edge.png",
+        "wet": "blue_pebble_wet.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7,
+        12
+      ],
+      "notes": "Phase 0 placeholder. Final sample prop painted in Phase 1."
+    },
+    {
+      "id": "net",
+      "title": "Long-handled dip net",
+      "file": "net.png",
+      "spritePath": "props/ep01/net.png",
+      "size": [
+        540,
+        130
+      ],
+      "grips": {
+        "koala": [
+          150,
+          65
+        ]
+      },
+      "holdAngle": 0.35,
+      "restPoint": [
+        300,
+        120
+      ],
+      "handleAxis": [
+        [
+          10,
+          65
+        ],
+        [
+          420,
+          65
+        ]
+      ],
+      "states": {
+        "pebble": "net_pebble.png",
+        "dripping": "net_dripping.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        6,
+        7
+      ],
+      "notes": "Phase 0 placeholder to test single-holder holdAngle in viewer."
+    }
+  ]
+}
