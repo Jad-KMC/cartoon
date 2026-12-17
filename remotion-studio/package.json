@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "lipsync": "bash scripts/generate_lipsync.sh",
     "build:rig": "npm run build:engine && tsc --strict --skipLibCheck --target es2022 --module commonjs --outDir .rig src/lib/rig.ts src/lib/capture-load.ts src/lib/held-props.ts src/lib/drawn-line.ts",
-    "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs && (test -f ../performance-engine/.oracle/REVISION || npm --prefix ../performance-engine run -s oracle) && node scripts/manifest.test.cjs && node scripts/dippa-attention.test.cjs && node scripts/dozlo-attention.test.cjs && node scripts/hands-posture.test.cjs && node scripts/held-props.test.cjs && node scripts/reach-solve.test.cjs && node scripts/eng-test.test.cjs && node scripts/gaze-breath.test.cjs",
+    "test:rig": "npm run build:rig && node scripts/pipeline.test.cjs && (test -f ../performance-engine/.oracle/REVISION || npm --prefix ../performance-engine run -s oracle) && node scripts/manifest.test.cjs && node scripts/dippa-attention.test.cjs && node scripts/dozlo-attention.test.cjs && node scripts/hands-posture.test.cjs && node scripts/held-props.test.cjs && node scripts/reach-solve.test.cjs && node scripts/eng-test.test.cjs && node scripts/gaze-breath.test.cjs && node --test scripts/packet-fixture.test.cjs",
     "capture:ep01": "npm run build:rig && node scripts/capture.cjs src/episodes/ep01_woods_colors.json",
     "prerender:ep01": "npm run capture:ep01",
     "sync:plates": "node scripts/world/sync-plates.cjs",

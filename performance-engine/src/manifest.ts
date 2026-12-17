@@ -49,6 +49,11 @@ export interface ActorTrack {
   frames: number[];
   /** Native command stream per pass id (replay from 0, screenshots only in the pass's segment). */
   commands: Record<string, string>;
+  /**
+   * Packet timing only: the opening values, set in the capture fixture's ViewModel instance before
+   * load (a CLI data write would cost a native tick), so the streams write nothing at 0 ms.
+   */
+  packetSeed?: Record<string, number>;
 }
 
 export interface FrameManifest {
@@ -77,6 +82,21 @@ export interface FrameManifest {
   acting?: MixResult['acting'] & {skipped: Partial<Record<ActorId, string[]>>};
   passes: Pass[];
   actors: Partial<Record<ActorId, ActorTrack>>;
+  /**
+   * Present only for packet timing (see serializePackets): commands batch each sample's changes into
+   * one capturePacket write and count native 60 Hz ticks, and every actor track carries packetSeed.
+   */
+  timing?: PacketTiming;
+}
+
+/** Packet capture timing (Astra section 7, docs/native/capture-timing/PROPOSAL.md). */
+export interface PacketTiming {
+  mode: 'packet';
+  tickHz: number;
+  /** ViewModel string property the capture fixture listens on. */
+  packetProperty: string;
+  /** Most native ticks any screenshot lands after its sample time (0 = exact). */
+  maxLagTicks: number;
 }
 
 export interface PlanOptions {
@@ -87,6 +107,13 @@ export interface PlanOptions {
    * only explicit overrides are lowered, exactly as before.
    */
   mixer?: boolean | Pick<MixerOptions, 'personas' | 'variation' | 'reach' | 'gazeLock' | 'calm' | 'fxAt'>;
+  /**
+   * Native command timing. 'legacy' (default, byte-identical to fb18c1a) writes one data line per
+   * changed control, and Rive CLI 1.14.1 advances its clock one 60 Hz tick per write, so timed rig
+   * motion runs fast. 'packet' writes one capturePacket per sample and counts ticks from absolute
+   * scene time; it needs the capture fixture (remotion-studio/scripts/packet-fixture.cjs).
+   */
+  timing?: 'legacy' | 'packet';
 }
 
 const smooth = (t: number) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
@@ -113,6 +140,56 @@ export function serialize(samples: Array<{ms: number; data: Record<string, numbe
     last = ms;
   }
   return lines.join('\n') + '\n';
+}
+
+/** Native clock rate of Rive CLI 1.14.1: each `advance N` and each successful `data` write is in these ticks. */
+export const NATIVE_TICK_HZ = 60;
+export const PACKET_PROPERTY = 'capturePacket';
+/** A sample may land at most this many ticks late (two boundaries inside one tick); more is an error. */
+export const MAX_PACKET_LAG_TICKS = 1;
+
+type SerialSample = {ms: number; data: Record<string, number>; file?: string};
+
+/**
+ * Packet timing (Astra section 7). Measured on Rive CLI 1.14.1: every successful `data` line costs
+ * one native tick, `advance 0ms` costs none, and the CLI has no multi-assignment. So each sample's
+ * changed numbers travel as one `data capturePacket=[["name",value],...]` line that the capture
+ * fixture's script applies within that single tick, and the advance before it is one tick shorter.
+ * Ticks are counted from absolute scene time, so rounding never accumulates. The opening values are
+ * returned as `seed` (set in the fixture's ViewModel instance before load): nothing is written at 0 ms.
+ */
+export function serializePackets(samples: SerialSample[], shoot: (ms: number) => boolean = () => true,
+    {tickHz = NATIVE_TICK_HZ, property = PACKET_PROPERTY, maxLagTicks = MAX_PACKET_LAG_TICKS} = {}) {
+  if (samples[0]?.ms !== 0) throw Error('Packet timing needs a sample at 0 ms to seed the capture instance');
+  const finite = (s: SerialSample) => {
+    for (const [k, v] of Object.entries(s.data))
+      if (typeof v !== 'number' || !Number.isFinite(v)) throw Error(`Packet value ${k}=${v} at ${s.ms} ms is not a finite number`);
+  };
+  finite(samples[0]);
+  const seed = {...samples[0].data};
+  const lines = ['advance 0ms'];
+  let previous: Record<string, number> = seed, tick = 0, lag = 0, last = -1;
+  for (const s of samples) {
+    if (s.ms <= last) throw Error(`Samples not increasing at ${s.ms} ms`);
+    last = s.ms;
+    finite(s);
+    const target = Math.round(s.ms * tickHz / 1000);
+    const changes = Object.entries(s.data).filter(([k, v]) => previous[k] !== v);
+    const free = target - tick - (changes.length ? 1 : 0);
+    if (free > 0) lines.push('advance ' + free);
+    tick += Math.max(free, 0);
+    if (changes.length) {
+      lines.push('data ' + property + '=' + JSON.stringify(changes));
+      tick++;
+    }
+    if (free > 0 || changes.length) lines.push('advance 0ms');
+    if (tick - target > maxLagTicks)
+      throw Error(`Sample at ${s.ms} ms lands ${tick - target} native ticks late: samples are closer than one ${Math.round(1000 / tickHz)} ms tick apart`);
+    lag = Math.max(lag, tick - target);
+    if (shoot(s.ms)) lines.push('screenshot ' + (s.file ?? s.ms + '.png'));
+    previous = s.data;
+  }
+  return {commands: lines.join('\n') + '\n', seed, maxLagTicks: lag};
 }
 
 export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: FrameManifest; diagnostics: Diagnostic[]} {
@@ -264,13 +341,28 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
   diagnostics.push(...passDiag);
   if (passDiag.length) return {diagnostics};
   manifest.passes = passes;
+  const packet = opts.timing === 'packet';
+  let maxLagTicks = 0;
   for (const actor of actors) {
     const t = manifest.actors[actor]!;
     const mine = passes.filter(p => p.actor === actor);
     for (const x of t.samples) x.pass = mine.find(p => p.fromMs <= x.ms && x.ms < p.toMs)!.id;
-    for (const p of mine)
-      t.commands[p.id] = serialize(t.samples.filter(x => x.ms < p.toMs), ms => ms >= p.fromMs && ms < p.toMs);
+    for (const p of mine) {
+      const segment = t.samples.filter(x => x.ms < p.toMs), shoot = (ms: number) => ms >= p.fromMs && ms < p.toMs;
+      if (!packet) { t.commands[p.id] = serialize(segment, shoot); continue; }
+      try {
+        const out = serializePackets(segment, shoot);
+        t.commands[p.id] = out.commands;
+        t.packetSeed = out.seed;
+        maxLagTicks = Math.max(maxLagTicks, out.maxLagTicks);
+      } catch (e) {
+        diagnostics.push({scene: scene.id, actor, code: 'E_PACKET_TIMING', field: 'timing', message: (e as Error).message,
+          fix: 'Space boundaries at least one native tick apart, or capture with legacy timing.'});
+        return {diagnostics};
+      }
+    }
   }
+  if (packet) manifest.timing = {mode: 'packet', tickHz: NATIVE_TICK_HZ, packetProperty: PACKET_PROPERTY, maxLagTicks};
   manifest.planId = planIdOf(manifest);
   return {manifest, diagnostics};
 }

@@ -56,7 +56,7 @@ function socket(file, scale = 1) {
   return {x, y, rotation: Math.atan2(v - y, u - x)};
 }
 
-function replay(actor, pass, workDir, root, rive, side, value, batch) {
+function replay(actor, pass, workDir, root, rive, side, value, batch, seed) {
   if (/^data\s+socketPass\b/m.test(batch))
     throw Error('Manifest commands already set socketPass; cannot replay exactly for ' + pass.id);
   const cwd = path.join(workDir, 'socket-' + side);
@@ -68,14 +68,22 @@ function replay(actor, pass, workDir, root, rive, side, value, batch) {
   const source = fs.readFileSync(file, 'utf8');
   const neutral = 'propertyValue="0" viewModelPropertyId="0:69"';
   assert.equal(source.split(neutral).length, 2, 'Expected one neutral socketPass instance');
-  fs.writeFileSync(file, source.replace(neutral, `propertyValue="${value}" viewModelPropertyId="0:69"`));
-  fs.writeFileSync(path.join(cwd, 'commands.txt'), require('./matte.cjs').nativeBatch(batch));
+  let marked = source.replace(neutral, `propertyValue="${value}" viewModelPropertyId="0:69"`);
+  // Packet timing (Astra section 7): the same capture fixture as the beauty pass, so timing matches.
+  const fixture = require('./packet-fixture.cjs');
+  if (seed) {
+    marked = fixture.patchSource(marked, seed, batch);
+    fixture.prepareDir(cwd);
+  } else if (fixture.isPacket(batch)) throw Error('Packet commands need the track\'s packetSeed for ' + pass.id);
+  fs.writeFileSync(file, marked);
+  fs.writeFileSync(path.join(cwd, 'commands.txt'), require('./matte.cjs').nativeBatch(batch, seed));
   const run = spawnSync(rive, ['.', '--commands=commands.txt'], {
     cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
   });
   if (run.error) throw run.error;
   if (run.status !== 0 || /^err /m.test(run.stdout))
     throw Error(run.stderr + run.stdout || 'Marker replay failed for ' + pass.id + ' socketPass=' + value);
+  if (seed) fixture.checkRun(run.stdout, run.stderr);
   return cwd;
 }
 
@@ -93,8 +101,8 @@ function measure(manifest, pass, workDir, opts = {}) {
   if (typeof batch !== 'string' || !batch) throw Error('No manifest commands for pass ' + pass.id);
   fs.mkdirSync(workDir, {recursive: true});
   const dirs = {
-    gripR: replay(pass.actor, pass, workDir, root, rive, 'R', SOCKET_PASS.gripR, batch),
-    gripL: replay(pass.actor, pass, workDir, root, rive, 'L', SOCKET_PASS.gripL, batch),
+    gripR: replay(pass.actor, pass, workDir, root, rive, 'R', SOCKET_PASS.gripR, batch, track.packetSeed),
+    gripL: replay(pass.actor, pass, workDir, root, rive, 'L', SOCKET_PASS.gripL, batch, track.packetSeed),
   };
   const measured = sample => {
     if (!sample || typeof sample.file !== 'string' || path.basename(sample.file) !== sample.file)

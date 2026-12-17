@@ -843,8 +843,8 @@
       "status": "partial",
       "scenes": [],
       "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · scripts/production-qa.sh, tools/rig_inventory.py, performance-engine/contract/",
-      "next": "Claude integrates the native timing packet from docs/native/capture-timing/PROPOSAL.md, then Astra reruns timed-motion QA on the Mac.",
-      "notes": "Final plan PR A. Baseline = koala 0795ce1, duck c214db2, pipeline fb18c1a. Native baseline runs (324 rig checks, 120 seeks) need the Mac; cloud marks them pending and never substitutes preview output for native evidence. Dec 15: RML inventory for both rigs + rig contract (docs/performance_engine/RIG_CONTRACT.md); --candidate mode (commits or local dirs with tree digest, prints loaded versions, fails on missing/mismatched candidates, runs engine tests) and --stage-only, tested from a clean clone. Native Rive steps not run in the cloud. Finding: koala handPose exists in the ViewModel but no layer reads it. Dec 17 (astra/capture-timing): Native Rive CLI 1.14.1 costs one 60 Hz tick per data line and zero for advance 0ms. A capture-only numeric binding packet proved exact timing at 30 fps in both rig comparisons. Claude: see docs/native/capture-timing/PROPOSAL.md to integrate and rerun the timed-motion QA.",
+      "next": "Astra section 7b: fill in remotion-studio/scripts/packet/attach.cjs (script nodes from the prototype), then capture with --timing=packet and rerun timed-motion QA. Claude flips packet to the default once it passes.",
+      "notes": "Final plan PR A. Baseline = koala 0795ce1, duck c214db2, pipeline fb18c1a. Native baseline runs (324 rig checks, 120 seeks) need the Mac; cloud marks them pending and never substitutes preview output for native evidence. Dec 15: RML inventory for both rigs + rig contract (docs/performance_engine/RIG_CONTRACT.md); --candidate mode (commits or local dirs with tree digest, prints loaded versions, fails on missing/mismatched candidates, runs engine tests) and --stage-only, tested from a clean clone. Native Rive steps not run in the cloud. Finding: koala handPose exists in the ViewModel but no layer reads it. Dec 17 (astra/capture-timing): Native Rive CLI 1.14.1 costs one 60 Hz tick per data line and zero for advance 0ms. A capture-only numeric binding packet proved exact timing at 30 fps in both rig comparisons. Claude: see docs/native/capture-timing/PROPOSAL.md to integrate and rerun the timed-motion QA. Dec 17 (Claude, claude/project-thread-e73kii): packet timing integrated opt-in: engine serializePackets + plan({timing:'packet'}) (packetSeed per track, manifest.timing), capture.cjs --timing=packet, scripts/packet-fixture.cjs patches the capture copy for matte, ownership and socket replays. Walk-clock is skipped under packet timing.",
       "owner": "",
       "updated": "2026-12-17",
       "lead": "Claude",
@@ -1267,8 +1267,8 @@
         9
       ],
       "where": "astra/capture-timing · docs/native/capture-timing/E9.mp4",
-      "next": "Todd reviews the ear bases before Claude wires it.",
-      "notes": "'His ears lift.' Not in Todd's P2 list; added from the screenplay. Dec 17 (astra/capture-timing): Separate normalized earR/earL lifts on the existing cutouts in both views. Todd reviews the ear bases before Claude wires it.",
+      "next": "Todd reviews E9 (docs/native/capture-timing/E9.mp4). Pass -> Claude marks earR/earL verified.",
+      "notes": "'His ears lift.' Not in Todd's P2 list; added from the screenplay. Dec 17 (astra/capture-timing): Separate normalized earR/earL lifts on the existing cutouts in both views. Todd reviews the ear bases before Claude wires it. Dec 17 (Claude): earR/earL wired 1:1 in the rig contract (koala revision f888e5a), range 0-1, front and three-quarter; probe mode only until verified.",
       "owner": "",
       "updated": "2026-12-17"
     },
@@ -2776,6 +2776,12 @@
       "who": "Astra (astra/capture-timing)",
       "did": "Built the capture-timing prototype. Native Rive CLI 1.14.1 costs one 60 Hz tick per data line and zero for advance 0ms. A capture-only numeric binding packet proved exact timing at 30 fps in both rig comparisons. Recorded E9 ear-lift evidence in docs/native/capture-timing/E9.mp4 with separate normalized earR/earL lifts on the existing cutouts in both views. ENG-QA and P2-D-EARLIFT updated, ENG-TEST remains paused.",
       "next": "Todd reviews the ear bases before Claude wires them. Claude integrates docs/native/capture-timing/PROPOSAL.md and reruns the timed-motion QA."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Claude (claude/project-thread-e73kii)",
+      "did": "Integrated Astra's capture-timing packet as an opt-in route (engine serializePackets, plan timing 'packet', capture.cjs --timing=packet, packet-fixture.cjs for matte/ownership/socket replays). Wired Dozlo earR/earL (probe only). Script-node RML for the fixture left to Astra (scripts/packet/attach.cjs).",
+      "next": "Astra section 7b: attach.cjs + native timed-motion QA with --timing=packet. Todd reviews E9."
     }
   ]
 }

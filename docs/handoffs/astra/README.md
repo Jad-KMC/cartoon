@@ -40,7 +40,8 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 | 5 | [Sit, seated idle, lean, pencil grip](5-sit-lean-draw.md) | — | Done (#38, #39) |
 | — | ENG-TEST native render | — | Rendered twice (PRs #44, #48); failed. Full scenes paused, see below |
 | 6 | [Stillness, rest pose and the no-clip review reel](6-stillness-and-rest-pose.md) | — | PR #56 |
-| 7 | [Capture timing and Dozlo's ear lift](7-capture-timing-and-ears.md) | after #56 merges | not started |
+| 7 | [Capture timing and Dozlo's ear lift](7-capture-timing-and-ears.md) | after #56 merges | PR #61 |
+| 7b | [Packet timing in the real capture pipeline](7b-packet-capture.md) | after #61 and Claude's packet PR merge | not started |
 
 ## Running 4 and 5 at the same time
 
