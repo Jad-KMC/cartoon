@@ -1267,8 +1267,8 @@
         9
       ],
       "where": "astra/capture-timing · docs/native/capture-timing/E9.mp4",
-      "next": "Todd reviews E9 (docs/native/capture-timing/E9.mp4). Pass -> Claude marks earR/earL verified.",
-      "notes": "'His ears lift.' Not in Todd's P2 list; added from the screenplay. Dec 17 (astra/capture-timing): Separate normalized earR/earL lifts on the existing cutouts in both views. Todd reviews the ear bases before Claude wires it. Dec 17 (Claude): earR/earL wired 1:1 in the rig contract (koala revision f888e5a), range 0-1, front and three-quarter; probe mode only until verified.",
+      "next": "Todd approved the ear wiggle (PR 63). Claude/Gemini marks earR/earL verified after PR 62 merges.",
+      "notes": "'His ears lift.' Not in Todd's P2 list; added from the screenplay. Dec 17 (astra/capture-timing): Separate normalized earR/earL lifts on the existing cutouts in both views. Todd reviews the ear bases before Claude wires it. Dec 17 (Claude): earR/earL wired 1:1 in the rig contract (koala revision f888e5a), range 0-1, front and three-quarter; probe mode only until verified. Dec 17: Todd approved the ear wiggle (Astra PR 63).",
       "owner": "",
       "updated": "2026-12-17"
     },
