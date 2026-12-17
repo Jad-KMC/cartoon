@@ -1,0 +1,297 @@
+{
+  "id": "glade",
+  "title": "The gum and the fallen log by the creek",
+  "scenes": [
+    8,
+    9
+  ],
+  "canvas": [
+    2880,
+    1620
+  ],
+  "defaultCrop": "wide",
+  "light": "clearer, stronger morning sun from upper left with crisp dappled light; canopy crop kept cool and zero-yellow",
+  "layers": [
+    {
+      "name": "sky",
+      "file": "layers/sky.png",
+      "z": -40,
+      "parallax": 0.1
+    },
+    {
+      "name": "far",
+      "file": "layers/far.png",
+      "z": -30,
+      "parallax": 0.3,
+      "note": "distant creek and gums"
+    },
+    {
+      "name": "mid",
+      "file": "layers/mid.png",
+      "z": -20,
+      "parallax": 0.6
+    },
+    {
+      "name": "stage",
+      "file": "layers/stage.png",
+      "z": -10,
+      "parallax": 1.0,
+      "note": "glade ground, canopy corner on left"
+    },
+    {
+      "name": "set_wattle",
+      "file": "layers/set_wattle.png",
+      "z": -8,
+      "parallax": 1.0,
+      "note": "golden wattle corner beyond log, can be hidden"
+    },
+    {
+      "name": "set_hug_tree",
+      "file": "layers/set_hug_tree.png",
+      "z": -5,
+      "parallax": 1.0,
+      "note": "smooth pale huggable gum trunk ~260 px wide"
+    },
+    {
+      "name": "set_log",
+      "file": "layers/set_log.png",
+      "z": -3,
+      "parallax": 1.0,
+      "note": "sloping fallen log, raised end ~480 px above ground"
+    },
+    {
+      "name": "front",
+      "file": "layers/front.png",
+      "z": 10,
+      "parallax": 1.3
+    },
+    {
+      "name": "light",
+      "file": "layers/light.png",
+      "z": 20,
+      "parallax": 1.0,
+      "blend": "screen"
+    }
+  ],
+  "masks": {},
+  "floorLine": [
+    [
+      0,
+      1225
+    ],
+    [
+      1440,
+      1225
+    ],
+    [
+      2880,
+      1225
+    ]
+  ],
+  "depthScale": {
+    "y0": 1230,
+    "s0": 1.0,
+    "y1": 1000,
+    "s1": 0.8
+  },
+  "marks": [
+    {
+      "id": "hug_tree",
+      "x": 1205,
+      "y": 985,
+      "who": "dozlo",
+      "pose": "stand",
+      "facing": "right",
+      "offFloor": true,
+      "scale": 0.9,
+      "scenes": [
+        8
+      ],
+      "note": "standing beside smooth pale gum trunk with Hardenbergia vines at base"
+    },
+    {
+      "id": "log_low",
+      "x": 1050,
+      "y": 1225,
+      "who": "dozlo",
+      "pose": "crouch",
+      "facing": "right",
+      "scenes": [
+        9
+      ],
+      "note": "low end of side-on ramp log resting on ground"
+    },
+    {
+      "id": "log_high",
+      "x": 1925,
+      "y": 745,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "offFloor": true,
+      "scale": 1.0,
+      "scenes": [
+        9
+      ],
+      "note": "exact top of bark at raised end of log, 480 px above floorLine (level with Dozlo's 495 px head)"
+    },
+    {
+      "id": "behind_log",
+      "x": 1480,
+      "y": 1220,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "scenes": [
+        8
+      ]
+    },
+    {
+      "id": "wattle",
+      "x": 2080,
+      "y": 1222,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "right",
+      "scenes": [
+        8
+      ]
+    },
+    {
+      "id": "canopy",
+      "x": 800,
+      "y": 1222,
+      "who": "dippa",
+      "pose": "stand",
+      "facing": "left",
+      "scenes": [
+        8
+      ],
+      "note": "directly under low overhanging cool blue-green gum leaves within Dippa's reach"
+    }
+  ],
+  "pivots": {},
+  "crops": {
+    "wide": [
+      480,
+      270,
+      1920,
+      1080
+    ],
+    "portrait": [
+      1120,
+      270,
+      608,
+      1080
+    ],
+    "wattle": [
+      1860,
+      380,
+      540,
+      920
+    ],
+    "canopy": [
+      480,
+      270,
+      820,
+      1080
+    ]
+  },
+  "inserts": [
+    {
+      "id": "insert_sky_track",
+      "size": [
+        1920,
+        3240
+      ],
+      "files": {
+        "base": "inserts/insert_sky_track/base.png"
+      },
+      "scenes": [
+        9
+      ],
+      "note": "tall sky strip (3 screens high) with gum-leaf tips at bottom for Dippa's flight"
+    }
+  ],
+  "colourRules": [
+    "Golden wattle only in wattle corner (set_wattle)",
+    "Canopy corner has zero yellow (README 5.3)"
+  ],
+  "concept": "concept_v3.png",
+  "approvedBy": "",
+  "notes": "Phase 1c concept_v3 ready for Todd's review: side-on ramp log on sturdy stump (top of bark 480 px above floorLine, Dozlo standee height-proven), vibrant Australian native accents (Hardenbergia, Scaevola, pink Leptospermum), canopy yellow <0.1%.",
+  "separatePieces": [
+    {
+      "id": "canopy_branch",
+      "kind": "set_layer",
+      "layerOrProp": "set_canopy_branch",
+      "interaction": "low overhanging cool blue-green gum leaves within Dippa's reach (zero yellow)",
+      "bbox": [
+        480,
+        270,
+        690,
+        770
+      ]
+    },
+    {
+      "id": "hug_tree",
+      "kind": "set_layer",
+      "layerOrProp": "set_hug_tree",
+      "interaction": "smooth pale gum trunk Dozlo hugs to dry off, with purple Hardenbergia vines at base",
+      "bbox": [
+        1110,
+        270,
+        250,
+        740
+      ]
+    },
+    {
+      "id": "sloping_log",
+      "kind": "set_layer",
+      "layerOrProp": "set_log",
+      "interaction": "side-on ramp log + sturdy mossy supporting stump and boulder with purple Hardenbergia vines; top of bark at raised end is 480 px above floorLine",
+      "bbox": [
+        1015,
+        735,
+        1020,
+        505
+      ]
+    },
+    {
+      "id": "wattle_corner",
+      "kind": "set_layer",
+      "layerOrProp": "set_wattle",
+      "interaction": "isolated golden wattle bush in far-right corner; hidden in canopy shots",
+      "bbox": [
+        2005,
+        540,
+        395,
+        560
+      ]
+    },
+    {
+      "id": "wattle_branch",
+      "kind": "prop",
+      "layerOrProp": "wattle_branch",
+      "interaction": "close-up golden wattle sprig Dippa inspects (with bee state)"
+    },
+    {
+      "id": "canopy_leaf",
+      "kind": "prop",
+      "layerOrProp": "canopy_leaf",
+      "interaction": "green gum leaf Dippa flips under canopy"
+    },
+    {
+      "id": "bee",
+      "kind": "prop",
+      "layerOrProp": "bee",
+      "interaction": "feeds in golden wattle bloom"
+    },
+    {
+      "id": "butterfly",
+      "kind": "prop",
+      "layerOrProp": "butterfly",
+      "interaction": "lands on raised end of sloping log and sails across creek"
+    }
+  ]
+}

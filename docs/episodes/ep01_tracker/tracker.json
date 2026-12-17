@@ -1797,7 +1797,7 @@
       "title": "Separate foreground, middle-ground and background layers for all four",
       "who": "—",
       "priority": "P1",
-      "status": "todo",
+      "status": "partial",
       "scenes": [
         1,
         2,
@@ -1813,10 +1813,10 @@
         12,
         13
       ],
-      "where": "",
-      "next": "Paint/generate the master plate, then split into layers.",
-      "notes": "Plus extra artwork around the edges for camera moves and 9:16 crops. Brief: docs/handoffs/gemini/README.md.",
-      "owner": "",
+      "where": "gemini/remotion-plates · remotion-studio/src/components/world/WorldPlate.tsx · src/lib/world/plate.ts · docs/world-kit-previews/plate-preview.mp4",
+      "next": "Merge Part A (Remotion layered plate renderer), then sync final painted Phase 2 layers as they land (starting with hollow_int).",
+      "notes": "Plus extra artwork around the edges for camera moves and 9:16 crops. Brief: docs/handoffs/gemini/README.md. Brief 3 Part A built: sync-plates.cjs, pure plate.ts maths, WorldPlate (back/front parallax + variants + layer visibility), EpisodeComposition hook, PlatePreview mp4, and plate.test.cjs passing.",
+      "owner": "Gemini",
       "updated": "2026-12-17",
       "lead": "Gemini"
     },
@@ -2743,9 +2743,15 @@
     },
     {
       "date": "2026-12-17",
+      "who": "Gemini · brief 3 Part A (Remotion world plates)",
+      "did": "Built Remotion layered world-plate pipeline on gemini/remotion-plates: sync-plates.cjs, pure plate.ts maths, WorldPlate.tsx (back/front z-split, parallax, variants, layer visibility), minimal EpisodeComposition.tsx hook, PlatePreview composition + rendered docs/world-kit-previews/plate-preview.mp4, and plate.test.cjs. typecheck, test:plates, and test:rig all pass.",
+      "next": "Todd reviews and merges Part A PR, then proceed to Brief 3 Part B (tracked effects) or resume Phase 2 art once image-gen quota resets."
+    },
+    {
+      "date": "2026-12-17",
       "who": "Claude · thread \"List every move Episode 1 needs\"",
       "did": "Todd approved Dippa's new waddle (move A1 passed; P-WADDLE done).",
-      "next": "Astra's remaining section 6 clips; Gemini brief 3 Part B after PR 54."
+      "next": "Astra's remaining section 6 clips; Gemini brief 3 Part B."
     }
   ]
 }
