@@ -256,7 +256,7 @@ world-kit/plates/ep01/<plate_id>/
 
 ### 7.1 Format (must match the engine exactly)
 
-The engine draws a prop as a PNG sprite. When a character holds it, the engine puts the prop's **grip point** on the character's hand socket and turns it by the socket's angle plus the prop's **hold angle**. These are the fields the engine reads (the `SceneProp` type in `remotion-studio/src/types/episode.ts`, compositor in `remotion-studio/src/lib/held-props.ts` on branch `claude/held-props`):
+The engine draws a prop as a PNG sprite. When a character holds it, the engine puts the prop's **grip point** on the character's hand socket and turns it by the socket's angle plus the prop's **hold angle**. These are the fields the engine reads (the `SceneProp` type in `remotion-studio/src/types/episode.ts`, compositor in `remotion-studio/src/lib/held-props.ts`):
 
 | Field | Type | Meaning |
 |---|---|---|

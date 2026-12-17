@@ -4,7 +4,7 @@ import {DozloView, lowerDozlo, swapLid} from './dozlo-attention';
 import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
 import {getPhonemeAtTime} from './rhubarb';
 import {format, hasPerformances, isError, plan, sampleAt} from '@wattle/performance-engine';
-import type {Adapters, FrameManifest, Mode, PerformanceScene} from '@wattle/performance-engine';
+import type {Adapters, FrameManifest, Mode, PerformanceScene, ReachCalibration} from '@wattle/performance-engine';
 
 export const ground = {koala:644, duck:669};
 export const actions = {
@@ -50,11 +50,12 @@ export const adapters: Adapters = {bind, phonemeAt: (d, id, sec) => getPhonemeAt
     : lowerDozlo(data, {flipX, view:'three_quarter', swapLid:0})};
 
 const plans = new WeakMap<object, Map<string, FrameManifest>>();
-export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='production'): FrameManifest {
-  const key = [fps, hz, mode].join('|');
+export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='production', reach?:ReachCalibration): FrameManifest {
+  // A calibration passed in (capture's reach solve) is not cached: it changes between iterations.
+  const key = reach ? undefined : [fps, hz, mode].join('|');
   const byOpts = plans.get(scene) ?? new Map<string, FrameManifest>();
   plans.set(scene, byOpts);
-  const hit = byOpts.get(key);
+  const hit = key && byOpts.get(key);
   if (hit) return hit;
   let sceneAdapters = adapters;
   if (scene.dippaSpeech !== undefined) {
@@ -91,11 +92,11 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
     const base = sceneAdapters;
     sceneAdapters = {...base, lower: (id, data, at) => ({...(base.lower ? base.lower(id, data, at) : data), hideNativeProps:1})};
   }
-  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:scene.mixer === true});
+  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:scene.mixer === true ? (reach ? {reach} : true) : false});
   if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');
   if (dozlo.usesFront && manifest.route !== 'performance')
     throw Error('Dozlo front view needs the performance route (add performanceVersion and performances) in ' + scene.id);
-  byOpts.set(key, manifest);
+  if (key) byOpts.set(key, manifest);
   return manifest;
 }
 

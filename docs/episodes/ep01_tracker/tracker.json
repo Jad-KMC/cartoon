@@ -2675,6 +2675,12 @@
   },
   {
    "date": "2026-12-17",
+   "who": "Claude",
+   "did": "Reach solve (PR 41): hand goals are grip-socket positions aimed through a learned calibration (performance-engine/contract/reach-calibration.json, seeded from Astra's Dec 17 probe). Handoffs put each hand on its own grip of the prop, E_REACH stops out-of-reach plans, capture.cjs re-captures until sockets are within 3 px and saves what it learned, and the compositor blends the prop across the contact window. Docs: docs/performance_engine/REACH_SOLVE.md.",
+   "next": "Astra: capture the hands probe (round 3), commit the updated reach-calibration.json and reach-report.json, render HandsPostureProbe for Todd."
+  },
+  {
+   "date": "2026-12-17",
    "who": "Claude · thread \"Write Gemini handoff for Episode 1 world kit\"",
    "did": "Wrote the Gemini world-kit brief (docs/handoffs/gemini/: plates, props with grip format, Dippa parts, viewer, checker, style guide). Set lead Gemini on BG and PR rows (not PR-PENCIL), split BG-GLADE and BG-PUDDLE out of BG-TRAIL/BG-CREEK, added ART-DIPPA-KIT, added Gemini to tracker leads.",
    "next": "Todd hands the brief to Gemini. Gemini Phase 0-1 (viewer, checker, concepts) on gemini/* branches; Todd reviews concepts before final plates."
