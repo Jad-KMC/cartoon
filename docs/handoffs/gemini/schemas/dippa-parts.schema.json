@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dippa part set (world-kit/characters/dippa/<set>/parts.json)",
+  "type": "object",
+  "required": ["set", "view", "scaleReference", "parts", "fitPreview"],
+  "properties": {
+    "set": {"type": "string", "description": "seated_34, acc_34R, rear_34, front, side, back, satchel_states"},
+    "view": {"enum": ["34L", "34R", "rear34", "front", "side", "back"]},
+    "scaleReference": {"type": "string", "description": "Which existing part the scale was matched to, e.g. head_blank_34.png width 296"},
+    "reuses": {"type": "array", "items": {"type": "string"}, "description": "Existing rig parts this set is designed to combine with, e.g. head_blank_34.png"},
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "file", "size", "z", "pivots"],
+        "properties": {
+          "name": {"type": "string"},
+          "file": {"type": "string", "description": "parts/<name>.png"},
+          "size": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+          "z": {"type": "integer", "description": "Draw order within the set, back to front"},
+          "pivots": {
+            "type": "object",
+            "description": "Named points in this part's px, e.g. neck, shoulderL, shoulderR, hipL, hipR, tailRoot, bandanaAnchor, satchelAnchor, seatContact",
+            "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+          },
+          "attachTo": {"type": "object", "description": "{part, pivot}: which pivot of which part this part's own matching pivot sits on in the fit preview", "properties": {"part": {"type": "string"}, "pivot": {"type": "string"}}},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "fitPreview": {"type": "string", "description": "fit_preview.png"},
+    "notes": {"type": "string"}
+  }
+}

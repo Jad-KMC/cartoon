@@ -1638,6 +1638,30 @@
    "updated": "2026-12-15"
   },
   {
+   "id": "ART-DIPPA-KIT",
+   "track": "p3",
+   "title": "Dippa art: seated parts, 3/4-right accessories, rear 3/4, front, bare side, satchel states",
+   "who": "Dippa",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    12,
+    13
+   ],
+   "where": "",
+   "next": "Gemini: seated_34 sketch in Phase 1, then parts in the brief's priority order.",
+   "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL.",
+   "owner": "",
+   "updated": "2026-12-17",
+   "lead": "Gemini"
+  },
+  {
    "id": "BG-EXT",
    "track": "bg",
    "title": "Hollow exterior: round green door, mail slot, doorstep, nearby trees",
@@ -1649,10 +1673,11 @@
     2
    ],
    "where": "",
-   "next": "Paint/generate the master plate, then split into layers.",
-   "notes": "",
+   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/hollow_ext/.",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "BG-INT",
@@ -1667,49 +1692,84 @@
     13
    ],
    "where": "",
-   "next": "Paint/generate the master plate, then split into layers.",
-   "notes": "bg_playroom.jpg exists but is a playroom, not the hollow.",
+   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/hollow_int/ (morning + golden).",
+   "notes": "bg_playroom.jpg exists but is a playroom, not the hollow. Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "BG-TRAIL",
    "track": "bg",
-   "title": "Woodland trail: fallen log, branches, leaves, butterfly path",
+   "title": "Woodland trail: path, fallen log, stone, prickly branch (plate P03 trail)",
    "who": "—",
    "priority": "P1",
    "status": "partial",
    "scenes": [
     4,
-    8,
-    9,
-    10
+    11
    ],
    "where": "assets/backgrounds/bg_woodland_trail_log.jpg",
-   "next": "Paint/generate the master plate, then split into layers.",
-   "notes": "One flat plate exists. Needs layers, wider overscan and a portrait crop.",
+   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/trail/.",
+   "notes": "One flat plate exists. Needs layers, wider overscan and a portrait crop. Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "BG-CREEK",
    "track": "bg",
-   "title": "Creek bend: shallows, wattle, puddle, canopy, stones",
+   "title": "Creek bend: bank, shallows, stones, reflecting water (plate P04 creek_bend)",
    "who": "—",
    "priority": "P1",
    "status": "todo",
    "scenes": [
     5,
     6,
-    7,
+    7
+   ],
+   "where": "",
+   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/creek_bend/.",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
+   "owner": "",
+   "updated": "2026-12-17",
+   "lead": "Gemini"
+  },
+  {
+   "id": "BG-GLADE",
+   "track": "bg",
+   "title": "Gum tree and sloping log by the creek, wattle corner, canopy corner (plate P05 glade)",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
+    8,
+    9
+   ],
+   "where": "",
+   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/glade/.",
+   "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md.",
+   "owner": "",
+   "updated": "2026-12-17",
+   "lead": "Gemini"
+  },
+  {
+   "id": "BG-PUDDLE",
+   "track": "bg",
+   "title": "Path bend with a still puddle, creek in the distance (plate P06 puddle_bend)",
+   "who": "—",
+   "priority": "P1",
+   "status": "todo",
+   "scenes": [
     10,
     11
    ],
    "where": "",
-   "next": "Paint/generate the master plate, then split into layers.",
-   "notes": "",
+   "next": "Gemini: Phase 1 concept, then layered plate world-kit/plates/ep01/puddle_bend/.",
+   "notes": "Split out of BG-TRAIL/BG-CREEK on Dec 17. Zero yellow anywhere (reflection reveal). Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "BG-LAYERS",
@@ -1735,9 +1795,10 @@
    ],
    "where": "",
    "next": "Paint/generate the master plate, then split into layers.",
-   "notes": "Plus extra artwork around the edges for camera moves and 9:16 crops.",
+   "notes": "Plus extra artwork around the edges for camera moves and 9:16 crops. Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "BG-INSERTS",
@@ -1756,9 +1817,10 @@
    ],
    "where": "",
    "next": "Paint/generate the master plate, then split into layers.",
-   "notes": "",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "PR-BOARD",
@@ -1773,9 +1835,10 @@
    ],
    "where": "remotion-studio/public/assets/props/",
    "next": "Make the sprite and register it with the compositor.",
-   "notes": "",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "PR-PENCIL",
@@ -1809,9 +1872,10 @@
    ],
    "where": "remotion-studio/public/assets/props/",
    "next": "Make the sprite and register it with the compositor.",
-   "notes": "",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "PR-PEBBLE",
@@ -1827,9 +1891,10 @@
    ],
    "where": "remotion-studio/public/assets/props/",
    "next": "Make the sprite and register it with the compositor.",
-   "notes": "",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "PR-BOAT",
@@ -1843,9 +1908,10 @@
    ],
    "where": "remotion-studio/public/assets/props/",
    "next": "Make the sprite and register it with the compositor.",
-   "notes": "",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "PR-SATCHEL3",
@@ -1860,9 +1926,10 @@
    ],
    "where": "remotion-studio/public/assets/props/",
    "next": "Make the sprite and register it with the compositor.",
-   "notes": "pastel_cup.png exists; net and spoon do not.",
+   "notes": "pastel_cup.png exists; net and spoon do not. Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "PR-BRANCH",
@@ -1877,9 +1944,10 @@
    ],
    "where": "remotion-studio/public/assets/props/",
    "next": "Make the sprite and register it with the compositor.",
-   "notes": "",
+   "notes": "Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "PR-FEATHER",
@@ -1894,9 +1962,10 @@
    ],
    "where": "remotion-studio/public/assets/props/",
    "next": "Make the sprite and register it with the compositor.",
-   "notes": "Existing blue_feather.png is the wrong colour.",
+   "notes": "Existing blue_feather.png is the wrong colour. Brief: docs/handoffs/gemini/README.md.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17",
+   "lead": "Gemini"
   },
   {
    "id": "FX-SLOT",
@@ -2603,6 +2672,12 @@
    "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Wired sections 4 and 5 into the engine and adapters (wired, not verified): reach/grip curves from reach, give and draw_stroke, socket measuring in capture.cjs, Dozlo posture, lean, head pitch, Dippa head turn, built-in prop hiding. Probe episode hands_posture_probe.json. Drafted the ENG-TEST script for Todd.",
    "next": "Astra: native render of the hands probe for Todd. Claude: held-prop compositor, test plate, scratch voices, ENG-TEST scene after Todd OKs the script."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Claude · thread \"Write Gemini handoff for Episode 1 world kit\"",
+   "did": "Wrote the Gemini world-kit brief (docs/handoffs/gemini/: plates, props with grip format, Dippa parts, viewer, checker, style guide). Set lead Gemini on BG and PR rows (not PR-PENCIL), split BG-GLADE and BG-PUDDLE out of BG-TRAIL/BG-CREEK, added ART-DIPPA-KIT, added Gemini to tracker leads.",
+   "next": "Todd hands the brief to Gemini. Gemini Phase 0-1 (viewer, checker, concepts) on gemini/* branches; Todd reviews concepts before final plates."
   }
  ]
 }

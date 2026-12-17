@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World kit props (world-kit/props/ep01/props.json)",
+  "description": "A list of props. id, spritePath, size, grips and holdAngle are read by the engine (SceneProp in remotion-studio/src/types/episode.ts). The rest is kit metadata for integration.",
+  "type": "object",
+  "required": ["props"],
+  "properties": {
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "spritePath", "size", "scale1x", "scenes"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "title": {"type": "string"},
+          "file": {"type": "string", "description": "Path relative to props.json, e.g. blue_pebble.png. The @2x copy is the same name with @2x before .png"},
+          "spritePath": {"type": "string", "description": "Destination under remotion-studio/public/assets/, always props/ep01/<file>"},
+          "size": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2, "description": "[w, h] of the 1x PNG, exact"},
+          "grips": {
+            "type": "object",
+            "description": "Sprite px each character's hand closes on, from top-left, y down. koala = Dozlo, duck = Dippa",
+            "properties": {
+              "koala": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "duck": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+            },
+            "additionalProperties": false
+          },
+          "holdAngle": {"type": "number", "description": "Radians, clockwise positive. Only for props never passed between characters"},
+          "restPoint": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "handleAxis": {"type": "array", "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "minItems": 2, "maxItems": 2},
+          "states": {"type": "object", "description": "state name -> file; same size and grip as the main file", "additionalProperties": {"type": "string"}},
+          "frames": {"type": "object", "description": "For animated sprites (butterfly, bee): frame name -> file, same canvas", "additionalProperties": {"type": "string"}},
+          "layers": {"type": "object", "description": "For layered props (drawing_board): layer name -> file, same canvas", "additionalProperties": {"type": "string"}},
+          "closeup": {"type": "object", "description": "Drawing board only: {size: [w,h], layers: {name: file}} for the 1600 px master", "properties": {"size": {"type": "array"}, "layers": {"type": "object"}}},
+          "attach": {
+            "type": "object",
+            "description": "Drawing board only: where other props are pressed on, in 1x board px",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["prop", "at"],
+              "properties": {"prop": {"type": "string"}, "at": {"type": "array", "items": {"type": "number"}}, "rotation": {"type": "number", "description": "radians"}, "scale": {"type": "number"}}
+            }
+          },
+          "scale1x": {"const": 1},
+          "passed": {"type": "boolean", "description": "true if handed from one character to the other (then no holdAngle)"},
+          "scenes": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 13}},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

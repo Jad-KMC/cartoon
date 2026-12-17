@@ -1,0 +1,59 @@
+{
+  "props": [
+    {
+      "id": "blue_pebble",
+      "title": "Thin flat blue pebble",
+      "file": "blue_pebble.png",
+      "spritePath": "props/ep01/blue_pebble.png",
+      "size": [42, 26],
+      "grips": {"duck": [21, 13], "koala": [21, 13]},
+      "passed": true,
+      "restPoint": [21, 24],
+      "handleAxis": [[4, 13], [38, 13]],
+      "states": {"edge": "blue_pebble_edge.png", "wet": "blue_pebble_wet.png"},
+      "scale1x": 1,
+      "scenes": [5, 7, 12],
+      "notes": "Only bright blue thing in the creek. edge state is the same 42x26 canvas with the stone drawn 8 px thick, centred."
+    },
+    {
+      "id": "net",
+      "title": "Long-handled dip net",
+      "file": "net.png",
+      "spritePath": "props/ep01/net.png",
+      "size": [540, 130],
+      "grips": {"koala": [150, 70]},
+      "holdAngle": 0.35,
+      "restPoint": [300, 120],
+      "handleAxis": [[10, 70], [420, 70]],
+      "states": {"pebble": "net_pebble.png", "dripping": "net_dripping.png"},
+      "scale1x": 1,
+      "scenes": [6, 7],
+      "notes": "Handle along +x, hoop at the right end. Dozlo holds it a third of the way along. holdAngle is a first guess for Claude to tune."
+    },
+    {
+      "id": "drawing_board",
+      "title": "Dozlo's picture on a stiff board",
+      "file": "drawing_board.png",
+      "spritePath": "props/ep01/drawing_board.png",
+      "size": [380, 290],
+      "grips": {"duck": [190, 282], "koala": [24, 40]},
+      "passed": true,
+      "restPoint": [190, 288],
+      "layers": {
+        "board_base": "drawing_board_base.png",
+        "lines_base": "drawing_board_lines_base.png",
+        "lines_dippa": "drawing_board_lines_dippa.png"
+      },
+      "states": {"back": "drawing_board_back.png"},
+      "closeup": {"size": [1600, 1221], "layers": {"board_base": "closeup/board_base.png", "lines_base": "closeup/lines_base.png", "lines_dippa": "closeup/lines_dippa.png"}},
+      "attach": {
+        "slot_leaf": {"prop": "red_leaf", "at": [92, 78], "rotation": -0.3, "scale": 0.8},
+        "slot_pebble": {"prop": "blue_pebble", "at": [140, 228], "rotation": 0.1, "scale": 0.9},
+        "slot_feather": {"prop": "yellow_feather", "at": [292, 170], "rotation": 0.6, "scale": 1.0}
+      },
+      "scale1x": 1,
+      "scenes": [3, 8, 12],
+      "notes": "file is the flattened stage-1 board (base + lines_base). 380x270 board plus 20 px for the string loop on top."
+    }
+  ]
+}
