@@ -1,25 +1,36 @@
-# Section 4 grips and sockets — Claude handoff
+# Section 4 production grips
 
-**Status:** stopped before implementation per Todd (no art generation).
+PR #37 supplied 18 registered PNGs per actor. PR #36 adds the production controls, markers and native checks. Todd's review is pending.
 
-## What was checked
+## Review
 
-- No prebuilt `duck`/`koala` `body0..8` or matching `front0..8` keys in production assets.
-- No `body0` in `build/native/matrix` or Drive search.
-- Base `hand_grip` / `wing_arm_grip` cuts and their `_thumb_front` cuts are present.
-- `tools/native/matrix.py` expects `{actor}_body0..8.png`; `remotion-studio/scripts/grip-keys.cjs` generates derived `{actor}_body*` and `{actor}_front*` keys.
+Watch [reach.mp4](reach.mp4) for the return to idle and wave on each side, especially Dippa's far wing. Check the mirrored drawings and grip gaps in [sockets.png](sockets.png). The sheet compares the measured centers against marker bounds. It does not measure world-space handoff error. [report.json](report.json) records the sweeps, cold replay, RML revisions and default regression.
 
-## Current state
+## Capture and binding
 
-- No art was generated and no section 4 rig/pipeline code was implemented.
-- `P1-GRIP` is set to `blocked` in `tracker.json`.
-- Missing asset list and request: [`missing-art.md`](missing-art.md).
+Use [controls.json](controls.json) for both rigs. Forward the six reach numbers, integer grip selectors and native prop switch. Preserve `-1` for the live action and Dozlo's handPose. Keys 0 through 8 select open through closed. With external props, set `hideNativeProps=1`. Targets drive IK. The measured socket gives the actual grip location.
 
-## Next
+Keep `socketPass` out of beauty commands. Call `measure(manifest, pass, workDir)` from `remotion-studio/scripts/socket-probe.cjs` with a clean directory per pass. Use the returned function as the sample callback to `passRecord` and pass `{calibration: calibration(pass.actor)}` as its final argument. The revision is SHA-256 of scene.rml. Each replay sets socketPass on a disposable copy of the default instance. An extra CLI data command can shift the first pose. The review checks opaque pixels outside both markers against beauty. Coordinates are unmirrored 720 artboard pixels. Rotation is clockwise in radians from +x. Apply the actor transform once.
 
-1. Todd/Astra supply the existing approved grip key bank (no new drawings) to unblock `P1-GRIP`.
-2. Do not run `grip-keys.cjs` to create artwork under the no-art-generation direction.
-3. Before wiring section 4: `results.ts` expects **radians** while the section 4 handoff uses **degrees**; align units.
-4. Left mirror is untested.
+For reach sequences, use the same initialization, input order and advances in beauty and marker passes. See `serialize` in `grip-review.cjs`. Start with `advance 0ms`. After advancing to the sample time, set both weights to `1e-30`, advance zero ms, then write the full sample including the exact weights and advance zero ms before capture. This refreshes the IK constraints at float32 subpixel precision without advancing the action. Skipping the refresh produced one-level color differences on Dozlo's stationary arm after releasing a wave. Leave existing legacy-only command streams unchanged.
 
-Dashboard refresh is pending: `tracker.json` was updated, but the visual tracker artifact was not refreshed.
+## Compositor
+
+Draw the prop over the selected body key, then overlay the matching `assets/grip_keys/{actor}_front{key}.png`. In socket space rotate by the measured angle and reflect local Y for L. The image center relative to the socket before reflection is (-9, 6) for Dozlo and (50.2, -8) for Dippa. Scale the centered image by (0.44, 0.44) and (0.62, 0.54) respectively. Use the masks only for selected keys.
+
+Claude owns adapter and capture wiring, compositor checks, contract status after review and the dashboard refresh from tracker.json. The dashboard was unavailable here.
+
+## Reproduce from the repository root
+
+Run each command separately in order with Rive and the studio dependencies installed on Apple Silicon.
+
+```sh
+python3 rive-projects/koala/build_koala.py
+python3 rive-projects/duck/build_duck_v3_rml.py
+rive rive-projects/koala --verify
+rive rive-projects/duck --verify
+node --test remotion-studio/scripts/socket-probe.test.cjs
+python3 tools/native/grip_checks.py
+node remotion-studio/scripts/grip-regression.cjs
+node remotion-studio/scripts/grip-review.cjs
+```

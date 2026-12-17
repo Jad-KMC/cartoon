@@ -1,10 +1,12 @@
-# Missing grip art — section 4
+# Section 4 grip art inventory (resolved)
+
+PR #37 supplied 36 PNGs across the two assets/grip_keys directories (18 per actor). No art is outstanding. The following request records the initial stop before that merge.
 
 Section 4 stopped before implementation per Todd: **no art generation**.
 
-## Confirmed missing
+## Previously missing
 
-No prebuilt 9-key closure banks for either actor are present in production assets:
+The original checkout lacked these files.
 
 - `duck_body0.png` … `duck_body8.png`
 - `duck_front0.png` … `duck_front8.png`
@@ -20,6 +22,6 @@ Checks: no matching front keys in production assets, no `body0` in `build/native
 
 `remotion-studio/scripts/grip-keys.cjs` derives the 9 body and front keys from these cuts by inverse sampling the same field. It was **not** run.
 
-## Request
+## Original request
 
-Provide the existing **approved** grip key bank (body0..8 and front0..8 for both actors). No new drawings. Left mirror remains untested.
+Provide the existing **approved** grip key bank (body0..8 and front0..8 for both actors). No new drawings. Both mirrored banks have since been tested.
