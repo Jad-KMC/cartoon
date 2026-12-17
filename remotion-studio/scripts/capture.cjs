@@ -4,7 +4,8 @@ const {capture} = require('./matte.cjs');
 const {PNG} = require('pngjs');
 const {bind,planScene} = require('../.rig/lib/rig');
 const socketProbe = require('./socket-probe.cjs');
-const {passRecord,resultsFile,validateResults,checkManifest,serialize,logicalOwnership,trackedProps} = require('@wattle/performance-engine');
+const reachSolve = require('./reach-solve.cjs');
+const {passRecord,resultsFile,validateResults,checkManifest,serialize,logicalOwnership,trackedProps,REACH_TOLERANCE_PX} = require('@wattle/performance-engine');
 
 function asset(root, name) {
   if (typeof name !== 'string' || !name || path.isAbsolute(name) || name.split(/[\\/]/).includes('..'))
@@ -65,16 +66,56 @@ function validateFrame(file) {
 // One manifest per scene. Passes run in its dependency order (a recipient after the donor
 // segments it reads); every pass replays its actor from 0 ms and screenshots only its own
 // segment. Each pass writes one results record (results/<actor>.<n>.json) next to manifest.json.
-function render(script, {mode='production',nativeGrip=false} = {}) {
+// Reach solve: a scene whose plan has full-weight hand goals is captured, checked against them,
+// learned from, re-planned and re-captured until every grip socket is within tolerance of its
+// goal (REACH_TOLERANCE_PX), or a round stops improving (the goal is out of reach: stage closer).
+// What it learns is saved in performance-engine/contract/reach-calibration.json for every later plan.
+const MAX_REACH_ROUNDS = 4;
+function solveScene(script, scene, mode, hz, grip, solve, captureFn = captureScene) {
+  let cal = reachSolve.readCal();
+  let prev;
+  for (let round = 1; ; round++) {
+    const m = planScene(scene, script.fps, hz, mode, cal);
+    const e = checkManifest(m); if (e.length) throw Error(m.scene+': '+e.join('; '));
+    const records = captureFn(scene, m, grip);
+    if (!solve || !m.reachGoals) return;
+    const {results:v} = validateResults(m, records);
+    const {report, text} = reachSolve.describe(scene, v);
+    console.log('reach round '+round+' '+text);
+    cal = reachSolve.learnFrom(scene, v, cal).cal;
+    reachSolve.writeCal(cal);
+    const dest = path.resolve('public/captures', scene.id, 'reach-report.json');
+    fs.mkdirSync(path.dirname(dest), {recursive:true});
+    fs.writeFileSync(dest, JSON.stringify({round, tolerancePx: REACH_TOLERANCE_PX, ...report}, null, 1)+'\n');
+    if (!report.misses.length) return;
+    const stalled = prev !== undefined && report.worstPx > prev - 1;
+    if (stalled || round >= MAX_REACH_ROUNDS) {
+      const why = stalled ? 'stopped improving (out of reach: stage the characters closer or move the goal)' : 'did not converge in '+MAX_REACH_ROUNDS+' rounds';
+      const msg = scene.id+': grip sockets '+why+'; worst '+report.worstPx.toFixed(1)+' px. See '+dest;
+      if (mode === 'production') throw Error(msg);
+      console.warn('WARNING '+msg);
+      return;
+    }
+    prev = report.worstPx;
+  }
+}
+
+function render(script, {mode='production',nativeGrip=false,solve=true} = {}) {
   const hz = script.steppedCharacterFps ?? 12;
   if (!(hz>0 && hz<=script.fps)) throw Error('Invalid capture rate');
   if (!Number.isInteger(script.fps) || !script.scenes.length ||
       new Set(script.scenes.map(s=>s.id)).size !== script.scenes.length) throw Error('Invalid fps or duplicate/empty scenes');
   script.scenes.forEach(scene=>preflight(scene,script.fps));
   const grip = nativeGrip ? require('./grip-probe.cjs') : null;
-  const manifests = grip ? [grip.prepare(script,mode)] : script.scenes.map(scene=>planScene(scene,script.fps,hz,mode));
-  manifests.forEach(m=>{const e=checkManifest(m); if (e.length) throw Error(m.scene+': '+e.join('; '));});
-  script.scenes.forEach((scene,i)=>captureScene(scene,manifests[i],grip));
+  if (grip) {
+    const manifests = [grip.prepare(script,mode)];
+    manifests.forEach(m=>{const e=checkManifest(m); if (e.length) throw Error(m.scene+': '+e.join('; '));});
+    script.scenes.forEach((scene,i)=>captureScene(scene,manifests[i],grip));
+    return;
+  }
+  // Plan every scene first so a plan error stops before any capture.
+  script.scenes.forEach(scene=>planScene(scene,script.fps,hz,mode,reachSolve.readCal()));
+  script.scenes.forEach(scene=>solveScene(script,scene,mode,hz,null,solve));
 }
 
 function captureScene(scene, m, grip=null) {
@@ -128,6 +169,7 @@ function captureScene(scene, m, grip=null) {
     fs.writeFileSync(path.join(cwd,'manifest.json'),JSON.stringify(m,null,1)+'\n');
     fs.rmSync(dest,{recursive:true,force:true});
     fs.renameSync(cwd,dest);
+    return records;
   } finally {
     fs.rmSync(cwd,{recursive:true,force:true});
   }
@@ -135,6 +177,6 @@ function captureScene(scene, m, grip=null) {
 if (require.main === module) {
   const mode = (process.argv.find(a=>a.startsWith('--mode='))??'--mode=production').slice(7);
   if (!['probe','production'].includes(mode)) throw Error('--mode must be probe or production');
-  render(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),{mode,nativeGrip:process.argv.includes('--native-grip')});
+  render(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),{mode,nativeGrip:process.argv.includes('--native-grip'),solve:!process.argv.includes('--no-reach-solve')});
 }
-module.exports = {render,captureScene,preflight,commands,validateFrame};
+module.exports = {render,captureScene,solveScene,preflight,commands,validateFrame};

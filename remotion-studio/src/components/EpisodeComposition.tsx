@@ -1,5 +1,8 @@
 import {CaptureManifest} from './CaptureManifest';
 import {PropTransfer} from './PropTransfer';
+import {GripOverlays, HeldProp} from './HeldProps';
+import {isTracked} from '../lib/held-props';
+import {useCapture} from './CaptureManifest';
 import React from 'react';
 import { AbsoluteFill, Img, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CharacterKeyframe, EpisodeScene, EpisodeScript, PropKeyframe } from '../types/episode';
@@ -69,6 +72,7 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
   const duckPose = sampleCharacter(scene.characters.duck, sec);
   const koalaLip = getPhonemeAtTime(scene.dialogue, 'koala', sec);
   const duckLip = getPhonemeAtTime(scene.dialogue, 'duck', sec);
+  const {manifest} = useCapture();
   const activeCaption = koalaLip.activeLine?.text ?? duckLip.activeLine?.text ?? '';
 
   return (
@@ -123,6 +127,10 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
               }}
             />
           );
+          if (isTracked(manifest, prop)) {
+            if (!prop.size) throw Error('Prop ' + prop.id + ' needs size [w, h] to be held');
+            return <HeldProp key={prop.id} scene={scene} prop={prop} dims={prop.size} keyScale={p.scale ?? 1} world={sprite}/>;
+          }
           if (!prop.heldBy) return sprite;
           return <PropTransfer key={scene.id+'-'+prop.id+'-'+prop.heldBy}
             prop={prop.id} character={prop.heldBy}
@@ -130,6 +138,8 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
             {sprite}
           </PropTransfer>;
         })}
+
+        {manifest.route === 'performance' && <GripOverlays scene={scene}/>}
 
         {/* Deterministic Water, Rain, Splash, Dust & Firefly FX */}
         <WaterAndWeatherFX fx={scene.fx} />

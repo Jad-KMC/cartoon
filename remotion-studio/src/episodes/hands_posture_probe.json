@@ -1,42 +1,65 @@
 {
  "episodeNumber": 0,
- "title": "PIPE-BIND probe: Dozlo sits and draws, Dippa hands him the feather",
+ "title": "PIPE-BIND probe 3: seated drawing with a held pencil, then a feather handoff where the engine puts each hand on its own grip of the feather and capture corrects the aim",
  "fps": 30,
  "width": 1920,
  "height": 1080,
  "steppedCharacterFps": 12,
  "scenes": [
   {
-   "id": "hands_posture_probe",
-   "title": "Seated Dozlo draws a stroke with the pencil grip, then takes the feather from Dippa with his left paw and stands",
-   "durationSec": 9,
+   "id": "hands_seated_draw",
+   "title": "Dozlo sits, draws a stroke with the pencil in his right paw, watches the tip, then stands; Dippa watches from a normal distance",
+   "durationSec": 7,
    "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
    "mixer": true,
    "performanceVersion": 1,
    "seed": 11,
    "characters": {
     "koala": [
-     {"sec": 0, "x": 860, "y": 660, "locomotion": "seated"},
-     {"sec": 7.4, "x": 860, "y": 660, "locomotion": "stand_up"},
-     {"sec": 8.0, "x": 860, "y": 660, "locomotion": "idle_stand"}
+     {"sec": 0, "x": 800, "y": 660, "locomotion": "seated"},
+     {"sec": 5.6, "x": 800, "y": 660, "locomotion": "stand_up"},
+     {"sec": 6.2, "x": 800, "y": 660, "locomotion": "idle_stand"}
     ],
     "duck": [
-     {"sec": 0, "x": 1080, "y": 660, "locomotion": "idle_stand"}
+     {"sec": 0, "x": 1260, "y": 660, "scale": 0.8, "locomotion": "idle_stand"}
     ]
    },
    "props": [
-    {"id": "pencil", "spritePath": "props/eng_test/pencil.png", "keyframes": [{"sec": 0, "x": 930, "y": 560}]},
+    {"id": "pencil", "spritePath": "props/eng_test/pencil.png", "size": [150, 44], "grips": {"koala": [60, 22]}, "holdAngle": 0.82,
+     "keyframes": [{"sec": 0, "x": 900, "y": 560, "scale": 0.55}]},
     {"id": "stroke_guide", "spritePath": "props/eng_test/pencil.png", "keyframes": [
-     {"sec": 0.6, "x": 960, "y": 502, "visible": false}, {"sec": 1.4, "x": 972, "y": 494, "visible": false}, {"sec": 2.2, "x": 986, "y": 492, "visible": false}, {"sec": 3.0, "x": 1009, "y": 502, "visible": false}]},
-    {"id": "feather", "spritePath": "props/learning_nature/blue_feather.png", "keyframes": [{"sec": 0, "x": 1080, "y": 560}]}
+     {"sec": 0.8, "x": 880, "y": 496, "visible": false}, {"sec": 1.9, "x": 920, "y": 481, "visible": false},
+     {"sec": 3.0, "x": 960, "y": 486, "visible": false}, {"sec": 4.0, "x": 1000, "y": 506, "visible": false}]}
    ],
-   "propOwners": {"pencil": "koala", "feather": "duck"},
+   "propOwners": {"pencil": "koala"},
    "performances": [
-    {"id": "dozlo.stroke", "actor": "koala", "start": {"atMs": 600}, "durationMs": 2400, "action": "draw_stroke", "target": {"kind": "prop", "id": "stroke_guide", "mode": "track"}},
-    {"id": "dippa.present", "actor": "duck", "start": {"atMs": 3400}, "durationMs": 1600, "action": "reach", "side": "R", "target": {"kind": "point", "x": 960, "y": 535}},
-    {"id": "dippa.give", "actor": "duck", "start": {"after": "dippa.present"}, "durationMs": 700, "action": "give", "side": "R", "prop": "feather", "to": "koala", "approachStartMs": 4300},
-    {"id": "dozlo.take", "actor": "koala", "start": {"atMs": 4300}, "durationMs": 2400, "action": "reach", "side": "L", "target": {"kind": "point", "x": 960, "y": 535}},
-    {"id": "dozlo.look_feather", "actor": "koala", "start": {"atMs": 3400}, "durationMs": 3400, "action": "hold_focus", "target": {"kind": "point", "x": 960, "y": 535}}
+    {"id": "dozlo.stroke", "actor": "koala", "start": {"atMs": 500}, "durationMs": 3900, "action": "draw_stroke", "target": {"kind": "prop", "id": "stroke_guide", "mode": "track"}},
+    {"id": "dippa.watch", "actor": "duck", "start": {"atMs": 1000}, "durationMs": 3600, "action": "hold_focus", "target": {"kind": "prop", "id": "stroke_guide", "mode": "track"}}
+   ]
+  },
+  {
+   "id": "hands_give",
+   "title": "Standing, Dippa presents the feather with her right wing and Dozlo takes it by the quill with his right paw; each hand goes to its own grip on the feather",
+   "durationSec": 6,
+   "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+   "mixer": true,
+   "performanceVersion": 1,
+   "seed": 12,
+   "characters": {
+    "koala": [{"sec": 0, "x": 800, "y": 660, "locomotion": "idle_stand"}],
+    "duck": [{"sec": 0, "x": 1100, "y": 660, "scale": 0.8, "locomotion": "idle_stand"}]
+   },
+   "props": [
+    {"id": "feather", "spritePath": "props/learning_nature/blue_feather.png", "size": [136, 174], "grips": {"koala": [19, 146], "duck": [84, 56]},
+     "keyframes": [{"sec": 0, "x": 1000, "y": 520, "scale": 0.95}]}
+   ],
+   "propOwners": {"feather": "duck"},
+   "performances": [
+    {"id": "dippa.offer", "actor": "duck", "start": {"atMs": 600}, "durationMs": 2400, "action": "reach", "side": "R", "target": {"kind": "point", "x": 1020, "y": 455}},
+    {"id": "dippa.give", "actor": "duck", "start": {"atMs": 2200}, "durationMs": 600, "action": "give", "side": "R", "prop": "feather", "to": "koala", "approachStartMs": 1400},
+    {"id": "dozlo.take", "actor": "koala", "start": {"atMs": 1400}, "durationMs": 2600, "action": "reach", "side": "R", "target": {"kind": "prop", "id": "feather", "mode": "track"}},
+    {"id": "dozlo.look", "actor": "koala", "start": {"atMs": 900}, "durationMs": 3600, "action": "hold_focus", "target": {"kind": "point", "x": 1020, "y": 450}},
+    {"id": "dippa.look", "actor": "duck", "start": {"atMs": 300}, "durationMs": 3000, "action": "hold_focus", "target": {"kind": "point", "x": 1020, "y": 450}}
    ]
   }
  ]

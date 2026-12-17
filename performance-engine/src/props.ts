@@ -74,3 +74,10 @@ export function heldPropPose(v: ValidatedResults, prop: string, frame: number, p
   const local = socketAt(v, owner, side(owner, prop), frame);
   return {owner, contact, handoff, pose: gripWorld(local, placement(owner), foot(owner))};
 }
+
+/** The hand (socket) an actor holds a prop with at a time, from the plan's propHands (default R). */
+export function handFor(m: Pick<FrameManifest, 'propHands'>, actor: ActorId, prop: string, ms: number): SocketName {
+  let side: 'R' | 'L' = 'R';
+  for (const c of m.propHands?.[prop] ?? []) if (c.ms <= ms && c.actor === actor) side = c.side;
+  return side === 'L' ? 'gripL' : 'gripR';
+}

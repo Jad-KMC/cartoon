@@ -41,6 +41,14 @@ export interface SceneProp {
   heldBy?: ActorId;
   zIndex?: number;
   keyframes: Array<{sec: number; x: number; y: number; scale?: number; rotation?: number; visible?: boolean}>;
+  /** Sprite size in px (independently drawn props). */
+  size?: [number, number];
+  /** Where each character holds the sprite, in sprite px. With both, a handoff places both hands on them. */
+  grips?: Partial<Record<ActorId, [number, number]>>;
+  /** Sprite rotation (rad, clockwise) while handed over; default: the two grips level, giver's grip toward the giver. */
+  handoffRotation?: number;
+  /** Rotation (rad) from the socket for a prop never handed off. */
+  holdAngle?: number;
 }
 
 export interface CameraKeyframe {sec: number; zoom: number; panX: number; panY: number}

@@ -1,0 +1,511 @@
+{
+ "calibrationVersion": 1,
+ "rigs": {
+  "koala.R.seated": {
+   "revision": "10a2642958f1bcba1901b1f4ca24c576ac140aeacce39809f17249928ea3c214",
+   "pairs": [
+    {
+     "target": [
+      441.82,
+      479.32
+     ],
+     "socket": [
+      457.32,
+      476.8
+     ]
+    },
+    {
+     "target": [
+      444.25,
+      478.4
+     ],
+     "socket": [
+      459.66,
+      475.09
+     ]
+    },
+    {
+     "target": [
+      447.27,
+      477.27
+     ],
+     "socket": [
+      462.5,
+      472.82
+     ]
+    },
+    {
+     "target": [
+      450.29,
+      476.14
+     ],
+     "socket": [
+      465.08,
+      470.74
+     ]
+    },
+    {
+     "target": [
+      453.35,
+      475
+     ],
+     "socket": [
+      467.92,
+      468.92
+     ]
+    },
+    {
+     "target": [
+      456.73,
+      473.73
+     ],
+     "socket": [
+      471,
+      467.15
+     ]
+    },
+    {
+     "target": [
+      459.38,
+      472.73
+     ],
+     "socket": [
+      473.59,
+      465.76
+     ]
+    },
+    {
+     "target": [
+      462.44,
+      471.59
+     ],
+     "socket": [
+      476.33,
+      464
+     ]
+    },
+    {
+     "target": [
+      465.45,
+      470.45
+     ],
+     "socket": [
+      479.04,
+      462.76
+     ]
+    },
+    {
+     "target": [
+      468.47,
+      469.32
+     ],
+     "socket": [
+      482,
+      461
+     ]
+    },
+    {
+     "target": [
+      469.78,
+      468.83
+     ],
+     "socket": [
+      483.17,
+      461
+     ]
+    },
+    {
+     "target": [
+      471.53,
+      468.18
+     ],
+     "socket": [
+      485,
+      460
+     ]
+    },
+    {
+     "target": [
+      473.05,
+      467.6
+     ],
+     "socket": [
+      487.07,
+      459.93
+     ]
+    },
+    {
+     "target": [
+      474.87,
+      466.92
+     ],
+     "socket": [
+      488.76,
+      458.96
+     ]
+    },
+    {
+     "target": [
+      477.56,
+      465.91
+     ],
+     "socket": [
+      491,
+      458
+     ]
+    },
+    {
+     "target": [
+      479.96,
+      465.01
+     ],
+     "socket": [
+      493.07,
+      457.07
+     ]
+    },
+    {
+     "target": [
+      480.62,
+      465.08
+     ],
+     "socket": [
+      494.07,
+      456.93
+     ]
+    },
+    {
+     "target": [
+      483.64,
+      465.45
+     ],
+     "socket": [
+      497,
+      457
+     ]
+    },
+    {
+     "target": [
+      486.65,
+      465.83
+     ],
+     "socket": [
+      500,
+      457
+     ]
+    },
+    {
+     "target": [
+      489.71,
+      466.21
+     ],
+     "socket": [
+      503,
+      457
+     ]
+    },
+    {
+     "target": [
+      492.73,
+      466.59
+     ],
+     "socket": [
+      506,
+      458
+     ]
+    },
+    {
+     "target": [
+      495.75,
+      466.97
+     ],
+     "socket": [
+      509.62,
+      459.02
+     ]
+    },
+    {
+     "target": [
+      498.8,
+      467.35
+     ],
+     "socket": [
+      513,
+      460
+     ]
+    },
+    {
+     "target": [
+      500.36,
+      467.55
+     ],
+     "socket": [
+      514.76,
+      460.93
+     ]
+    },
+    {
+     "target": [
+      501.82,
+      467.73
+     ],
+     "socket": [
+      516.32,
+      461.44
+     ]
+    },
+    {
+     "target": [
+      504.84,
+      468.1
+     ],
+     "socket": [
+      519.47,
+      461.85
+     ]
+    },
+    {
+     "target": [
+      507.89,
+      468.49
+     ],
+     "socket": [
+      522.38,
+      462.32
+     ]
+    },
+    {
+     "target": [
+      510.91,
+      468.86
+     ],
+     "socket": [
+      525.59,
+      462.98
+     ]
+    },
+    {
+     "target": [
+      513.93,
+      469.24
+     ],
+     "socket": [
+      528.56,
+      463.32
+     ]
+    },
+    {
+     "target": [
+      516.98,
+      469.62
+     ],
+     "socket": [
+      531.74,
+      463.92
+     ]
+    },
+    {
+     "target": [
+      520,
+      470
+     ],
+     "socket": [
+      535.19,
+      465.19
+     ]
+    },
+    {
+     "target": [
+      523.32,
+      471.66
+     ],
+     "socket": [
+      538.62,
+      467.98
+     ]
+    },
+    {
+     "target": [
+      526.68,
+      473.34
+     ],
+     "socket": [
+      542.32,
+      470.8
+     ]
+    },
+    {
+     "target": [
+      530,
+      475
+     ],
+     "socket": [
+      545.78,
+      474.28
+     ]
+    },
+    {
+     "target": [
+      533.32,
+      476.66
+     ],
+     "socket": [
+      549.24,
+      477.37
+     ]
+    },
+    {
+     "target": [
+      536.68,
+      478.34
+     ],
+     "socket": [
+      552.5,
+      479.37
+     ]
+    },
+    {
+     "target": [
+      540,
+      480
+     ],
+     "socket": [
+      555.75,
+      481.25
+     ]
+    },
+    {
+     "target": [
+      543.32,
+      481.66
+     ],
+     "socket": [
+      559.03,
+      483.87
+     ]
+    },
+    {
+     "target": [
+      546.68,
+      483.34
+     ],
+     "socket": [
+      562.5,
+      486
+     ]
+    },
+    {
+     "target": [
+      550,
+      485
+     ],
+     "socket": [
+      565.25,
+      489.25
+     ]
+    },
+    {
+     "target": [
+      553.32,
+      486.66
+     ],
+     "socket": [
+      563.25,
+      491.59
+     ]
+    },
+    {
+     "target": [
+      556.68,
+      488.34
+     ],
+     "socket": [
+      560.44,
+      490.44
+     ]
+    },
+    {
+     "target": [
+      560,
+      490
+     ],
+     "socket": [
+      555.49,
+      488.17
+     ]
+    }
+   ]
+  },
+  "duck.R.standing": {
+   "revision": "8e53e34c2094bdcdc3af41f9f291ad2b2b08adf44b3f2f6eb0f60fab1aafaffd",
+   "pairs": [
+    {
+     "target": [
+      321.25,
+      390.25
+     ],
+     "socket": [
+      338.06,
+      450.07
+     ]
+    }
+   ]
+  },
+  "koala.R.standing": {
+   "revision": "10a2642958f1bcba1901b1f4ca24c576ac140aeacce39809f17249928ea3c214",
+   "pairs": [
+    {
+     "target": [
+      520,
+      426
+     ],
+     "socket": [
+      534.94,
+      420.91
+     ]
+    }
+   ]
+  }
+ },
+ "envelopes": {
+  "duck.L.standing": {
+   "shoulder": [
+    288,
+    396
+   ],
+   "maxPx": 120,
+   "source": "build_duck_v3_rml.py wing L shoulder 288,396; 59.7+58.0 px bones"
+  },
+  "duck.R.standing": {
+   "shoulder": [
+    414,
+    396
+   ],
+   "maxPx": 124,
+   "source": "build_duck_v3_rml.py wing R shoulder 414,396; 61.6+60.3 px bones; socket at the wing tip (Dec 17 probe)"
+  },
+  "koala.L.standing": {
+   "shoulder": [
+    298,
+    376
+   ],
+   "maxPx": 158,
+   "source": "production.rml.in ArmL shoulder 298,376; 79+63 px bones; socket offset as R"
+  },
+  "koala.R.seated": {
+   "shoulder": [
+    430,
+    400
+   ],
+   "source": "estimated from the Dec 17 seated probe (rest socket 24 px lower than standing, body leaning in); centre only, no reach check"
+  },
+  "koala.R.standing": {
+   "shoulder": [
+    418,
+    376
+   ],
+   "maxPx": 158,
+   "source": "production.rml.in ArmR shoulder 418,376; 79+63 px bones; socket 16 px past the wrist (Dec 17 probe)"
+  }
+ }
+}
