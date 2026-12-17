@@ -82,19 +82,19 @@
   "floorLine": [
     [
       0,
+      1135
+    ],
+    [
+      1230,
+      1095
+    ],
+    [
+      1640,
       1140
     ],
     [
-      1200,
-      1110
-    ],
-    [
-      1620,
-      1150
-    ],
-    [
       2880,
-      1190
+      1180
     ]
   ],
   "depthScale": {
@@ -106,43 +106,44 @@
   "marks": [
     {
       "id": "dippa_knock",
-      "x": 1080,
-      "y": 1115,
+      "x": 1030,
+      "y": 1105,
       "who": "dippa",
       "pose": "stand",
       "facing": "right",
       "scenes": [
         1
       ],
-      "note": "beside round door, wing reaches lower panel"
+      "note": "beside tall round door, wing reaches lower panel"
     },
     {
       "id": "dippa_viewer",
-      "x": 1340,
-      "y": 1122,
+      "x": 1440,
+      "y": 1118,
       "who": "dippa",
       "pose": "stand",
       "facing": "camera",
       "scenes": [
         1
       ],
-      "note": "faces camera, door behind"
+      "note": "faces camera, tall green door behind"
     },
     {
       "id": "dozlo_doorstep",
-      "x": 1225,
-      "y": 1110,
+      "x": 1240,
+      "y": 1095,
       "who": "dozlo",
       "pose": "stand",
       "facing": "right",
       "scenes": [
         2
-      ]
+      ],
+      "note": "walks upright through ~545 px tall door opening (10% taller than 495 px Dozlo)"
     },
     {
       "id": "walk_off",
       "x": 2080,
-      "y": 1165,
+      "y": 1158,
       "who": "either",
       "pose": "stand",
       "facing": "right",
@@ -154,8 +155,8 @@
   ],
   "pivots": {
     "set_slot_flap": [
-      1225,
-      965
+      1235,
+      920
     ]
   },
   "crops": {
@@ -198,7 +199,57 @@
   "colourRules": [
     "No yellow flowers or strong yellow objects near where Dippa stands (README 5.3)"
   ],
-  "concept": "concept_v1.png",
+  "concept": "concept_v2.png",
   "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
+  "notes": "Phase 1b concept_v2 ready for Todd's review: ~545 px tall round green door + round wooden door knob opposite hinges.",
+  "separatePieces": [
+    {
+      "id": "door",
+      "kind": "set_layer",
+      "layerOrProp": "set_door_closed / set_door_open",
+      "interaction": "opens inward for Dozlo to walk out upright (~545 px tall opening)",
+      "bbox": [
+        960,
+        520,
+        550,
+        545
+      ]
+    },
+    {
+      "id": "door_knob",
+      "kind": "set_layer",
+      "layerOrProp": "set_door_knob",
+      "interaction": "round wooden door knob on right side opposite hinges (added per Todd's v2 note)",
+      "bbox": [
+        1395,
+        790,
+        62,
+        62
+      ]
+    },
+    {
+      "id": "slot_flap",
+      "kind": "set_layer",
+      "layerOrProp": "set_slot_flap",
+      "interaction": "hinged mail slot flap ~330 px above doorstep; Dozlo's eye appears behind it",
+      "bbox": [
+        1175,
+        875,
+        130,
+        44
+      ]
+    },
+    {
+      "id": "doorstep",
+      "kind": "set_layer",
+      "layerOrProp": "stage",
+      "interaction": "stone-and-wood doorstep characters stand on at hollow entrance",
+      "bbox": [
+        1010,
+        1060,
+        460,
+        82
+      ]
+    }
+  ]
 }

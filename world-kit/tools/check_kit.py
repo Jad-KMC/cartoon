@@ -152,12 +152,21 @@ def validate_plate(plate_path: Path, problems: list, yellow_report: list):
     if plate is None:
         return None
 
-    required = ["id", "title", "scenes", "canvas", "defaultCrop", "layers", "floorLine", "depthScale", "marks", "crops"]
+    required = ["id", "title", "scenes", "canvas", "defaultCrop", "layers", "floorLine", "depthScale", "marks", "crops", "separatePieces"]
     for key in required:
         if key not in plate:
             problems.append(f"{rel}: missing required field '{key}'")
     if any(k not in plate for k in required):
         return None
+    if not isinstance(plate["separatePieces"], list) or len(plate["separatePieces"]) == 0:
+        problems.append(f"{rel}: separatePieces must be a non-empty list")
+    else:
+        for sp in plate["separatePieces"]:
+            for sk in ("id", "kind", "layerOrProp", "interaction"):
+                if sk not in sp:
+                    problems.append(f"{rel}: separatePieces entry missing '{sk}'")
+            if sp.get("kind") not in ("set_layer", "prop"):
+                problems.append(f"{rel}: separatePieces '{sp.get('id')}' invalid kind '{sp.get('kind')}'")
 
     pid = plate["id"]
     if not isinstance(pid, str) or not ID_RE.match(pid):

@@ -77,15 +77,15 @@
   "floorLine": [
     [
       0,
-      1185
+      1210
     ],
     [
       1440,
-      1185
+      1210
     ],
     [
       2880,
-      1185
+      1210
     ]
   ],
   "depthScale": {
@@ -97,33 +97,34 @@
   "marks": [
     {
       "id": "hug_tree",
-      "x": 1160,
-      "y": 1005,
+      "x": 1200,
+      "y": 980,
       "who": "dozlo",
       "pose": "stand",
       "facing": "right",
       "offFloor": true,
-      "scale": 0.88,
+      "scale": 0.9,
       "scenes": [
         8
       ],
-      "note": "standing beside pale gum trunk slightly behind front staging band"
+      "note": "standing beside smooth pale gum trunk"
     },
     {
       "id": "log_low",
-      "x": 1260,
-      "y": 1185,
+      "x": 1180,
+      "y": 1205,
       "who": "dozlo",
       "pose": "crouch",
       "facing": "right",
       "scenes": [
         9
-      ]
+      ],
+      "note": "low end of sloping log near ground"
     },
     {
       "id": "log_high",
-      "x": 1820,
-      "y": 860,
+      "x": 1910,
+      "y": 730,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -132,12 +133,12 @@
       "scenes": [
         9
       ],
-      "note": "on raised end of sloping log at stage depth"
+      "note": "raised end of steeply sloping log ~480 px above floorLine (level with Dozlo's head)"
     },
     {
       "id": "behind_log",
-      "x": 1520,
-      "y": 1180,
+      "x": 1490,
+      "y": 1205,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -147,8 +148,8 @@
     },
     {
       "id": "wattle",
-      "x": 2020,
-      "y": 1182,
+      "x": 2060,
+      "y": 1205,
       "who": "dippa",
       "pose": "stand",
       "facing": "right",
@@ -158,14 +159,15 @@
     },
     {
       "id": "canopy",
-      "x": 760,
-      "y": 1185,
+      "x": 810,
+      "y": 1205,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
       "scenes": [
         8
-      ]
+      ],
+      "note": "directly under low overhanging cool blue-green gum leaves within Dippa's reach"
     }
   ],
   "pivots": {},
@@ -183,15 +185,15 @@
       1080
     ],
     "wattle": [
-      1820,
+      1840,
       380,
-      580,
-      930
+      560,
+      920
     ],
     "canopy": [
       480,
       270,
-      900,
+      820,
       1080
     ]
   },
@@ -215,7 +217,81 @@
     "Golden wattle only in wattle corner (set_wattle)",
     "Canopy corner has zero yellow (README 5.3)"
   ],
-  "concept": "concept_v1.png",
+  "concept": "concept_v2.png",
   "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
+  "notes": "Phase 1b concept_v2 ready for Todd's review: steeply sloping ~480 px log + low reachable cool blue-green canopy corner (zero yellow).",
+  "separatePieces": [
+    {
+      "id": "canopy_branch",
+      "kind": "set_layer",
+      "layerOrProp": "set_canopy_branch",
+      "interaction": "low overhanging green gum leaves within Dippa's reach (zero yellow; added per Todd's v2 note)",
+      "bbox": [
+        480,
+        270,
+        690,
+        770
+      ]
+    },
+    {
+      "id": "hug_tree",
+      "kind": "set_layer",
+      "layerOrProp": "set_hug_tree",
+      "interaction": "smooth pale gum trunk Dozlo hugs to dry off (~260 px wide)",
+      "bbox": [
+        1110,
+        270,
+        250,
+        740
+      ]
+    },
+    {
+      "id": "sloping_log",
+      "kind": "set_layer",
+      "layerOrProp": "set_log",
+      "interaction": "steeply sloping fallen log (low end near ground, raised end ~480 px high)",
+      "bbox": [
+        1010,
+        725,
+        995,
+        515
+      ]
+    },
+    {
+      "id": "wattle_corner",
+      "kind": "set_layer",
+      "layerOrProp": "set_wattle",
+      "interaction": "isolated golden wattle bush in far-right corner; hidden in canopy shots",
+      "bbox": [
+        1995,
+        550,
+        405,
+        540
+      ]
+    },
+    {
+      "id": "wattle_branch",
+      "kind": "prop",
+      "layerOrProp": "wattle_branch",
+      "interaction": "close-up golden wattle sprig Dippa inspects (with bee state)"
+    },
+    {
+      "id": "canopy_leaf",
+      "kind": "prop",
+      "layerOrProp": "canopy_leaf",
+      "interaction": "green gum leaf Dippa flips under canopy"
+    },
+    {
+      "id": "bee",
+      "kind": "prop",
+      "layerOrProp": "bee",
+      "interaction": "feeds in golden wattle bloom"
+    },
+    {
+      "id": "butterfly",
+      "kind": "prop",
+      "layerOrProp": "butterfly",
+      "interaction": "lands on raised end of sloping log and sails across creek"
+    }
+  ]
 }

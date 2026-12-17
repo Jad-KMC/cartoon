@@ -191,5 +191,31 @@
   ],
   "concept": "concept_v1.png",
   "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+  "separatePieces": [
+    {
+      "id": "fallen_log",
+      "kind": "set_layer",
+      "layerOrProp": "set_log",
+      "interaction": "Dozlo waits beside it; characters pass in front/behind"
+    },
+    {
+      "id": "stepping_stone",
+      "kind": "set_layer",
+      "layerOrProp": "set_stone",
+      "interaction": "Dozlo and Dippa step over it on the path"
+    },
+    {
+      "id": "red_leaf",
+      "kind": "prop",
+      "layerOrProp": "red_leaf",
+      "interaction": "drifts down from overhead branch; Dippa chases and catches it"
+    },
+    {
+      "id": "prickly_branch",
+      "kind": "prop",
+      "layerOrProp": "prickly_branch",
+      "interaction": "blocks trail; Dozlo lifts it out of Dippa's path"
+    }
+  ]
 }

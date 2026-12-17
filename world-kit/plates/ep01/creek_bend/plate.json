@@ -197,5 +197,61 @@
   ],
   "concept": "concept_v1.png",
   "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
+  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+  "separatePieces": [
+    {
+      "id": "waterline",
+      "kind": "set_layer",
+      "layerOrProp": "set_waterline",
+      "interaction": "drawn in front of Dippa's ankles when standing in shallows"
+    },
+    {
+      "id": "creek_water",
+      "kind": "set_layer",
+      "layerOrProp": "masks/water.png",
+      "interaction": "reflecting water surface for sky/cloud reflection and ripples"
+    },
+    {
+      "id": "blue_pebble",
+      "kind": "prop",
+      "layerOrProp": "blue_pebble",
+      "interaction": "rests in gap among brown stones; nudged into net and lifted"
+    },
+    {
+      "id": "brown_stones",
+      "kind": "prop",
+      "layerOrProp": "brown_stones",
+      "interaction": "creek stones in shallows; one nudged away by net"
+    },
+    {
+      "id": "bark_boat",
+      "kind": "prop",
+      "layerOrProp": "bark_boat",
+      "interaction": "slid into creek current by Dozlo"
+    },
+    {
+      "id": "twig",
+      "kind": "prop",
+      "layerOrProp": "twig",
+      "interaction": "balanced across bark boat and used to steer"
+    },
+    {
+      "id": "net",
+      "kind": "prop",
+      "layerOrProp": "net",
+      "interaction": "held flat on creek bed by Dozlo to scoop blue pebble"
+    },
+    {
+      "id": "cup",
+      "kind": "prop",
+      "layerOrProp": "cup",
+      "interaction": "pulled from satchel; rolls into net hoop"
+    },
+    {
+      "id": "spoon",
+      "kind": "prop",
+      "layerOrProp": "spoon",
+      "interaction": "comically huge spoon pulled from satchel"
+    }
+  ]
 }

@@ -80,15 +80,15 @@
   "floorLine": [
     [
       0,
-      1230
+      1140
     ],
     [
       1440,
-      1230
+      1140
     ],
     [
       2880,
-      1230
+      1140
     ]
   ],
   "depthScale": {
@@ -100,8 +100,8 @@
   "marks": [
     {
       "id": "dozlo_table",
-      "x": 1100,
-      "y": 1230,
+      "x": 1030,
+      "y": 1140,
       "who": "dozlo",
       "pose": "sit",
       "facing": "right",
@@ -109,12 +109,13 @@
         3,
         12,
         13
-      ]
+      ],
+      "note": "seated at low drawing table with clear sightline right toward cushion"
     },
     {
       "id": "dippa_cushion",
-      "x": 1540,
-      "y": 1230,
+      "x": 1740,
+      "y": 1135,
       "who": "dippa",
       "pose": "sit",
       "facing": "left",
@@ -122,12 +123,13 @@
         3,
         12,
         13
-      ]
+      ],
+      "note": "seated on cushion clearly beside table (unobstructed line of sight)"
     },
     {
       "id": "dippa_across",
-      "x": 2160,
-      "y": 1110,
+      "x": 2240,
+      "y": 1060,
       "who": "dippa",
       "pose": "stand",
       "facing": "left",
@@ -135,12 +137,12 @@
       "scenes": [
         3
       ],
-      "note": "far across the room, deeper than front floorLine"
+      "note": "far across the room on open right floor"
     },
     {
       "id": "pantry",
-      "x": 760,
-      "y": 1226,
+      "x": 740,
+      "y": 1132,
       "who": "dozlo",
       "pose": "stand",
       "facing": "left",
@@ -150,15 +152,15 @@
     },
     {
       "id": "window",
-      "x": 1760,
-      "y": 1226,
+      "x": 1960,
+      "y": 1136,
       "who": "dippa",
       "pose": "stand",
       "facing": "away",
       "scenes": [
         3
       ],
-      "note": "looking out round window at red, blue, yellow"
+      "note": "looking out round window at red leaves, blue sky, golden wattle"
     }
   ],
   "pivots": {},
@@ -196,7 +198,88 @@
   "colourRules": [
     "Window view must clearly show red leaves, blue sky and yellow flowers (README 5.3)"
   ],
-  "concept": "concept_v1.png",
+  "concept": "concept_v2.png",
   "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval."
+  "notes": "Phase 1b concept_v2 (cushion clearly beside table with open sightline) + concept_golden_v1 (late-afternoon variant) ready for Todd's review.",
+  "separatePieces": [
+    {
+      "id": "table",
+      "kind": "set_layer",
+      "layerOrProp": "set_table",
+      "interaction": "low drawing table (z +2); seated Dozlo's legs go behind it; holds drawing_board prop",
+      "bbox": [
+        720,
+        895,
+        670,
+        380
+      ]
+    },
+    {
+      "id": "cushion",
+      "kind": "set_layer",
+      "layerOrProp": "set_cushion",
+      "interaction": "Dippa sits on it beside table in clear view; drawing_board hides behind it",
+      "bbox": [
+        1550,
+        915,
+        390,
+        215
+      ]
+    },
+    {
+      "id": "pantry",
+      "kind": "set_layer",
+      "layerOrProp": "set_pantry",
+      "interaction": "pantry nook with breakfast gum-leaf bundles Dozlo fetches from",
+      "bbox": [
+        520,
+        420,
+        400,
+        670
+      ]
+    },
+    {
+      "id": "peg",
+      "kind": "set_layer",
+      "layerOrProp": "set_peg",
+      "interaction": "wooden wall peg above cushion where finished drawing_board hangs",
+      "bbox": [
+        1615,
+        535,
+        70,
+        85
+      ]
+    },
+    {
+      "id": "window_view",
+      "kind": "set_layer",
+      "layerOrProp": "window_view",
+      "interaction": "layered exterior view behind round window frame (morning + golden variants)",
+      "bbox": [
+        1800,
+        355,
+        515,
+        550
+      ]
+    },
+    {
+      "id": "drawing_board",
+      "kind": "prop",
+      "layerOrProp": "drawing_board",
+      "interaction": "sits on table, hidden behind cushion, hung on peg"
+    },
+    {
+      "id": "gum_leaf_a",
+      "kind": "prop",
+      "layerOrProp": "gum_leaf_a",
+      "interaction": "fetched from pantry by Dozlo"
+    },
+    {
+      "id": "gum_leaf_b",
+      "kind": "prop",
+      "layerOrProp": "gum_leaf_b",
+      "interaction": "fetched from pantry and bitten by Dozlo"
+    }
+  ],
+  "conceptGolden": "concept_golden_v1.png"
 }
