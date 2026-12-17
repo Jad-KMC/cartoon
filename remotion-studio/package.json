@@ -5,6 +5,7 @@
   "description": "Deterministic Path B (Rive 2D Mesh + Remotion + Rhubarb Lip Sync) kids show episode renderer ($0/episode).",
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "render:hands-probe": "remotion render src/index.ts HandsPostureProbe out/hands_posture_probe.mp4 --codec=h264 --crf=18",
     "render:ep01": "remotion render src/index.ts Episode01Woods out/ep01_woods_colors.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit",
     "lipsync": "bash scripts/generate_lipsync.sh",
