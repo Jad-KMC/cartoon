@@ -19,7 +19,7 @@ FIELDS = ["id", "track", "title", "who", "priority", "status", "scenes",
           "where", "next", "notes", "owner", "updated"]
 # Optional: "lead" (who the agreed plan gives the work to) and "depends"
 # (ids of items this one waits on).
-LEADS = {"Claude", "Astra", "Claude + Astra", "Astra + Claude", "Todd", "—"}
+LEADS = {"Claude", "Astra", "Claude + Astra", "Astra + Claude", "Gemini", "Todd", "—"}
 
 
 def load():

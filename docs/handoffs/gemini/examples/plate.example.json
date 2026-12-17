@@ -1,0 +1,40 @@
+{
+  "id": "creek_bend",
+  "title": "The creek bend: bank, shallows, reflecting water",
+  "scenes": [5, 6, 7],
+  "canvas": [2880, 1620],
+  "defaultCrop": "wide",
+  "light": "morning sun from upper left, soft shadows down-right",
+  "layers": [
+    {"name": "sky", "file": "layers/sky.png", "z": -40, "parallax": 0.1},
+    {"name": "far", "file": "layers/far.png", "z": -30, "parallax": 0.3, "note": "far bank and distant gums"},
+    {"name": "mid", "file": "layers/mid.png", "z": -20, "parallax": 0.6, "note": "leaning river red gum, reeds"},
+    {"name": "stage", "file": "layers/stage.png", "z": -10, "parallax": 1.0, "note": "bank, shallows, water surface, creek stones"},
+    {"name": "set_waterline", "file": "layers/set_waterline.png", "z": 1, "parallax": 1.0, "note": "thin ripple band drawn over Dippa's ankles at dippa_shallows"},
+    {"name": "front", "file": "layers/front.png", "z": 10, "parallax": 1.3, "note": "grass tufts bottom-left corner only"},
+    {"name": "light", "file": "layers/light.png", "z": 20, "parallax": 1.0, "blend": "screen"}
+  ],
+  "masks": {"water": "masks/water.png"},
+  "floorLine": [[0, 1245], [1180, 1230], [1500, 1236], [2880, 1250]],
+  "depthScale": {"y0": 1230, "s0": 1.0, "y1": 1000, "s1": 0.78},
+  "marks": [
+    {"id": "dozlo_bank", "x": 1080, "y": 1230, "who": "dozlo", "facing": "right", "scenes": [5, 6, 7]},
+    {"id": "dozlo_bank_far_side", "x": 1820, "y": 1236, "who": "dozlo", "facing": "left", "scenes": [5], "note": "he changes sides to follow the boat"},
+    {"id": "dippa_shallows", "x": 1520, "y": 1236, "who": "dippa", "facing": "left", "inWater": true, "scenes": [5, 7]},
+    {"id": "pebble_spot", "x": 1440, "y": 1250, "who": "either", "facing": "camera", "note": "where the blue pebble prop rests; gap among the brown stones"},
+    {"id": "net_rim", "x": 1460, "y": 1252, "who": "either", "facing": "camera", "note": "net hoop touches the creek bed here"}
+  ],
+  "pivots": {},
+  "crops": {
+    "wide": [480, 270, 1920, 1080],
+    "portrait": [1000, 270, 608, 1080],
+    "two_shot": [780, 520, 1280, 720]
+  },
+  "inserts": [
+    {"id": "insert_tools_overhead", "size": [1920, 1080], "files": {"base": "inserts/insert_tools_overhead/base.png", "water_mask": "inserts/insert_tools_overhead/water.png"}, "scenes": [6], "note": "top-down grass and bank edge, water gap on the right third"}
+  ],
+  "colourRules": ["No bright blue except the sky reflection; stones brown and grey (README 5.3)"],
+  "concept": "concept_v1.png",
+  "approvedBy": "",
+  "notes": "Numbers here are illustrative. Measure your own plate."
+}

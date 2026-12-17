@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World kit plate (world-kit/plates/ep01/<id>/plate.json)",
+  "type": "object",
+  "required": ["id", "title", "scenes", "canvas", "defaultCrop", "layers", "floorLine", "depthScale", "marks", "crops"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "Folder name, e.g. creek_bend"},
+    "title": {"type": "string"},
+    "scenes": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 13}},
+    "canvas": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2, "description": "[2880, 1620]"},
+    "defaultCrop": {"type": "string", "description": "Name of the crop the camera starts on, normally \"wide\""},
+    "light": {"type": "string", "description": "Short note, e.g. \"morning sun from upper left\""},
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "file", "z", "parallax"],
+        "properties": {
+          "name": {"type": "string", "description": "sky, far, mid, stage, set_<thing>, front, light"},
+          "file": {"type": "string", "description": "Path relative to plate.json, e.g. layers/stage.png"},
+          "z": {"type": "integer", "description": "Characters are at 0. Negative = behind them, positive = in front"},
+          "parallax": {"type": "number", "description": "1.0 moves with the stage; smaller = further away"},
+          "blend": {"enum": ["normal", "screen", "multiply"], "default": "normal"},
+          "visible": {"type": "boolean", "default": true, "description": "false for state layers that start hidden, e.g. set_door_open"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "masks": {
+      "type": "object",
+      "description": "name -> file, e.g. {\"water\": \"masks/water.png\"}",
+      "additionalProperties": {"type": "string"}
+    },
+    "variants": {
+      "type": "object",
+      "description": "variant name -> {layer name -> file}. Layers not listed keep the default file.",
+      "additionalProperties": {"type": "object", "additionalProperties": {"type": "string"}}
+    },
+    "floorLine": {
+      "type": "array",
+      "description": "Polyline [[x,y],...] in canvas px, left to right: the line feet sit on at the front of the staging band",
+      "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+      "minItems": 2
+    },
+    "depthScale": {
+      "type": "object",
+      "description": "Character scale by foot y (canvas px), linear between two samples. scale = s0 at y0, s1 at y1",
+      "required": ["y0", "s0", "y1", "s1"],
+      "properties": {"y0": {"type": "number"}, "s0": {"type": "number"}, "y1": {"type": "number"}, "s1": {"type": "number"}}
+    },
+    "marks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "x", "y", "facing"],
+        "properties": {
+          "id": {"type": "string"},
+          "x": {"type": "number", "description": "Canvas px, the point between the feet"},
+          "y": {"type": "number", "description": "Canvas px, where the feet (or seat) touch"},
+          "who": {"enum": ["dozlo", "dippa", "either"]},
+          "pose": {"enum": ["stand", "sit", "crouch", "lie"], "default": "stand"},
+          "facing": {"enum": ["left", "right", "camera", "away"]},
+          "scale": {"type": "number", "description": "Only if it must differ from depthScale; say why in note"},
+          "offFloor": {"type": "boolean", "description": "true when standing on a log, a head, etc."},
+          "inWater": {"type": "boolean", "description": "true when the feet are under water"},
+          "scenes": {"type": "array", "items": {"type": "integer"}},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "pivots": {
+      "type": "object",
+      "description": "Hinge or rotation points of set layers, layer name -> [x, y] canvas px (e.g. the mail slot flap hinge)",
+      "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+    },
+    "crops": {
+      "type": "object",
+      "description": "Named camera windows [x, y, w, h] in canvas px. Must include \"wide\" (1920x1080 default) and \"portrait\" for plates with S-clips",
+      "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}
+    },
+    "inserts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "size", "files"],
+        "properties": {
+          "id": {"type": "string"},
+          "size": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+          "files": {"type": "object", "description": "layer name -> file", "additionalProperties": {"type": "string"}},
+          "pivots": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "number"}}},
+          "scenes": {"type": "array", "items": {"type": "integer"}},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "colourRules": {"type": "array", "items": {"type": "string"}, "description": "Which rules from README 5.3 apply, in words"},
+    "concept": {"type": "string", "description": "Path of the approved concept image"},
+    "approvedBy": {"type": "string", "description": "Left empty until Todd approves"},
+    "notes": {"type": "string"}
+  }
+}
