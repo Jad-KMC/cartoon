@@ -363,6 +363,7 @@
 <ViewModelPropertyNumber name="browR" id="0:56"/>
 <ViewModelPropertyNumber name="browL" id="0:57"/>
 <ViewModelPropertyNumber name="browDrop" id="0:58"/>
+        <ViewModelPropertyNumber name="bodyLean" id="0:70"/>
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
@@ -379,6 +380,7 @@
 <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:56"/>
 <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:57"/>
 <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:58"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:70"/>
         </ViewModelInstance>
     </ViewModel>
 
@@ -408,6 +410,7 @@
 
                 <RootBone x="8.00" y="68.00" length="44" rotation="1.170796" name="TailBone" id="0:235"/>
 
+                <Bone length="0" name="LeanPivot" id="0:65000">
                 <Bone length="140.0" rotation="0" name="TorsoBone" id="0:231">
                     <RootBone x="34.00" y="58.00" length="96" rotation="1.570796" name="GrabArmBone" id="0:265"/>
 
@@ -426,6 +429,7 @@
                     </RootBone>
 
                     <Bone length="88" rotation="0" name="HeadBone" id="0:232"/>
+                </Bone>
                 </Bone>
             </RootBone>
         </Node>
@@ -1603,6 +1607,27 @@
         </Shape>
 
         <!-- ==================== ANIMATION TIMELINES ==================== -->
+<LinearAnimation duration="1" name="bodyLean_0" id="0:65011">
+            <KeyedObject objectId="0:65000">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" interpolationType="hold" value="0.12"/>
+                </KeyedProperty>
+            </KeyedObject>
+</LinearAnimation>
+<LinearAnimation duration="1" name="bodyLean_1" id="0:65012">
+            <KeyedObject objectId="0:65000">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" interpolationType="hold" value="-0.0"/>
+                </KeyedProperty>
+            </KeyedObject>
+</LinearAnimation>
+<LinearAnimation duration="1" name="bodyLean_2" id="0:65013">
+            <KeyedObject objectId="0:65000">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble frame="0" interpolationType="hold" value="-0.12"/>
+                </KeyedProperty>
+            </KeyedObject>
+</LinearAnimation>
         <LinearAnimation fps="24" duration="48" loopValue="loop" name="idle_talk" id="0:500">
             <KeyedObject objectId="0:230">
                 <KeyedProperty propertyKey="90">
@@ -46410,6 +46435,13 @@
         <ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:40704"/></EntryState>
         <AnimationState x="180" animationId="0:40702" id="0:40704"/>
         <AnimationState x="360" animationId="0:40703" id="0:40705"/>
+    </StateMachineLayer>
+<StateMachineLayer name="bodyLean">
+        <AnyState y="-140"/><ExitState x="320" y="-140"/><EntryState><StateTransition stateToId="0:65010"/></EntryState>
+        <BlendState1DViewModel x="180" id="0:65010">
+            <BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:70" propertyKey="636"/></BindablePropertyNumber>
+            <BlendAnimation1D value="-1" animationId="0:65011"/><BlendAnimation1D value="0" animationId="0:65012"/><BlendAnimation1D value="1" animationId="0:65013"/>
+        </BlendState1DViewModel>
     </StateMachineLayer>
         </StateMachine>
     </Artboard>

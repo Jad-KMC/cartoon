@@ -1,7 +1,7 @@
 {
  "episode": "Episode 1 — Where's Yellow?",
  "source": "docs/episodes/ep01_screenplay.md (Screenplay 2, 9:17)",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "statuses": {
   "done": "Finished and checked",
   "built": "Exists and passed rig QA; still needs an Ep 1 render check",
@@ -627,18 +627,18 @@
    "title": "Sit down and stand up",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     10,
     12,
     13
    ],
-   "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
-   "notes": "Dippa poses on the cushion; both sit by the puddle.",
+   "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
+   "next": "Todd reviews the clip before Claude wires the native controls.",
+   "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5.",
    "owner": "",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -647,18 +647,18 @@
    "title": "Seated idle and breathing",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "partial",
    "scenes": [
     3,
     10,
     12,
     13
    ],
-   "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
-   "notes": "",
+   "where": "astra/seated · docs/native/seated/dozlo-sit.mp4",
+   "next": "Todd reviews the clip before Claude wires the native controls.",
+   "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5.",
    "owner": "",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -667,18 +667,18 @@
    "title": "Lean forward and back",
    "who": "Both",
    "priority": "P1",
-   "status": "todo",
+   "status": "built",
    "scenes": [
     3,
     5,
     7,
     11
    ],
-   "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
-   "notes": "Dippa leans over the creek and puddle; Dozlo extends the net.",
+   "where": "astra/seated · docs/native/seated/lean.mp4",
+   "next": "Todd reviews the clip before Claude wires the native controls.",
+   "notes": "Dippa leans over the creek and puddle; Dozlo extends the net. Continuous bodyLean on both rigs. Positive follows facing.",
    "owner": "",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -775,9 +775,9 @@
    ],
    "where": "",
    "next": "New Dozlo pose: board, net, bark.",
-   "notes": "",
+   "notes": "Dozlo can sit and lean. Two-hand contact still requires section 4 sockets and a separate handling pass.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-17"
   },
   {
    "id": "P1-ATTACH",
@@ -1195,16 +1195,16 @@
    "title": "Drawing and writing (pencil)",
    "who": "Dozlo",
    "priority": "P2",
-   "status": "todo",
+   "status": "blocked",
    "scenes": [
     3,
     12
    ],
-   "where": "",
-   "next": "Astra section 5 part C after section 4 merges: seated gripR pencil grip + reach stroke.",
+   "where": "astra/seated · docs/native/seated/",
+   "next": "After section 4 merges, probe gripR seated and test the pencil stroke with reachR.",
    "notes": "Includes sighting along the pencil.",
    "owner": "",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "lead": "Astra"
   },
   {
@@ -2573,6 +2573,12 @@
    "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Rewrote Astra handoffs 4 (grips, reach, sockets) and 5 (sit, lean, pencil) for cold starts: files, sheets, results format, checks, reserved id ranges so both run in parallel.",
    "next": "Astra sections 4 and 5 in two fresh chats; 5's pencil stroke waits for 4. Claude: pencil sprite, socket-probe wiring into capture.cjs after 4."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Astra · section 5 seated",
+   "did": "Built Dozlo sit, breathing and rise, plus continuous lean on both rigs. Both verified clean, 324 accepted hashes and 492 cold replay frames matched.",
+   "next": "Todd reviews the clips. Section 5C waits for section 4 to merge."
   }
  ]
 }
