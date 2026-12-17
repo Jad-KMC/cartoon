@@ -11,6 +11,10 @@ export const actions = {
   koala: {idle_stand:0, walk_calm:1, reach_grab:2, wave:3, hold_feather:4, release_feather:5, point:6, crouch:7, hug:8},
   duck: {idle_stand:0, walk_calm:1, hop:2, grab_block:3, flutter:4, release_block:5, dabble:6, wave:7, point:8, giggle:9},
 };
+// Dozlo's seated poses (docs/native/seated/controls.json): posture 0 standing, 1 sit_down (600 ms),
+// 2 seated_idle (3 s loop, breathes on its own), 3 stand_up (600 ms), all with locomotionState 0.
+export const postures = {sit_down:1, seated:2, stand_up:3} as const;
+const isPosture = (name:string): name is keyof typeof postures => Object.hasOwn(postures, name);
 const outfits = {koala:{default:0,raincoat:1,pajamas:2}, duck:{default:0,bandana:1,satchel:2}};
 const emotions = {happy:0,giggle:1,worried:2,sleepy:3,blink:4};
 function index(map:Record<string,number>, name:string) {
@@ -24,8 +28,10 @@ export function bind(id:CharacterId, key:CharacterKeyframe, phoneme:number) {
   if ((view !== 'three_quarter' && !(id === 'koala' && view === 'front')) || key.gazeX || key.gazeY ||
       (key.handPose ?? 'relaxed') !== 'relaxed' || (id === 'duck' && key.yawn))
     throw Error(id + ' unsupported pose at ' + key.sec + 's');
+  const posture = id === 'koala' && isPosture(key.locomotion) ? postures[key.locomotion] : undefined;
   return {
-    locomotionState:index(actions[id],key.locomotion),
+    locomotionState:posture === undefined ? index(actions[id],key.locomotion) : 0,
+    ...(posture === undefined ? {} : {posture}),
     emotionState:index(emotions,key.emotion ?? 'happy'),
     outfitId:index(outfits[id],key.outfit ?? 'default'),
     [id === 'duck' ? 'beakPhoneme' : 'mouthPhoneme']:key.yawn ? 6 : phoneme,
@@ -67,12 +73,23 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
     sceneAdapters = {...adapters, phonemeAt: (d,id,sec) =>
       id === 'duck' ? rest : adapters.phonemeAt(d,id,sec)};
   }
+  // Every Dozlo sample carries posture once a scene uses it, so standing keys write 0 back.
+  if (scene.characters.koala?.some(k => isPosture(k.locomotion))) {
+    if (!hasPerformances(scene as PerformanceScene)) throw Error('Dozlo posture needs the performance route in ' + scene.id);
+    const base = sceneAdapters;
+    sceneAdapters = {...base, bind: (id, key, phoneme) => id === 'koala' ? {posture:0, ...base.bind(id, key as never, phoneme)} : base.bind(id, key as never, phoneme)};
+  }
   const dozlo = dozloViews(scene, hz);
   if (dozlo.usesFront) {
     const base = sceneAdapters;
     sceneAdapters = {...base, lower: (id, data, at) => id === 'koala'
       ? lowerDozlo(data, {flipX:at.flipX, view:dozlo.viewAt(at.ms), swapLid:swapLid(at.ms, dozlo.crossings, dozlo.holdMs)})
       : base.lower!(id, data, at)};
+  }
+  // Separately drawn props (no heldBy) on the performance route hide the rigs' built-in sprites.
+  if (hasPerformances(scene as PerformanceScene) && scene.props?.some(p => !p.heldBy)) {
+    const base = sceneAdapters;
+    sceneAdapters = {...base, lower: (id, data, at) => ({...(base.lower ? base.lower(id, data, at) : data), hideNativeProps:1})};
   }
   const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:scene.mixer === true});
   if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');

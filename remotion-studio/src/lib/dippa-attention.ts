@@ -58,6 +58,13 @@ export function lowerDippa(data:Record<string, number>, flipX:boolean) {
   for (const brow of ['browL','browR'] as const)
     if (brow in data) out[brow] = attends ? round6(clamp(data[brow], -1, 1)) : 0;
   out.browDrop = BROW_DROP;
+  // Head (wired, not verified): pitch -> native headTilt (positive down); turn -> headYaw from the
+  // original three-quarter (-1) toward the frontal bill (0). She has no drawing past frontal.
+  if ('headPitch' in data) { delete out.headPitch; out.headTilt = round6(clamp(data.headPitch, -1, 1)); }
+  if ('headTurn' in data) {
+    const turn = flipX ? -data.headTurn : data.headTurn;
+    delete out.headTurn; out.headYaw = round6(-1 + clamp(turn, 0, 1));
+  }
   for (const p of PUPILS) if (p in out && !attends) out[p] = 0;
   return out;
 }

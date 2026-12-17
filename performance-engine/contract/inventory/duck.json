@@ -1,8 +1,8 @@
 {
  "inventoryVersion": 1,
  "rig": "duck",
- "revision": "87bc9816c6298eb33fd2a211af1acbeca940eb97",
- "source": "87bc9816c6298eb33fd2a211af1acbeca940eb97:rive-projects/duck/scene.rml",
+ "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
+ "source": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2:rive-projects/duck/scene.rml",
  "artboard": {
   "name": "DuckRig",
   "width": 720,
@@ -112,6 +112,14 @@
     0
    ]
   },
+  "bodyLean": {
+   "property": "0:70",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
   "browDrop": {
    "property": "0:58",
    "type": "number",
@@ -172,6 +180,48 @@
    "values": {},
    "transitionMs": []
   },
+  "gripL": {
+   "property": "0:67",
+   "type": "number",
+   "default": -1.0,
+   "layer": "GripModeL",
+   "values": {
+    "-1": "GripModeL0",
+    "0": "GripKeyL0",
+    "1": "GripKeyL1",
+    "2": "GripKeyL2",
+    "3": "GripKeyL3",
+    "4": "GripKeyL4",
+    "5": "GripKeyL5",
+    "6": "GripKeyL6",
+    "7": "GripKeyL7",
+    "8": "GripKeyL8"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "gripR": {
+   "property": "0:66",
+   "type": "number",
+   "default": -1.0,
+   "layer": "GripModeR",
+   "values": {
+    "-1": "GripModeR0",
+    "0": "GripKeyR0",
+    "1": "GripKeyR1",
+    "2": "GripKeyR2",
+    "3": "GripKeyR3",
+    "4": "GripKeyR4",
+    "5": "GripKeyR5",
+    "6": "GripKeyR6",
+    "7": "GripKeyR7",
+    "8": "GripKeyR8"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
   "headTilt": {
    "property": "0:47",
    "type": "number",
@@ -192,6 +242,19 @@
    "values": {
     "-1": "portrait_1",
     "0": "billView_0"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "hideNativeProps": {
+   "property": "0:68",
+   "type": "number",
+   "default": 0.0,
+   "layer": "NativeProps",
+   "values": {
+    "0": "NativeProps0",
+    "1": "NativeProps1"
    },
    "transitionMs": [
     0
@@ -311,10 +374,112 @@
    "transitionMs": [
     0
    ]
+  },
+  "reachLWeight": {
+   "property": "0:65",
+   "type": "number",
+   "default": 0.0,
+   "layer": "WaveReach",
+   "values": {
+    "0": "WaveReach1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "reachLX": {
+   "property": "0:63",
+   "type": "number",
+   "default": 274.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachLY": {
+   "property": "0:64",
+   "type": "number",
+   "default": 512.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachRWeight": {
+   "property": "0:62",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachRX": {
+   "property": "0:60",
+   "type": "number",
+   "default": 422.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachRY": {
+   "property": "0:61",
+   "type": "number",
+   "default": 516.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "socketPass": {
+   "property": "0:69",
+   "type": "number",
+   "default": 0.0,
+   "layer": "SocketReplay",
+   "values": {
+    "0": "SocketReplay0",
+    "1": "SocketReplay1",
+    "2": "SocketReplay2"
+   },
+   "transitionMs": [
+    0
+   ]
   }
  },
  "dataBindings": [
   {
+   "property": "reachLWeight",
+   "propertyKey": 172,
+   "meaning": "constraintStrength",
+   "on": "WingTargetL"
+  },
+  {
+   "property": "reachLX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "ReachTargetL"
+  },
+  {
+   "property": "reachLY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "ReachTargetL"
+  },
+  {
+   "property": "reachRWeight",
+   "propertyKey": 172,
+   "meaning": "constraintStrength",
+   "on": "WingTargetR"
+  },
+  {
+   "property": "reachRX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "ReachTargetR"
+  },
+  {
+   "property": "reachRY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "ReachTargetR"
+  },
+  {
    "property": "browDrop",
    "propertyKey": 14,
    "meaning": "y",
@@ -421,6 +586,12 @@
    "propertyKey": 14,
    "meaning": "y",
    "on": "eye_sleepy_near_pupil"
+  },
+  {
+   "property": "reachLWeight",
+   "propertyKey": 172,
+   "meaning": "constraintStrength",
+   "on": "WaveAnchor"
   },
   {
    "property": "headYaw",
@@ -451,9 +622,455 @@
    "propertyKey": 636,
    "meaning": "viewModelNumber",
    "on": "browL"
+  },
+  {
+   "property": "bodyLean",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "bodyLean"
   }
  ],
  "animations": [
+  {
+   "name": "GripKeyL0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "NativeProps0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "NativeProps1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
   {
    "name": "PuckerDirection_0",
    "fps": 60,
@@ -507,6 +1124,61 @@
     ],
     "PuckerRight": [
      "opacity"
+    ]
+   }
+  },
+  {
+   "name": "SocketReplay0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "SocketReplay1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "SocketReplay2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "WaveReach0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "WaveReach1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
     ]
    }
   },
@@ -663,6 +1335,39 @@
     ],
     "TurnEyesSolo": [
      "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "bodyLean_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "LeanPivot": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "bodyLean_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "LeanPivot": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "bodyLean_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "LeanPivot": [
+     "rotation"
     ]
    }
   },
@@ -4589,6 +5294,94 @@
  ],
  "constraints": [
   {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripR",
+   "target": "Node",
+   "targetId": "0:60024",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripR",
+   "target": "Node",
+   "targetId": "0:60024",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripL",
+   "target": "Node",
+   "targetId": "0:60079",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripL",
+   "target": "Node",
+   "targetId": "0:60079",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "WingTargetL",
+   "target": "ReachTargetL",
+   "targetId": "0:60066",
+   "strength": 0.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "WingTargetR",
+   "target": "ReachTargetR",
+   "targetId": "0:60011",
+   "strength": 0.0,
+   "targetKeyedBy": []
+  },
+  {
    "type": "IKConstraint",
    "name": "LegLIK",
    "id": "0:242",
@@ -4733,6 +5526,40 @@
    "targetId": "0:260",
    "strength": 0.72,
    "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "DuckRig",
+   "target": "Node",
+   "targetId": "0:60024",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": null,
+   "id": null,
+   "on": "DuckRig",
+   "target": "Node",
+   "targetId": "0:60024",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
   },
   {
    "type": "TranslationConstraint",
@@ -4995,6 +5822,23 @@
    "targetKeyedBy": []
   },
   {
+   "type": "RotationConstraint",
+   "name": null,
+   "id": null,
+   "on": "WaveAnchor",
+   "target": "Node",
+   "targetId": "0:60080",
+   "strength": 0.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
+  },
+  {
    "type": "TranslationConstraint",
    "name": "PointShoulder",
    "id": null,
@@ -5023,6 +5867,40 @@
    "targetId": "0:270",
    "strength": 0.72,
    "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "DuckRig",
+   "target": "Node",
+   "targetId": "0:60079",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
+  },
+  {
+   "type": "RotationConstraint",
+   "name": null,
+   "id": null,
+   "on": "DuckRig",
+   "target": "Node",
+   "targetId": "0:60079",
+   "strength": 1.0,
+   "targetKeyedBy": [
+    "headTilt_0",
+    "headTilt_1",
+    "headTilt_2",
+    "headYaw_0",
+    "headYaw_1",
+    "headYaw_2"
+   ]
   }
  ],
  "ikChains": [
@@ -5113,6 +5991,25 @@
  ],
  "solos": [
   {
+   "name": null,
+   "id": "0:60000",
+   "active": "Node",
+   "children": [
+    "gripR",
+    "gripL"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:60012",
+   "active": "WingNearModeSolo",
+   "children": [
+    "WingNearModeSolo"
+   ],
+   "keyedBy": []
+  },
+  {
    "name": "WingNearModeSolo",
    "id": "0:309",
    "active": "WingNearSoft",
@@ -5135,6 +6032,13 @@
    ]
   },
   {
+   "name": null,
+   "id": "0:60137",
+   "active": "Node",
+   "children": [],
+   "keyedBy": []
+  },
+  {
    "name": "BlockOwnership",
    "id": "0:315",
    "active": "Empty",
@@ -5154,6 +6058,23 @@
     "waddle_walk",
     "wave"
    ]
+  },
+  {
+   "name": null,
+   "id": "0:60013",
+   "active": "GripR0",
+   "children": [
+    "GripR0",
+    "GripR1",
+    "GripR2",
+    "GripR3",
+    "GripR4",
+    "GripR5",
+    "GripR6",
+    "GripR7",
+    "GripR8"
+   ],
+   "keyedBy": []
   },
   {
    "name": "BillView",
@@ -5923,6 +6844,15 @@
    ]
   },
   {
+   "name": null,
+   "id": "0:60067",
+   "active": "WingFarModeSolo",
+   "children": [
+    "WingFarModeSolo"
+   ],
+   "keyedBy": []
+  },
+  {
    "name": "WingFarModeSolo",
    "id": "0:389",
    "active": "WingFarSoft",
@@ -5944,6 +6874,32 @@
     "waddle_walk",
     "wave"
    ]
+  },
+  {
+   "name": null,
+   "id": "0:60081",
+   "active": "Wave",
+   "children": [
+    "Wave"
+   ],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:60068",
+   "active": "GripL0",
+   "children": [
+    "GripL0",
+    "GripL1",
+    "GripL2",
+    "GripL3",
+    "GripL4",
+    "GripL5",
+    "GripL6",
+    "GripL7",
+    "GripL8"
+   ],
+   "keyedBy": []
   }
  ],
  "bones": [
@@ -5983,6 +6939,14 @@
     "release_block",
     "waddle_walk",
     "wave"
+   ]
+  },
+  {
+   "name": "LeanPivot",
+   "keyedBy": [
+    "bodyLean_0",
+    "bodyLean_1",
+    "bodyLean_2"
    ]
   },
   {
@@ -6065,6 +7029,15 @@
   "beak_quack_small",
   "beak_smile_34",
   "beak_worried",
+  "duck_body0",
+  "duck_body1",
+  "duck_body2",
+  "duck_body3",
+  "duck_body4",
+  "duck_body5",
+  "duck_body6",
+  "duck_body7",
+  "duck_body8",
   "duck_tail",
   "eye_open_brow_far",
   "eye_open_brow_near",

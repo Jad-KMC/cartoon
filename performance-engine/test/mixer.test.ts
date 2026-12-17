@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {validate} from '../src/schema';
 import {curveDigest, mix} from '../src/mixer';
 import {plan, checkManifest} from '../src/manifest';
-import {PERSONAS} from '../src/persona';
+import {ANCHORS, PERSONAS} from '../src/persona';
+import {CONTRACT} from '../src/contract';
+import {localToWorld, worldToLocal} from '../src/transform';
 import type {PerformanceScene} from '../src/types';
 import {adapters, fixture, strip} from './helpers';
 
@@ -190,7 +192,9 @@ test('every value stays inside the contract range', () => {
       const v = c!.valueAt(ms);
       for (const [k, x] of Object.entries(v)) {
         assert.ok(Number.isFinite(x), `${name} ${k} ${ms}`);
-        if (k.startsWith('lid') || k === 'breath') assert.ok(x >= 0 && x <= 1);
+        if (k.startsWith('lid') || k === 'breath' || k.endsWith('Weight')) assert.ok(x >= 0 && x <= 1);
+        else if (/^reach[RL][XY]$/.test(k)) assert.ok(x >= 0 && x <= 720, `${name} ${k}=${x}`);
+        else if (k.startsWith('grip')) assert.ok(Number.isInteger(x) && x >= -1 && x <= 8, `${name} ${k}=${x}`);
         else assert.ok(x >= -1 && x <= 1, `${name} ${c!.actor} ${k}=${x} at ${ms}`);
       }
     }
@@ -220,4 +224,37 @@ test('the mixer leaves the legacy route alone', () => {
 test('reach overrides still reach the rig when the mixer runs', () => {
   const p = plan(fixture('handoff'), {fps: 30, hz: 12, adapters: adapters(), mode: 'plan', mixer: true}).manifest!;
   assert.ok(p.actors.duck!.samples.some(x => x.data.reachRWeight === 1));
+});
+
+test('hands: reach targets are rig-local, weight eases in and releases, grips follow ownership', () => {
+  const s = fixture('handoff');
+  const duck = run(s, 0).actors.duck!;
+  // Before the reach the hand rests at the native neutral with zero weight and the live grip.
+  const rest = duck.valueAt(1000);
+  assert.equal(rest.reachRWeight, 0);
+  assert.equal(rest.gripR, 8, 'Dippa owns the leaf from the start, so her R hand holds it');
+  // Mid-reach: full weight, target = Dozlo's hand anchor in Dippa's (mirrored) rig space.
+  const mid = duck.valueAt(3200);
+  assert.ok(mid.reachRWeight > 0.99);
+  const kHand = localToWorld(ANCHORS.koala.hand, s.characters.koala[0], CONTRACT.rigs.koala.foot);
+  const local = worldToLocal(kHand, {...s.characters.duck[1]}, CONTRACT.rigs.duck.foot);
+  assert.ok(Math.abs(mid.reachRX - local.x) < 1e-6 && Math.abs(mid.reachRY - local.y) < 1e-6);
+  // The give ends at transfer (5100 ms): Dippa opens, Dozlo closes from contact.
+  assert.equal(duck.valueAt(4000).gripR, 8);
+  const koala = run(s, 0).actors.koala!;
+  assert.equal(koala.valueAt(3000).gripR, -1);
+  assert.equal(koala.valueAt(5200).gripR, 8, 'Dozlo holds the leaf after transfer');
+  assert.equal(duck.valueAt(5200).gripR, -1, 'Dippa lets go and returns to the live action');
+});
+
+test('hands: draw_stroke uses the pencil key and channels are written only by actors with hand events', () => {
+  const s = fixture('drawing');
+  const m = run(s, 0);
+  for (const c of Object.values(m.actors)) {
+    const hand = s.performances!.some(p => p.actor === c!.actor && ['reach', 'give', 'draw_stroke'].includes(p.action));
+    assert.equal(c!.channels.includes('reachRX'), hand, c!.actor);
+  }
+  const stroke = resolve(s).events.find(e => e.action === 'draw_stroke')!;
+  const at = (stroke.startMs + stroke.endMs) / 2;
+  assert.equal(m.actors[stroke.actor]!.valueAt(at).gripR, 5);
 });

@@ -11,7 +11,7 @@
   "koala": {
    "rig": "koala",
    "displayName": "Dozlo",
-   "revision": "72b2c3262632dfb527d2bf537df508f07580c32e",
+   "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
    "artboard": {
     "width": 720,
     "height": 720
@@ -214,7 +214,7 @@
     {
      "channel": "headPitch",
      "kind": "continuous",
-     "status": "proposed",
+     "status": "wired",
      "nativeProperty": null,
      "type": "number",
      "neutral": 0,
@@ -231,14 +231,17 @@
       "three_quarter"
      ],
      "calibration": null,
-     "evidence": "pending: ENG-PROBE-ATTN",
-     "notes": ""
+     "evidence": "Native headTilt is a small vertical pitch (positive down). Wired by Claude; not yet reviewed natively from the engine.",
+     "notes": "",
+     "nativeProperties": [
+      "headTilt"
+     ]
     },
     {
      "channel": "bodyLean",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "bodyLean",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -254,8 +257,8 @@
       "three_quarter"
      ],
      "calibration": null,
-     "evidence": null,
-     "notes": "Audit existing breathing before layering."
+     "evidence": "Section 5 (PRs #38, #39): docs/native/seated/ (dozlo-sit.mp4, lean.mp4); mapping docs/native/seated/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
+     "notes": "Native spine offset up to 0.12 rad either way; positive leans toward the facing direction (Dippa: screen left unmirrored)."
     },
     {
      "channel": "breath",
@@ -278,7 +281,7 @@
      ],
      "calibration": null,
      "evidence": null,
-     "notes": ""
+     "notes": "Native breath adds up to 3 px; seated_idle breathes on its own, so the mixer does not drive it yet."
     },
     {
      "channel": "lidL",
@@ -448,10 +451,10 @@
     {
      "channel": "reachLX",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachLX",
      "type": "number",
-     "neutral": null,
+     "neutral": 266,
      "range": [
       0,
       720
@@ -466,17 +469,17 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachLY",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachLY",
      "type": "number",
-     "neutral": null,
+     "neutral": 514,
      "range": [
       0,
       720
@@ -491,15 +494,15 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachLWeight",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachLWeight",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -516,17 +519,17 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": "0 must restore the action-driven target (legacy path)."
     },
     {
      "channel": "reachRX",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachRX",
      "type": "number",
-     "neutral": null,
+     "neutral": 450,
      "range": [
       0,
       720
@@ -541,17 +544,17 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachRY",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachRY",
      "type": "number",
-     "neutral": null,
+     "neutral": 514,
      "range": [
       0,
       720
@@ -566,15 +569,15 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachRWeight",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachRWeight",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -591,16 +594,66 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": "0 must restore the action-driven target (legacy path)."
+    },
+    {
+     "channel": "gripR",
+     "kind": "continuous",
+     "status": "wired",
+     "nativeProperty": "gripR",
+     "type": "number",
+     "neutral": -1,
+     "range": [
+      -1,
+      8
+     ],
+     "units": "grip key (integer)",
+     "sign": "-1 = live action, 0 open .. 8 closed (5 = pencil)",
+     "space": "rig",
+     "affects": [
+      "HandTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
+     "notes": "Registered drawings rive-projects/koala/assets/grip_keys. The mixer sets it from reach/give/draw_stroke events and prop ownership; rounded to an integer."
+    },
+    {
+     "channel": "gripL",
+     "kind": "continuous",
+     "status": "wired",
+     "nativeProperty": "gripL",
+     "type": "number",
+     "neutral": -1,
+     "range": [
+      -1,
+      8
+     ],
+     "units": "grip key (integer)",
+     "sign": "-1 = live action, 0 open .. 8 closed (5 = pencil)",
+     "space": "rig",
+     "affects": [
+      "HandTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
+     "notes": "Registered drawings rive-projects/koala/assets/grip_keys. The mixer sets it from reach/give/draw_stroke events and prop ownership; rounded to an integer."
     }
    ]
   },
   "duck": {
    "rig": "duck",
    "displayName": "Dippa",
-   "revision": "87bc9816c6298eb33fd2a211af1acbeca940eb97",
+   "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
    "artboard": {
     "width": 720,
     "height": 720
@@ -756,7 +809,7 @@
     {
      "channel": "headTurn",
      "kind": "continuous",
-     "status": "proposed",
+     "status": "wired",
      "nativeProperty": null,
      "type": "number",
      "neutral": 0,
@@ -775,8 +828,11 @@
       "three_quarter"
      ],
      "calibration": null,
-     "evidence": "pending: ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin)",
-     "notes": ""
+     "evidence": "Production duck headYaw (-1 original three-quarter, 0 frontal bill, PR #27). Adapter: headYaw = -1 + max(0, rig-space turn). Wired by Claude; not yet reviewed natively from the engine.",
+     "notes": "",
+     "nativeProperties": [
+      "headYaw"
+     ]
     },
     {
      "channel": "headTilt",
@@ -804,7 +860,7 @@
     {
      "channel": "headPitch",
      "kind": "continuous",
-     "status": "proposed",
+     "status": "wired",
      "nativeProperty": null,
      "type": "number",
      "neutral": 0,
@@ -821,14 +877,17 @@
       "three_quarter"
      ],
      "calibration": null,
-     "evidence": "pending: ENG-PROBE-ATTN",
-     "notes": ""
+     "evidence": "Native headTilt is a small vertical pitch (positive down). Wired by Claude; not yet reviewed natively from the engine.",
+     "notes": "",
+     "nativeProperties": [
+      "headTilt"
+     ]
     },
     {
      "channel": "bodyLean",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "bodyLean",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -844,8 +903,8 @@
       "three_quarter"
      ],
      "calibration": null,
-     "evidence": null,
-     "notes": "Audit existing breathing before layering."
+     "evidence": "Section 5 (PRs #38, #39): docs/native/seated/ (dozlo-sit.mp4, lean.mp4); mapping docs/native/seated/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
+     "notes": "Native spine offset up to 0.12 rad either way; positive leans toward the facing direction (Dippa: screen left unmirrored)."
     },
     {
      "channel": "breath",
@@ -992,10 +1051,10 @@
     {
      "channel": "reachLX",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachLX",
      "type": "number",
-     "neutral": null,
+     "neutral": 274.0,
      "range": [
       0,
       720
@@ -1010,17 +1069,17 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachLY",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachLY",
      "type": "number",
-     "neutral": null,
+     "neutral": 512.0,
      "range": [
       0,
       720
@@ -1035,15 +1094,15 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachLWeight",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachLWeight",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -1060,17 +1119,17 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "pending: ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": "0 must restore the action-driven target (legacy path)."
     },
     {
      "channel": "reachRX",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachRX",
      "type": "number",
-     "neutral": null,
+     "neutral": 422.0,
      "range": [
       0,
       720
@@ -1085,17 +1144,17 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachRY",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachRY",
      "type": "number",
-     "neutral": null,
+     "neutral": 516.0,
      "range": [
       0,
       720
@@ -1110,15 +1169,15 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": ""
     },
     {
      "channel": "reachRWeight",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "reachRWeight",
      "type": "number",
      "neutral": 0,
      "range": [
@@ -1135,9 +1194,59 @@
      "views": [
       "three_quarter"
      ],
-     "calibration": null,
-     "evidence": "diagnostic only (Astra, Dec 15): TranslationConstraint.strength bound via propertyKey 172 on WingTargetR, fixed target (495,455), weights 0/0.5/1/0 restored neutral pixel-for-pixel; dynamic X/Y pending ENG-PROBE-XFER",
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
      "notes": "0 must restore the action-driven target (legacy path)."
+    },
+    {
+     "channel": "gripR",
+     "kind": "continuous",
+     "status": "wired",
+     "nativeProperty": "gripR",
+     "type": "number",
+     "neutral": -1,
+     "range": [
+      -1,
+      8
+     ],
+     "units": "grip key (integer)",
+     "sign": "-1 = live action, 0 open .. 8 closed (5 = pencil)",
+     "space": "rig",
+     "affects": [
+      "WingTargetR"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
+     "notes": "Registered drawings rive-projects/duck/assets/grip_keys. The mixer sets it from reach/give/draw_stroke events and prop ownership; rounded to an integer."
+    },
+    {
+     "channel": "gripL",
+     "kind": "continuous",
+     "status": "wired",
+     "nativeProperty": "gripL",
+     "type": "number",
+     "neutral": -1,
+     "range": [
+      -1,
+      8
+     ],
+     "units": "grip key (integer)",
+     "sign": "-1 = live action, 0 open .. 8 closed (5 = pencil)",
+     "space": "rig",
+     "affects": [
+      "WingTargetL"
+     ],
+     "incompatibleActions": [],
+     "views": [
+      "three_quarter"
+     ],
+     "calibration": "docs/native/grips/report.json",
+     "evidence": "Section 4 (PR #36): docs/native/grips/ (reach.mp4, sockets.png, report.json); mapping docs/native/grips/controls.json. Wired by Claude; awaiting Todd's review of an engine-planned native probe.",
+     "notes": "Registered drawings rive-projects/duck/assets/grip_keys. The mixer sets it from reach/give/draw_stroke events and prop ownership; rounded to an integer."
     }
    ]
   }

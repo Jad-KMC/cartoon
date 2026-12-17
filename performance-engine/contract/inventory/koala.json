@@ -1,14 +1,30 @@
 {
  "inventoryVersion": 1,
  "rig": "koala",
- "revision": "72b2c3262632dfb527d2bf537df508f07580c32e",
- "source": "72b2c3262632dfb527d2bf537df508f07580c32e:rive-projects/koala/scene.rml",
+ "revision": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2",
+ "source": "88f4d7c2c6d223c434a03d997ec36b04658c1bc2:rive-projects/koala/scene.rml",
  "artboard": {
   "name": "KoalaRig",
   "width": 720,
   "height": 720
  },
  "inputs": {
+  "bodyLean": {
+   "property": "0:70",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "breath": {
+   "property": "0:71",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
   "browL": {
    "property": "0:57",
    "type": "number",
@@ -73,6 +89,48 @@
     0
    ]
   },
+  "gripL": {
+   "property": "0:67",
+   "type": "number",
+   "default": -1.0,
+   "layer": "GripModeL",
+   "values": {
+    "-1": "GripModeL0",
+    "0": "GripKeyL0",
+    "1": "GripKeyL1",
+    "2": "GripKeyL2",
+    "3": "GripKeyL3",
+    "4": "GripKeyL4",
+    "5": "GripKeyL5",
+    "6": "GripKeyL6",
+    "7": "GripKeyL7",
+    "8": "GripKeyL8"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "gripR": {
+   "property": "0:66",
+   "type": "number",
+   "default": -1.0,
+   "layer": "GripModeR",
+   "values": {
+    "-1": "GripModeR0",
+    "0": "GripKeyR0",
+    "1": "GripKeyR1",
+    "2": "GripKeyR2",
+    "3": "GripKeyR3",
+    "4": "GripKeyR4",
+    "5": "GripKeyR5",
+    "6": "GripKeyR6",
+    "7": "GripKeyR7",
+    "8": "GripKeyR8"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
   "handPose": {
    "property": "0:45",
    "type": "number",
@@ -101,6 +159,19 @@
    "values": {
     "0": "frontPlate",
     "1": "attentionMode1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "hideNativeProps": {
+   "property": "0:68",
+   "type": "number",
+   "default": 0.0,
+   "layer": "NativeProps",
+   "values": {
+    "0": "NativeProps0",
+    "1": "NativeProps1"
    },
    "transitionMs": [
     0
@@ -245,9 +316,122 @@
    "transitionMs": [
     0
    ]
+  },
+  "posture": {
+   "property": "0:72",
+   "type": "number",
+   "default": 0.0,
+   "layer": "Posture",
+   "values": {
+    "0": "standing",
+    "1": "sit_down",
+    "2": "seated_idle",
+    "3": "stand_up"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "reachLWeight": {
+   "property": "0:65",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachLX": {
+   "property": "0:63",
+   "type": "number",
+   "default": 266.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachLY": {
+   "property": "0:64",
+   "type": "number",
+   "default": 514.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachRWeight": {
+   "property": "0:62",
+   "type": "number",
+   "default": 0.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachRX": {
+   "property": "0:60",
+   "type": "number",
+   "default": 450.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "reachRY": {
+   "property": "0:61",
+   "type": "number",
+   "default": 514.0,
+   "layer": null,
+   "values": {},
+   "transitionMs": []
+  },
+  "socketPass": {
+   "property": "0:69",
+   "type": "number",
+   "default": 0.0,
+   "layer": "SocketReplay",
+   "values": {
+    "0": "SocketReplay0",
+    "1": "SocketReplay1",
+    "2": "SocketReplay2"
+   },
+   "transitionMs": [
+    0
+   ]
   }
  },
  "dataBindings": [
+  {
+   "property": "reachLWeight",
+   "propertyKey": 172,
+   "meaning": "constraintStrength",
+   "on": "HandTargetL"
+  },
+  {
+   "property": "reachLX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "ReachTargetL"
+  },
+  {
+   "property": "reachLY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "ReachTargetL"
+  },
+  {
+   "property": "reachRWeight",
+   "propertyKey": 172,
+   "meaning": "constraintStrength",
+   "on": "HandTargetR"
+  },
+  {
+   "property": "reachRX",
+   "propertyKey": 13,
+   "meaning": "x",
+   "on": "ReachTargetR"
+  },
+  {
+   "property": "reachRY",
+   "propertyKey": 14,
+   "meaning": "y",
+   "on": "ReachTargetR"
+  },
   {
    "property": "nearPupilX",
    "propertyKey": 13,
@@ -319,9 +503,494 @@
    "propertyKey": 636,
    "meaning": "viewModelNumber",
    "on": "browL"
+  },
+  {
+   "property": "bodyLean",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "bodyLean"
+  },
+  {
+   "property": "breath",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "breath"
   }
  ],
  "animations": [
+  {
+   "name": "GripKeyL0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyL8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripKeyR8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeL9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR3",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR4",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR5",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR6",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR7",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR8",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "GripModeR9",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "NativeProps0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "NativeProps1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "SocketReplay0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "SocketReplay1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "SocketReplay2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "Solo": [
+     "soloActiveComponentId"
+    ]
+   }
+  },
   {
    "name": "attentionMode0",
    "fps": 60,
@@ -371,6 +1040,61 @@
     ],
     "Rest_Eyes_Worried": [
      "opacity"
+    ]
+   }
+  },
+  {
+   "name": "bodyLean_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "LeanPivot": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "bodyLean_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "LeanPivot": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "bodyLean_2",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "LeanPivot": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "breath_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "ChestRise": [
+     "y"
+    ]
+   }
+  },
+  {
+   "name": "breath_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "ChestRise": [
+     "y"
     ]
    }
   },
@@ -2099,6 +2823,64 @@
    }
   },
   {
+   "name": "seated_idle",
+   "fps": 60,
+   "frames": 180,
+   "loop": "loop",
+   "keys": {
+    "HandTargetL": [
+     "y"
+    ],
+    "HandTargetR": [
+     "y"
+    ],
+    "Hem": [
+     "y"
+    ],
+    "PelvisBone": [
+     "rootBoneY"
+    ],
+    "SeatedFeet": [
+     "opacity"
+    ],
+    "StandingLegs": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "sit_down",
+   "fps": 60,
+   "frames": 36,
+   "loop": "oneShot",
+   "keys": {
+    "FootTargetL": [
+     "x"
+    ],
+    "FootTargetR": [
+     "x"
+    ],
+    "HandTargetL": [
+     "y"
+    ],
+    "HandTargetR": [
+     "y"
+    ],
+    "Hem": [
+     "y"
+    ],
+    "PelvisBone": [
+     "rootBoneY"
+    ],
+    "SeatedFeet": [
+     "opacity"
+    ],
+    "StandingLegs": [
+     "opacity"
+    ]
+   }
+  },
+  {
    "name": "slow_blink",
    "fps": 60,
    "frames": 28,
@@ -2106,6 +2888,55 @@
    "keys": {
     "EyesSolo": [
      "soloActiveComponentId"
+    ]
+   }
+  },
+  {
+   "name": "stand_up",
+   "fps": 60,
+   "frames": 36,
+   "loop": "oneShot",
+   "keys": {
+    "FootTargetL": [
+     "x"
+    ],
+    "FootTargetR": [
+     "x"
+    ],
+    "HandTargetL": [
+     "y"
+    ],
+    "HandTargetR": [
+     "y"
+    ],
+    "Hem": [
+     "y"
+    ],
+    "PelvisBone": [
+     "rootBoneY"
+    ],
+    "SeatedFeet": [
+     "opacity"
+    ],
+    "StandingLegs": [
+     "opacity"
+    ]
+   }
+  },
+  {
+   "name": "standing",
+   "fps": 60,
+   "frames": 36,
+   "loop": "oneShot",
+   "keys": {
+    "Hem": [
+     "y"
+    ],
+    "SeatedFeet": [
+     "opacity"
+    ],
+    "StandingLegs": [
+     "opacity"
     ]
    }
   },
@@ -2251,6 +3082,66 @@
  ],
  "constraints": [
   {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripR",
+   "target": "WristRNode",
+   "targetId": "0:283",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripR",
+   "target": "WristRNode",
+   "targetId": "0:283",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripL",
+   "target": "WristLNode",
+   "targetId": "0:263",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "RotationConstraint",
+   "name": null,
+   "id": null,
+   "on": "gripL",
+   "target": "WristLNode",
+   "targetId": "0:263",
+   "strength": 1.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "HandTargetL",
+   "target": "ReachTargetL",
+   "targetId": "0:60065",
+   "strength": 0.0,
+   "targetKeyedBy": []
+  },
+  {
+   "type": "TranslationConstraint",
+   "name": null,
+   "id": null,
+   "on": "HandTargetR",
+   "target": "ReachTargetR",
+   "targetId": "0:60011",
+   "strength": 0.0,
+   "targetKeyedBy": []
+  },
+  {
    "type": "IKConstraint",
    "name": "LegLIK",
    "id": "0:242",
@@ -2266,6 +3157,8 @@
     "point",
     "reach_grab",
     "release_feather",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -2286,6 +3179,8 @@
     "point",
     "reach_grab",
     "release_feather",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -2306,6 +3201,9 @@
     "point",
     "reach_grab",
     "release_feather",
+    "seated_idle",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -2326,6 +3224,9 @@
     "point",
     "reach_grab",
     "release_feather",
+    "seated_idle",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -2508,6 +3409,8 @@
     "point",
     "reach_grab",
     "release_feather",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -2528,6 +3431,8 @@
     "point",
     "reach_grab",
     "release_feather",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -2548,6 +3453,9 @@
     "point",
     "reach_grab",
     "release_feather",
+    "seated_idle",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -2568,12 +3476,25 @@
     "point",
     "reach_grab",
     "release_feather",
+    "seated_idle",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
   }
  ],
  "solos": [
+  {
+   "name": null,
+   "id": "0:60000",
+   "active": "Node",
+   "children": [
+    "gripR",
+    "gripL"
+   ],
+   "keyedBy": []
+  },
   {
    "name": "SleeveLSolo",
    "id": "0:379",
@@ -2588,6 +3509,15 @@
     "outfit_pajamas",
     "outfit_raincoat"
    ]
+  },
+  {
+   "name": null,
+   "id": "0:60066",
+   "active": "HandSoloL",
+   "children": [
+    "HandSoloL"
+   ],
+   "keyedBy": []
   },
   {
    "name": "HandSoloL",
@@ -2612,6 +3542,23 @@
     "walk_calm",
     "wave_happy"
    ]
+  },
+  {
+   "name": null,
+   "id": "0:60067",
+   "active": "GripL0",
+   "children": [
+    "GripL0",
+    "GripL1",
+    "GripL2",
+    "GripL3",
+    "GripL4",
+    "GripL5",
+    "GripL6",
+    "GripL7",
+    "GripL8"
+   ],
+   "keyedBy": []
   },
   {
    "name": "SleeveLBackSolo",
@@ -2872,6 +3819,15 @@
    ]
   },
   {
+   "name": null,
+   "id": "0:60012",
+   "active": "HandSoloR",
+   "children": [
+    "HandSoloR"
+   ],
+   "keyedBy": []
+  },
+  {
    "name": "HandSoloR",
    "id": "0:289",
    "active": "HandR_Relaxed",
@@ -2894,6 +3850,30 @@
     "walk_calm",
     "wave_happy"
    ]
+  },
+  {
+   "name": null,
+   "id": "0:60126",
+   "active": "Node",
+   "children": [],
+   "keyedBy": []
+  },
+  {
+   "name": null,
+   "id": "0:60013",
+   "active": "GripR0",
+   "children": [
+    "GripR0",
+    "GripR1",
+    "GripR2",
+    "GripR3",
+    "GripR4",
+    "GripR5",
+    "GripR6",
+    "GripR7",
+    "GripR8"
+   ],
+   "keyedBy": []
   },
   {
    "name": "SleeveRBackSolo",
@@ -2979,6 +3959,14 @@
    ]
   },
   {
+   "name": "LeanPivot",
+   "keyedBy": [
+    "bodyLean_0",
+    "bodyLean_1",
+    "bodyLean_2"
+   ]
+  },
+  {
    "name": "PelvisBone",
    "keyedBy": [
     "crouch",
@@ -2988,6 +3976,9 @@
     "point",
     "reach_grab",
     "release_feather",
+    "seated_idle",
+    "sit_down",
+    "stand_up",
     "walk_calm",
     "wave_happy"
    ]
@@ -3055,6 +4046,15 @@
   "hand_thumbs_up",
   "hand_wave",
   "head_blank_34",
+  "koala_body0",
+  "koala_body1",
+  "koala_body2",
+  "koala_body3",
+  "koala_body4",
+  "koala_body5",
+  "koala_body6",
+  "koala_body7",
+  "koala_body8",
   "koala_boot_back",
   "koala_boot_front",
   "koala_pajama_top",
@@ -3125,6 +4125,7 @@
   "open_near_pupil",
   "open_near_rim",
   "open_near_white",
+  "pelvis_sit",
   "sleeve_left",
   "sleeve_left_back",
   "sleeve_right",
@@ -3179,5 +4180,5 @@
   "worried_near_rim",
   "worried_near_white"
  ],
- "clippingShapes": 4
+ "clippingShapes": 5
 }
