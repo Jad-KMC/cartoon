@@ -635,7 +635,7 @@
     13
    ],
    "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first.",
+   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
    "notes": "Dippa poses on the cushion; both sit by the puddle.",
    "owner": "",
    "updated": "2026-12-16",
@@ -655,7 +655,7 @@
     13
    ],
    "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first.",
+   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
    "notes": "",
    "owner": "",
    "updated": "2026-12-16",
@@ -675,7 +675,7 @@
     11
    ],
    "where": "",
-   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first.",
+   "next": "Astra section 5 (docs/handoffs/astra/5-sit-lean-draw.md), Dozlo first; runs alongside section 4. Seated art: rive-projects/koala/assets/pelvis_sit.png.",
    "notes": "Dippa leans over the creek and puddle; Dozlo extends the net.",
    "owner": "",
    "updated": "2026-12-16",
@@ -1201,10 +1201,11 @@
     12
    ],
    "where": "",
-   "next": "Build as a reusable action once P1 is in.",
+   "next": "Astra section 5 part C after section 4 merges: seated gripR pencil grip + reach stroke.",
    "notes": "Includes sighting along the pencil.",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Astra"
   },
   {
    "id": "P2-D-EAT",
@@ -1788,10 +1789,11 @@
     12
    ],
    "where": "remotion-studio/public/assets/props/",
-   "next": "Make the sprite and register it with the compositor.",
+   "next": "Claude draws a stubby pencil (no sheet has one; free unless Todd OKs paid art) placed on the gripR socket. Astra section 5 uses a placeholder until then.",
    "notes": "",
    "owner": "",
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "lead": "Claude"
   },
   {
    "id": "PR-LEAVES",
@@ -2565,6 +2567,12 @@
    "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
    "did": "Marked Dippa and Dozlo gaze, lids and brows verified in the rig contract after Todd approved both native probes (a33abda). Production mode now lowers them; tests updated (engine 110, test:rig all pass).",
    "next": "Astra section 4 (grips and sockets). Claude: map headTurn/headTilt when Todd wants head motion in production."
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+   "did": "Rewrote Astra handoffs 4 (grips, reach, sockets) and 5 (sit, lean, pencil) for cold starts: files, sheets, results format, checks, reserved id ranges so both run in parallel.",
+   "next": "Astra sections 4 and 5 in two fresh chats; 5's pencil stroke waits for 4. Claude: pencil sprite, socket-probe wiring into capture.cjs after 4."
   }
  ]
 }
