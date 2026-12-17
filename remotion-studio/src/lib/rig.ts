@@ -2,9 +2,10 @@ import {dippaSpeech} from './dippa-speech';
 import {lowerDippa} from './dippa-attention';
 import {DozloView, lowerDozlo, swapLid} from './dozlo-attention';
 import type {CharacterId, CharacterKeyframe, EpisodeScene} from '../types/episode';
+import {evaluateWorldFx} from './world/fx';
 import {getPhonemeAtTime} from './rhubarb';
 import {format, hasPerformances, isError, plan, sampleAt} from '@wattle/performance-engine';
-import type {Adapters, FrameManifest, Mode, PerformanceScene, ReachCalibration} from '@wattle/performance-engine';
+import type {Adapters, FrameManifest, MixerOptions, Mode, PerformanceScene, ReachCalibration} from '@wattle/performance-engine';
 
 export const ground = {koala:644, duck:669};
 export const actions = {
@@ -92,12 +93,40 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
     const base = sceneAdapters;
     sceneAdapters = {...base, lower: (id, data, at) => ({...(base.lower ? base.lower(id, data, at) : data), hideNativeProps:1})};
   }
-  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:scene.mixer === true ? (reach ? {reach} : true) : false});
+  // F5 calm base (Astra section 6, PR #56): calmIdle 1 whenever the locomotion layer is at rest (locomotionState 0,
+  // seated postures included), 0 while walking or acting. Only scenes that opt in write it.
+  if (typeof scene.mixer === 'object' && scene.mixer.calm) {
+    const base = sceneAdapters;
+    sceneAdapters = {...base, bind: (id, key, phoneme) => {
+      const data = base.bind(id, key as never, phoneme);
+      return {...data, calmIdle: data.locomotionState === 0 ? 1 : 0};
+    }};
+  }
+  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:mixerOptions(scene, reach)});
   if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');
   if (dozlo.usesFront && manifest.route !== 'performance')
     throw Error('Dozlo front view needs the performance route (add performanceVersion and performances) in ' + scene.id);
   if (key) byOpts.set(key, manifest);
   return manifest;
+}
+
+/**
+ * The engine's mixer options for a scene: false without the mixer, true for the plain mixer (byte for byte
+ * as before), else the reach calibration, the probe-only flags and the world effects' positions (H15:
+ * a look at {kind:'fx', id} follows evaluateWorldFx(item).x/y, the same function that draws the effect).
+ */
+export function mixerOptions(scene:EpisodeScene, reach?:ReachCalibration): boolean | MixerOptions {
+  if (!scene.mixer) return false;
+  const flags = scene.mixer === true ? {} : scene.mixer;
+  const o:MixerOptions = {...(reach ? {reach} : {}), ...(flags.gazeLock ? {gazeLock:true} : {}), ...(flags.calm ? {calm:true} : {})};
+  const fx = scene.worldFx ?? [];
+  if (fx.length) o.fxAt = (id, ms) => {
+    const item = fx.find(f => f.id === id);
+    if (!item) return undefined;
+    const st = evaluateWorldFx(item, ms / 1000);
+    return {x:st.x, y:st.y};
+  };
+  return Object.keys(o).length ? o : true;
 }
 
 /** Path under public/ of the capture shown on a display frame. */

@@ -15,7 +15,7 @@ for (const scene of script.scenes) {
   const probs = checkManifest(m);
   if (probs.length) { console.log(probs.join('\n')); bad++; }
   // Warnings do not stop planScene; run the planner again to list them.
-  const {diagnostics} = plan(scene, {fps: script.fps, hz: script.steppedCharacterFps ?? 12, adapters: rig.adapters, mode: 'probe', mixer: scene.mixer === true});
+  const {diagnostics} = plan(scene, {fps: script.fps, hz: script.steppedCharacterFps ?? 12, adapters: rig.adapters, mode: 'probe', mixer: rig.mixerOptions(scene)});
   for (const d of diagnostics) console.log((isError(d) ? 'ERROR ' : 'warn  ') + format(d));
   if (diagnostics.some(isError)) bad++;
   console.log(scene.id + ': route ' + m.route + ', ' + m.durationFrames + ' frames, handoffs ' + m.handoffs.length + ', diagnostics ' + diagnostics.length);
