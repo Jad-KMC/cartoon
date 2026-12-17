@@ -1,0 +1,154 @@
+{
+  "section": "4 · Production grips, reach and sockets",
+  "branch": "astra/grips",
+  "pr": 36,
+  "date": "2026-12-16",
+  "rigs": {
+    "koala": "Dozlo · rive-projects/koala/scene.rml",
+    "duck": "Dippa · rive-projects/duck/scene.rml"
+  },
+  "controls": [
+    {
+      "name": "reachRX",
+      "propertyId": 60,
+      "type": "number",
+      "neutral": {
+        "koala": 450,
+        "duck": 422.0
+      },
+      "range": [0, 720],
+      "units": "720 artboard px",
+      "sign": "+right; rig-local, before any flip",
+      "notes": "Right-hand/wing reach target X. Sets property 13 on the reach goal for HandTargetR (koala) / WingTargetR (duck). Neutral is the existing target node x in each scene.rml."
+    },
+    {
+      "name": "reachRY",
+      "propertyId": 61,
+      "type": "number",
+      "neutral": {
+        "koala": 514,
+        "duck": 516.0
+      },
+      "range": [0, 720],
+      "units": "720 artboard px",
+      "sign": "+down; rig-local, before any flip",
+      "notes": "Right-hand/wing reach target Y. Sets property 14 on the reach goal for HandTargetR (koala) / WingTargetR (duck). Neutral is the existing target node y in each scene.rml."
+    },
+    {
+      "name": "reachRWeight",
+      "propertyId": 62,
+      "type": "number",
+      "neutral": {
+        "koala": 0,
+        "duck": 0
+      },
+      "range": [0, 1],
+      "units": "weight",
+      "sign": "0 = legacy limb action, 1 = full reach to (reachRX, reachRY)",
+      "notes": "Right-hand/wing reach blend on TranslationConstraint strength. Default 0 must leave the accepted renders byte-identical."
+    },
+    {
+      "name": "reachLX",
+      "propertyId": 63,
+      "type": "number",
+      "neutral": {
+        "koala": 266,
+        "duck": 274.0
+      },
+      "range": [0, 720],
+      "units": "720 artboard px",
+      "sign": "+right; rig-local, before any flip",
+      "notes": "Left-hand/wing reach target X. Sets property 13 on the reach goal for HandTargetL (koala) / WingTargetL (duck). Neutral is the existing target node x in each scene.rml."
+    },
+    {
+      "name": "reachLY",
+      "propertyId": 64,
+      "type": "number",
+      "neutral": {
+        "koala": 514,
+        "duck": 512.0
+      },
+      "range": [0, 720],
+      "units": "720 artboard px",
+      "sign": "+down; rig-local, before any flip",
+      "notes": "Left-hand/wing reach target Y. Sets property 14 on the reach goal for HandTargetL (koala) / WingTargetL (duck). Neutral is the existing target node y in each scene.rml."
+    },
+    {
+      "name": "reachLWeight",
+      "propertyId": 65,
+      "type": "number",
+      "neutral": {
+        "koala": 0,
+        "duck": 0
+      },
+      "range": [0, 1],
+      "units": "weight",
+      "sign": "0 = legacy limb action, 1 = full reach to (reachLX, reachLY)",
+      "notes": "Left-hand/wing reach blend on TranslationConstraint strength. Default 0 must leave the accepted renders byte-identical."
+    },
+    {
+      "name": "gripR",
+      "propertyId": 66,
+      "type": "number",
+      "neutral": {
+        "koala": -1,
+        "duck": -1
+      },
+      "range": [-1, 8],
+      "units": "grip key index (integer)",
+      "sign": "-1 = legacy action, 0..8 = registered grip key",
+      "notes": "Integer selector for the right rig-side hand. -1 keeps the legacy handSolo/Image action (byte-identical default); 0..8 select the registered bank assets/grip_keys/{actor}_body0..8.png. Socket names are rig suffixes, not screen sides."
+    },
+    {
+      "name": "gripL",
+      "propertyId": 67,
+      "type": "number",
+      "neutral": {
+        "koala": -1,
+        "duck": -1
+      },
+      "range": [-1, 8],
+      "units": "grip key index (integer)",
+      "sign": "-1 = legacy action, 0..8 = registered grip key",
+      "notes": "Integer selector for the left rig-side hand. -1 keeps the legacy action (byte-identical default); 0..8 select the registered bank assets/grip_keys/{actor}_body0..8.png."
+    },
+    {
+      "name": "hideNativeProps",
+      "propertyId": 68,
+      "type": "number",
+      "neutral": {
+        "koala": 0,
+        "duck": 0
+      },
+      "range": [0, 1],
+      "units": "integer flag",
+      "sign": "0 = built-in sprite shown, 1 = hidden",
+      "notes": "Hides the rig's built-in prop sprite (koala feather, duck triangle) for scenes that draw props separately. Default 0 preserves the legacy heldBy route. Hide at 1 and restore at 0 are exact."
+    },
+    {
+      "name": "socketPass",
+      "propertyId": 69,
+      "type": "number",
+      "neutral": {
+        "koala": 0,
+        "duck": 0
+      },
+      "range": [0, 2],
+      "units": "marker pass selector (integer)",
+      "sign": "0 = beauty, 1 = gripR markers, 2 = gripL markers",
+      "notes": "Reserved for marker replay/capture; never set in beauty frames. Selects the marker overlay Solo (two 7 px squares 24 px apart, magenta then cyan). remotion-studio/scripts/socket-probe.cjs sets socketPass to 1 or 2 on disposable rig copies before replaying the unchanged batch and measures 720x720 marker PNGs."
+    }
+  ],
+  "sockets": {
+    "names": ["gripR", "gripL"],
+    "shape": "{sockets: {gripR: {x, y, rotation}, gripL: {x, y, rotation}}}",
+    "units": "720 artboard px, unmirrored (rig-local, before any flip)",
+    "rotation": "radians, clockwise from +x (atan2(dy, dx)) along the marker pair",
+    "measure": "remotion-studio/scripts/socket-probe.cjs exports measure(manifest, pass, workDir) -> (sample) -> {sockets: {gripR, gripL}}",
+    "calibration": "calibrationRevision(actor) = SHA-256 of rive-projects/<actor>/scene.rml; calibration(actor) = {revision, method: 'Rive two-marker 24px gripR/gripL'}. Results with sockets require calibration.revision."
+  },
+  "frontMasks": {
+    "files": "rive-projects/{koala,duck}/assets/grip_keys/{actor}_front0..8.png",
+    "notes": "The committed key bank is {actor}_body0..8.png plus {actor}_front0..8.png (36 PNGs total across both rigs). Rive draws only body0..8 for both hands. front0..8 are front-hand/thumb overlay masks for Claude's held-prop compositor: draw the matching front mask above the composited prop for the active hand and gripKey. They are not part of Rive beauty."
+  }
+}
