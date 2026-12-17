@@ -767,6 +767,23 @@
      ]
     },
     {
+     "id": "d.lean",
+     "actor": "duck",
+     "start": {
+      "atMs": 7600
+     },
+     "durationMs": 2200,
+     "action": "react",
+     "overrides": [
+      {
+       "channel": "bodyLean",
+       "value": 0.7,
+       "easeInMs": 500,
+       "easeOutMs": 600
+      }
+     ]
+    },
+    {
      "id": "d.turn",
      "actor": "duck",
      "start": {
@@ -916,9 +933,9 @@
      "id": "k.buzz",
      "actor": "koala",
      "start": {
-      "atMs": 30500
+      "atMs": 30950
      },
-     "durationMs": 4200,
+     "durationMs": 3750,
      "action": "hold_focus",
      "target": {
       "kind": "point",

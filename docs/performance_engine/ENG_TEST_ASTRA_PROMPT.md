@@ -2,7 +2,7 @@
 
 This is the gate before Episode 1 scene production. Todd passes or fails it from your render. Everything in it is free: a code-drawn plate, a pencil drawn in code, espeak stand-in voices and a synthesized buzz. Nothing is final art or casting.
 
-Beats (full script: https://claude.ai/artifact/D62MQJobAhejzSXfMpY1Q5):
+Beats (full script, no sign-in needed: docs/performance_engine/ENG_TEST_SCRIPT.md):
 - 0-14 s: Dozlo sits at the easel and draws a leaf outline with the pencil in his right paw. The pencil line must appear under the pencil tip.
 - 5-10 s: Dippa waddles in from the right, spots the feather, brows up, leans in. "Ooh!"
 - 10-20 s: Dippa and Dozlo talk. Dozlo finishes the stroke, slow-blinks, looks up, small head tilt.
