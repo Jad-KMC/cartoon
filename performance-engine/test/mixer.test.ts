@@ -201,8 +201,13 @@ test('production mode lowers nothing that is not verified, and says what it skip
   const s = sameLook();
   s.performances = [];
   const p = plan(s, {fps: 30, hz: 12, adapters: adapters(), mode: 'production', mixer: true}).manifest!;
-  assert.ok(p.acting!.skipped.koala!.includes('gazeX'));
-  for (const x of p.actors.koala!.samples) assert.equal('gazeX' in x.data || 'lidL' in x.data, false);
+  // headTurn and bodyLean are still proposed on both rigs; gaze, lids and brows are verified (Dec 16).
+  for (const a of ['koala', 'duck'] as const) {
+    assert.ok(p.acting!.skipped[a]!.includes('headTurn') && p.acting!.skipped[a]!.includes('bodyLean'));
+    assert.ok(!p.acting!.skipped[a]!.includes('gazeX') && !p.acting!.skipped[a]!.includes('lidL'));
+    for (const x of p.actors[a]!.samples) assert.equal('headTurn' in x.data || 'bodyLean' in x.data, false);
+    assert.ok(p.actors[a]!.samples.every(x => 'gazeX' in x.data && 'lidL' in x.data));
+  }
 });
 
 test('the mixer leaves the legacy route alone', () => {

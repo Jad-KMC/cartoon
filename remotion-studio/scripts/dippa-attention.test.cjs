@@ -71,7 +71,7 @@ assert.ok(leftward.data.farPupilX < 0 && leftward.data.nearPupilX < 0, 'looks sc
 assert.ok(duck.some(s => s.data.lidL === 20), 'automatic blink reaches the closed arc');
 // Dozlo goes through his own adapter: no semantic gaze reaches his rig, and he stays in the right view.
 for (const s of probe.actors.koala.samples) assert.ok(!('gazeX' in s.data) && s.data.headYaw === 1);
-// Production mode accepts only verified controls: an explicit gaze request is refused until Todd
-// signs off a native render of an engine-planned shot.
-assert.throws(() => planScene(perf, 30, 12, 'production'), /E_UNSUPPORTED.*gazeX is wired on duck/);
+// Verified after Todd approved the native probe (a33abda): production lowers the same data as probe.
+const prod = planScene(perf, 30, 12, 'production');
+assert.deepEqual(prod.actors.duck.samples.map(s => s.data), probe.actors.duck.samples.map(s => s.data));
 console.log(`Dippa attention: ${cases.length} make_frame cases match (worst ${worst.toExponential(1)}), mirror, bypass, legacy and probe manifests passed`);

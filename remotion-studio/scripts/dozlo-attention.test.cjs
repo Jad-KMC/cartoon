@@ -59,5 +59,9 @@ for (const hz of [12, 30]) {
 assert.throws(() => planScene(scene([k(0,'three_quarter','sleepy'), k(2,'front','sleepy')]), 30, 12, 'probe'), /sleepy/);
 assert.throws(() => planScene({id:'legacy-front', title:'t', durationSec:2, background:'',
   characters:{koala:[k(0,'front')], duck:[{sec:0, x:1000, y:660, locomotion:'idle_stand'}]}}, 30, 12), /performance route/);
-assert.throws(() => planScene(scene([k(0,'three_quarter'), k(2,'front')]), 30, 12, 'production'), /E_UNSUPPORTED.*koala/);
+{ // Verified (a33abda): production plans the drawn turn exactly like probe.
+  const sc = scene([k(0,'three_quarter'), k(2,'front'), k(4,'three_quarter')]);
+  assert.deepEqual(planScene(sc, 30, 12, 'production').actors.koala.samples.map(s => s.data),
+    planScene(sc, 30, 12, 'probe').actors.koala.samples.map(s => s.data));
+}
 console.log(`Dozlo attention: ${cases.length} pose() cases match (worst ${worst.toExponential(1)}), viewer, mirror, bypass and drawn swaps under closed lids at 12 and 30 Hz passed`);
