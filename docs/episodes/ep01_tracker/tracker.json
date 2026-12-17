@@ -2026,15 +2026,15 @@
       "title": "Falling / drifting leaf",
       "who": "—",
       "priority": "P4",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         4
       ],
-      "where": "remotion-studio/src/components/",
-      "next": "Build in Remotion / compositing layer.",
-      "notes": "",
-      "owner": "",
-      "updated": "2026-12-15"
+      "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/driftingLeaf.ts · src/components/world/fx/DriftingLeafFx.tsx · docs/world-kit-previews/fx-preview.mp4",
+      "next": "Claude wires evaluateWorldFx into gaze/head tracking (move H15); swap placeholder SVG for red_leaf prop sprite when delivered.",
+      "notes": "Brief 3 Part B: deterministic sway & slow turn from seed, settles on exact end point at endSec; uses spritePath when provided.",
+      "owner": "Gemini",
+      "updated": "2026-12-17"
     },
     {
       "id": "FX-BUTTERFLY",
@@ -2042,15 +2042,15 @@
       "title": "Butterfly flight",
       "who": "—",
       "priority": "P4",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         9
       ],
-      "where": "remotion-studio/src/components/",
-      "next": "Build in Remotion / compositing layer.",
-      "notes": "",
-      "owner": "",
-      "updated": "2026-12-15"
+      "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/butterfly.ts · src/components/world/fx/ButterflyFx.tsx · docs/world-kit-previews/fx-preview.mp4",
+      "next": "Claude wires evaluateWorldFx into gaze/head tracking (move H15); optionally swap code-drawn yellow wings for butterfly prop frames later.",
+      "notes": "Brief 3 Part B: deterministic waypoint flight, ~6 Hz wing open/close cycle, landing holds, and circular orbits.",
+      "owner": "Gemini",
+      "updated": "2026-12-17"
     },
     {
       "id": "FX-BEE",
@@ -2074,17 +2074,17 @@
       "title": "Water droplets, splashes, shake spray, nose drip, puddle ring",
       "who": "—",
       "priority": "P4",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         5,
         7,
         11
       ],
-      "where": "remotion-studio/src/components/",
-      "next": "Build in Remotion / compositing layer.",
-      "notes": "",
-      "owner": "",
-      "updated": "2026-12-15"
+      "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/ripple.ts · drop.ts · src/components/world/fx/ · docs/world-kit-previews/fx-preview.mp4",
+      "next": "Claude wires evaluateWorldFx and plate water masks into scenes 5, 7, and 11.",
+      "notes": "Brief 3 Part B: deterministic expanding/fading elliptical water ripple (with optional water mask clipping) and gravity-accelerated falling drop + splash burst.",
+      "owner": "Gemini",
+      "updated": "2026-12-17"
     },
     {
       "id": "FX-SATCHEL",
@@ -2752,6 +2752,12 @@
       "who": "Claude · thread \"List every move Episode 1 needs\"",
       "did": "Todd approved Dippa's new waddle (move A1 passed; P-WADDLE done).",
       "next": "Astra's remaining section 6 clips; Gemini brief 3 Part B."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 3 Part B (Remotion tracked effects)",
+      "did": "Built deterministic tracked world FX on gemini/remotion-fx: pure state modules (driftingLeaf, butterfly, ripple, drop + evaluateWorldFx dispatcher), Remotion SVG/sprite components + WorldFxLayer, optional EpisodeScene.worldFx hook, FxPreview composition + rendered docs/world-kit-previews/fx-preview.mp4, and fx.test.cjs. typecheck, test:plates, test:fx, and test:rig all pass.",
+      "next": "Todd reviews and merges Part B PR; resume Brief 2 Phase 2 art (hollow_int) once image-gen quota resets."
     }
   ]
 }
