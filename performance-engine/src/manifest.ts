@@ -69,6 +69,8 @@ export interface FrameManifest {
   handoffs: Handoff[];
   /** Logical owner of each independently drawn prop at 0 ms (performance route; null = the world). */
   propOwners?: Record<string, ActorId | null>;
+  /** Which hand holds each tracked prop over time (mixer scenes only); the compositor reads the matching socket. */
+  propHands?: import('./mixer').PropHands;
   /** Present only when the layer mixer ran: versions and settings behind the continuous channels. */
   acting?: MixResult['acting'] & {skipped: Partial<Record<ActorId, string[]>>};
   passes: Pass[];
@@ -138,6 +140,7 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
     handoffs: resolved?.handoffs ?? [], passes: [], actors: {},
   };
   if (resolved && scene.propOwners) manifest.propOwners = {...scene.propOwners};
+  if (mixed && Object.keys(mixed.propHands).length) manifest.propHands = mixed.propHands;
   if (mixed) manifest.acting = {...mixed.acting, skipped: Object.fromEntries(Object.entries(mixed.actors).map(([a, c]) => [a, c!.skipped]))};
 
   for (const actor of actors) {

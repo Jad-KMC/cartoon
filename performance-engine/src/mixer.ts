@@ -67,6 +67,22 @@ export interface MixResult {
   diagnostics: Diagnostic[];
   /** What the manifest records so a render can be traced to its acting settings. */
   acting: {mixerVersion: number; personaDigest: string; randomAlgorithm: string; variation: number};
+  /** Which hand holds each tracked prop, from each time on (initial owners hold in R). */
+  propHands: PropHands;
+}
+
+export type PropHands = Record<string, Array<{ms: number; actor: ActorId | null; side: 'R' | 'L'}>>;
+const handSide = (e: {action: string; side?: 'L' | 'R'}): 'R' | 'L' => e.action === 'draw_stroke' ? 'R' : (e.side ?? 'R');
+
+/** Initial owners hold in R; a recipient holds in the hand of its reach, give or draw_stroke active at transfer. */
+export function propHandsOf(scene: PerformanceScene, resolved: Resolved): PropHands {
+  const out: PropHands = {};
+  for (const [prop, owner] of Object.entries(scene.propOwners ?? {})) out[prop] = [{ms: 0, actor: owner, side: 'R'}];
+  for (const h of [...resolved.handoffs].sort((a, b) => a.transferMs - b.transferMs || a.event.localeCompare(b.event))) {
+    const reaching = resolved.events.filter(e => e.actor === h.to && HAND_ACTIONS.has(e.action) && e.startMs <= h.transferMs && h.transferMs <= e.endMs).at(-1);
+    (out[h.prop] ??= []).push({ms: h.transferMs, actor: h.to, side: reaching ? handSide(reaching) : 'R'});
+  }
+  return out;
 }
 
 const smooth = (p: number) => p <= 0 ? 0 : p >= 1 ? 1 : p * p * (3 - 2 * p);
@@ -140,6 +156,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
   const diagnostics: Diagnostic[] = [];
   const actors: Partial<Record<ActorId, ActorCurves>> = {};
   const durationMs = resolved.durationMs;
+  const propHands = propHandsOf(scene, resolved);
 
   const anchorWorld = (actor: ActorId, anchor: keyof typeof ANCHORS['koala'], ms: number) =>
     localToWorld(ANCHORS[actor][anchor], placementAt(scene.characters[actor], ms), foot(actor, contract));
@@ -335,21 +352,14 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
 
     // --- Hands (ENG-IK): reach targets in rig-local artboard px, weight eased in and out, grip keys.
     // reach and give use their side; draw_stroke draws with R. Targets follow moving actors and props.
-    const sideOf = (e: ResolvedEvent): 'R' | 'L' => e.action === 'draw_stroke' ? 'R' : (e.side ?? 'R');
+    const sideOf = handSide;
     const placeAt = (ms: number) => placementAt(scene.characters[actor], ms);
-    // Which hand holds each prop: initial owners hold in R; a recipient holds in the side reaching at transfer.
-    const holdChanges: Array<{ms: number; prop: string; owner: ActorId | null; side: 'R' | 'L'}> = [];
-    for (const [prop, owner] of Object.entries(scene.propOwners ?? {})) holdChanges.push({ms: -1, prop, owner, side: 'R'});
-    for (const h of resolved.handoffs) {
-      const reaching = handEvents.filter(e => e.startMs <= h.transferMs && h.transferMs <= e.endMs).at(-1);
-      holdChanges.push({ms: h.transferMs, prop: h.prop, owner: h.to, side: h.to === actor && reaching ? sideOf(reaching) : 'R'});
-      if (h.to === actor) mark(h.transferMs, 'transfer:' + h.event);
-    }
-    holdChanges.sort((a, b) => a.ms - b.ms);
+    const holdChanges = Object.entries(propHands).flatMap(([prop, list]) => list.map(c => ({...c, prop}))).sort((a, b) => a.ms - b.ms);
+    for (const h of resolved.handoffs) if (h.to === actor) mark(h.transferMs, 'transfer:' + h.event);
     const holdsOn = (side: 'R' | 'L', ms: number) => {
-      const owner = new Map<string, {owner: ActorId | null; side: 'R' | 'L'}>();
-      for (const c of holdChanges) if (c.ms <= ms) owner.set(c.prop, {owner: c.owner, side: c.side});
-      return [...owner.values()].some(o => o.owner === actor && o.side === side);
+      const owner = new Map<string, {actor: ActorId | null; side: 'R' | 'L'}>();
+      for (const c of holdChanges) if (c.ms <= ms) owner.set(c.prop, {actor: c.actor, side: c.side});
+      return [...owner.values()].some(o => o.actor === actor && o.side === side);
     };
     const contactFor = (ms: number) => resolved.handoffs.some(h => h.to === actor && h.contactMs <= ms && ms < h.transferMs);
     const hands = {} as Record<'R' | 'L', {weight: Track; target: (ms: number) => Point | undefined; grip: (ms: number) => number}>;
@@ -481,7 +491,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     for (let ms = 0; ms < durationMs; ms += 10) valueAt(ms);
     actors[actor] = curves;
   }
-  return {actors, diagnostics, acting: {mixerVersion: MIXER_VERSION, personaDigest: personaDigest(personas), randomAlgorithm: RANDOM_ALGORITHM, variation}};
+  return {actors, diagnostics, propHands, acting: {mixerVersion: MIXER_VERSION, personaDigest: personaDigest(personas), randomAlgorithm: RANDOM_ALGORITHM, variation}};
 }
 
 /** Digest of a whole curve set sampled every `stepMs`, for determinism checks. */

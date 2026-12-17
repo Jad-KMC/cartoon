@@ -62,6 +62,12 @@ export interface SceneProp {
   spritePath: string; // relative to public/assets/, e.g. "props/learning_nature/blue_feather.png"
   zIndex?: number;
   keyframes: PropKeyframe[];
+  /** Sprite size in px (needed to hold it: rotation and grip points are in sprite px). */
+  size?: [number, number];
+  /** Performance route: the sprite point (px) each character holds. Default: the sprite centre. */
+  grips?: Partial<Record<CharacterId, [number, number]>>;
+  /** Performance route, props never handed off: sprite +x angle (rad) relative to the grip socket. */
+  holdAngle?: number;
 }
 
 export interface DialogueLine {
