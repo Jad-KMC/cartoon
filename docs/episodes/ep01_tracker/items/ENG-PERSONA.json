@@ -1,0 +1,33 @@
+{
+  "id": "ENG-PERSONA",
+  "track": "eng",
+  "title": "Personality profiles: Dozlo slow and deliberate, Dippa quick and bouncy (reused every episode)",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "performance-engine/src/persona.ts",
+  "next": "Todd judges personality from native motion (with and without sound) once the controls are wired.",
+  "notes": "Dozlo: deliberate, delayed surprise, never boring or sleepy. Dippa: eager, immediate bounce, restless idle. BLOCKED (Todd, Dec 15): personality expansion waits for native probes A and B. Dec 16: versioned profiles. Dozlo: 220 ms reaction, slow head (620 ms), no overshoot, slower blinks/breath, smaller face. Dippa: 80 ms reaction, fast head (260 ms) with overshoot, frequent blinks and eye darts, bigger face. Face presets (happy, curious, surprised, thinking, disappointed, worried, sleepy, giggle) as sliders, proposed.",
+  "owner": "",
+  "updated": "2026-12-16",
+  "lead": "Claude",
+  "depends": [
+    "ENG-PROBE-XFER"
+  ],
+  "order": 440
+}

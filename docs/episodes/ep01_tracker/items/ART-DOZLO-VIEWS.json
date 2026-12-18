@@ -1,0 +1,21 @@
+{
+  "id": "ART-DOZLO-VIEWS",
+  "track": "p3",
+  "title": "Dozlo art: front, side and rear 3/4 body parts; mirror check for the opposite 3/4",
+  "who": "Dozlo",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    4,
+    5,
+    11,
+    13
+  ],
+  "where": "",
+  "next": "Gemini, brief docs/handoffs/gemini/2-move-list-art.md step 5.",
+  "notes": "Art only; Astra rigs it afterwards. Feeds P3-FRONT, P3-SIDE, P3-REAR34, P3-OPP34 for Dozlo (move list V1-V4).",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 780
+}

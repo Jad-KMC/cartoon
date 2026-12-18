@@ -1,0 +1,17 @@
+{
+  "id": "P3-REAR34",
+  "track": "p3",
+  "title": "Rear three-quarter view",
+  "who": "Both",
+  "priority": "P3",
+  "status": "todo",
+  "scenes": [
+    4
+  ],
+  "where": "",
+  "next": "Plan per docs/multi_angle_rig_plan.md.",
+  "notes": "Dippa turning in a circle.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 730
+}

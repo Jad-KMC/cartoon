@@ -1,0 +1,18 @@
+{
+  "id": "P-DABBLE",
+  "track": "existing",
+  "title": "Dabble (tail up, beak down)",
+  "who": "Dippa",
+  "priority": "have",
+  "status": "blocked",
+  "scenes": [
+    5,
+    7
+  ],
+  "where": "production/pip c214db2 · rive-projects/duck/scene.rml · remotion-studio/src/episodes/moves/P-DABBLE.json · docs/native/probe-round/moves/P-DABBLE.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films a reference video, then Astra/Claude correct and rerender.",
+  "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P-DABBLE.mp4; Todd review pending. Dec 18 (Todd review): FAIL — rejected; no specific defect supplied. Todd reference video required.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 190
+}

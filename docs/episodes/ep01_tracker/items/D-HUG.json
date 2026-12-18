@@ -1,0 +1,18 @@
+{
+  "id": "D-HUG",
+  "track": "existing",
+  "title": "Hug (used for the gum tree hug)",
+  "who": "Dozlo",
+  "priority": "have",
+  "status": "blocked",
+  "scenes": [
+    8,
+    13
+  ],
+  "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml · remotion-studio/src/episodes/moves/D-HUG.json · docs/native/probe-round/moves/D-HUG.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films a reference video, then Astra/Claude correct Dozlo’s right hand/wrist orientation and rerender.",
+  "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/D-HUG.mp4; Todd review pending. Dec 18 (Todd review): FAIL — Dozlo anatomical RIGHT hand turned impossibly; correct hand/wrist orientation. Todd reference video required.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 60
+}

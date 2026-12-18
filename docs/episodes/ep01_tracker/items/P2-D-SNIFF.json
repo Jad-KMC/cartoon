@@ -1,0 +1,18 @@
+{
+  "id": "P2-D-SNIFF",
+  "track": "p2",
+  "title": "Sniff and inspect",
+  "who": "Dozlo",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [
+    3,
+    10
+  ],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 490
+}

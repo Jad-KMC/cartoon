@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Claude",
+  "did": "Reach solve (PR 41): hand goals are grip-socket positions aimed through a learned calibration (performance-engine/contract/reach-calibration.json, seeded from Astra's Dec 17 probe). Handoffs put each hand on its own grip of the prop, E_REACH stops out-of-reach plans, capture.cjs re-captures until sockets are within 3 px and saves what it learned, and the compositor blends the prop across the contact window. Docs: docs/performance_engine/REACH_SOLVE.md.",
+  "next": "Astra: capture the hands probe (round 3), commit the updated reach-calibration.json and reach-report.json, render HandsPostureProbe for Todd."
+}

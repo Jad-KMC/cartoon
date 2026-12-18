@@ -1,0 +1,19 @@
+{
+  "id": "ENG-CACHE",
+  "track": "eng",
+  "title": "Render caching + draft/final quality (re-render only changed shots)",
+  "who": "—",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [],
+  "where": "",
+  "next": "Hash each shot's inputs, skip unchanged captures; add a draft preset (low res/fps) and a final preset. Also look at native transparency instead of the black/white pass.",
+  "notes": "Fits with PIPE-RES. Deferred by the final plan; isolated run dirs + manifest identity check prevent stale output now.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "lead": "Claude",
+  "depends": [
+    "ENG-MANIFEST"
+  ],
+  "order": 470
+}

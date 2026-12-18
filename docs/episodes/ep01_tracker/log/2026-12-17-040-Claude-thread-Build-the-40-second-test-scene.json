@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Claude · thread \"Build the 40-second test scene\"",
+  "did": "Built the ENG-TEST scene: code-drawn hollow plate, espeak stand-in voices with audio-derived mouth cues, buzz, drawn pencil line under the tip, EngTest composition, and eng_test.json (Dozlo seated, pencil in R paw, feather taken with L paw and set back; supported give). Plans with no out-of-reach goals; supported gives now close the giver hand at pickup and free the recipient hand at set-down; held feather turns over 300 ms at pickup and set-down. Script doc updated (right-facing staging, pencil kept, left paw takes).",
+  "next": "Astra renders it (docs/performance_engine/ENG_TEST_ASTRA_PROMPT.md). Not wired yet: Dozlo head turn and tilt (buzz reaction is eyes only)."
+}

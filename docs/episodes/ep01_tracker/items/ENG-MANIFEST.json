@@ -1,0 +1,31 @@
+{
+  "id": "ENG-MANIFEST",
+  "track": "eng",
+  "title": "Frame manifest: one record of native samples, commands, sockets and ownership shared by capture, RivePuppet and PropTransfer",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "branch claude/project-thread-aert2r (PR C) · performance-engine/src/manifest.ts, passes.ts, results.ts · remotion-studio/src/lib/rig.ts, scripts/capture.cjs, src/components/CaptureManifest.tsx · example: performance-engine/fixtures/results/handoff/ (MOCK)",
+  "next": "Astra: Mac integration. Run npm run test:rig and a real capture on the candidate pipeline; produce per-pass native results (gripR/gripL sockets + calibration revision) in the results v1 shape. Native controls stay unverified until Todd reviews the evidence.",
+  "notes": "Final plan PR C (starts alongside PR A). Legacy commands, filenames, ownership lookups and event boundaries must stay byte-identical; add a new-only fixture with an off-grid change; per-actor pass order for handoffs (donor measured before recipient compiled). Dec 15: legacy route byte-identical to fb18c1a (samples, data, command bytes, filenames, frame lookup, ownership lookups), tested against the pipeline's own code; 1090 ms off-grid fixture shows from frame 33 where the old lookup shows 1083 ms; hidden events reported. Capture passes ordered by dependency so props can pass either way (Todd, Dec 15); overlapping opposite transfers rejected. Finding: the repo starter ep01_woods_colors.json uses side view + gaze, which fb18c1a bind() refuses. Dec 15 (PR C, Astra accepted the manifest v1 shape and per-pass results): capture preflight, command selection, RivePuppet, PropTransfer and ownership now read one manifest; matches fb18c1a on 4 legacy scenes (2,820 actor-frames) against the independent oracle, plus the 1090 ms off-grid boundary end to end. Recipient passes start at the first sample at or after approachStartMs; native history replays from 0. Per-pass results are validated before any lookup (version, planId, scene, actor, pass, sample id, finite sockets, calibration, duplicates, stale donor digest, mock flag). Remotion bundles with no Node modules. Production capture accepts verified controls only. Later Dec 15: Astra's native handoff probe (contacts.json, test input only, wrapped as mock) runs through the 30 fps reader: world grips reproduce the native contact errors (max 1.18 px), one logical owner every frame, transfer shows from frame 65. Fixed propPose to switch owner on the displayed sample time, matching ownership. Matte and ownership passes are asserted to receive identical command streams. production-qa.sh left as on main for Astra's Bash 3.2 fix.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "lead": "Claude",
+  "depends": [],
+  "order": 370
+}

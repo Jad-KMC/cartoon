@@ -1,0 +1,20 @@
+{
+  "id": "P1-TWOHAND",
+  "track": "p1",
+  "title": "Two-handed object handling",
+  "who": "Dozlo",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    3,
+    6,
+    7,
+    12
+  ],
+  "where": "",
+  "next": "New Dozlo pose: board, net, bark.",
+  "notes": "Dozlo can sit and lean. Two-hand contact still requires section 4 sockets and a separate handling pass.",
+  "owner": "",
+  "updated": "2026-12-17",
+  "order": 330
+}

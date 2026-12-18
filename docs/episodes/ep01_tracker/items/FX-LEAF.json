@@ -1,0 +1,17 @@
+{
+  "id": "FX-LEAF",
+  "track": "fx",
+  "title": "Falling / drifting leaf",
+  "who": "—",
+  "priority": "P4",
+  "status": "built",
+  "scenes": [
+    4
+  ],
+  "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/driftingLeaf.ts · src/components/world/fx/DriftingLeafFx.tsx · docs/world-kit-previews/fx-preview.mp4",
+  "next": "Looks can track it: target {kind:\"fx\", id} with mixer.gazeLock (H15, probe-only). Astra probe in GazeBreathProbe; Todd review.",
+  "notes": "Brief 3 Part B: deterministic sway & slow turn from seed, settles on exact end point at endSec; uses spritePath when provided.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "order": 970
+}

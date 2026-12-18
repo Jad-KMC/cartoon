@@ -1,0 +1,29 @@
+{
+  "id": "PREP-ANIMATIC",
+  "track": "prep",
+  "title": "Timed animatic",
+  "who": "—",
+  "priority": "P1",
+  "status": "built",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "gemini/ep01-animatic · remotion-studio/src/episodes/animatic/ep01_animatic.json · src/components/animatic/AnimaticComposition.tsx · docs/world-kit-previews/ep01-animatic.mp4",
+  "next": "Todd watches ep01-animatic.mp4 (9:17, 960x540) to judge pacing and scenes 5–7 length.",
+  "notes": "Watch with a real 2-year-old before trimming 5-7. Brief 4 Part B: 13 timed scenes on world-kit plates/marks, grey stand-in silhouettes, Brief 3 Part B worldFx, move-ID labels, captions, and scratch audio; animatic.test.cjs passes.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "order": 1160
+}

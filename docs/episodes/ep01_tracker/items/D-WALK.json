@@ -1,0 +1,21 @@
+{
+  "id": "D-WALK",
+  "track": "existing",
+  "title": "Calm walk",
+  "who": "Dozlo",
+  "priority": "have",
+  "status": "blocked",
+  "scenes": [
+    2,
+    3,
+    4,
+    10,
+    11
+  ],
+  "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml · remotion-studio/src/episodes/moves/D-WALK.json · docs/native/probe-round/moves/D-WALK.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films a reference video, then Astra/Claude correct and rerender.",
+  "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/D-WALK.mp4; Todd review pending. Dec 18 (Todd review): FAIL — rejected; no specific defect supplied. Todd reference video required.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 20
+}

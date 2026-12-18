@@ -1,0 +1,31 @@
+{
+  "id": "ENG-SCHEMA",
+  "track": "eng",
+  "title": "Acting instruction schema (action, target, emotion, intensity, gesture, duration, seed) on top of the episode JSON",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/schema.ts, fixtures/ · gemini/path-copy (A14 walk path copy: performance-engine/src/path-copy.ts, remotion-studio/src/episodes/path_copy_probe.json)",
+  "next": "Agree contract channel names and the minimum manifest format with Astra; then extend the schema only for controls the probes verify.",
+  "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout. Dec 15: give accepts approachStartMs (before contact); handoffs keep approach, contact and transfer times separately. Dec 17 (Gemini, gemini/path-copy): added opt-in walk action and path: {copyOf, delayMs, offset?} (A14) with E_PATH_COPY and W_PATH_OVERLAP (< 120 px at scale 0.8) diagnostics, reusing E_FOOT_SLIDE/W_FOOT_SLIDE stride checks; 146 engine tests pass, legacy route byte-identical; probe episode remotion-studio/src/episodes/path_copy_probe.json added for Astra.",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Claude",
+  "depends": [],
+  "order": 350
+}

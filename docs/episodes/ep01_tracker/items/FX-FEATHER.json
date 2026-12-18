@@ -1,0 +1,17 @@
+{
+  "id": "FX-FEATHER",
+  "track": "fx",
+  "title": "Floating feather",
+  "who": "—",
+  "priority": "P4",
+  "status": "todo",
+  "scenes": [
+    11
+  ],
+  "where": "remotion-studio/src/components/",
+  "next": "Build in Remotion / compositing layer.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1040
+}

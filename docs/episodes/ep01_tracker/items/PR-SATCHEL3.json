@@ -1,0 +1,19 @@
+{
+  "id": "PR-SATCHEL3",
+  "track": "props",
+  "title": "Long-handled net, small cup, giant-bowl wooden spoon",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    6,
+    7
+  ],
+  "where": "remotion-studio/public/assets/props/",
+  "next": "Make the sprite and register it with the compositor.",
+  "notes": "pastel_cup.png exists; net and spoon do not. Brief: docs/handoffs/gemini/README.md.",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 920
+}

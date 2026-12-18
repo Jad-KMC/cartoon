@@ -1,0 +1,15 @@
+{
+  "id": "P2-P-BOUNCE",
+  "track": "p2",
+  "title": "Impatient bouncing",
+  "who": "Dippa",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "Not used in Ep 1.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 690
+}

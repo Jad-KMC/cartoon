@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+  "did": "Fixed Astra's PIPE-BIND regression: silent performance scenes rest Dippa at beakPhoneme 7 (approved bill), Dippa dialogue in performance scenes requires speech-curve-2; legacy unchanged. test:rig, speech goldens, attention parity pass.",
+  "next": "Astra re-renders both probes; Todd approves; Claude marks verified."
+}

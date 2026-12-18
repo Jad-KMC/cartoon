@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Claude · thread \"Merge Astra's section 1 and 2 PRs\"",
+  "did": "PIPE-BIND for Dippa: engine lower() hook (performance route only), lowerDippa adapter (gaze -> pupil offsets via kit envelopes, integer lids, brows, browDrop=16), contract duck @87bc981 with gaze/lids/brows wired (not verified), opt-in mixer:true per scene. 576 make_frame parity cases, engine 110 tests, test:rig incl. legacy fb18c1a identity all pass.",
+  "next": "Astra renders one engine-planned Dippa shot natively; Todd looks; Claude marks verified. Dozlo wiring after PR #31 merges."
+}

@@ -15,4 +15,4 @@ rive rive-projects/duck --verify
 ```
 
 ## Episode 1 work
-Before any Episode 1 animation or prep work, read `docs/episodes/ep01_tracker/HANDOFF.md`. Claim items in `tracker.json`, and log your handoff there when you stop.
+Before any Episode 1 animation or prep work, read `docs/episodes/ep01_tracker/HANDOFF.md`. Claim items in `docs/episodes/ep01_tracker/items/<ID>.json` and add a log entry with `python3 scripts/ep01_tracker.py log` when you stop. Never commit the generated `tracker.json` or `STATUS.md`.

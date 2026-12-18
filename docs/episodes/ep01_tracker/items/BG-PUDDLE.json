@@ -1,0 +1,19 @@
+{
+  "id": "BG-PUDDLE",
+  "track": "bg",
+  "title": "Path bend with a still puddle, creek in the distance (plate P06 puddle_bend)",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    10,
+    11
+  ],
+  "where": "gemini/ep01-world-kit-p1-concepts · world-kit/plates/ep01/puddle_bend/concept_v1.png",
+  "next": "Todd reviews Phase 1 concept_v1 (0.000% yellow) before final layers.",
+  "notes": "Split out of BG-TRAIL/BG-CREEK on Dec 17. Zero yellow anywhere (reflection reveal). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; 0.000% yellow passes check_kit.py.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 840
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Astra · astra/dippa-attention",
+  "did": "Todd approved Dippa gaze and blinks on PR #27. Lowered the production brow baseline by 16 source px and corrected a 17 px frontal offset across all 85 painted bill slots. Kept gaze, blink, speech and expression timing. See docs/native/dippa-attention/brows-comparison.png. Todd identified a remaining perspective issue after centering. Added a separate painted front view with 85 speech drawings, preserving the original three-quarter library.",
+  "next": "Todd reviews the new brow height and new frontal bill artwork. Claude should wire browDrop=16 with the other attention inputs in PIPE-BIND and refresh the dashboard from the merged tracker."
+}
