@@ -2,13 +2,11 @@
   "set": "rear_34",
   "view": "rear34",
   "scaleReference": "head_blank_34.png 414x284, torso_stand.png 360x419, sleeve_left.png 148x242",
-  "reuses": [
-    "hand_relaxed.png"
-  ],
+  "reuses": [],
   "parts": [
     {
       "name": "head_rear_34",
-      "file": "parts/head_rear_34.png",
+      "file": "parts/head_rear_34_redo_v2.png",
       "size": [
         414,
         284
@@ -23,112 +21,120 @@
     },
     {
       "name": "torso_rear_34",
-      "file": "parts/torso_rear_34_v2.png",
+      "file": "parts/torso_rear_34_redo_v2.png",
       "size": [
         360,
-        419
+        424
       ],
       "z": 0,
       "pivots": {
         "neck": [
-          180,
+          155,
           56
         ],
         "shoulderL": [
-          52,
-          118
+          70,
+          128
         ],
         "shoulderR": [
-          308,
-          118
+          316,
+          128
         ],
         "hipL": [
-          114,
-          344
+          99,
+          358
         ],
         "hipR": [
-          242,
-          344
+          248,
+          358
         ]
       }
     },
     {
       "name": "sleeve_rear_34_near",
-      "file": "parts/sleeve_rear_34_near.png",
+      "file": "parts/sleeve_rear_34_near_redo_v2.png",
       "size": [
-        148,
-        242
+        118,
+        319
       ],
       "z": 2,
       "pivots": {
-        "shoulderR": [
-          74,
-          48
+        "shoulderL": [
+          69,
+          54
         ],
-        "elbowR": [
-          62,
-          146
+        "elbowL": [
+          45,
+          161
+        ],
+        "wristL": [
+          43,
+          257
         ]
       }
     },
     {
       "name": "sleeve_rear_34_far",
-      "file": "parts/sleeve_rear_34_far.png",
+      "file": "parts/sleeve_rear_34_far_redo_v2.png",
       "size": [
-        148,
-        242
+        104,
+        293
       ],
       "z": -1,
       "pivots": {
-        "shoulderL": [
-          74,
-          48
+        "shoulderR": [
+          39,
+          54
         ],
-        "elbowL": [
-          62,
-          146
+        "elbowR": [
+          65,
+          149
+        ],
+        "wristR": [
+          65,
+          238
         ]
       }
     },
     {
       "name": "leg_rear_34_near",
-      "file": "parts/leg_foot_rear_34_near_v2.png",
+      "file": "parts/leg_rear_34_near_redo_v2.png",
       "size": [
-        148,
-        286
+        163,
+        255
       ],
       "z": -2,
       "pivots": {
-        "hipR": [
+        "hipL": [
           74,
-          26
+          35
         ],
-        "ankleR": [
-          74,
-          248
+        "ankleL": [
+          93,
+          205
         ]
       }
     },
     {
       "name": "leg_rear_34_far",
-      "file": "parts/leg_foot_rear_34_far_v2.png",
+      "file": "parts/leg_rear_34_far_redo_v2.png",
       "size": [
-        148,
-        286
+        183,
+        255
       ],
       "z": -3,
       "pivots": {
-        "hipL": [
-          74,
-          26
+        "hipR": [
+          96,
+          35
         ],
-        "ankleL": [
-          74,
-          248
+        "ankleR": [
+          99,
+          205
         ]
       }
     }
   ],
-  "fitPreview": "fit_preview_v2.png",
-  "notes": "CP8 v2 Dozlo rear three-quarter view walking away toward screen left. Removed buttcheek crease; kept fluffy tail overlapping clean ribbed cardigan hem; seamless one-piece rear legs+feet tuck straight under hem with zero hard belly cutoff line; head aligned with torso angle; sleeves positioned on outer shoulders with wrists tucked inside cuffs."
+  "fitPreview": "fit_preview_redo_v2.png",
+  "notes": "Screen-left rear three-quarter walk. Near is anatomical left. Each sleeve includes its paw. Each leg includes its foot and overlaps the feathered rump. Align matching pivots with torso origin at (150,232)."
 }
