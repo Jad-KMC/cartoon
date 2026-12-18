@@ -22,8 +22,8 @@ Phase 3" at the end of brief 2's order of work; brief 2's steps 3 to 6 are folde
 2. **Generate.** One try per image. Retry only when the image fails a check below, at most twice; after that, flag it
    in the PR instead of trying again. Always attach style references (see "References to attach").
 3. **Cut and fit.** Clean straight alpha, no white or dark fringe, sizes exactly as the main brief says, `@2x` copies
-   for props, state PNGs on the same canvas and grip as the main drawing. Update `props.json` / `plate.json` /
-   `parts.json`, `kit.json` and the contact sheet.
+   for props, state PNGs on the same canvas and grip as the main drawing. Add new props as `props.d/<id>.json`, new sets as
+   `parts.json` with a `"title"` (no `kit.json` edit), and never commit the contact sheet (README, "Avoiding merge conflicts").
 4. **Self-check** before showing Todd (fix or flag every miss):
    - `python3 world-kit/tools/check_kit.py` passes (sizes, alpha fringe, grips inside sprites, yellow share).
    - No letters, numbers, signatures, watermarks; no characters or animals in plates.

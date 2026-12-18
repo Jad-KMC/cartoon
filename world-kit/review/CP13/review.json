@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "id": "creek_bend_wide",
+    "file": "world-kit/plates/ep01/creek_bend/preview.png",
+    "check": "Bank vs shallows, clear sandy gap for blue pebble, sky reflection only, zero yellow, zero characters."
+  },
+  {
+    "n": 2,
+    "id": "creek_bend_portrait",
+    "file": "world-kit/plates/ep01/creek_bend/layers/stage.png",
+    "check": "9:16 portrait crop frames Dozlo bank, Dippa shallows, and river red gum cleanly."
+  },
+  {
+    "n": 3,
+    "id": "water_mask",
+    "file": "world-kit/plates/ep01/creek_bend/masks/water.png",
+    "check": "Water mask traces shoreline and stone gap accurately for sky/cloud reflections."
+  },
+  {
+    "n": 4,
+    "id": "insert_tools_overhead",
+    "file": "world-kit/plates/ep01/creek_bend/inserts/insert_tools_overhead/base.png",
+    "check": "Top-down grass bank (left 2/3) + shallow creek water (right 1/3); no tools baked in."
+  },
+  {
+    "n": 5,
+    "id": "layers_strip",
+    "file": "world-kit/plates/ep01/creek_bend/layers/",
+    "check": "sky opaque; far/mid/front clean alpha cutouts with zero white fringe."
+  }
+]

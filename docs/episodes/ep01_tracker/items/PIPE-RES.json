@@ -4,12 +4,12 @@
   "title": "Resolution test: close-ups at 720, 1440 and 2160",
   "who": "—",
   "priority": "P1",
-  "status": "todo",
+  "status": "built",
   "scenes": [],
-  "where": "remotion-studio/",
-  "next": "Render the same close-ups at all three; compare texture, mesh, face, edges; decide on higher-res source art.",
-  "notes": "Both artboards are 720 × 720. Upscaling can't recover missing detail.",
+  "where": "remotion-studio/ · branch astra/res-and-baseline docs/native/res-and-baseline/res-compare.mp4 and res-compare.png plus resolution-measurements.json",
+  "next": "Todd reviews 720/1440/2160 native closeups and decides higher-res source art/viewport.",
+  "notes": "Both artboards are 720 × 720. Upscaling can't recover missing detail. Section 12 (Dec 18, astra/res-and-baseline): 720/1440/2160 native closeups rendered with comparison video/still and measurements in docs/native/res-and-baseline/; awaiting Todd's review and source art/viewport decision.",
   "owner": "",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "order": 1090
 }

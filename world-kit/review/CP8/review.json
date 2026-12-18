@@ -1,0 +1,38 @@
+[
+  {
+    "n": 1,
+    "id": "head_rear_34",
+    "file": "world-kit/characters/dozlo/rear_34/parts/head_rear_34.png",
+    "check": "Head turns toward screen left with both ear backs visible."
+  },
+  {
+    "n": 2,
+    "id": "torso_rear_34_v2",
+    "file": "world-kit/characters/dozlo/rear_34/parts/torso_rear_34_v2.png",
+    "check": "Rounded rump flows into both thighs beneath the ribbed hem. Keep the fluffy tail and omit the cheek crease."
+  },
+  {
+    "n": 3,
+    "id": "sleeve_rear_34_near",
+    "file": "world-kit/characters/dozlo/rear_34/parts/sleeve_rear_34_near.png",
+    "check": "Near left sleeve rests over the shoulder with the paw hanging below the cuff."
+  },
+  {
+    "n": 4,
+    "id": "sleeve_rear_34_far",
+    "file": "world-kit/characters/dozlo/rear_34/parts/sleeve_rear_34_far.png",
+    "check": "Far right arm sits behind the torso with a shaded paw visible beside the hip."
+  },
+  {
+    "n": 5,
+    "id": "leg_foot_rear_34_near_v2",
+    "file": "world-kit/characters/dozlo/rear_34/parts/leg_foot_rear_34_near_v2.png",
+    "check": "Left thigh overlaps the rump and continues into the left-pointing foot."
+  },
+  {
+    "n": 6,
+    "id": "leg_foot_rear_34_far_v2",
+    "file": "world-kit/characters/dozlo/rear_34/parts/leg_foot_rear_34_far_v2.png",
+    "check": "Right thigh blends under the tuft and continues into the left-pointing foot."
+  }
+]

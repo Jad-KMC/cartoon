@@ -1,0 +1,58 @@
+[
+  {
+    "rig": "koala",
+    "name": "mouthStretchX",
+    "propertyId": "0:92",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      0.3
+    ],
+    "units": "fractional horizontal scale increase",
+    "sign": "Positive widens",
+    "notes": "Opt-in width of each existing mouth swap; 0.2 = 120% width. No change to vertical scale or phoneme selection."
+  },
+  {
+    "rig": "koala",
+    "name": "mouthStretchY",
+    "propertyId": "0:93",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      0.3
+    ],
+    "units": "fractional vertical scale increase",
+    "sign": "Positive heightens downward",
+    "notes": "Opt-in height of each existing mouth swap; 0.3 = 130% height. The painted top edge is pinned below the nose per mouth asset. Independent from X."
+  },
+  {
+    "rig": "koala",
+    "name": "pinShoulderL",
+    "propertyId": "0:94",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "integer flag",
+    "sign": "1 selects torso-pinned cardigan shoulder",
+    "notes": "Select 1 before the near/left arm reaches up toward the chin; keep active through release. Both cardigan sleeve layers use the torso-pinned mesh profile, and a clipped patch of the existing sweater texture covers the painted armhole even when exposed in transition. 0 returns the original mesh and torso rendering. Cardigan outfit only."
+  },
+  {
+    "rig": "duck",
+    "name": "wingFrontR",
+    "propertyId": "0:92",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "integer flag",
+    "sign": "1 places near soft wing above the bandana",
+    "notes": "Select 1 before chin reach and keep active through release. DrawRules on the near soft wing preserve the approved default layer order at 0."
+  }
+]
