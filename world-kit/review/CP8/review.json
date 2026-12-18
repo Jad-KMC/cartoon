@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "id": "head_rear_34",
+    "file": "world-kit/characters/dozlo/rear_34/parts/head_rear_34.png",
+    "check": "Rear 3/4 head: both fluffy ear backs, crown tuft, zero face/eyes/nose."
+  },
+  {
+    "n": 2,
+    "id": "torso_rear_34",
+    "file": "world-kit/characters/dozlo/rear_34/parts/torso_rear_34.png",
+    "check": "Rear 3/4 cardigan back: continuous fair-isle band, no buttons, tail tuft."
+  },
+  {
+    "n": 3,
+    "id": "sleeve_rear_34_near",
+    "file": "world-kit/characters/dozlo/rear_34/parts/sleeve_rear_34_near.png",
+    "check": "Near right-arm sleeve: knit texture, fair-isle chevron band, ribbed cuff."
+  },
+  {
+    "n": 4,
+    "id": "sleeve_rear_34_far",
+    "file": "world-kit/characters/dozlo/rear_34/parts/sleeve_rear_34_far.png",
+    "check": "Far left-arm sleeve: subtle muted teal for depth, matched cuff."
+  },
+  {
+    "n": 5,
+    "id": "leg_rear_34_near",
+    "file": "world-kit/characters/dozlo/rear_34/parts/leg_rear_34_near.png",
+    "check": "Near leg: slimmer standing taper, alpha-faded bottom (57px ankle)."
+  },
+  {
+    "n": 6,
+    "id": "leg_rear_34_far",
+    "file": "world-kit/characters/dozlo/rear_34/parts/leg_rear_34_far.png",
+    "check": "Far leg: consistent 11% depth shade, clean edge pixels."
+  },
+  {
+    "n": 7,
+    "id": "foot_rear_34_near",
+    "file": "world-kit/characters/dozlo/rear_34/parts/foot_rear_34_near.png",
+    "check": "Near rear foot: heel-facing pointing away left, trimmed cuff (57px ankle)."
+  },
+  {
+    "n": 8,
+    "id": "foot_rear_34_far",
+    "file": "world-kit/characters/dozlo/rear_34/parts/foot_rear_34_far.png",
+    "check": "Far rear foot: matching trimmed profile with subtle 11% depth shade."
+  }
+]

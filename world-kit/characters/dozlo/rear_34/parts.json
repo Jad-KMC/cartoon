@@ -1,0 +1,164 @@
+{
+  "set": "rear_34",
+  "view": "rear34",
+  "scaleReference": "head_blank_34.png 414x284, torso_stand.png 360x419, sleeve_left.png 148x242, leg_left.png 136x228, foot_left.png 118x132",
+  "reuses": [
+    "hand_relaxed.png"
+  ],
+  "parts": [
+    {
+      "name": "head_rear_34",
+      "file": "parts/head_rear_34.png",
+      "size": [
+        414,
+        284
+      ],
+      "z": 1,
+      "pivots": {
+        "neck": [
+          207,
+          250
+        ]
+      }
+    },
+    {
+      "name": "torso_rear_34",
+      "file": "parts/torso_rear_34.png",
+      "size": [
+        360,
+        419
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          180,
+          56
+        ],
+        "shoulderL": [
+          86,
+          130
+        ],
+        "shoulderR": [
+          274,
+          130
+        ],
+        "hipL": [
+          126,
+          342
+        ],
+        "hipR": [
+          228,
+          342
+        ]
+      }
+    },
+    {
+      "name": "sleeve_rear_34_near",
+      "file": "parts/sleeve_rear_34_near.png",
+      "size": [
+        148,
+        242
+      ],
+      "z": 2,
+      "pivots": {
+        "shoulderR": [
+          74,
+          48
+        ],
+        "elbowR": [
+          62,
+          146
+        ]
+      }
+    },
+    {
+      "name": "sleeve_rear_34_far",
+      "file": "parts/sleeve_rear_34_far.png",
+      "size": [
+        148,
+        242
+      ],
+      "z": -1,
+      "pivots": {
+        "shoulderL": [
+          74,
+          48
+        ],
+        "elbowL": [
+          62,
+          146
+        ]
+      }
+    },
+    {
+      "name": "leg_rear_34_near",
+      "file": "parts/leg_rear_34_near.png",
+      "size": [
+        136,
+        228
+      ],
+      "z": -2,
+      "pivots": {
+        "hipR": [
+          78,
+          42
+        ],
+        "kneeR": [
+          78,
+          175
+        ]
+      }
+    },
+    {
+      "name": "leg_rear_34_far",
+      "file": "parts/leg_rear_34_far.png",
+      "size": [
+        136,
+        228
+      ],
+      "z": -4,
+      "pivots": {
+        "hipL": [
+          78,
+          42
+        ],
+        "kneeL": [
+          78,
+          175
+        ]
+      }
+    },
+    {
+      "name": "foot_rear_34_near",
+      "file": "parts/foot_rear_34_near.png",
+      "size": [
+        118,
+        132
+      ],
+      "z": -3,
+      "pivots": {
+        "ankleR": [
+          60,
+          76
+        ]
+      }
+    },
+    {
+      "name": "foot_rear_34_far",
+      "file": "parts/foot_rear_34_far.png",
+      "size": [
+        118,
+        132
+      ],
+      "z": -5,
+      "pivots": {
+        "ankleL": [
+          60,
+          76
+        ]
+      }
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "CP8 Dozlo rear three-quarter view walking away toward screen left (scenes 4 & 11). Back of head with both ear backs and zero face; continuous fair-isle cardigan back with tail tuft; legs alpha-faded over trimmed heel-facing feet with matched 57px ankle width."
+}
