@@ -3,6 +3,7 @@
 // Usage (after npm run build:rig): node scripts/eng-test/plan-check.cjs [src/episodes/eng_test.json]
 const path = require('node:path');
 const {planScene} = require('../../.rig/lib/rig');
+const {checkDrawLineBounds} = require('../../.rig/lib/drawn-line');
 const {plan, format, isError, checkManifest} = require('@wattle/performance-engine');
 const rig = require('../../.rig/lib/rig');
 const file = path.resolve(process.argv[2] ?? path.join(__dirname, '../../src/episodes/eng_test.json'));
@@ -18,6 +19,8 @@ for (const scene of script.scenes) {
   const {diagnostics} = plan(scene, {fps: script.fps, hz: script.steppedCharacterFps ?? 12, adapters: rig.adapters, mode: 'probe', mixer: rig.mixerOptions(scene)});
   for (const d of diagnostics) console.log((isError(d) ? 'ERROR ' : 'warn  ') + format(d));
   if (diagnostics.some(isError)) bad++;
+  const bounds = checkDrawLineBounds(scene);
+  if (!bounds.ok) { console.log('ERROR P7_DRAW_BOUNDS ' + bounds.message); bad++; }
   console.log(scene.id + ': route ' + m.route + ', ' + m.durationFrames + ' frames, handoffs ' + m.handoffs.length + ', diagnostics ' + diagnostics.length);
 }
 process.exit(bad ? 1 : 0);

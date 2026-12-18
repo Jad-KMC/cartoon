@@ -112,6 +112,13 @@ export interface SceneSfx {
  * position on every frame between startMs and endMs from the measured grip socket, so the line
  * always appears under the tip, and reveals it frame by frame.
  */
+export interface BoardRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface DrawLine {
   prop: string;     // the held prop (must be tracked in the plan, with size)
   actor: CharacterId;
@@ -121,6 +128,8 @@ export interface DrawLine {
   color: string;
   width: number;
   zIndex?: number;
+  /** P7: drawing board / paper bounds in world px; DrawnLine clips to it and plan-check fails if > 5% falls outside. */
+  boardRect?: BoardRect;
 }
 
 export interface ScenePlateConfig {

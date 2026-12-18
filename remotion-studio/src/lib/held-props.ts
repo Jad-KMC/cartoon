@@ -59,22 +59,33 @@ export function heldProp(v: ValidatedResults, scene: EpisodeScene, prop: ScenePr
   if (!s) return s;
   const m = v.manifest;
   const t = Math.max(...ACTORS.map(a => sampleAt(m, a as ActorId, frame).ms));
+  const frameMs = frame * 1000 / fps;
   const h = handoffsOf(m, prop.id).find(x => x.support && t >= x.support.pickup.ms && (!x.support.setDown || t < x.support.setDown.ms));
   if (!h?.support) return s;
   let rotation = s.rotation, x = s.x, y = s.y;
-  const up = smooth((t - h.support.pickup.ms) / SUPPORT_TURN_MS);
-  if (up < 1) {
-    // The owner's grip point on the prop, where the prop lies, slides to the measured socket: any residual between the hand
-    // and the grip (an unconverged reach, a closing paw) shows as a short glide, never a jump.
-    rotation = turnBetween(h.support.pickup.rotation, rotation, up);
-    const k = prop.keyframes[0].scale ?? keyScale, p = h.support.pickup, g = s.anchor;
-    const dx = (g[0] - dims[0] / 2) * k, dy = (g[1] - dims[1] / 2) * k;
-    const wx = p.x + dx * Math.cos(p.rotation) - dy * Math.sin(p.rotation), wy = p.y + dx * Math.sin(p.rotation) + dy * Math.cos(p.rotation);
-    x = wx + (s.x - wx) * up; y = wy + (s.y - wy) * up;
+  const contactWindowMs = Math.max(SUPPORT_TURN_MS, h.transferMs - h.contactMs);
+  const blendPose = (p: {x: number; y: number; rotation: number}, wPos: number, wRot: number) => {
+    const rot = turnBetween(p.rotation, rotation, wRot);
+    const k = prop.keyframes[0].scale ?? keyScale, g = s.anchor;
+    const gx = (dims[0] / 2 - g[0]) * k, gy = (dims[1] / 2 - g[1]) * k;
+    const cx1 = x + gx * Math.cos(rotation) - gy * Math.sin(rotation);
+    const cy1 = y + gx * Math.sin(rotation) + gy * Math.cos(rotation);
+    const cx = p.x + (cx1 - p.x) * wPos, cy = p.y + (cy1 - p.y) * wPos;
+    x = cx - (gx * Math.cos(rot) - gy * Math.sin(rot));
+    y = cy - (gx * Math.sin(rot) + gy * Math.cos(rot));
+    rotation = rot;
+  };
+  const upRot = smooth((frameMs - h.support.pickup.ms) / SUPPORT_TURN_MS);
+  const upPos = smooth((frameMs - h.support.pickup.ms) / contactWindowMs);
+  if (upRot < 1 || upPos < 1) {
+    // P3: blend center from world rest pose to socket over the contact window (display-frame time)
+    // and rotation over SUPPORT_TURN_MS, so ownership switch never jumps.
+    blendPose(h.support.pickup, upPos, upRot);
   }
   if (h.support.setDown) {
-    const down = smooth((h.support.setDown.ms - t) / SUPPORT_TURN_MS);
-    if (down < 1) rotation = turnBetween(h.support.setDown.rotation, rotation, down);
+    const downRot = smooth((h.support.setDown.ms - frameMs) / SUPPORT_TURN_MS);
+    const downPos = smooth((h.support.setDown.ms - frameMs) / contactWindowMs);
+    if (downRot < 1 || downPos < 1) blendPose(h.support.setDown, downPos, downRot);
   }
   return {...s, x, y, rotation};
 }
@@ -98,14 +109,15 @@ function heldPropRaw(v: ValidatedResults, scene: EpisodeScene, prop: SceneProp, 
   // (smoothed) socket from the angle at the window's edge, so nothing pops at either edge.
   const h = [...list].sort((a, b) => Math.abs(a.contactMs - t) - Math.abs(b.contactMs - t))[0];
   if (t >= h.contactMs && t < h.transferMs) {
-    // Both hands hold it: the held point slides from the giver's grip on the giver's socket to the
-    // recipient's grip on the recipient's socket across the window, so the switch is continuous
-    // even when the measured hands are not exactly the grip span apart.
+    // P5: both hands hold it: the held point slides smoothly at display-frame time from the giver's
+    // grip on the giver's socket to the recipient's grip on the recipient's socket across the contact
+    // window, so the switch never snaps even on 12 Hz captures or when sockets sit off the grip span.
     const ms = Math.max(t, h.transferMs);
+    const frameMs = frame * 1000 / fps;
     const giver = h.from as CharacterId, taker = h.to as CharacterId;
     const A = socketWorld(v, scene, giver, handFor(m, giver as ActorId, prop.id, h.contactMs), frame, fps);
     const B = socketWorld(v, scene, taker, handFor(m, taker as ActorId, prop.id, ms), frame, fps);
-    const w = smooth((t - h.contactMs) / (h.transferMs - h.contactMs));
+    const w = smooth((frameMs - h.contactMs) / Math.max(1, h.transferMs - h.contactMs));
     const [ga, gb] = [grip(prop, giver, dims), grip(prop, taker, dims)];
     return {src: 'assets/' + prop.spritePath, x: A.x + (B.x - A.x) * w, y: A.y + (B.y - A.y) * w,
       rotation: contactRotation(v, scene, prop, dims, h, frame, fps), scaleX: keyScale, scaleY: keyScale,

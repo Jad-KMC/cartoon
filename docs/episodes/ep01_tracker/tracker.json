@@ -1083,11 +1083,11 @@
         8,
         12
       ],
-      "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md",
+      "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md · gemini/contact-props (B11/B13 contact, P3/P5 held-props blend, P7 DrawnLine clip + plan-check)",
       "next": "Todd reviews native reach. Claude retains the production adapter.",
-      "notes": "Both right chains followed moving donors in the probe. Measured 0, 0.5, 1 and release against live idle with independent left influence. Dec 16 (astra/grips, PR 36): Native reach controls reachRX/RY/reachRWeight and reachLX/LY/reachLWeight implemented on both production rigs with per-actor neutrals from scene.rml. Built pending Todd review; walking reach and release also passed.",
+      "notes": "Both right chains followed moving donors in the probe. Measured 0, 0.5, 1 and release against live idle with independent left influence. Dec 16 (astra/grips, PR 36): Native reach controls reachRX/RY/reachRWeight and reachLX/LY/reachLWeight implemented on both production rigs with per-actor neutrals from scene.rml. Built pending Todd review; walking reach and release also passed. Dec 17 (Gemini, gemini/contact-props): added B11/B13 contact performance (contact: {target, holdMs}, 150 ms ease in/out, E_REACH reuse, <= 3 px slide on REACH_CALIBRATION), P3/P5 display-frame contact-window blends in held-props.ts (<= 6 px/frame on hands-round2), and P7 DrawnLine boardRect clipping + > 5% outside plan-check failure.",
       "owner": "",
-      "updated": "2026-12-16",
+      "updated": "2026-12-17",
       "lead": "Astra + Claude",
       "depends": [
         "ENG-PROBE-XFER"
@@ -2806,6 +2806,12 @@
       "who": "Gemini · brief 5 (A14 path copy)",
       "did": "Added opt-in walk action and path: {copyOf, delayMs, offset?} in performance-engine (src/path-copy.ts, schema.ts, mixer.ts, manifest.ts, diagnostics.ts), with E_PATH_COPY and W_PATH_OVERLAP (< 120 px at scale 0.8) diagnostics and reused E_FOOT_SLIDE/W_FOOT_SLIDE stride checks. Added test/path-copy.test.ts (146/146 tests pass, legacy oracle byte-identical) and remotion-studio/src/episodes/path_copy_probe.json (4.5 s, Dippa copies Dozlo walk with 600 ms delay).",
       "next": "Todd reviews and merges PR; Astra renders remotion-studio/src/episodes/path_copy_probe.json."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 6 (B11/B13 contact & P3/P5/P7 props)",
+      "did": "Implemented B11/B13 contact in performance-engine (schema.ts, mixer.ts, test/contact.test.ts: 150 ms ease in/out, E_REACH reuse, <= 3 px slide on REACH_CALIBRATION), fixed P3 pickup jump and P5 handoff snap in remotion-studio/src/lib/held-props.ts (<= 6 px/frame on hands-round2), and implemented P7 DrawnLine boardRect clipping + > 5% plan-check failure (DrawnLine.tsx, drawn-line.ts, plan-check.cjs, eng_test.json). Added scripts/contact-props.test.cjs to test:rig.",
+      "next": "Todd reviews and merges PR."
     }
   ]
 }
