@@ -1,0 +1,365 @@
+{
+  "episodeNumber": 0,
+  "title": "Capture timing probe: Dozlo and Dippa gesture timing",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "dozlo_timing",
+      "title": "Dozlo: three consecutive gesture windows with sit_down at 7.2s",
+      "durationSec": 10,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": {
+        "calm": true
+      },
+      "performanceVersion": 1,
+      "seed": 23,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 960,
+            "y": 780,
+            "scale": 1.0,
+            "locomotion": "idle_stand"
+          },
+          {
+            "sec": 7.2,
+            "x": 960,
+            "y": 780,
+            "scale": 1.0,
+            "locomotion": "sit_down"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": -500,
+            "y": 780,
+            "scale": 1.0,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "dozlo.g1",
+          "actor": "koala",
+          "start": {
+            "atMs": 0
+          },
+          "durationMs": 3300,
+          "action": "gesture",
+          "overrides": [
+            {
+              "channel": "gazeX",
+              "value": 0.45,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "gazeY",
+              "value": 0.3,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "bodyLean",
+              "value": 0.28,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRX",
+              "value": 462,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRY",
+              "value": 499,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRWeight",
+              "value": 0.7,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            }
+          ]
+        },
+        {
+          "id": "dozlo.g2",
+          "actor": "koala",
+          "start": {
+            "atMs": 3300
+          },
+          "durationMs": 3300,
+          "action": "gesture",
+          "overrides": [
+            {
+              "channel": "gazeX",
+              "value": -0.45,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "gazeY",
+              "value": -0.3,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "bodyLean",
+              "value": -0.28,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRX",
+              "value": 438,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRY",
+              "value": 481,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRWeight",
+              "value": 0.7,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            }
+          ]
+        },
+        {
+          "id": "dozlo.g3",
+          "actor": "koala",
+          "start": {
+            "atMs": 6600
+          },
+          "durationMs": 3400,
+          "action": "gesture",
+          "overrides": [
+            {
+              "channel": "gazeX",
+              "value": 0.32,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "gazeY",
+              "value": -0.38,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "bodyLean",
+              "value": 0.2,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRX",
+              "value": 438,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRY",
+              "value": 499,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRWeight",
+              "value": 0.7,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dippa_timing",
+      "title": "Dippa: three consecutive gesture windows (tailWag one-shot pending Claude)",
+      "durationSec": 10,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": {
+        "calm": true
+      },
+      "performanceVersion": 1,
+      "seed": 23,
+      "characters": {
+        "duck": [
+          {
+            "sec": 0,
+            "x": 960,
+            "y": 780,
+            "scale": 1.0,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "koala": [
+          {
+            "sec": 0,
+            "x": -500,
+            "y": 780,
+            "scale": 1.0,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "dippa.g1",
+          "actor": "duck",
+          "start": {
+            "atMs": 0
+          },
+          "durationMs": 3300,
+          "action": "gesture",
+          "overrides": [
+            {
+              "channel": "gazeX",
+              "value": -0.45,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "gazeY",
+              "value": -0.3,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "bodyLean",
+              "value": 0.28,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRX",
+              "value": 438,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRY",
+              "value": 481,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRWeight",
+              "value": 0.7,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            }
+          ]
+        },
+        {
+          "id": "dippa.g2",
+          "actor": "duck",
+          "start": {
+            "atMs": 3300
+          },
+          "durationMs": 3300,
+          "action": "gesture",
+          "overrides": [
+            {
+              "channel": "gazeX",
+              "value": 0.45,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "gazeY",
+              "value": 0.32,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "bodyLean",
+              "value": -0.28,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRX",
+              "value": 462,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRY",
+              "value": 499,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRWeight",
+              "value": 0.7,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            }
+          ]
+        },
+        {
+          "id": "dippa.g3",
+          "actor": "duck",
+          "start": {
+            "atMs": 6600
+          },
+          "durationMs": 3400,
+          "action": "gesture",
+          "overrides": [
+            {
+              "channel": "gazeX",
+              "value": -0.3,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "gazeY",
+              "value": 0.38,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "bodyLean",
+              "value": 0.2,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRX",
+              "value": 462,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRY",
+              "value": 481,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            },
+            {
+              "channel": "reachRWeight",
+              "value": 0.7,
+              "easeInMs": 1100,
+              "easeOutMs": 1100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
