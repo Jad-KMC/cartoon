@@ -4,18 +4,18 @@
   "title": "Dozlo art: front, side and rear 3/4 body parts; mirror check for the opposite 3/4",
   "who": "Dozlo",
   "priority": "P1",
-  "status": "todo",
+  "status": "partial",
   "scenes": [
     4,
     5,
     11,
     13
   ],
-  "where": "",
-  "next": "Gemini, brief docs/handoffs/gemini/2-move-list-art.md step 5.",
-  "notes": "Art only; Astra rigs it afterwards. Feeds P3-FRONT, P3-SIDE, P3-REAR34, P3-OPP34 for Dozlo (move list V1-V4).",
-  "owner": "",
-  "updated": "2026-12-17",
+  "where": "gemini/ep01-world-kit-cp6-dozlo-front · world-kit/characters/dozlo/{mirror_check.png,front/} · world-kit/review/CP6/",
+  "next": "Todd reviews CP6 (mirror_check verdict + Dozlo front) via world-kit/review/CP6/review.png; next is CP7 (Dozlo side) and CP8 (Dozlo rear_34).",
+  "notes": "CP6 built (60 cr): mirror_check.png (verdict: mirroring works cleanly, no V1 repaint needed) + Dozlo front set (torso_front, sleeve_front_left/right, leg_front_left/right, foot_front_left/right, parts.json, fit_preview.png). Extended check_kit.py and kit.json for dozloSets. CP7 (side) and CP8 (rear_34) pending.",
+  "owner": "Gemini",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 780
 }

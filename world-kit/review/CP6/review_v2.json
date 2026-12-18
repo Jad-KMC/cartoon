@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "id": "torso_front",
+    "file": "world-kit/characters/dozlo/front/parts/torso_front.png",
+    "check": "Symmetrical teal fair-isle cardigan with 4 buttons down center, open collar, soft lower belly."
+  },
+  {
+    "n": 2,
+    "id": "sleeve_front_left",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_left.png",
+    "check": "Left front sleeve with matching cream zigzag fair-isle band and ribbed cuff."
+  },
+  {
+    "n": 3,
+    "id": "sleeve_front_right",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_right.png",
+    "check": "Right front sleeve symmetrical with left sleeve; fair-isle band lines up with torso."
+  },
+  {
+    "n": 4,
+    "id": "leg_front_left_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_left_v2.png",
+    "check": "Minimal teardrop grey thigh with true transparent alpha-faded bottom (z=-2, blends over ankle)."
+  },
+  {
+    "n": 5,
+    "id": "leg_front_right_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_right_v2.png",
+    "check": "Minimal teardrop grey thigh with true transparent alpha-faded bottom (z=-2, blends over ankle)."
+  },
+  {
+    "n": 6,
+    "id": "foot_front_left_v2",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_left_v2.png",
+    "check": "Clean flat-bottomed 3-toe front koala foot \u2014 NO thumbs, straight ankle sides (z=-3)."
+  },
+  {
+    "n": 7,
+    "id": "foot_front_right_v2",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_right_v2.png",
+    "check": "Clean flat-bottomed 3-toe front koala foot symmetrical with left foot \u2014 NO thumbs (z=-3)."
+  },
+  {
+    "n": 8,
+    "id": "fit_preview_v2",
+    "file": "world-kit/characters/dozlo/front/fit_preview_v2.png",
+    "check": "Hands tucked inside sleeve cuffs (thumbs inward); flat-bottomed feet seamlessly aligned under alpha-faded legs."
+  },
+  {
+    "n": 9,
+    "id": "mirror_check_v2",
+    "file": "world-kit/characters/dozlo/mirror_check_v2.png",
+    "check": "Exact scene.rml feet (both pointing right via foot_right.png), leg over foot, hands tucked in cuffs."
+  }
+]

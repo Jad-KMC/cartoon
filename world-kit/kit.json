@@ -66,5 +66,12 @@
       "title": "Side profile, bare",
       "path": "characters/dippa/side/parts.json"
     }
+  ],
+  "dozloSets": [
+    {
+      "set": "front",
+      "title": "Dozlo front, straight on",
+      "path": "characters/dozlo/front/parts.json"
+    }
   ]
 }
