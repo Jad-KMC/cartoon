@@ -11,10 +11,10 @@
     11,
     13
   ],
-  "where": "gemini/ep01-world-kit-cp8-dozlo-rear34 · world-kit/characters/dozlo/{mirror_check.png,front/,rear_34/} · world-kit/review/{CP6,CP8}/ (CP7 in PR #88)",
-  "next": "Todd reviews CP8 (Dozlo rear_34) via world-kit/review/CP8/review.png; next is CP9 (mail-slot eye).",
-  "notes": "CP6 merged (60 cr). CP7 passed in PR #88 (60 cr + 0-cr v2 continuous-outline leg/foot fix). CP8 built (60 cr, 5x2K, 0 retries): Dozlo rear_34 walking away toward screen left (head_rear_34 ear backs + zero face, torso_rear_34 continuous fair-isle back + tail tuft, sleeve_rear_34_near/far, leg_rear_34_near/far alpha-faded, foot_rear_34_near/far trimmed heel-facing with matched 57px ankle width, parts.json, fit_preview.png, review/CP8/).",
-  "owner": "Gemini",
+  "where": "astra/dozlo-rear34 · docs/native/dozlo-rear34/VERDICT.md · world-kit/characters/dozlo/{front,side,rear_34}/",
+  "next": "Supply the opaque rear pelvis and matching two rear upper-thigh/leg-foot parts specified in Astra 13 VERDICT.md; recheck opposing ±20° joints, then resume native integration.",
+  "notes": "CP6 merged (60 cr). CP7 passed in PR #88 (60 cr + 0-cr v2 continuous-outline leg/foot fix). CP8 built (60 cr, 5x2K, 0 retries): Dozlo rear_34 walking away toward screen left (head_rear_34 ear backs + zero face, torso_rear_34 continuous fair-isle back + tail tuft, sleeve_rear_34_near/far, leg_rear_34_near/far alpha-faded, foot_rear_34_near/far trimmed heel-facing with matched 57px ankle width, parts.json, fit_preview.png, review/CP8/). Dec 18 (Astra 13): judged all three CP8 attempts newest first. Redo head and sweater retained, sleeve/paw pair shortened and registered, leg/foot pair shortened and cropped using native thigh alpha. Static v3 fit reads as Dozlo from behind at trail distance; real walk remains blocked because upper hip flap/seam or open crotch appears at opposite ±20° swings. PR #91 was already merged on main. No new AI art or rig changes.",
+  "owner": "",
   "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 780

@@ -8,9 +8,9 @@
   "scenes": [
     4
   ],
-  "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
-  "next": "Gemini removes the detached fragment at bottom left of Dippa rear torso that is masked in the fit preview; then resume Dippa rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md. Dozlo views wait for Gemini CP6-CP8.",
-  "notes": "Dippa turning in a circle. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific finding: rear torso contains a detached fragment bottom left masked in the fit preview. Blocked on art defects; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
+  "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md; astra/dozlo-rear34 · docs/native/dozlo-rear34/VERDICT.md",
+  "next": "Dippa: remove the detached rear torso fragment per section 10. Dozlo: supply the opaque rear pelvis and matching two leg/foot cuts per section 13; then Astra validates native view=3 and walk/turn clips.",
+  "notes": "Dippa turning in a circle. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific finding: rear torso contains a detached fragment bottom left masked in the fit preview. Blocked on art defects; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8. Dec 18 (Astra 13): Dozlo CP8 reviewed and salvaged into v3 static fit. Head, cardigan and shortened sleeves can be reused. Opposing leg swings expose missing rear pelvis/upper-thigh art; native integration, moving walk-away clip and transition remain blocked.",
   "owner": "",
   "updated": "2026-12-18",
   "order": 730
