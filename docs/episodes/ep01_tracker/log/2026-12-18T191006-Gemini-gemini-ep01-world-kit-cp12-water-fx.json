@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-18",
+  "who": "Gemini · gemini/ep01-world-kit-cp12-water-fx",
+  "did": "CP11 approved by Todd (PR-SATCHEL3, PR-BRANCH, PR-FEATHER, FX-BEE -> done). CP12 water_fx built: drop_s, drop_m, splash_1..3, ring, spray_1..3 (1x + @2x RGBA, white-matted straight alpha, props.json, review.png/review.json). 9 x nano-banana-2 1K = 72 cr (+1 timed-out retry 8 cr = 80 cr / ~/bin/zsh.40). check_kit.py passed.",
+  "next": "Todd pass/redo on CP12 PR; Track B (CP10-CP12 + net_v2) complete!"
+}

@@ -12,8 +12,8 @@
   ],
   "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/ripple.ts · drop.ts · src/components/world/fx/ · docs/world-kit-previews/fx-preview.mp4",
   "next": "Claude wires evaluateWorldFx and plate water masks into scenes 5, 7, and 11.",
-  "notes": "Brief 3 Part B: deterministic expanding/fading elliptical water ripple (with optional water mask clipping) and gravity-accelerated falling drop + splash burst.",
+  "notes": "Brief 3 Part B: deterministic expanding/fading elliptical water ripple (with optional water mask clipping) and gravity-accelerated falling drop + splash burst. CP12 painted art built: world-kit/props/ep01/water_{drop_s,drop_m,splash_1,splash_2,splash_3,ring,spray_1,spray_2,spray_3}.png (+ @2x, white-matted straight alpha); review: world-kit/review/CP12/review.png.",
   "owner": "Gemini",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "order": 1000
 }
