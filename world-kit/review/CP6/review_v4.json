@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "id": "torso_front",
+    "file": "world-kit/characters/dozlo/front/parts/torso_front.png",
+    "check": "Symmetrical teal fair-isle cardigan with 4 buttons down center."
+  },
+  {
+    "n": 2,
+    "id": "sleeve_front_left",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_left.png",
+    "check": "Left front sleeve with fair-isle band aligned to torso."
+  },
+  {
+    "n": 3,
+    "id": "sleeve_front_right",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_right.png",
+    "check": "Right front sleeve symmetrical with left sleeve."
+  },
+  {
+    "n": 4,
+    "id": "hand_front_left",
+    "file": "world-kit/characters/dozlo/front/parts/hand_front_left.png",
+    "check": "New straight-on front hand: thumb in front, glimpse of fingers behind, straight wrist."
+  },
+  {
+    "n": 5,
+    "id": "hand_front_right",
+    "file": "world-kit/characters/dozlo/front/parts/hand_front_right.png",
+    "check": "New straight-on front hand symmetrical with left hand."
+  },
+  {
+    "n": 6,
+    "id": "leg_front_left_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_left_v2.png",
+    "check": "Minimal teardrop grey thigh with alpha-faded bottom (z=-2)."
+  },
+  {
+    "n": 7,
+    "id": "leg_front_right_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_right_v2.png",
+    "check": "Minimal teardrop grey thigh symmetrical with left leg (z=-2)."
+  },
+  {
+    "n": 8,
+    "id": "foot_front_left_v3",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_left_v3.png",
+    "check": "Flat-bottomed 3-toe front koala foot width-matched flush to leg (z=-3)."
+  },
+  {
+    "n": 9,
+    "id": "foot_front_right_v3",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_right_v3.png",
+    "check": "Flat-bottomed 3-toe front koala foot width-matched flush to leg (z=-3)."
+  },
+  {
+    "n": 10,
+    "id": "fit_preview_v4",
+    "file": "world-kit/characters/dozlo/front/fit_preview_v4.png",
+    "check": "Straight-on front hands (thumb forward, glimpse of fingers behind) inside cuffs; flush ankles."
+  },
+  {
+    "n": 11,
+    "id": "mirror_check_v4",
+    "file": "world-kit/characters/dozlo/mirror_check_v4.png",
+    "check": "Hands cleanly centered inside cuffs (zero wrist poking onto cardigan); flush ankles."
+  }
+]
