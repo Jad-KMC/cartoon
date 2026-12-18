@@ -826,11 +826,11 @@
         12,
         13
       ],
-      "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/schema.ts, fixtures/",
+      "where": "PR 10 · branch claude/project-thread-aert2r b1e7fd4 · performance-engine/src/schema.ts, fixtures/ · gemini/path-copy (A14 walk path copy: performance-engine/src/path-copy.ts, remotion-studio/src/episodes/path_copy_probe.json)",
       "next": "Agree contract channel names and the minimum manifest format with Astra; then extend the schema only for controls the probes verify.",
-      "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout. Dec 15: give accepts approachStartMs (before contact); handoffs keep approach, contact and transfer times separately.",
+      "notes": "Engine = our own TypeScript layer between episode JSON and rig.ts bind(). Pure code, can be built in the cloud. Final plan PR A. With performances absent, every procedural addition (idle, blink) is bypassed so the legacy route is unchanged. Dec 15: schema v1 + validator + timing done; 3 whole-scene fixtures (drawing, interruption, handoff) and 19 failing variants; every fixture is refused in production mode until rig controls are verified. 54 tests pass from a clean checkout. Dec 15: give accepts approachStartMs (before contact); handoffs keep approach, contact and transfer times separately. Dec 17 (Gemini, gemini/path-copy): added opt-in walk action and path: {copyOf, delayMs, offset?} (A14) with E_PATH_COPY and W_PATH_OVERLAP (< 120 px at scale 0.8) diagnostics, reusing E_FOOT_SLIDE/W_FOOT_SLIDE stride checks; 146 engine tests pass, legacy route byte-identical; probe episode remotion-studio/src/episodes/path_copy_probe.json added for Astra.",
       "owner": "",
-      "updated": "2026-12-15",
+      "updated": "2026-12-17",
       "lead": "Claude",
       "depends": []
     },
@@ -2800,6 +2800,12 @@
       "who": "Claude (claude/project-thread-e73kii)",
       "did": "Integrated Astra's capture-timing packet as an opt-in route (engine serializePackets, plan timing 'packet', capture.cjs --timing=packet, packet-fixture.cjs for matte/ownership/socket replays). Wired Dozlo earR/earL (probe only). Script-node RML for the fixture left to Astra (scripts/packet/attach.cjs).",
       "next": "Astra section 7b: attach.cjs + native timed-motion QA with --timing=packet. Todd reviews E9."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 5 (A14 path copy)",
+      "did": "Added opt-in walk action and path: {copyOf, delayMs, offset?} in performance-engine (src/path-copy.ts, schema.ts, mixer.ts, manifest.ts, diagnostics.ts), with E_PATH_COPY and W_PATH_OVERLAP (< 120 px at scale 0.8) diagnostics and reused E_FOOT_SLIDE/W_FOOT_SLIDE stride checks. Added test/path-copy.test.ts (146/146 tests pass, legacy oracle byte-identical) and remotion-studio/src/episodes/path_copy_probe.json (4.5 s, Dippa copies Dozlo walk with 600 ms delay).",
+      "next": "Todd reviews and merges PR; Astra renders remotion-studio/src/episodes/path_copy_probe.json."
     }
   ]
 }

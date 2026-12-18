@@ -15,6 +15,7 @@ import {Pass, planPasses} from './passes';
 import {Handoff, Resolved, hasPerformances, validate} from './schema';
 import {digest} from './hash';
 import {MixResult, MixerOptions, mix, placementAt} from './mixer';
+import {resolvePathCopies} from './path-copy';
 import {ACTORS, ActorId, CharacterKeyframe, DialogueLine, PerformanceScene} from './types';
 
 export const MANIFEST_VERSION = 1;
@@ -222,8 +223,9 @@ export function plan(scene: PerformanceScene, opts: PlanOptions): {manifest?: Fr
   if (mixed && Object.keys(mixed.propHands).length) manifest.propHands = mixed.propHands;
   if (mixed) manifest.acting = {...mixed.acting, skipped: Object.fromEntries(Object.entries(mixed.actors).map(([a, c]) => [a, c!.skipped]))};
 
+  const characters = resolved ? resolvePathCopies(scene, resolved.events) : scene.characters;
   for (const actor of actors) {
-    const keys = scene.characters[actor];
+    const keys = characters[actor];
     // Mandatory boundaries (performance route only), each with its reasons.
     const bounds = new Map<number, string[]>();
     const add = (ms: number, why: string) => {

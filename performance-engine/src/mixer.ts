@@ -17,12 +17,15 @@
 import {CONTRACT, Contract, Mode, capability, foot, meets} from './contract';
 import {Diagnostic} from './diagnostics';
 import {canonical, digest} from './hash';
+import {placementAt, resolvePathCopies} from './path-copy';
 import {ANCHORS, FACE_PRESETS, FaceChannel, PERSONAS, Persona, personaDigest} from './persona';
 import {RANDOM_ALGORITHM, stream} from './random';
 import type {Resolved, ResolvedEvent, Target} from './schema';
-import {Placement, Point, localToWorld, worldToLocal} from './transform';
+import {Point, localToWorld, worldToLocal} from './transform';
 import {REACH_CALIBRATION, ReachCalibration, ReachGoal, aim, beyondReach, postureOf, reachKey} from './reach';
-import {ActorId, CharacterKeyframe, PerformanceScene} from './types';
+import {ActorId, PerformanceScene} from './types';
+
+export {placementAt};
 
 export const MIXER_VERSION = 1;
 const UNLEARNED_PX = 35;
@@ -159,17 +162,6 @@ class Track {
   }
 }
 
-export function placementAt(keys: CharacterKeyframe[], ms: number): Placement {
-  const t = ms / 1000;
-  let i = 0;
-  while (i + 1 < keys.length && keys[i + 1].sec <= t) i++;
-  const a = keys[i], b = keys[i + 1];
-  if (!b || t <= a.sec) return {x: a.x, y: a.y, scale: a.scale, flipX: a.flipX};
-  const p = (t - a.sec) / (b.sec - a.sec);
-  const lerp = (u: number, v: number) => u + (v - u) * p;
-  return {x: lerp(a.x, b.x), y: lerp(a.y, b.y), scale: lerp(a.scale ?? 1, b.scale ?? 1), flipX: a.flipX};
-}
-
 /** A path target's position: Catmull-Rom through its keys (passes through each), held before the first and after the last. */
 export function pathAt(keys: Array<{ms: number; x: number; y: number}>, ms: number): Point {
   if (ms <= keys[0].ms) return {x: keys[0].x, y: keys[0].y};
@@ -216,8 +208,9 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     diagnostics.push({scene: resolved.scene, code: 'E_UNSUPPORTED', field: 'mixer.' + name,
       message: `${name} is probe-only until Astra's native check and Todd's approval.`, fix: 'Render it with --mode=probe.'});
 
+  const characters = resolvePathCopies(scene, resolved.events);
   const anchorWorld = (actor: ActorId, anchor: keyof typeof ANCHORS['koala'], ms: number) =>
-    localToWorld(ANCHORS[actor][anchor], placementAt(scene.characters[actor], ms), foot(actor, contract));
+    localToWorld(ANCHORS[actor][anchor], placementAt(characters[actor], ms), foot(actor, contract));
   const targetWorld = (t: Target, ms: number): Point | undefined => {
     if (t.kind === 'point') return {x: t.x, y: t.y};
     if (t.kind === 'actor') return anchorWorld(t.id, t.anchor, ms);
@@ -234,7 +227,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
   // Feet must not slide: a character only travels while a locomotion with a known stride plays, at that stride's pace.
   const STATIONARY = new Set(['idle_stand', 'seated', 'sit_down', 'stand_up']);
   for (const actor of (['koala', 'duck'] as ActorId[])) {
-    const keys = scene.characters?.[actor] ?? [];
+    const keys = characters?.[actor] ?? [];
     keys.forEach((a, i) => {
       const b = keys[i + 1];
       if (!b || b.sec <= a.sec) return;
@@ -259,7 +252,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
   }
 
   const cal = opts.reach ?? REACH_CALIBRATION;
-  const postureAt = (actor: ActorId, ms: number) => postureOf(scene.characters[actor]?.filter(k => k.sec * 1000 <= ms).at(-1)?.locomotion);
+  const postureAt = (actor: ActorId, ms: number) => postureOf(characters[actor]?.filter(k => k.sec * 1000 <= ms).at(-1)?.locomotion);
 
   // Handoff geometry: when the prop names where each character holds it, the giver presents the
   // midpoint between the two grips at its target, and each hand's goal is its own grip point on
@@ -283,7 +276,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     const k = prop.keyframes.filter(f => f.sec * 1000 <= h.contactMs).at(-1) ?? prop.keyframes[0];
     const scale = k?.scale ?? 1;
     const vx = gf[0] - gt[0], vy = gf[1] - gt[1];
-    const giverRight = placementAt(scene.characters[h.from], h.contactMs).x >= placementAt(scene.characters[h.to], h.contactMs).x;
+    const giverRight = placementAt(characters[h.from], h.contactMs).x >= placementAt(characters[h.to], h.contactMs).x;
     const theta = prop.handoffRotation ?? Math.atan2(0, giverRight ? 1 : -1) - Math.atan2(vy, vx);
     const cx = (gf[0] + gt[0]) / 2, cy = (gf[1] + gt[1]) / 2;
     const off = (g: [number, number]): Point => {
@@ -296,7 +289,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     }
   }
 
-  for (const actor of (['koala', 'duck'] as ActorId[]).filter(a => scene.characters?.[a]?.length)) {
+  for (const actor of (['koala', 'duck'] as ActorId[]).filter(a => characters?.[a]?.length)) {
     const P = personas[actor];
     const rng = (name: string, occurrence: number) => stream({seed: resolved.seed, scene: resolved.scene, actor, stream: name, occurrence});
     const events = resolved.events.filter(e => e.actor === actor).sort((a, b) => a.startMs - b.startMs || a.id.localeCompare(b.id));
@@ -353,7 +346,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       };
       const headIn = viewer ? 0 : smooth((g.intensity - P.headThreshold) / 0.15 + 0.5);
       const bodyIn = viewer ? 0 : smooth((g.intensity - P.bodyThreshold) / 0.15 + 0.5);
-      const facing = (ms: number) => P.facing * (placementAt(scene.characters[actor], ms).flipX ? -1 : 1);
+      const facing = (ms: number) => P.facing * (placementAt(characters[actor], ms).flipX ? -1 : 1);
       const delay = g.kind === 'look_at' ? P.reactionDelayMs : 0;
       const tE = g.start + delay;
       const tH = tE + P.headLagMs, tB = tE + P.bodyLagMs;
@@ -487,7 +480,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     // --- Hands (ENG-IK): reach targets in rig-local artboard px, weight eased in and out, grip keys.
     // reach and give use their side; draw_stroke draws with R. Targets follow moving actors and props.
     const sideOf = handSide;
-    const placeAt = (ms: number) => placementAt(scene.characters[actor], ms);
+    const placeAt = (ms: number) => placementAt(characters[actor], ms);
     const holdChanges = Object.entries(propHands).flatMap(([prop, list]) => list.map(c => ({...c, prop}))).sort((a, b) => a.ms - b.ms);
     for (const h of resolved.handoffs) if (h.to === actor) mark(h.transferMs, 'transfer:' + h.event);
     const holdsOn = (side: 'R' | 'L', ms: number) => {
@@ -571,7 +564,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       if (!lowered.includes(ch)) return 0;
       const cap = capability(actor, ch, contract)!;
       const [lo, hi] = cap.aimRange ?? cap.range ?? [-1, 1];
-      const flip = ch === 'headTurn' && placementAt(scene.characters[actor], ms).flipX ? -1 : 1;
+      const flip = ch === 'headTurn' && placementAt(characters[actor], ms).flipX ? -1 : 1;
       return flip * clamp(flip * value, lo, hi);
     };
     const raw = (ms: number) => {
@@ -715,7 +708,7 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
       }
       if (past > 0.5 && !unreachable.has(id)) {
         unreachable.add(id);
-        const scale = placementAt(scene.characters[actor], ms).scale ?? 1;
+        const scale = placementAt(characters[actor], ms).scale ?? 1;
         // A draft plan warns; anything that will be captured stops here.
         diagnostics.push({scene: resolved.scene, actor, event: src, timeMs: ms, code: mode === 'plan' ? 'W_REACH' : 'E_REACH', field: 'target',
           message: `${actor}'s ${g.side} hand cannot reach its goal at ${ms} ms: ${Math.ceil(past)} px past its reach (${Math.ceil(past * scale)} px on screen).`,
