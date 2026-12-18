@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+  "did": "Rewrote Astra handoffs 4 (grips, reach, sockets) and 5 (sit, lean, pencil) for cold starts: files, sheets, results format, checks, reserved id ranges so both run in parallel.",
+  "next": "Astra sections 4 and 5 in two fresh chats; 5's pencil stroke waits for 4. Claude: pencil sprite, socket-probe wiring into capture.cjs after 4."
+}

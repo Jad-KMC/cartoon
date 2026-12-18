@@ -1,0 +1,19 @@
+{
+  "id": "P2-D-TOOLS",
+  "track": "p2",
+  "title": "Holding long tools",
+  "who": "Dozlo",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [
+    5,
+    6,
+    7
+  ],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "Bark-boat twig, net.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 550
+}

@@ -1,0 +1,73 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P2-P-TILT: Dippa curious head tilt",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P2-P-TILT",
+      "title": "Dippa curious head tilt",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": {
+        "gazeLock": true
+      },
+      "performanceVersion": 1,
+      "seed": 503,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "d.tilt1",
+          "actor": "duck",
+          "start": {
+            "atMs": 400
+          },
+          "durationMs": 1600,
+          "action": "look_at",
+          "target": {
+            "kind": "point",
+            "x": 560,
+            "y": 380
+          },
+          "intensity": 0.8
+        },
+        {
+          "id": "d.tilt2",
+          "actor": "duck",
+          "start": {
+            "atMs": 2100
+          },
+          "durationMs": 1500,
+          "action": "look_at",
+          "target": {
+            "kind": "point",
+            "x": 560,
+            "y": 580
+          },
+          "intensity": 0.8
+        }
+      ]
+    }
+  ]
+}

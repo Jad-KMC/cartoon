@@ -1,0 +1,18 @@
+{
+  "id": "P2-P-TILT",
+  "track": "p2",
+  "title": "Curious head tilt",
+  "who": "Dippa",
+  "priority": "P2",
+  "status": "blocked",
+  "scenes": [
+    5,
+    11
+  ],
+  "where": "production/pip @ bacda74 · rive-projects/duck/scene.rml · docs/production-qa/dippa.md · remotion-studio/src/episodes/moves/P2-P-TILT.json · docs/native/probe-round/moves/P2-P-TILT.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films a reference video, then Astra/Claude make the tilt more dramatic and rerender.",
+  "notes": "Continuous up/down pitch on DuckRigVM. Verified with all three outfits, seven speech indices, blink, emotions and actions. Pitch uses the existing painted pupils and bill. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P2-P-TILT.mp4; Todd review pending. Dec 18 (Todd review): FAIL — needs more dramatic tilt. Todd reference video required.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 630
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-18",
+  "who": "Astra · section 10 (Dippa views)",
+  "did": "Art preflight stopped per Todd; paused before rig changes; all new view controls and clips await integration. Dippa findings: front wing left has stray painted islands at right and bottom; front torso has a cut-flat silhouette at base; rear torso has a detached fragment bottom left masked in the fit preview; side profile head art is absent (only head_blank_34 exists). Approved PR80 satchel layers are input. Set P3-OPP34 partial (approved accessories available, rig integration pending); set P3-FRONT, P3-REAR34, P3-SIDE and P3-TRANS blocked (art defects, profile head missing, transitions wait for view integration). Dozlo views wait for Gemini CP6-CP8. Points to docs/native/dippa-views/CLAUDE_HANDOFF.md.",
+  "next": "Gemini fixes Dippa front wing stray painted islands and front torso cut-flat base, removes the rear torso detached fragment, paints the missing side profile head art, and delivers Dozlo views CP6-CP8; then Astra resumes section 10 rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md."
+}

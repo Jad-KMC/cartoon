@@ -1,0 +1,19 @@
+{
+  "id": "BG-TRAIL",
+  "track": "bg",
+  "title": "Woodland trail: path, fallen log, stone, prickly branch (plate P03 trail)",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    4,
+    11
+  ],
+  "where": "gemini/ep01-world-kit-p1-concepts · world-kit/plates/ep01/trail/concept_v1.png",
+  "next": "Todd reviews Phase 1 concept_v1 (Australian flora, zero red/yellow near stage) before final layers.",
+  "notes": "One flat plate exists. Needs layers, wider overscan and a portrait crop. Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 810
+}

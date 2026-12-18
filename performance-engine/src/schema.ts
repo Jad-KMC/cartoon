@@ -13,8 +13,8 @@ import {ACTORS, ActorId, PerformanceScene} from './types';
 
 export const PERFORMANCE_VERSION = 1;
 
-export type Action = 'look_at' | 'hold_focus' | 'blink' | 'react' | 'gesture' | 'reach' | 'give' | 'draw_stroke' | 'walk';
-export const ACTIONS: readonly Action[] = ['look_at', 'hold_focus', 'blink', 'react', 'gesture', 'reach', 'give', 'draw_stroke', 'walk'];
+export type Action = 'look_at' | 'hold_focus' | 'blink' | 'react' | 'gesture' | 'reach' | 'give' | 'draw_stroke' | 'walk' | 'contact';
+export const ACTIONS: readonly Action[] = ['look_at', 'hold_focus', 'blink', 'react', 'gesture', 'reach', 'give', 'draw_stroke', 'walk', 'contact'];
 
 export type TargetMode = 'snapshot' | 'track';
 export type Target =
@@ -49,6 +49,16 @@ export interface PathCopy {
   offset?: {x?: number; y?: number};
 }
 
+/** B11/B13: a paw/wing resting on another character's anchor or a prop socket and staying put for holdMs. */
+export type ContactTarget =
+  | {kind: 'actor'; id: ActorId; anchor: 'eyes' | 'head' | 'hand' | 'body'}
+  | {kind: 'prop'; id: string; anchor?: string; socket?: string};
+
+export interface Contact {
+  target: ContactTarget;
+  holdMs: number;
+}
+
 export interface Performance {
   support?: SupportedTransfer;
   id: string;
@@ -66,6 +76,8 @@ export interface Performance {
   approachStartMs?: number;
   /** walk only (A14): copy another walk's placement curve delayed by delayMs plus optional offset. */
   path?: PathCopy;
+  /** contact or reach (B11/B13): hold a paw/wing on an actor anchor or prop socket for holdMs (150 ms ease in/out). */
+  contact?: Contact;
   overrides?: Override[];
 }
 
@@ -109,6 +121,7 @@ const IMPLIED: Record<Action, (p: Performance) => string[]> = {
   give: p => p.side ? ['reach' + p.side + 'X', 'reach' + p.side + 'Y', 'reach' + p.side + 'Weight'] : [],
   draw_stroke: () => ['reachRX', 'reachRY', 'reachRWeight', 'gazeX', 'gazeY'],
   walk: () => [],
+  contact: p => { const s = p.side ?? 'R'; return ['reach' + s + 'X', 'reach' + s + 'Y', 'reach' + s + 'Weight']; },
 };
 const NEEDS_TARGET: Action[] = ['look_at', 'hold_focus', 'reach'];
 const MAX_MS = 60 * 60 * 1000;
@@ -116,7 +129,7 @@ const MAX_MS = 60 * 60 * 1000;
 const FIELDS = {
   scene: ['performanceVersion', 'seed', 'markers', 'propOwners', 'performances'],
   marker: ['id', 'atMs'],
-  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'support', 'path', 'overrides'],
+  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'support', 'path', 'contact', 'overrides'],
   override: ['channel', 'value', 'easeInMs', 'easeOutMs'],
   target: {point: ['kind', 'x', 'y', 'mode'], actor: ['kind', 'id', 'anchor', 'mode'], prop: ['kind', 'id', 'socket', 'mode'], viewer: ['kind'], path: ['kind', 'keys'], fx: ['kind', 'id']},
 };
@@ -218,7 +231,7 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
       err({...at, code: 'E_TYPE', field: 'side', message: `${p.action} needs side "L" or "R".`});
 
     // Target.
-    if (NEEDS_TARGET.includes(p.action) && !p.target)
+    if (NEEDS_TARGET.includes(p.action) && !p.target && !(p.action === 'reach' && p.contact))
       err({...at, code: 'E_TARGET', field: 'target', message: `${p.action} needs a target.`});
     if (p.target) {
       const t = p.target as Target;
@@ -309,6 +322,32 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
             if (p.path.offset.y !== undefined && (typeof p.path.offset.y !== 'number' || !Number.isFinite(p.path.offset.y)))
               err({...at, code: 'E_PATH_COPY', field: 'path.offset.y', message: 'path.offset.y must be a finite number (world pixels).', fix: 'Use a finite number for path.offset.y.'});
           }
+        }
+      }
+    }
+
+    // Contact (B11/B13): resting paw/wing on an actor anchor or prop socket for holdMs.
+    if (p.action === 'contact' && !p.contact)
+      err({...at, code: 'E_TARGET', field: 'contact', message: 'contact action needs contact: {target, holdMs}.', fix: 'Add contact: {target: {kind: "actor"|"prop", id, anchor}, holdMs}.'});
+    if (p.contact !== undefined) {
+      if (p.action !== 'contact' && p.action !== 'reach') {
+        err({...at, code: 'E_UNKNOWN_FIELD', field: 'contact', message: `contact belongs to contact or reach performances only (got "${p.action}").`, fix: 'Set action to "contact" or "reach", or remove contact.'});
+      } else if (typeof p.contact !== 'object' || p.contact === null || Array.isArray(p.contact)) {
+        err({...at, code: 'E_TYPE', field: 'contact', message: 'contact must be an object {target, holdMs}.'});
+      } else {
+        extra(p.contact, ['target', 'holdMs'], at);
+        int(p.contact.holdMs, 'contact.holdMs', at, 1);
+        const ct = p.contact.target as ContactTarget | undefined;
+        if (!ct || typeof ct !== 'object' || (ct.kind !== 'actor' && ct.kind !== 'prop')) {
+          err({...at, code: 'E_TARGET', field: 'contact.target', message: 'contact.target must be an actor or prop target.', fix: 'Use {kind: "actor", id, anchor} or {kind: "prop", id, anchor?}.'});
+        } else if (ct.kind === 'actor') {
+          extra(ct, ['kind', 'id', 'anchor'], at);
+          if (ct.id === p.actor) err({...at, code: 'E_TARGET', field: 'contact.target.id', message: 'An actor cannot contact itself.'});
+          else if (!actorsInScene.includes(ct.id)) err({...at, code: 'E_TARGET', field: 'contact.target.id', message: `Contact target actor "${ct.id}" is not in this scene.`});
+          if (!['eyes', 'head', 'hand', 'body'].includes(ct.anchor)) err({...at, code: 'E_TARGET', field: 'contact.target.anchor', message: 'contact.target.anchor must be eyes, head, hand or body.'});
+        } else {
+          extra(ct, ['kind', 'id', 'anchor', 'socket'], at);
+          if (!props.has(ct.id)) err({...at, code: 'E_TARGET', field: 'contact.target.id', message: `Contact target prop "${ct.id}" is not in scene.props.`});
         }
       }
     }
@@ -405,6 +444,8 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
     if (e.approachStartMs !== undefined && e.approachStartMs > e.startMs)
       err({event: e.id, actor: e.actor, timeMs: e.approachStartMs, code: 'E_SPAN', field: 'approachStartMs', message: `approachStartMs (${e.approachStartMs}) is after contact starts (${e.startMs}).`, fix: 'The approach must start at or before contact.'});
     if (e.endMs > durationMs) err({event: e.id, actor: e.actor, timeMs: e.endMs, code: 'E_OUT_OF_SHOT', field: 'durationMs', message: `Ends at ${e.endMs} ms, after the scene ends (${durationMs} ms).`, fix: 'Shorten it, start it earlier, or lengthen the scene.'});
+    if (e.contact && e.startMs + 150 + e.contact.holdMs > durationMs)
+      err({event: e.id, actor: e.actor, timeMs: e.startMs + 150 + e.contact.holdMs, code: 'E_OUT_OF_SHOT', field: 'contact.holdMs', message: `Contact hold ends at ${e.startMs + 150 + e.contact.holdMs} ms, after the scene ends (${durationMs} ms).`, fix: 'Shorten contact.holdMs, start earlier, or lengthen the scene.'});
   }
 
   // Overlapping overrides of one channel on one actor: no array-order tie breaking.

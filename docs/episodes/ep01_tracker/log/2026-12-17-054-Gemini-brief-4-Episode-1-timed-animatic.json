@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Gemini · brief 4 (Episode 1 timed animatic)",
+  "did": "Built Episode 1 scratch voices (141 WAVs, 7.79 MB, make-voices.py with --engine espeak|say fallback + actual measured durations in lines.json) and the full 9:17 timed animatic (ep01_animatic.json, AnimaticComposition.tsx, Ep01Animatic rendered at 960x540 to docs/world-kit-previews/ep01-animatic.mp4, animatic.test.cjs). typecheck, test:plates, test:fx, test:animatic, and test:rig all pass.",
+  "next": "Todd reviews ep01-animatic.mp4 for Episode 1 pacing and merges PR."
+}

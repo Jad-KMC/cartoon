@@ -2,6 +2,8 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { EpisodeComposition } from './components/EpisodeComposition';
 import { AnimaticComposition } from './components/animatic/AnimaticComposition';
+import { MoveReel } from './components/MoveReel';
+import { MOVE_REEL_FPS, MOVE_REEL_TOTAL_FRAMES } from './episodes/moves';
 import { PlatePreview, PLATE_PREVIEW_SEC_PER_PLATE } from './components/world/PlatePreview';
 import { FxPreview, FX_PREVIEW_SEG_COUNT, FX_PREVIEW_SEG_SEC } from './components/world/FxPreview';
 import { getAllPlateData } from './components/world/WorldPlate';
@@ -85,6 +87,14 @@ export const RemotionRoot: React.FC = () => {
         width={ep01Animatic.width}
         height={ep01Animatic.height}
         defaultProps={{ script: ep01Animatic }}
+      />
+      <Composition
+        id="MoveReel"
+        component={MoveReel}
+        durationInFrames={Math.max(1, MOVE_REEL_TOTAL_FRAMES)}
+        fps={MOVE_REEL_FPS}
+        width={1920}
+        height={1080}
       />
     </>
   );

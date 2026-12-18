@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Gemini · brief 3 Part B (Remotion tracked effects)",
+  "did": "Built deterministic tracked world FX on gemini/remotion-fx: pure state modules (driftingLeaf, butterfly, ripple, drop + evaluateWorldFx dispatcher), Remotion SVG/sprite components + WorldFxLayer, optional EpisodeScene.worldFx hook, FxPreview composition + rendered docs/world-kit-previews/fx-preview.mp4, and fx.test.cjs. typecheck, test:plates, test:fx, and test:rig all pass.",
+  "next": "Todd reviews and merges Part B PR; resume Brief 2 Phase 2 art (hollow_int) once image-gen quota resets."
+}

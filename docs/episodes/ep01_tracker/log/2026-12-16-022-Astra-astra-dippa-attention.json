@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Astra · astra/dippa-attention",
+  "did": "Wired Dippa production attention into rive-projects/duck: native number properties farPupilX/farPupilY/nearPupilX/nearPupilY/lidR/lidL/browR/browL (0:50..57) driving layered kit eyes, vector apertures, 20-step lids, closed arc and brows. Documented the probe envelope algorithm, gaze domain, viewer (+0.35, 0), giggle/legacy-blink bypass and neutral legacy path in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74; 884/884 review frames identical on cold replay. Closed the five Dippa-side rows as partial pending Todd review and Claude bind().",
+  "next": "Todd reviews Dippa attention clips; Claude wires Dippa attention controls in rig.ts bind() (PIPE-BIND); Astra sections 3+ continue Dozlo production rig/attention. No dashboard access from this run, so Claude refreshes the visual tracker from tracker.json."
+}

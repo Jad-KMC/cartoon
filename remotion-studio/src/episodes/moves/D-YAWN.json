@@ -1,0 +1,57 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe D-YAWN: Dozlo yawn",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "D-YAWN",
+      "title": "Dozlo yawn",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 108,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "yawn": false
+          },
+          {
+            "sec": 0.8,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "yawn": true
+          },
+          {
+            "sec": 3,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "yawn": false
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": []
+    }
+  ]
+}

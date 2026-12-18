@@ -1,0 +1,19 @@
+{
+  "id": "FX-CONTACT",
+  "track": "fx",
+  "title": "Character contact and attachment (Dippa on Dozlo's head, leaning)",
+  "who": "—",
+  "priority": "P4",
+  "status": "todo",
+  "scenes": [
+    9,
+    10,
+    13
+  ],
+  "where": "remotion-studio/src/components/",
+  "next": "Build in Remotion / compositing layer.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1050
+}

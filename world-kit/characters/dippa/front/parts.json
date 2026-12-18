@@ -1,0 +1,214 @@
+{
+  "set": "front",
+  "view": "front",
+  "scaleReference": "head_blank_34.png width 296, torso_naked_34.png width 332",
+  "reuses": [
+    "foot_flat_front.png"
+  ],
+  "parts": [
+    {
+      "name": "bandana_front_view_back",
+      "file": "parts/bandana_front_view_back.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": -3,
+      "pivots": {
+        "bandanaAnchor": [
+          175,
+          95
+        ]
+      }
+    },
+    {
+      "name": "satchel_front_view_back",
+      "file": "parts/satchel_front_view_back.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": -2,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "leg_front_left",
+      "file": "parts/leg_front_left_v2.png",
+      "size": [
+        110,
+        130
+      ],
+      "z": -1,
+      "pivots": {
+        "hip": [
+          55,
+          18
+        ],
+        "ankle": [
+          55,
+          108
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "hipL"
+      }
+    },
+    {
+      "name": "leg_front_right",
+      "file": "parts/leg_front_right_v2.png",
+      "size": [
+        110,
+        130
+      ],
+      "z": -1,
+      "pivots": {
+        "hip": [
+          55,
+          18
+        ],
+        "ankle": [
+          55,
+          108
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "hipR"
+      }
+    },
+    {
+      "name": "torso_front",
+      "file": "parts/torso_front_v2.png",
+      "size": [
+        332,
+        469
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          166,
+          36
+        ],
+        "shoulderL": [
+          82,
+          160
+        ],
+        "shoulderR": [
+          250,
+          160
+        ],
+        "hipL": [
+          118,
+          420
+        ],
+        "hipR": [
+          214,
+          420
+        ],
+        "bandanaAnchor": [
+          166,
+          90
+        ],
+        "satchelAnchor": [
+          202,
+          255
+        ]
+      }
+    },
+    {
+      "name": "wing_front_left",
+      "file": "parts/wing_front_left_v2.png",
+      "size": [
+        130,
+        224
+      ],
+      "z": 1,
+      "pivots": {
+        "shoulder": [
+          88,
+          32
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "shoulderL"
+      }
+    },
+    {
+      "name": "wing_front_right",
+      "file": "parts/wing_front_right.png",
+      "size": [
+        130,
+        224
+      ],
+      "z": 1,
+      "pivots": {
+        "shoulder": [
+          42,
+          32
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "shoulderR"
+      }
+    },
+    {
+      "name": "satchel_front_view_front",
+      "file": "parts/satchel_front_view_front.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 2,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "bandana_front_view_front",
+      "file": "parts/bandana_front_view_front.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": 3,
+      "pivots": {
+        "bandanaAnchor": [
+          175,
+          95
+        ]
+      }
+    },
+    {
+      "name": "head_front",
+      "file": "parts/head_front.png",
+      "size": [
+        296,
+        298
+      ],
+      "z": 4,
+      "pivots": {
+        "neck": [
+          148,
+          268
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "neck"
+      }
+    }
+  ],
+  "fitPreview": "fit_preview_v2.png",
+  "notes": "Right shoulder to anatomical left hip. Angled flap on screen right. Align both satchelAnchor pivots to the torso satchelAnchor. v2: cleaned detached fragments on wing_front_left_v2 (pivot [88,32]); rounded lower belly contour on torso_front_v2 overlapping hipL [118,420] and hipR [214,420]; tapered/color-matched leg_front_left_v2 & leg_front_right_v2 over foot_flat_front.png (ankle [55,108]). satchelState (check, open, bulge) is 34L-only (world-kit/characters/dippa/satchel_states/); this alternate view preserves the approved #80 closed satchel layers."
+}

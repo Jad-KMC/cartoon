@@ -1,0 +1,15 @@
+{
+  "id": "PIPE-RES",
+  "track": "pipe",
+  "title": "Resolution test: close-ups at 720, 1440 and 2160",
+  "who": "—",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [],
+  "where": "remotion-studio/",
+  "next": "Render the same close-ups at all three; compare texture, mesh, face, edges; decide on higher-res source art.",
+  "notes": "Both artboards are 720 × 720. Upscaling can't recover missing detail.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1090
+}

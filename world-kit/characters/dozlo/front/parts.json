@@ -1,0 +1,184 @@
+{
+  "set": "front",
+  "view": "front",
+  "scaleReference": "torso_stand.png 360x419, sleeve_left.png 148x242, leg_left.png 136x228, foot_left.png 118x132",
+  "reuses": [
+    "head_blank_front.png",
+    "dozlo_front_base.png",
+    "dozlo_front_earL.png",
+    "dozlo_front_earR.png",
+    "dozlo_front_nose.png",
+    "hand_relaxed.png"
+  ],
+  "parts": [
+    {
+      "name": "leg_front_left",
+      "file": "parts/leg_front_left_v2.png",
+      "size": [
+        136,
+        228
+      ],
+      "z": -2,
+      "pivots": {
+        "hipL": [
+          68,
+          42
+        ],
+        "kneeL": [
+          68,
+          188
+        ]
+      }
+    },
+    {
+      "name": "leg_front_right",
+      "file": "parts/leg_front_right_v2.png",
+      "size": [
+        136,
+        228
+      ],
+      "z": -2,
+      "pivots": {
+        "hipR": [
+          68,
+          42
+        ],
+        "kneeR": [
+          68,
+          188
+        ]
+      }
+    },
+    {
+      "name": "foot_front_left",
+      "file": "parts/foot_front_left_v4.png",
+      "size": [
+        118,
+        132
+      ],
+      "z": -3,
+      "pivots": {
+        "ankleL": [
+          59,
+          28
+        ]
+      }
+    },
+    {
+      "name": "foot_front_right",
+      "file": "parts/foot_front_right_v4.png",
+      "size": [
+        118,
+        132
+      ],
+      "z": -3,
+      "pivots": {
+        "ankleR": [
+          59,
+          28
+        ]
+      }
+    },
+    {
+      "name": "torso_front",
+      "file": "parts/torso_front.png",
+      "size": [
+        360,
+        419
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          180,
+          38
+        ],
+        "shoulderL": [
+          52,
+          108
+        ],
+        "shoulderR": [
+          308,
+          108
+        ],
+        "hipL": [
+          112,
+          340
+        ],
+        "hipR": [
+          248,
+          340
+        ]
+      }
+    },
+    {
+      "name": "sleeve_front_left",
+      "file": "parts/sleeve_front_left.png",
+      "size": [
+        148,
+        242
+      ],
+      "z": 1,
+      "pivots": {
+        "shoulderL": [
+          96,
+          48
+        ],
+        "elbowL": [
+          62,
+          152
+        ]
+      }
+    },
+    {
+      "name": "sleeve_front_right",
+      "file": "parts/sleeve_front_right.png",
+      "size": [
+        148,
+        242
+      ],
+      "z": 1,
+      "pivots": {
+        "shoulderR": [
+          52,
+          48
+        ],
+        "elbowR": [
+          86,
+          152
+        ]
+      }
+    },
+    {
+      "name": "hand_front_left",
+      "file": "parts/hand_front_left.png",
+      "size": [
+        96,
+        130
+      ],
+      "z": 0.5,
+      "pivots": {
+        "wristL": [
+          48,
+          22
+        ]
+      }
+    },
+    {
+      "name": "hand_front_right",
+      "file": "parts/hand_front_right.png",
+      "size": [
+        96,
+        130
+      ],
+      "z": 0.5,
+      "pivots": {
+        "wristR": [
+          48,
+          22
+        ]
+      }
+    }
+  ],
+  "fitPreview": "fit_preview_v5.png",
+  "notes": "CP6 Dozlo straight-on front body set (scenes 13 goodbye wave, direct looks). Reuses existing front head, ears, nose, and hands from rive-projects/koala/assets/. Cardigan fair-isle band aligns across torso and both sleeves."
+}

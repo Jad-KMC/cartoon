@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Astra (astra/packet-capture)",
+  "did": "Section 7b inserted capture-only ScriptAsset/ScriptedDrawable in attach.cjs and tests passed; both rigs verified 0 errors/warnings. Legacy vs packet timing native evidence: packet zero clock lag, Dozlo sit 18 frames/0.600s vs legacy 3 frames. Isolated rendered idle period 165 frames/5.5s for both standing rigs. Cold replay 3240/3240 PNGs (1200 motion + 2040 existing gaze/breath). Official pinned helper default regression 300/324 (127/127 Dozlo, 173/197 Dippa), exactly 324/324 identical to previous Section 7 scratch; known 24 preexisting Dippa walking differences. Current main helper with existing walk-clock matched 294/324 official hashes. Dippa tailWag at 7.2s blocked by E_UNKNOWN_CHANNEL (contract/adapter). ENG-QA stays partial; ENG-TEST remains paused. See docs/native/packet-capture/CLAUDE_HANDOFF.md (updated 2026-12-17).",
+  "next": "Claude wires the Dippa tailWag cue and resolves the old walk hashes; Todd reviews the clips. Keep packet opt-in."
+}

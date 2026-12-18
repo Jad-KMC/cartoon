@@ -1,0 +1,15 @@
+{
+  "id": "P3-REAR",
+  "track": "p3",
+  "title": "Full rear view",
+  "who": "Both",
+  "priority": "P3",
+  "status": "todo",
+  "scenes": [],
+  "where": "",
+  "next": "Plan per docs/multi_angle_rig_plan.md.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 740
+}

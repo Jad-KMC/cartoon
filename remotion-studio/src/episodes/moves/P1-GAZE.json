@@ -1,0 +1,133 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P1-GAZE: Independent eye gaze: left/right and up/down (both)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P1-GAZE",
+      "title": "Independent eye gaze: left/right and up/down (both)",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": {
+        "gazeLock": true
+      },
+      "performanceVersion": 1,
+      "seed": 301,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.right",
+          "actor": "koala",
+          "start": {
+            "atMs": 300
+          },
+          "durationMs": 1200,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 820,
+            "y": 480
+          },
+          "intensity": 0.35
+        },
+        {
+          "id": "k.up",
+          "actor": "koala",
+          "start": {
+            "atMs": 1600
+          },
+          "durationMs": 1200,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 640,
+            "y": 360
+          },
+          "intensity": 0.35
+        },
+        {
+          "id": "k.down",
+          "actor": "koala",
+          "start": {
+            "atMs": 2900
+          },
+          "durationMs": 1300,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 640,
+            "y": 580
+          },
+          "intensity": 0.35
+        },
+        {
+          "id": "d.left",
+          "actor": "duck",
+          "start": {
+            "atMs": 300
+          },
+          "durationMs": 1200,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 480,
+            "y": 480
+          },
+          "intensity": 0.35
+        },
+        {
+          "id": "d.up",
+          "actor": "duck",
+          "start": {
+            "atMs": 1600
+          },
+          "durationMs": 1200,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 640,
+            "y": 360
+          },
+          "intensity": 0.35
+        },
+        {
+          "id": "d.down",
+          "actor": "duck",
+          "start": {
+            "atMs": 2900
+          },
+          "durationMs": 1300,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 640,
+            "y": 580
+          },
+          "intensity": 0.35
+        }
+      ]
+    }
+  ]
+}

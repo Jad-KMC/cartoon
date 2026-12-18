@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Claude · thread \"Plan finishing the character performance engine\"",
+  "did": "Merged Astra's production Dippa mouth (#24) into #23 keeping both tracker sides. PIPE-PROPS cloud part: logical ownership for many props through any number of handoffs, in every pass's results, plus heldPropPose (110 engine tests, test:rig with a two-prop capture). Wrote self-contained Astra sections 1-5 in docs/handoffs/astra/.",
+  "next": "Todd merges #23 (it contains #24). Astra: sections 1 and 2 in parallel fresh chats. Claude: PIPE-BIND as controls land, props compositor after section 4, test assets."
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "who": "Claude (thread: Track Episode 1 animation and prep)",
+  "did": "Created the tracker from Screenplay 2 and Todd's review sections 6-8. Checked rig branches milo 0795ce1, pip c214db2, pipeline fb18c1a.",
+  "next": "Todd to confirm priorities; then merge production/master-qa and start P1-GAZE."
+}

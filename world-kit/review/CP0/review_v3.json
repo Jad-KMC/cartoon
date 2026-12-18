@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "id": "satchel_open_front_v3",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_open_front_v3.png",
+    "check": "Snug rig strap blended seamlessly into intact X-buckle & unbroken left pouch wall; all flap/rim remnants removed."
+  },
+  {
+    "n": 2,
+    "id": "satchel_bulge_front_v3",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_bulge_front_v3.png",
+    "check": "Intact left canvas pouch wall restored below X-buckle (zero notch/misalignment); snug rig strap and clean top flap edge."
+  },
+  {
+    "n": 3,
+    "id": "satchel_check_v3",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_check_v3.png",
+    "check": "Intact left canvas pouch wall restored below X-buckle (zero notch/misalignment); snug rig strap and clean half-open flap outline."
+  },
+  {
+    "n": 4,
+    "id": "satchel_flap_open_back_v2",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_flap_open_back_v2.png",
+    "check": "Passed in v2 \u2014 clean inner flap underside aligned with satchel_open_front_v3 (z = -1)."
+  },
+  {
+    "n": 5,
+    "id": "fit_preview_v3",
+    "file": "world-kit/characters/dippa/satchel_states/fit_preview_v3.png",
+    "check": "Exact Rive rig transform side-by-side (closed rig vs v3 states); verify snug shoulder wrap and unbroken left pouch walls."
+  }
+]

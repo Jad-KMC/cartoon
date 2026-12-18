@@ -1,0 +1,543 @@
+{
+  "plan": {
+    "moves": 32,
+    "errors": 0,
+    "warnings": [
+      {
+        "id": "P1-GRIP",
+        "code": "W_REACH_UNLEARNED",
+        "message": "Koala R goal at 2050 ms is more than 35 px from either measured koala.R.standing socket; extrapolated aim."
+      }
+    ]
+  },
+  "capture": {
+    "successful": 32,
+    "failed": 0,
+    "validatedNativePasses": 65,
+    "nativePngs": 8130,
+    "timing": "legacy"
+  },
+  "moves": [
+    {
+      "id": "D-BLINK",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-BLINK",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-CROUCH",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-CROUCH",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-FACE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-FACE",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-HUG",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-HUG",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-IDLE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-IDLE",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-POINT",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-POINT",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-REACH",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-REACH",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-WALK",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-WALK",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-WAVE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-WAVE",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "D-YAWN",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "D-YAWN",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "ENG-IK",
+      "exitCode": 0,
+      "warnings": [
+        "WARNING ENG-IK: grip sockets stopped improving (out of reach: stage the characters closer or move the goal); worst 15.9 px."
+      ],
+      "scenes": [
+        {
+          "id": "ENG-IK",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2,
+          "reach": {
+            "round": 2,
+            "checked": 148,
+            "worstPx": 15.948065534938825,
+            "misses": 74,
+            "tolerancePx": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-BLINK",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-BLINK",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-DABBLE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-DABBLE",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-FACE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-FACE",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-FLAP",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-FLAP",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-GIGGLE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-GIGGLE",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-GRAB",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-GRAB",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-HOP",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-HOP",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-IDLE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-IDLE",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-POINT",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-POINT",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P-WAVE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P-WAVE",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P1-ATTACH",
+      "exitCode": 0,
+      "warnings": [
+        "WARNING P1-ATTACH: grip sockets stopped improving (out of reach: stage the characters closer or move the goal); worst 16.4 px."
+      ],
+      "scenes": [
+        {
+          "id": "P1-ATTACH",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2,
+          "reach": {
+            "round": 2,
+            "checked": 160,
+            "worstPx": 16.40608430053082,
+            "misses": 80,
+            "tolerancePx": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-GAZE",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P1-GAZE",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P1-GRIP",
+      "exitCode": 0,
+      "warnings": [
+        "WARNING P1-GRIP: grip sockets stopped improving (out of reach: stage the characters closer or move the goal); worst 27.8 px."
+      ],
+      "scenes": [
+        {
+          "id": "P1-GRIP",
+          "frames": 150,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 300,
+          "passes": 3,
+          "reach": {
+            "round": 2,
+            "checked": 121,
+            "worstPx": 27.825380226236245,
+            "misses": 53,
+            "tolerancePx": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-HEAD",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P1-HEAD",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P1-LEAN",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P1-LEAN",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2,
+          "reach": {
+            "round": 1,
+            "checked": 74,
+            "worstPx": 0.8131007394536054,
+            "misses": 0,
+            "tolerancePx": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P1-SEATED",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P1-SEATED",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P1-SIT",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P1-SIT",
+          "frames": 150,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 300,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P1-VIEWER",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P1-VIEWER",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P2-D-DRAW",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P2-D-DRAW",
+          "frames": 135,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 270,
+          "passes": 2,
+          "reach": {
+            "round": 3,
+            "checked": 92,
+            "worstPx": 2.079638910965093,
+            "misses": 0,
+            "tolerancePx": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P2-D-EARLIFT",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P2-D-EARLIFT",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    },
+    {
+      "id": "P2-P-TILT",
+      "exitCode": 0,
+      "warnings": [],
+      "scenes": [
+        {
+          "id": "P2-P-TILT",
+          "frames": 120,
+          "route": "performance",
+          "mode": "probe",
+          "samples": 240,
+          "passes": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe D-REACH: Dozlo reach, hold and release (feather)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "D-REACH",
+      "title": "Dozlo reach, hold and release (feather)",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 109,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          },
+          {
+            "sec": 0.6,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "reach_grab"
+          },
+          {
+            "sec": 1.6,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "hold_feather"
+          },
+          {
+            "sec": 3,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "release_feather"
+          },
+          {
+            "sec": 3.8,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": []
+    }
+  ]
+}

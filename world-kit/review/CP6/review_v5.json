@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "id": "torso_front",
+    "file": "world-kit/characters/dozlo/front/parts/torso_front.png",
+    "check": "Passed."
+  },
+  {
+    "n": 2,
+    "id": "sleeve_front_left",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_left.png",
+    "check": "Passed."
+  },
+  {
+    "n": 3,
+    "id": "sleeve_front_right",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_right.png",
+    "check": "Passed."
+  },
+  {
+    "n": 4,
+    "id": "hand_front_left",
+    "file": "world-kit/characters/dozlo/front/parts/hand_front_left.png",
+    "check": "Passed."
+  },
+  {
+    "n": 5,
+    "id": "hand_front_right",
+    "file": "world-kit/characters/dozlo/front/parts/hand_front_right.png",
+    "check": "Passed."
+  },
+  {
+    "n": 6,
+    "id": "leg_front_left_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_left_v2.png",
+    "check": "Passed."
+  },
+  {
+    "n": 7,
+    "id": "leg_front_right_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_right_v2.png",
+    "check": "Passed."
+  },
+  {
+    "n": 8,
+    "id": "foot_front_left_v4",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_left_v4.png",
+    "check": "Watercolor koala fur texture & color matched directly to leg_front_left_v2."
+  },
+  {
+    "n": 9,
+    "id": "foot_front_right_v4",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_right_v4.png",
+    "check": "Watercolor koala fur texture & color matched directly to leg_front_right_v2."
+  },
+  {
+    "n": 10,
+    "id": "fit_preview_v5",
+    "file": "world-kit/characters/dozlo/front/fit_preview_v5.png",
+    "check": "Verify seamless watercolor fur texture from legs into both front feet."
+  },
+  {
+    "n": 11,
+    "id": "mirror_check_v4",
+    "file": "world-kit/characters/dozlo/mirror_check_v4.png",
+    "check": "Passed in v4."
+  }
+]

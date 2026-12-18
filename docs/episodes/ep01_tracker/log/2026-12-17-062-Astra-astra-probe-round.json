@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Astra · astra/probe-round",
+  "did": "Part 1 (docs/native/probe-round/CLAUDE_HANDOFF.md): A14 Dippa walk begins 600 ms behind Dozlo as planned but the compositor keeps Dippa at x=290 (32.8 px planted-foot slide); B11 pencil stroke center max 12.53/9.68/3.25 px; B13/P5/P7 feather handoff max center 0.69 px, max corner 1.45 px over 24.6–25.4 s; P3 feather pickup max center 59.80 px, max corner 78.27 px at 20.6 s (fails 6 px target). Added dated notes and Claude next actions to ENG-LAYERS and PIPE-PROPS. Verified all 32 native move captures and 3–5 s MP4s at docs/native/probe-round/moves/<ID>.mp4 plus docs/native/probe-round/MoveReel.mp4; added dated native review notes to all 32 move rows (Todd review pending) and updated REVIEW.md clip links with empty pass/fail cells. Recorded unresolved reach probe worsts ENG-IK 15.9 px, P1-ATTACH 16.4 px, P1-GRIP 27.8 px (plan warned W_REACH_UNLEARNED; koala R goal 2050 ms); P2-D-DRAW reached 2.1 px; P2-D-EARLIFT placeholder.",
+  "next": "Todd reviews MoveReel and the 32 native move clips plus the Part 1 clips. Claude connects resolved A14 placement in EpisodeComposition.tsx, examines the P3 pickup transition at 20.6 s and B11 pencil contact at 1.0 s/7.033 s, preserves the smooth handoff, and resolves the reach probe diagnostics."
+}

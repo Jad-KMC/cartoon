@@ -1,0 +1,20 @@
+{
+  "id": "PIPE-BIND",
+  "track": "pipe",
+  "title": "Allow gaze, head, view angle and hand pose in rig.ts bind()",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [],
+  "where": "remotion-studio/src/lib/dippa-attention.ts (lowerDippa) · remotion-studio/src/lib/rig.ts adapters.lower · performance-engine Adapters.lower hook (src/manifest.ts) · performance-engine/contract/rig-contract.json (duck @87bc981) · remotion-studio/scripts/dippa-attention.test.cjs · tools/native/export_dippa_attention.py · docs/native/dippa-attention/CLAUDE_HANDOFF.md · remotion-studio/src/lib/dozlo-attention.ts (lowerDozlo) · remotion-studio/scripts/dozlo-attention.test.cjs · tools/native/export_dozlo_attention.py · docs/native/dozlo-production/CLAUDE_HANDOFF.md",
+  "next": "Sections 4/5 wired (reach, grips, sockets in capture, posture, lean, head pitch; Dippa head turn). Astra: render remotion-studio/src/episodes/hands_posture_probe.json in probe mode for Todd; then verify.",
+  "notes": "Today it throws on gazeX/gazeY, viewAngle != three_quarter, handPose != relaxed. Claude owns the adapters (final plan). Dec 16: Todd approved Dippa section 2 creative work (gaze, blinks, lower brows and new frontal bill; PR #27 @ 87bc981), so the Dippa attention controls are ready to wire. Dec 16 (Claude, PIPE-BIND Dippa): engine Adapters gets an optional lower() step called only on the performance route (legacy bytes unchanged: 4 legacy scenes still match fb18c1a). rig.ts lowerDippa turns gazeX/gazeY (screen space, mirrored once for flipX) into farPupilX/Y and nearPupilX/Y through the active expression's kit envelope with the sleepy 8 px upward limit, lids 0..1 to integer steps 0..20, brows 1:1, browDrop=16 on every performance-route sample; giggle and legacy blink bypass. 576 parity cases match tools/native/dippa_attention.py make_frame within 5e-7 (viewer gives farPupilX 3.325, nearPupilX 8.05). Contract duck revision moved to 87bc981 with a regenerated inventory; gazeX/gazeY (adapter-owned, nativeProperties listed), lidL/R and browL/R are wired, not verified, so production mode refuses them and probe mode lowers them. Scenes opt into the mixer with mixer:true. headTurn/headYaw not mapped yet. Dec 16 (Claude, PIPE-BIND Dozlo after PR #31): lowerDozlo ports tools/native/dozlo_production.py pose() (384 parity cases within 5e-7; viewer gives farPupilX -2.625, nearPupilX -6.125). Keyframe viewAngle front/three_quarter selects the drawn view (headYaw 0/1) on the performance route; both lids held at 20 within max(one sample + 1 ms, 63 ms) of each swap with 150 ms ease, checked at 12 and 30 Hz; swaps under sleepy or laugh refused; front on the legacy route refused. Contract koala revision 72b2c32 with regenerated inventory; gaze/lids/brows wired, not verified. Dec 16 (Astra found, Claude fixed): silent performance scenes rested Dippa at legacy beakPhoneme 1 (sideways bill); now they rest at 7 (approved frontal bill) and a performance scene where Dippa speaks must set dippaSpeech speech-curve-2. Legacy scenes unchanged. Dec 17 (after a33abda, Todd approved both native probes): contract gazeX/gazeY/lidL/lidR/browL/browR marked verified on duck and koala, so production mode now lowers them. headTurn, headTilt/headPitch, bodyLean, breath, mouthCurve and reach stay proposed.",
+  "owner": "",
+  "updated": "2026-12-16",
+  "lead": "Claude",
+  "depends": [
+    "P1-GAZE",
+    "P1-HEAD"
+  ],
+  "order": 1070
+}

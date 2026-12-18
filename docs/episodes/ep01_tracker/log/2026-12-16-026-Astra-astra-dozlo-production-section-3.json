@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Astra · astra/dozlo-production (section 3)",
+  "did": "Built Dozlo from the approved two-view template with automatic neutral sampling, gaze, integer lids and independent brows. Both rigs verify cleanly. See docs/native/dozlo-production/ for clips, controls and handoff.",
+  "next": "Todd reviews gaze, blink and brows. Claude refreshes the dashboard and wires bind() with the yaw crossing blink. Start section 4 after merge."
+}

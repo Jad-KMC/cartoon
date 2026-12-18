@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Claude · claude/project-thread-tuvxlv",
+  "did": "Engine moves F5 (breath drive on Astra's calm idle base), H7 (gaze lock: eyes carry what the head can't show, gaps bridged, W_GAZE_LOCK check) and H15 (look targets that follow a path or a Gemini world effect via evaluateWorldFx). Contract pinned to Astra's section 6 rig commit 1d243f4 (breath wired on both rigs, Dippa headTurn aimRange 0..1). Probe episode gaze_breath_probe.json + GazeBreathProbe composition; engine 132 tests and test:rig pass. All probe-only.",
+  "next": "Merge PR #56 first, then this PR (#60). Astra renders GazeBreathProbe in probe mode; Todd passes or fails F5, H7, H15. A14 path copy and B11/B13 contact not started."
+}

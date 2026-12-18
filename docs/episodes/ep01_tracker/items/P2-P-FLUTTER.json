@@ -1,0 +1,19 @@
+{
+  "id": "P2-P-FLUTTER",
+  "track": "p2",
+  "title": "Excited full-body flutter",
+  "who": "Dippa",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [
+    9,
+    11,
+    12
+  ],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 660
+}

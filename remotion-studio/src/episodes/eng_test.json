@@ -677,7 +677,13 @@
     ],
     "color": "#5a3a28",
     "width": 5,
-    "zIndex": 12
+    "zIndex": 12,
+    "boardRect": {
+     "x": 565,
+     "y": 455,
+     "width": 190,
+     "height": 120
+    }
    },
    "performances": [
     {

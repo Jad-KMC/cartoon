@@ -1,0 +1,33 @@
+{
+  "id": "ENG-SEED",
+  "track": "eng",
+  "title": "Seeded variation: small idle/gesture differences, same seed = identical render",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "performance-engine/src/random.ts",
+  "next": "Frame-identical native check (two renders, same seed) during ENG-TEST.",
+  "notes": " Dec 16: sha256-mulberry32/v1 streams keyed by seed, scene, actor, stream, occurrence. Tests: same seed identical, new seed changes only idle, variation 0 ignores the seed, reordering performances or adding the other actor's events never rerolls, curves independent of native sample rate.",
+  "owner": "",
+  "updated": "2026-12-16",
+  "lead": "Claude",
+  "depends": [
+    "ENG-SCHEMA"
+  ],
+  "order": 430
+}

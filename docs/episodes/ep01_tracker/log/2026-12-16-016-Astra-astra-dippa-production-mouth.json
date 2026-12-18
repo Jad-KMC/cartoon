@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Astra · astra/dippa-production-mouth",
+  "did": "Merged #22 after Todd approved Samantha. Staged the production/pip duck at bacda74 and added the 36 px exact-rest speech path. Both speech tracks matched 852/852 selections, both cold replays matched and all 197 legacy captures were unchanged. See docs/native/speech/CLAUDE_HANDOFF_2026-12-16_PRODUCTION.md.",
+  "next": "Review #24. Reconcile tracker logs with #23 (viewer gaze, painted blink, transfer and mixer release already approved). Astra: native Dozlo attention. Claude: PIPE-PROPS. Preserve this duck project during branch integration. ENG-TEST remains the gate."
+}
