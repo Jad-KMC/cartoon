@@ -4,14 +4,14 @@
   "title": "Rear three-quarter view",
   "who": "Both",
   "priority": "P3",
-  "status": "todo",
+  "status": "blocked",
   "scenes": [
     4
   ],
-  "where": "",
-  "next": "Plan per docs/multi_angle_rig_plan.md.",
-  "notes": "Dippa turning in a circle.",
+  "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+  "next": "Gemini removes the detached fragment at bottom left of Dippa rear torso that is masked in the fit preview; then resume Dippa rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md. Dozlo views wait for Gemini CP6-CP8.",
+  "notes": "Dippa turning in a circle. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific finding: rear torso contains a detached fragment bottom left masked in the fit preview. Blocked on art defects; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
   "owner": "",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "order": 730
 }

@@ -4,14 +4,14 @@
   "title": "Front-facing view",
   "who": "Both",
   "priority": "P3",
-  "status": "todo",
+  "status": "blocked",
   "scenes": [
     13
   ],
-  "where": "",
-  "next": "Plan per docs/multi_angle_rig_plan.md.",
-  "notes": "Nice for the goodbye.",
+  "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+  "next": "Gemini supplies a corrected Dippa front left wing without stray fragments at right and bottom and fixes the front torso cut-flat silhouette at base; then resume Dippa rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md. Dozlo views wait for Gemini CP6-CP8.",
+  "notes": "Nice for the goodbye. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific findings: front wing left contains stray painted islands at right and bottom; front torso has a cut-flat silhouette at base. Blocked on art defects; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
   "owner": "",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "order": 720
 }
