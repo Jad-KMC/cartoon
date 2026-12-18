@@ -3,48 +3,36 @@
     "n": 1,
     "id": "head_rear_34",
     "file": "world-kit/characters/dozlo/rear_34/parts/head_rear_34.png",
-    "check": "Rear 3/4 head: both fluffy ear backs, crown tuft, zero face/eyes/nose."
+    "check": "Rear head (aligned gently left in fit preview), both ear backs, zero face."
   },
   {
     "n": 2,
-    "id": "torso_rear_34",
-    "file": "world-kit/characters/dozlo/rear_34/parts/torso_rear_34.png",
-    "check": "Rear 3/4 cardigan back: continuous fair-isle band, no buttons, tail tuft."
+    "id": "torso_rear_34_v2",
+    "file": "world-kit/characters/dozlo/rear_34/parts/torso_rear_34_v2.png",
+    "check": "v2: NO buttcheeks! Clean ribbed hem with fluffy tail tuft overlapping lower back."
   },
   {
     "n": 3,
     "id": "sleeve_rear_34_near",
     "file": "world-kit/characters/dozlo/rear_34/parts/sleeve_rear_34_near.png",
-    "check": "Near right-arm sleeve: knit texture, fair-isle chevron band, ribbed cuff."
+    "check": "Near right-arm sleeve hanging naturally from outer right shoulder."
   },
   {
     "n": 4,
     "id": "sleeve_rear_34_far",
     "file": "world-kit/characters/dozlo/rear_34/parts/sleeve_rear_34_far.png",
-    "check": "Far left-arm sleeve: subtle muted teal for depth, matched cuff."
+    "check": "Far left-arm sleeve hanging naturally from outer left shoulder."
   },
   {
     "n": 5,
-    "id": "leg_rear_34_near",
-    "file": "world-kit/characters/dozlo/rear_34/parts/leg_rear_34_near.png",
-    "check": "Near leg: slimmer standing taper, alpha-faded bottom (57px ankle)."
+    "id": "leg_foot_rear_34_near_v2",
+    "file": "world-kit/characters/dozlo/rear_34/parts/leg_foot_rear_34_near_v2.png",
+    "check": "v2: seamless one-piece rear leg+foot, rounded heel, zero ankle seam, tucks under hem."
   },
   {
     "n": 6,
-    "id": "leg_rear_34_far",
-    "file": "world-kit/characters/dozlo/rear_34/parts/leg_rear_34_far.png",
-    "check": "Far leg: consistent 11% depth shade, clean edge pixels."
-  },
-  {
-    "n": 7,
-    "id": "foot_rear_34_near",
-    "file": "world-kit/characters/dozlo/rear_34/parts/foot_rear_34_near.png",
-    "check": "Near rear foot: heel-facing pointing away left, trimmed cuff (57px ankle)."
-  },
-  {
-    "n": 8,
-    "id": "foot_rear_34_far",
-    "file": "world-kit/characters/dozlo/rear_34/parts/foot_rear_34_far.png",
-    "check": "Far rear foot: matching trimmed profile with subtle 11% depth shade."
+    "id": "leg_foot_rear_34_far_v2",
+    "file": "world-kit/characters/dozlo/rear_34/parts/leg_foot_rear_34_far_v2.png",
+    "check": "v2: matching far leg+foot with subtle 10% depth shade."
   }
 ]
