@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Astra · astra/dippa-attention",
+  "did": "Todd approved Dippa’s lowered brows and new frontal bill at 87bc981 in PR #27, completing section 2 after his gaze and blink approvals. The five shared items still cover Dozlo and engine integration.",
+  "next": "Claude wires the nine Dippa controls in PIPE-BIND with browDrop=16 per docs/native/dippa-attention/CLAUDE_HANDOFF.md and refreshes the dashboard from main. ENG-TEST remains gated."
+}

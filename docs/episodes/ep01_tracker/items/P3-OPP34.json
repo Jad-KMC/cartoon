@@ -1,0 +1,18 @@
+{
+  "id": "P3-OPP34",
+  "track": "p3",
+  "title": "Opposite three-quarter view",
+  "who": "Both",
+  "priority": "P3",
+  "status": "todo",
+  "scenes": [
+    4,
+    5
+  ],
+  "where": "",
+  "next": "Plan per docs/multi_angle_rig_plan.md.",
+  "notes": "Priority view. Dozlo changes sides of the bank; Dippa turns in a circle.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 710
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ENG-PROBE-XFER",
+  "track": "eng",
+  "title": "Native probe B: Dippa grips and presents a prop, Dozlo takes it, 3-5 s",
+  "who": "Both",
+  "priority": "P1",
+  "status": "built",
+  "scenes": [],
+  "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · remotion-studio/scripts/socket-probe.cjs · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md",
+  "next": "Todd reviews production grips and sockets. Claude: PIPE-PROPS production adapter using socket-probe.cjs and measured sockets.",
+  "notes": "Native diagnostic passed 864 samples, two props at three heights, supported pickup and return, moving donors in both directions, perturbations and mirrored replay. Peak contact 0.69 px and switch movement 0.73 px at 1280×720. Production controls remain gated. Dec 16: Todd approved docs/native/matrix/transfers.mp4 (grips, supported pickup, two-way transfers). Dec 16 (astra/grips, PR 36): Production reach, grip keys, hideNativeProps and socketPass implemented on both rigs; all four hands had nine distinct native PNG hashes; legacy triangle and feather hide and restore exactly. Built pending Todd review.",
+  "owner": "",
+  "updated": "2026-12-16",
+  "lead": "Astra",
+  "depends": [],
+  "order": 390
+}

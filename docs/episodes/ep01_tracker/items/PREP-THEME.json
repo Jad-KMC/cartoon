@@ -1,0 +1,18 @@
+{
+  "id": "PREP-THEME",
+  "track": "prep",
+  "title": "Theme song (knock-knock lyrics)",
+  "who": "—",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    2,
+    11
+  ],
+  "where": "",
+  "next": "Compose/record.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1170
+}

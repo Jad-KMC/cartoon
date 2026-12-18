@@ -1,0 +1,17 @@
+{
+  "id": "P3-FRONT",
+  "track": "p3",
+  "title": "Front-facing view",
+  "who": "Both",
+  "priority": "P3",
+  "status": "todo",
+  "scenes": [
+    13
+  ],
+  "where": "",
+  "next": "Plan per docs/multi_angle_rig_plan.md.",
+  "notes": "Nice for the goodbye.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 720
+}

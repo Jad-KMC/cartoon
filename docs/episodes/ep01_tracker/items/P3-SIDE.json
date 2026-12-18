@@ -1,0 +1,18 @@
+{
+  "id": "P3-SIDE",
+  "track": "p3",
+  "title": "Side profile",
+  "who": "Both",
+  "priority": "P3",
+  "status": "todo",
+  "scenes": [
+    5,
+    11
+  ],
+  "where": "",
+  "next": "Plan per docs/multi_angle_rig_plan.md.",
+  "notes": "Side reference sheets already exist in reference-sheets/.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 750
+}

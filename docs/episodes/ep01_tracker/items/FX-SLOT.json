@@ -1,0 +1,17 @@
+{
+  "id": "FX-SLOT",
+  "track": "fx",
+  "title": "Mail-slot eye (open, droop, close)",
+  "who": "—",
+  "priority": "P4",
+  "status": "todo",
+  "scenes": [
+    1
+  ],
+  "where": "remotion-studio/src/components/",
+  "next": "Build in Remotion / compositing layer.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 950
+}

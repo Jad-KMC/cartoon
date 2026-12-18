@@ -1,0 +1,17 @@
+{
+  "id": "P3-TRANS",
+  "track": "p3",
+  "title": "Animated transitions between views",
+  "who": "Both",
+  "priority": "P3",
+  "status": "todo",
+  "scenes": [
+    4
+  ],
+  "where": "",
+  "next": "Plan per docs/multi_angle_rig_plan.md.",
+  "notes": "Dippa's accessories must keep their placement.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 760
+}

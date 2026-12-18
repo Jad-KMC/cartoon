@@ -9,7 +9,7 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
   and the 40-second scene runs again only when all its moves pass (move IDs F/A/H/E/P/B/V from Todd's
   "Episode 1 move list and filming guide" doc). Moves that need Todd's reference video wait for it.
 - **Goal:** pass the 40-second quality test (`ENG-TEST` in the Ep 1 tracker) with the real rigs. Todd must pass it
-  before any Episode 1 scene animation starts. Beats are in `ENG-TEST`'s notes in `docs/episodes/ep01_tracker/tracker.json`.
+  before any Episode 1 scene animation starts. Beats are in `ENG-TEST`'s notes in `docs/episodes/ep01_tracker/items/ENG-TEST.json`.
 - **Roles.** Astra (Codex, Todd's Mac, Rive CLI 1.14.1 + Metal): RML, generators, artwork in Rive, all native evidence.
   Claude (cloud, no Rive): `performance-engine/` (compiler, mixer, props), `remotion-studio/` adapters (`rig.ts` `bind()`),
   the rig contract (`performance-engine/contract/rig-contract.json`), tracker bookkeeping. Todd: creative calls and the gate.
@@ -76,6 +76,6 @@ and writes the ENG-TEST scene.
 5. A JSON of every new native control: `{name, property id, type, neutral, range, units, sign, notes}` in
    `docs/native/<section-name>/controls.json`. Claude wires `bind()` from this.
 6. Tracker: follow `docs/episodes/ep01_tracker/HANDOFF.md` "When you stop" (items named in your section), run
-   `python3 scripts/ep01_tracker.py status`, commit `tracker.json` + `STATUS.md` together.
+   `python3 scripts/ep01_tracker.py check`, commit only `items/` and `log/` (never `tracker.json` or `STATUS.md`).
 7. Push a branch `astra/<section-name>` and open a PR against main. Write a short `CLAUDE_HANDOFF.md` in the same
    `docs/native/<section-name>/` folder: what changed, what Todd should review, what Claude should do next.

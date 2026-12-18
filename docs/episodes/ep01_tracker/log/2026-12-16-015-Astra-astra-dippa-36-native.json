@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Astra · astra/dippa-36-native",
+  "did": "Rendered Dippa at 36 px with speech-curve-2 in disposable Rive projects. Compared the original timing with exact rest in pauses for espeak and Samantha. Both probes remain partial. See docs/native/speech/CLAUDE_HANDOFF_2026-12-16.md.",
+  "next": "Todd reviews the Samantha clip for timing and jaw travel. Claude refreshes the dashboard from tracker.json and records feedback. Keep production unchanged pending approval."
+}

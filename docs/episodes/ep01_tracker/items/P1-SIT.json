@@ -1,0 +1,21 @@
+{
+  "id": "P1-SIT",
+  "track": "p1",
+  "title": "Sit down and stand up",
+  "who": "Both",
+  "priority": "P1",
+  "status": "built",
+  "scenes": [
+    3,
+    10,
+    12,
+    13
+  ],
+  "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F4.mp4 · remotion-studio/src/episodes/moves/P1-SIT.json · docs/native/probe-round/moves/P1-SIT.mp4 · docs/native/moves/REVIEW.md · astra/dippa-seated · rive-projects/duck/scene.rml · rive-projects/duck/seated.py · docs/native/dippa-seated/sit-down.mp4 · docs/native/dippa-seated/stand-up.mp4 · docs/native/dippa-seated/contact-sheet.jpg",
+  "next": "Claude binds the approved native posture controls.",
+  "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s seated resting elbows measured about 15°. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-SIT.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd for the Dozlo-only sit clip; no Todd reference video required. Dozlo-only scope; remains partial for broader requirements beyond the approved clip. Dec 18 (astra/dippa-seated): Dippa native candidate built on accepted seated_34 cut-outs: native posture 0:83 sit/rise 600 ms and seated idle with calmIdle/breath; head turn/blink/gaze/bill and wing reach exercised. satchelState 0:84 closed/check/open/bulge and satchel_ground 0:85 ground toggle use CP0 approved v3 front and v2 back flap (satchel approved PR #75). Both rigs verify 0/0. Evidence: docs/native/dippa-seated/sit-down.mp4, stand-up.mp4, contact-sheet.jpg. Status built (native candidate); Todd review and Claude bind pending. Dec 18 (Todd review): PASS — approved Dippa’s sit and stand clips. Requested the front bandana cover the near wing in both postures; rig layer revised.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra",
+  "order": 260
+}

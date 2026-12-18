@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "who": "Claude (thread: Add Character Performance Engine to tracker)",
+  "did": "PR A cloud groundwork and the frame manifest prototype (performance-engine/, 54 tests, legacy route byte-identical to fb18c1a), dependency-ordered capture passes for transfers either way, production-qa.sh --candidate/--stage-only, RML inventory + rig contract doc. ART-EYES: vector apertures, native reference stacks, bills through the rig mesh, headTurn parallax in the preview.",
+  "next": "Astra: native baseline with production-qa.sh, then ENG-PROBE-ATTN (wire the eye kit with apertures.json) and ENG-PROBE-XFER. Claude: agree the manifest/results format with Astra, then Dozlo's eye kit. Todd: viewer gaze; whether Dippa's left-projected bill should change."
+}

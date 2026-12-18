@@ -1,0 +1,17 @@
+{
+  "id": "FX-BEE",
+  "track": "fx",
+  "title": "Bee in a wattle bloom",
+  "who": "—",
+  "priority": "P4",
+  "status": "todo",
+  "scenes": [
+    8
+  ],
+  "where": "remotion-studio/src/components/",
+  "next": "Build in Remotion / compositing layer.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 990
+}

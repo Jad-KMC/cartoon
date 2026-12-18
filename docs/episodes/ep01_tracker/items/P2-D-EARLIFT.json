@@ -1,0 +1,18 @@
+{
+  "id": "P2-D-EARLIFT",
+  "track": "p2",
+  "title": "Ear lift / ear wiggle",
+  "who": "Dozlo",
+  "priority": "P2",
+  "status": "blocked",
+  "scenes": [
+    7,
+    9
+  ],
+  "where": "astra/capture-timing · docs/native/capture-timing/E9.mp4 · remotion-studio/src/episodes/moves/P2-D-EARLIFT.json · docs/native/probe-round/moves/P2-D-EARLIFT.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films a reference video, then Astra/Claude correct action instructions so the whole body does not wiggle and rerender; PR 63 ear-lift approval stands.",
+  "notes": "'His ears lift.' Not in Todd's P2 list; added from the screenplay. Dec 17 (astra/capture-timing): Separate normalized earR/earL lifts on the existing cutouts in both views. Todd reviews the ear bases before Claude wires it. Dec 17 (Claude): earR/earL wired 1:1 in the rig contract (koala revision f888e5a), range 0-1, front and three-quarter; probe mode only until verified. Dec 17: Todd approved the ear wiggle (Astra PR 63). Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P2-D-EARLIFT.mp4; Todd review pending. Placeholder probe clip: E9 already approved in PR #63; placeholder until earR/earL action is exposed in schema. Dec 18 (Todd review): FAIL — wrong instructions; whole body wiggles, ear lift itself had previously been approved PR 63; preserve that historical approval; failed current placeholder. Todd reference video required. Historical PR 63 ear-lift approval stands.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 540
+}

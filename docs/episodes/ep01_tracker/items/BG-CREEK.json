@@ -1,0 +1,20 @@
+{
+  "id": "BG-CREEK",
+  "track": "bg",
+  "title": "Creek bend: bank, shallows, stones, reflecting water (plate P04 creek_bend)",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    5,
+    6,
+    7
+  ],
+  "where": "gemini/ep01-world-kit-p1-concepts · world-kit/plates/ep01/creek_bend/concept_v1.png",
+  "next": "Todd reviews Phase 1 concept_v1 (brown/grey stones, sky reflection only) before final layers.",
+  "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 820
+}

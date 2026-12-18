@@ -1,0 +1,19 @@
+{
+  "id": "BG-EXT",
+  "track": "bg",
+  "title": "Hollow exterior: round green door, mail slot, doorstep, nearby trees",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    2
+  ],
+  "where": "gemini/ep01-world-kit-p1b-concepts · world-kit/plates/ep01/hollow_ext/concept_v2.png",
+  "next": "Todd reviews Phase 1b concept_v2 (~545 px tall door + round wooden knob + separatePieces) before final layers.",
+  "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py. Phase 1b concept_v2 + concept_v2_marks delivered: door scaled to ~545 px tall (~10% taller than 495 px Dozlo), round wooden door knob added opposite hinges, separatePieces added & outlined.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 790
+}

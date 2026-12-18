@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
+  "did": "Dippa speech pass, first deliverable: fixed the probe A/B cue swap (shared table read from rhubarb.ts), shallow jaw family with a locked upper bill, absolute-time jaw/round curve compiler, 30 Hz opt-in native route, deterministic original vs 16 vs 22 px preview at normal and half speed. 22 speech tests; engine 87/87, test:rig and typecheck pass. Probes stay partial.",
+  "next": "Todd picks 16 or 22 px from docs/native/speech/preview. Astra runs tools/native/speech_render.py on the Mac (command in docs/native/speech/README.md)."
+}

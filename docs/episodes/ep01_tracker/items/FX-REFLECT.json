@@ -1,0 +1,18 @@
+{
+  "id": "FX-REFLECT",
+  "track": "fx",
+  "title": "Water reflections (sky ripple, Dippa's mirrored reflection)",
+  "who": "—",
+  "priority": "P4",
+  "status": "todo",
+  "scenes": [
+    5,
+    11
+  ],
+  "where": "remotion-studio/src/components/",
+  "next": "Build in Remotion / compositing layer.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 960
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Claude · thread \"Wire Astra's eye controls into the pipeline\"",
+  "did": "Marked Dippa and Dozlo gaze, lids and brows verified in the rig contract after Todd approved both native probes (a33abda). Production mode now lowers them; tests updated (engine 110, test:rig all pass).",
+  "next": "Astra section 4 (grips and sockets). Claude: map headTurn/headTilt when Todd wants head motion in production."
+}

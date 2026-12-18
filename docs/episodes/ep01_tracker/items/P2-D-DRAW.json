@@ -1,0 +1,19 @@
+{
+  "id": "P2-D-DRAW",
+  "track": "p2",
+  "title": "Drawing and writing (pencil)",
+  "who": "Dozlo",
+  "priority": "P2",
+  "status": "blocked",
+  "scenes": [
+    3,
+    12
+  ],
+  "where": "astra/seated-stroke · docs/native/seated/stroke.json and dozlo-sit.mp4 · remotion-studio/src/episodes/moves/P2-D-DRAW.json · docs/native/probe-round/moves/P2-D-DRAW.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films a reference video, then Astra/Claude keep Dozlo still with the drawing arm doing all the work, correct and rerender.",
+  "notes": "Includes sighting along the pencil. Seated gripR 5 holds a grey review bar through a measured 49 px stroke. Real pencil geometry, tip tracking and sighting remain open. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P2-D-DRAW.mp4; Todd review pending. Reach probe reached worst 2.1 px (round 3; 0 misses; within 3 px tolerance). Dec 18 (Todd review): FAIL — too much body wiggling; Dozlo should stay still, drawing arm does all the work. Todd reference video required.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra",
+  "order": 500
+}

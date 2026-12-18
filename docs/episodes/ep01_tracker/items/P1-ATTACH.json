@@ -1,0 +1,26 @@
+{
+  "id": "P1-ATTACH",
+  "track": "p1",
+  "title": "Character and prop attachment points",
+  "who": "Both",
+  "priority": "P1",
+  "status": "built",
+  "scenes": [
+    3,
+    4,
+    6,
+    7,
+    9,
+    12
+  ],
+  "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · remotion-studio/scripts/socket-probe.cjs · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md · remotion-studio/src/episodes/moves/P1-ATTACH.json · docs/native/probe-round/moves/P1-ATTACH.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Claude wires socket-probe.cjs measure() into capture.cjs and composites props from measured gripR/gripL sockets with calibration revision.",
+  "notes": "Measured right-grip position and rotation with registered feather and daisy anchors in the diagnostic. Dec 16 (astra/grips, PR 36): Production reach, left/right grips and socket controls implemented on both rigs; all four hands had nine distinct native PNG hashes; legacy triangle and feather hide and restore exactly. socket-probe.cjs returns gripR/gripL in 720 artboard px unmirrored, rotation radians clockwise from +x, with calibration revision from the scene.rml SHA-256. Built pending Todd review. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-ATTACH.mp4; Todd review pending. Reach probe unresolved: worst 16.4 px (round 2; 80 of 160 sockets beyond 3 px tolerance). Dec 18 (Todd review): PASS — approved by Todd (Todd creative approval); no Todd reference video required. Remains built with independent reach diagnostics retained.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra",
+  "depends": [
+    "ENG-PROBE-XFER"
+  ],
+  "order": 340
+}

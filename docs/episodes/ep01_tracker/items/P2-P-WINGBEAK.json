@@ -1,0 +1,18 @@
+{
+  "id": "P2-P-WINGBEAK",
+  "track": "p2",
+  "title": "Wing to beak (shh) and wing open to viewer",
+  "who": "Dippa",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [
+    3,
+    10
+  ],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "Added from the screenplay.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 700
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Gemini · brief 7 (move probe clips & MoveReel)",
+  "did": "Added 32 individual 3-5 s move probe JSONs in remotion-studio/src/episodes/moves/<ITEM-ID>.json (performance route, probe mode, koala x486 / duck x810 @ 0.8, 30 fps), plan-all.cjs (npm run plan:moves, 32/32 pass with 0 errors), MoveReel Remotion composition with burned-in item ID badge, and docs/native/moves/REVIEW.md checklist.",
+  "next": "Todd reviews PR and merges; Astra captures each move natively via the commands printed by npm run plan:moves and renders MoveReel for Todd pass/fail sign-off."
+}

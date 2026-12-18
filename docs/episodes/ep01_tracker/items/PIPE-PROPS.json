@@ -1,0 +1,28 @@
+{
+  "id": "PIPE-PROPS",
+  "track": "pipe",
+  "title": "Many props per character (heldBy is pinned to one feather/one block)",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+  ],
+  "where": "performance-engine/src/props.ts · remotion-studio/scripts/capture.cjs (PR 23) · PR 36 · remotion-studio/scripts/socket-probe.cjs · rive-projects/grips.py · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md · docs/native/probe-round/CLAUDE_HANDOFF.md · docs/native/probe-round/B11-pencil-stroke-01.mp4 · docs/native/probe-round/B11-pencil-stroke-02.mp4 · docs/native/probe-round/B11-pencil-stroke-03.mp4 · docs/native/probe-round/P3-feather-pickup.mp4 · docs/native/probe-round/B13-P5-P7-feather-handoff.mp4",
+  "next": "Claude: examine the P3 reach/action transition at 20.6 s and check B11 pencil contact including the jumps at 1.0 s and 7.033 s; preserve the smooth handoff when correcting pickup and contact per docs/native/probe-round/CLAUDE_HANDOFF.md.",
+  "notes": "Logical ownership per prop, separate from visibility and layer order; legacy feather/triangle keep their route. Dec 16: logical ownership per prop through any number of handoffs (ownerAtMs, logicalOwnership), recorded in every pass's results by capture; heldPropPose gives the owner, contact and grip pose for any prop on any frame. Two props on one character tested end to end with the fake rive. The pixel-measured heldBy route keeps one built-in sprite per rig and refuses a second with a clear error. Dec 16 (astra/grips, PR 36): Native section 4 controls and measured gripR/gripL sockets now implemented on both production rigs for both hands; front masks {actor}_front0..8 are for the compositor, not Rive beauty. Remains partial pending Claude compositor wiring and Todd review. Dec 17 (astra/probe-round): Part 1 (docs/native/probe-round/CLAUDE_HANDOFF.md) held-prop/compositor checks: B11 pencil stroke center max 12.53 px / 9.68 px / 3.25 px (1.0 s, 7.033 s, 10.633 s); P3 feather pickup max center 59.80 px / corner 78.27 px at 20.6 s, fails the 6 px target; B13/P5/P7 feather handoff max center 0.69 px / corner 1.45 px over 24.6–25.4 s, meets target. Claude next: examine the P3 reach/action transition at 20.6 s and check B11 pencil contact including the jumps at 1.0 s and 7.033 s; preserve the smooth handoff when correcting pickup and contact.",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Claude",
+  "depends": [
+    "ENG-PROBE-XFER",
+    "ENG-MANIFEST"
+  ],
+  "order": 1080
+}

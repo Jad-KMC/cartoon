@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "who": "Claude (thread: Add Character Performance Engine to tracker)",
+  "did": "PR C adapter work: one frame manifest now drives capture, RivePuppet, PropTransfer and ownership (legacy route identical to fb18c1a); approach-aware pass ordering; validated per-pass native results with gripR/gripL sockets; MOCK example results for Mac integration. Started Dozlo's eye kit. No mixer, no native verification, no Ep 1 scene work.",
+  "next": "Astra: Mac integration of the candidate pipeline and native results; wire eye layers in ENG-PROBE-ATTN."
+}

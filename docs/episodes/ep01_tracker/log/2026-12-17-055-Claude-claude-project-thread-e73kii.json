@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Claude (claude/project-thread-e73kii)",
+  "did": "Integrated Astra's capture-timing packet as an opt-in route (engine serializePackets, plan timing 'packet', capture.cjs --timing=packet, packet-fixture.cjs for matte/ownership/socket replays). Wired Dozlo earR/earL (probe only). Script-node RML for the fixture left to Astra (scripts/packet/attach.cjs).",
+  "next": "Astra section 7b: attach.cjs + native timed-motion QA with --timing=packet. Todd reviews E9."
+}
