@@ -1,0 +1,70 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe D-WAVE: Dozlo wave",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "D-WAVE",
+      "title": "Dozlo wave",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 103,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          },
+          {
+            "sec": 0.6,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "wave"
+          },
+          {
+            "sec": 3.2,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.look",
+          "actor": "koala",
+          "start": {
+            "atMs": 400
+          },
+          "durationMs": 3000,
+          "action": "hold_focus",
+          "target": {
+            "kind": "actor",
+            "id": "duck",
+            "anchor": "eyes"
+          },
+          "intensity": 0.6
+        }
+      ]
+    }
+  ]
+}
