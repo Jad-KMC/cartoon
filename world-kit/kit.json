@@ -72,6 +72,11 @@
       "set": "front",
       "title": "Dozlo front, straight on",
       "path": "characters/dozlo/front/parts.json"
+    },
+    {
+      "set": "side",
+      "title": "Dozlo side profile, facing screen right",
+      "path": "characters/dozlo/side/parts.json"
     }
   ]
 }
