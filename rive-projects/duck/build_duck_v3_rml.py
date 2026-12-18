@@ -382,6 +382,9 @@ def build_rml(output=OUT_RML):
     bills = [bill_mesh(w,h,i==1,1000+100*i,horizontal)
              for i,(w,h) in enumerate([(130,96),(138,84),(144,108),(112,110),
                                        (148,104),(142,84),(118,86)])]
+    # Center the legacy worried bill at frontal yaw; preserve its three-quarter placement.
+    for angle, tracks in horizontal.items():
+        tracks[346] = {13: -48 - 14*(1-abs(angle))}
     pucker_mesh = bill_mesh(118,86,False,1700,horizontal)
     # Limit the overlay to the short interval where the tip faces camera.
     pucker, pucker_layer = axis('PuckerDirection', 46, 850, [
@@ -903,6 +906,16 @@ def build_rml(output=OUT_RML):
         (6, "0:736", "0:526"),
         *speech_states,
     ])
+    # Reorder the existing soft wing for an opted-in chin reach. Keeping
+    # the default behind the bandana preserves the approved rest and outfits.
+    wing_front_clips = "\n".join(
+        f'<LinearAnimation duration="1" name="wingFrontR_{active}" id="0:{95003+active}">'
+        + keyed_obj('0:95000', [(121, [kf_id(0, f'0:{95002-active}')])])
+        + '</LinearAnimation>'
+        for active in (0, 1))
+    wing_front_layer = make_sm_layer("wingFrontR", "0:92", [
+        (0, "0:95005", "0:95003"), (1, "0:95006", "0:95004")
+    ])
     sm_outfit = make_sm_layer("OutfitLayer", "0:45", [
         (0, "0:740", "0:530"),
         (1, "0:741", "0:531"),
@@ -966,6 +979,7 @@ def build_rml(output=OUT_RML):
         <ViewModelPropertyNumber name="calmIdle" id="0:80"/>
         <ViewModelPropertyNumber name="breath" id="0:81"/>
         <ViewModelPropertyNumber name="tailWag" id="0:82"/>
+        <ViewModelPropertyNumber name="wingFrontR" id="0:92"/>
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
@@ -978,6 +992,7 @@ def build_rml(output=OUT_RML):
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:80"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:81"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:82"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:92"/>
         </ViewModelInstance>
     </ViewModel>
 
@@ -1048,6 +1063,10 @@ def build_rml(output=OUT_RML):
         <!-- [LAYER 2] NEAR / RIGHT SOFT-MESH WING (IN FRONT OF SATCHEL STRAP) -->
         <Solo activeComponentId="0:310" name="WingNearModeSolo" id="0:309">
             <Image x="422" y="458" assetId="0:103" name="WingNearSoft" id="0:310">
+                <DrawRules drawTargetId="0:95002" name="WingNearDepth" id="0:95000">
+                    <DrawTarget drawableId="0:410" placementValue="before" name="AboveBandana" id="0:95001"/>
+                    <DrawTarget drawableId="0:410" placementValue="after" name="BelowBandana" id="0:95002"/>
+                </DrawRules>
                 {wing_r_mesh}
             </Image>
             <Node name="GripMode" id="0:314">
@@ -1241,6 +1260,7 @@ def build_rml(output=OUT_RML):
 {rest}
 {pucker}
 {eye_clips}
+{wing_front_clips}
 
         <!-- ==================== STATE MACHINE (MainRig) ==================== -->
         <StateMachine name="MainRig" id="0:700">
@@ -1256,6 +1276,7 @@ def build_rml(output=OUT_RML):
 {bill_layer}
 {lean_layer}
 {breath_layer}
+{wing_front_layer}
         </StateMachine>
     </Artboard>
 </Rive>

@@ -47,6 +47,7 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 | 10 | [Dippa's other views and turns](10-dippa-views.md) | now | not started |
 | 11 | [Surprised, thinking and sad faces](11-expression-presets.md) | now (alongside 10) | not started |
 | 12 | [Resolution test and a clean Dippa baseline](12-resolution-and-baseline.md) | now (no rig changes) | not started |
+| 13 | [Dozlo walking away: judge Gemini's CP8 rear art, keep what works](13-dozlo-rear34-salvage.md) | now (koala rig only; alongside 10) | not started |
 
 ## Running 4 and 5 at the same time
 

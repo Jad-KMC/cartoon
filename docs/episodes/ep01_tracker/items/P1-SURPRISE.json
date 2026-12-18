@@ -4,17 +4,17 @@
   "title": "Surprised expression",
   "who": "Both",
   "priority": "P1",
-  "status": "todo",
+  "status": "built",
   "scenes": [
     1,
     4,
     5,
     11
   ],
-  "where": "",
-  "next": "Build as a preset of ENG-FACE sliders (fall back to a fixed pose only if the artwork cannot support sliders).",
-  "notes": "",
+  "where": "astra/expressions · docs/native/expressions/presets.json · docs/native/expressions/contact-sheet.jpg · docs/native/expressions/CLAUDE_HANDOFF.md",
+  "next": "Todd reviews both candidates for each rig; Claude maps selected preset into engine. No creative approval yet.",
+  "notes": "Two native candidates per rig: small discovery and big delighted surprise. Prefer small for both; Dippa jaw 11/30 px. 12 native clips; cold replay 648/648. Both rigs verify; pre-existing Dippa historical baseline mismatch on main (46/197). Todd requested a larger round big surprise rather than the smile-like ah. Revised Dozlo uses approved mouthStretchX/Y .2/.3 on oh; Dippa uses largest fully rounded approved 23 px jaw. Visual review pending.",
   "owner": "",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "order": 290
 }
