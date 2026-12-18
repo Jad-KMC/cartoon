@@ -9,11 +9,11 @@
     6,
     7
   ],
-  "where": "remotion-studio/public/assets/props/",
-  "next": "Make the sprite and register it with the compositor.",
-  "notes": "pastel_cup.png exists; net and spoon do not. Brief: docs/handoffs/gemini/README.md.",
+  "where": "world-kit/props/ep01/{cup,spoon}.png (+ @2x, props.json); review: world-kit/review/CP10/review.png",
+  "next": "Todd checkpoint review on CP10 PR (cup & spoon); paint net + states in follow-up batch.",
+  "notes": "CP10 built cup (50x44, plain stoneware, handle hole cut) and spoon (260x142, huge bowl). net/net_pebble/net_dripping are still Phase 0 placeholders (deferred to follow-up batch per Todd).",
   "owner": "",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 920
 }

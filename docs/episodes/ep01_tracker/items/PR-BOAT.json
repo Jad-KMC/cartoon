@@ -4,15 +4,15 @@
   "title": "Curved bark + twig",
   "who": "—",
   "priority": "P1",
-  "status": "todo",
+  "status": "built",
   "scenes": [
     5
   ],
-  "where": "remotion-studio/public/assets/props/",
-  "next": "Make the sprite and register it with the compositor.",
-  "notes": "Brief: docs/handoffs/gemini/README.md.",
+  "where": "world-kit/props/ep01/{bark_boat,bark_boat_floating,twig}.png (+ @2x, props.json); review: world-kit/review/CP10/review.png",
+  "next": "Todd checkpoint review on CP10 PR; then Claude registers in compositor.",
+  "notes": "CP10 built (branch gemini/ep01-world-kit-cp10-creek-props): bark_boat (150x62) + bark_boat_floating (0-cr local waterline grade) + twig (120x32), plus brown_stone_1..5 (one larger nudge stone).",
   "owner": "",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 910
 }

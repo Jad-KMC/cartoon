@@ -1,0 +1,62 @@
+[
+  {
+    "n": 1,
+    "id": "brown_stone_1",
+    "file": "world-kit/props/ep01/brown_stone_1.png",
+    "check": "Dull warm-brown oval; sits muted beside blue_pebble."
+  },
+  {
+    "n": 2,
+    "id": "brown_stone_2",
+    "file": "world-kit/props/ep01/brown_stone_2.png",
+    "check": "Dull cool grey-brown oblong; smooth edge, zero fringe."
+  },
+  {
+    "n": 3,
+    "id": "brown_stone_3",
+    "file": "world-kit/props/ep01/brown_stone_3.png",
+    "check": "Smallest taupe-grey pebble; reads cleanly at 1x."
+  },
+  {
+    "n": 4,
+    "id": "brown_stone_4",
+    "file": "world-kit/props/ep01/brown_stone_4.png",
+    "check": "Rounded sandy grey-brown stone; variety next to 1-3."
+  },
+  {
+    "n": 5,
+    "id": "brown_stone_5",
+    "file": "world-kit/props/ep01/brown_stone_5.png",
+    "check": "Largest stone for the net nudge (4:12); chunky dome silhouette."
+  },
+  {
+    "n": 6,
+    "id": "bark_boat",
+    "file": "world-kit/props/ep01/bark_boat.png",
+    "check": "Curved eucalyptus bark curl concave side up; check silhouette & rim."
+  },
+  {
+    "n": 7,
+    "id": "bark_boat_floating",
+    "file": "world-kit/props/ep01/bark_boat_floating.png",
+    "check": "0-cr local waterline grade on exact same canvas; check darkened belly."
+  },
+  {
+    "n": 8,
+    "id": "twig",
+    "file": "world-kit/props/ep01/twig.png",
+    "check": "Smooth steering twig, thick grip end left, tiny nub right."
+  },
+  {
+    "n": 9,
+    "id": "cup",
+    "file": "world-kit/props/ep01/cup.png",
+    "check": "Plain cup (not a pinecone); verify enclosed handle hole cut cleanly."
+  },
+  {
+    "n": 10,
+    "id": "spoon",
+    "file": "world-kit/props/ep01/spoon.png",
+    "check": "Huge lovable wooden spoon; check bowl-vs-Dippa-head scale & handle proportion."
+  }
+]

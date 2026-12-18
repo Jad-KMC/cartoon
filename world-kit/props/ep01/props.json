@@ -283,6 +283,253 @@
         12
       ],
       "notes": "file is flattened stage-1 board (board_base + lines_base). 380x270 board + 20 px top string loop; 1600x1221 close-up master in closeup/. Dippa's tummy in lines_dippa is left open for slot_feather."
+    },
+    {
+      "id": "brown_stone_1",
+      "title": "Brown creek stone 1",
+      "file": "brown_stone_1.png",
+      "spritePath": "props/ep01/brown_stone_1.png",
+      "size": [
+        44,
+        28
+      ],
+      "restPoint": [
+        22,
+        26
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Dull smooth warm-brown river stone; muted so blue_pebble pops."
+    },
+    {
+      "id": "brown_stone_2",
+      "title": "Brown creek stone 2",
+      "file": "brown_stone_2.png",
+      "spritePath": "props/ep01/brown_stone_2.png",
+      "size": [
+        48,
+        34
+      ],
+      "restPoint": [
+        24,
+        31
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Dull smooth cool grey-brown creek stone."
+    },
+    {
+      "id": "brown_stone_3",
+      "title": "Brown creek stone 3",
+      "file": "brown_stone_3.png",
+      "spritePath": "props/ep01/brown_stone_3.png",
+      "size": [
+        36,
+        26
+      ],
+      "restPoint": [
+        18,
+        24
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Small dull taupe-grey creek pebble."
+    },
+    {
+      "id": "brown_stone_4",
+      "title": "Brown creek stone 4",
+      "file": "brown_stone_4.png",
+      "spritePath": "props/ep01/brown_stone_4.png",
+      "size": [
+        42,
+        34
+      ],
+      "restPoint": [
+        21,
+        31
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Dull sandy grey-brown rounded creek stone."
+    },
+    {
+      "id": "brown_stone_5",
+      "title": "Brown creek stone 5 (larger nudge stone)",
+      "file": "brown_stone_5.png",
+      "spritePath": "props/ep01/brown_stone_5.png",
+      "size": [
+        58,
+        50
+      ],
+      "restPoint": [
+        29,
+        47
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Slightly larger chunky grey-brown creek stone for the net nudge (4:12)."
+    },
+    {
+      "id": "bark_boat",
+      "title": "Gum bark boat",
+      "file": "bark_boat.png",
+      "spritePath": "props/ep01/bark_boat.png",
+      "size": [
+        150,
+        62
+      ],
+      "grips": {
+        "koala": [
+          32,
+          30
+        ]
+      },
+      "holdAngle": 0.12,
+      "restPoint": [
+        75,
+        58
+      ],
+      "handleAxis": [
+        [
+          16,
+          32
+        ],
+        [
+          134,
+          30
+        ]
+      ],
+      "states": {
+        "floating": "bark_boat_floating.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        5
+      ],
+      "notes": "Curved curl of fallen gum bark, concave side up. floating state is a 0-credit local waterline grade on the exact same canvas."
+    },
+    {
+      "id": "twig",
+      "title": "Steering twig",
+      "file": "twig.png",
+      "spritePath": "props/ep01/twig.png",
+      "size": [
+        120,
+        32
+      ],
+      "grips": {
+        "koala": [
+          20,
+          17
+        ]
+      },
+      "holdAngle": 0.38,
+      "restPoint": [
+        60,
+        22
+      ],
+      "handleAxis": [
+        [
+          10,
+          17
+        ],
+        [
+          112,
+          17
+        ]
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5
+      ],
+      "notes": "Smooth gum twig balanced across bark_boat and used to steer."
+    },
+    {
+      "id": "cup",
+      "title": "Small plain cup",
+      "file": "cup.png",
+      "spritePath": "props/ep01/cup.png",
+      "size": [
+        50,
+        44
+      ],
+      "grips": {
+        "duck": [
+          41,
+          23
+        ]
+      },
+      "holdAngle": 0.15,
+      "restPoint": [
+        21,
+        41
+      ],
+      "handleAxis": [
+        [
+          41,
+          23
+        ],
+        [
+          14,
+          23
+        ]
+      ],
+      "scale1x": 1,
+      "scenes": [
+        6
+      ],
+      "notes": "Small plain stoneware cup (not a pinecone), softer simpler sibling of pastel_cup.png; enclosed handle loop cut cleanly."
+    },
+    {
+      "id": "spoon",
+      "title": "Giant-bowl wooden spoon",
+      "file": "spoon.png",
+      "spritePath": "props/ep01/spoon.png",
+      "size": [
+        260,
+        142
+      ],
+      "grips": {
+        "duck": [
+          46,
+          71
+        ]
+      },
+      "holdAngle": 0.22,
+      "restPoint": [
+        182,
+        134
+      ],
+      "handleAxis": [
+        [
+          16,
+          71
+        ],
+        [
+          238,
+          71
+        ]
+      ],
+      "scale1x": 1,
+      "scenes": [
+        6
+      ],
+      "notes": "Lovable wooden spoon with huge round bowl and chunky short handle for Dippa's satchel."
     }
   ]
 }
