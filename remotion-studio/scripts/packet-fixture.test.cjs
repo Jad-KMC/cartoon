@@ -53,12 +53,36 @@ test('Metal warmup still triggers when the opening beakPhoneme is seeded or arri
   assert.equal(nativeBatch(later, {beakPhoneme: 0}).split('warmup').length - 1, 6);
 });
 
-test('the stock attach.cjs refuses until Astra fills it in', () => {
+test('attach.cjs adds packet.as and CapturePacket around the single artboard with fresh linked ids', () => {
   const stock = fs.readFileSync(attachPath, 'utf8');
   const m = {exports: {}};
   new Function('module', 'require', stock)(m, require);
-  assert.equal(m.exports.ready, false);
-  assert.throws(() => m.exports.attach('', {nextId: () => '0:1'}), /Astra/);
+  assert.equal(m.exports.ready, true);
+  for (const rig of ['koala', 'duck']) {
+    const source = rml(rig);
+    const max = Math.max(...[...source.matchAll(/\bid="0:(\d+)"/g)].map(x => Number(x[1])));
+    let next = max + 1;
+    const issued = [];
+    const out = m.exports.attach(source, {nextId: () => {
+      const id = '0:' + next++;
+      issued.push(id);
+      return id;
+    }});
+    assert.deepEqual(issued, ['0:' + (max + 1), '0:' + (max + 2)], rig);
+    const [assetId, drawableId] = issued;
+    const asset = `<ScriptAsset file="packet.as" name="packet" id="${assetId}"/>`;
+    const drawable = `<ScriptedDrawable scriptAssetId="${assetId}" id="${drawableId}" name="CapturePacket"/>`;
+    const artboard = /<Artboard\b[^>]*>/.exec(source)[0];
+    const at = out.indexOf(artboard);
+    assert.ok(at >= 0, rig + ' artboard');
+    assert.equal(out.slice(at - asset.length, at), asset, rig + ' ScriptAsset before Artboard');
+    assert.equal(out.slice(at + artboard.length, at + artboard.length + drawable.length), drawable,
+      rig + ' ScriptedDrawable after Artboard opening');
+    assert.notEqual(assetId, drawableId, rig + ' separate ids');
+    assert.equal(out.replace(asset, '').replace(drawable, ''), source, rig + ' only the script nodes change');
+  }
+  assert.throws(() => m.exports.attach('<Rive></Rive>', {nextId: () => '0:1'}), /Artboard/);
+  assert.throws(() => m.exports.attach('<Artboard></Artboard><Artboard></Artboard>', {nextId: () => '0:1'}), /Artboard/);
 });
 
 test('matte capture replays a packet stream on a fixture copy (fake rive), and refuses one without its seed', () => {
