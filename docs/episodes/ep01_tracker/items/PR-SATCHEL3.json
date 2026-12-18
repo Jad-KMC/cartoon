@@ -4,14 +4,14 @@
   "title": "Long-handled net, small cup, giant-bowl wooden spoon",
   "who": "—",
   "priority": "P1",
-  "status": "partial",
+  "status": "built",
   "scenes": [
     6,
     7
   ],
-  "where": "world-kit/props/ep01/{cup,spoon_v2}.png (+ @2x, props.json); review: world-kit/review/CP10/review_v2.png",
-  "next": "Paint net + net_pebble + net_dripping in follow-up batch with CP11 (after Todd go).",
-  "notes": "CP10 approved by Todd (cup 50x44, spoon_v2 doubled to 520x284 at 0 cr). net/net_pebble/net_dripping still Phase 0 placeholders (folded into follow-up batch).",
+  "where": "world-kit/props/ep01/{cup,spoon_v2,net_v2,net_pebble_v2,net_dripping_v2}.png (+ @2x, props.json); review: world-kit/review/CP11/review.png",
+  "next": "Todd checkpoint review on CP11 PR for net_v2 + states; then Claude registers cup, spoon_v2, net_v2.",
+  "notes": "CP10 approved cup (50x44) and spoon_v2 (520x284). CP11 follow-up built net_v2 (540x160) + 0-cr net_pebble_v2 and net_dripping_v2 (Phase 0 placeholders untouched).",
   "owner": "",
   "updated": "2026-12-18",
   "lead": "Gemini",

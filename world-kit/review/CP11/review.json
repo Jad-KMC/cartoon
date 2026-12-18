@@ -1,0 +1,80 @@
+[
+  {
+    "n": 1,
+    "id": "prickly_branch",
+    "file": "world-kit/props/ep01/prickly_branch.png",
+    "check": "Soft prickly-moses needles (no thorns); check clear grip end."
+  },
+  {
+    "n": 2,
+    "id": "wattle_branch",
+    "file": "world-kit/props/ep01/wattle_branch.png",
+    "check": "Master golden wattle sprig; fluffy pompoms + feathery foliage."
+  },
+  {
+    "n": 3,
+    "id": "wattle_branch_bee",
+    "file": "world-kit/props/ep01/wattle_branch_bee.png",
+    "check": "Same canvas as master; adorable bee buried happily in bloom."
+  },
+  {
+    "n": 4,
+    "id": "canopy_leaf",
+    "file": "world-kit/props/ep01/canopy_leaf.png",
+    "check": "Green gum leaf front; zero yellow."
+  },
+  {
+    "n": 5,
+    "id": "canopy_leaf_back",
+    "file": "world-kit/props/ep01/canopy_leaf_back.png",
+    "check": "Paler matte sage underside, exact same silhouette & canvas."
+  },
+  {
+    "n": 6,
+    "id": "yellow_feather",
+    "file": "world-kit/props/ep01/yellow_feather.png",
+    "check": "Tiny #f7db86 curled down feather; passed between Dippa & Dozlo."
+  },
+  {
+    "n": 7,
+    "id": "butterfly_open",
+    "file": "world-kit/props/ep01/butterfly_open.png",
+    "check": "Master open frame; cute rounded yellow wings, zero buggy feel."
+  },
+  {
+    "n": 8,
+    "id": "butterfly_closed",
+    "file": "world-kit/props/ep01/butterfly_closed.png",
+    "check": "Closed frame edited from master; exact shared body center."
+  },
+  {
+    "n": 9,
+    "id": "bee_wings_a",
+    "file": "world-kit/props/ep01/bee_wings_a.png",
+    "check": "Master fluffy bee (position A); adorable blush & smile."
+  },
+  {
+    "n": 10,
+    "id": "bee_wings_b",
+    "file": "world-kit/props/ep01/bee_wings_b.png",
+    "check": "Buzz frame B; body identical pixel-for-pixel."
+  },
+  {
+    "n": 11,
+    "id": "net_v2",
+    "file": "world-kit/props/ep01/net_v2.png",
+    "check": "Long-handled dip net (replaces placeholder); clearly spans creek gap."
+  },
+  {
+    "n": 12,
+    "id": "net_pebble_v2",
+    "file": "world-kit/props/ep01/net_pebble_v2.png",
+    "check": "0-cr composite of blue_pebble inside mesh hoop; exact same canvas."
+  },
+  {
+    "n": 13,
+    "id": "net_dripping_v2",
+    "file": "world-kit/props/ep01/net_dripping_v2.png",
+    "check": "0-cr painted translucent water droplets hanging off net bottom."
+  }
+]

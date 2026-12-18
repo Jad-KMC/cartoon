@@ -47,47 +47,6 @@
       "notes": "Phase 1 finished sample prop (1x, @2x, edge, wet). Straight-alpha transparent cut-out, upper-left light, no cast shadow."
     },
     {
-      "id": "net",
-      "title": "Long-handled dip net",
-      "file": "net.png",
-      "spritePath": "props/ep01/net.png",
-      "size": [
-        540,
-        130
-      ],
-      "grips": {
-        "koala": [
-          150,
-          65
-        ]
-      },
-      "holdAngle": 0.35,
-      "restPoint": [
-        300,
-        120
-      ],
-      "handleAxis": [
-        [
-          10,
-          65
-        ],
-        [
-          420,
-          65
-        ]
-      ],
-      "states": {
-        "pebble": "net_pebble.png",
-        "dripping": "net_dripping.png"
-      },
-      "scale1x": 1,
-      "scenes": [
-        6,
-        7
-      ],
-      "notes": "Phase 0 placeholder to test single-holder holdAngle in viewer."
-    },
-    {
       "id": "gum_leaf_a",
       "title": "Breakfast gum leaf A",
       "file": "gum_leaf_a.png",
@@ -530,6 +489,250 @@
         6
       ],
       "notes": "v2 doubled per Todd CP10 review (520x284 at 1x, 0-cr rescale from 1K master). Lovable huge wooden bowl wider than Dippa head."
+    },
+    {
+      "id": "net",
+      "title": "Long-handled dip net",
+      "file": "net_v2.png",
+      "spritePath": "props/ep01/net_v2.png",
+      "size": [
+        540,
+        160
+      ],
+      "grips": {
+        "koala": [
+          135,
+          80
+        ]
+      },
+      "holdAngle": 0.25,
+      "restPoint": [
+        290,
+        150
+      ],
+      "handleAxis": [
+        [
+          16,
+          80
+        ],
+        [
+          420,
+          80
+        ]
+      ],
+      "states": {
+        "pebble": "net_pebble_v2.png",
+        "dripping": "net_dripping_v2.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        6,
+        7
+      ],
+      "notes": "Follow-up net replacing Phase 0 placeholder (saved as net_v2 so placeholder is never overwritten). pebble & dripping states are 0-cr local composites on exact same 540x160 canvas."
+    },
+    {
+      "id": "prickly_branch",
+      "title": "Soft prickly branch",
+      "file": "prickly_branch.png",
+      "spritePath": "props/ep01/prickly_branch.png",
+      "size": [
+        300,
+        130
+      ],
+      "grips": {
+        "koala": [
+          32,
+          86
+        ]
+      },
+      "holdAngle": 0.18,
+      "restPoint": [
+        150,
+        118
+      ],
+      "handleAxis": [
+        [
+          16,
+          90
+        ],
+        [
+          284,
+          52
+        ]
+      ],
+      "scale1x": 1,
+      "scenes": [
+        4
+      ],
+      "notes": "Soft prickly-moses/hakea style branch, child-friendly rounded needles (no sharp thorns)."
+    },
+    {
+      "id": "wattle_branch",
+      "title": "Golden wattle sprig",
+      "file": "wattle_branch.png",
+      "spritePath": "props/ep01/wattle_branch.png",
+      "size": [
+        260,
+        160
+      ],
+      "grips": {
+        "duck": [
+          32,
+          114
+        ]
+      },
+      "holdAngle": -0.18,
+      "restPoint": [
+        130,
+        150
+      ],
+      "handleAxis": [
+        [
+          18,
+          122
+        ],
+        [
+          236,
+          62
+        ]
+      ],
+      "states": {
+        "bee": "wattle_branch_bee.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        8
+      ],
+      "notes": "Master golden wattle sprig + bee state edited from master on exact same 260x160 canvas (cute bee buried in bloom)."
+    },
+    {
+      "id": "canopy_leaf",
+      "title": "Green canopy gum leaf",
+      "file": "canopy_leaf.png",
+      "spritePath": "props/ep01/canopy_leaf.png",
+      "size": [
+        80,
+        44
+      ],
+      "grips": {
+        "duck": [
+          12,
+          22
+        ]
+      },
+      "holdAngle": 0.12,
+      "restPoint": [
+        40,
+        40
+      ],
+      "handleAxis": [
+        [
+          6,
+          20
+        ],
+        [
+          74,
+          22
+        ]
+      ],
+      "states": {
+        "back": "canopy_leaf_back.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        8
+      ],
+      "notes": "Zero yellow; back state is paler matte sage-green underside on exact same 80x44 canvas."
+    },
+    {
+      "id": "yellow_feather",
+      "title": "Tiny yellow down feather",
+      "file": "yellow_feather.png",
+      "spritePath": "props/ep01/yellow_feather.png",
+      "size": [
+        48,
+        28
+      ],
+      "grips": {
+        "koala": [
+          10,
+          12
+        ],
+        "duck": [
+          30,
+          14
+        ]
+      },
+      "passed": true,
+      "restPoint": [
+        24,
+        25
+      ],
+      "handleAxis": [
+        [
+          6,
+          12
+        ],
+        [
+          44,
+          14
+        ]
+      ],
+      "scale1x": 1,
+      "scenes": [
+        11,
+        12
+      ],
+      "notes": "Dippa's own fluffy #f7db86 feather; tiny, curled, passed from Dippa to Dozlo (no holdAngle)."
+    },
+    {
+      "id": "butterfly",
+      "title": "Yellow butterfly",
+      "file": "butterfly_open.png",
+      "spritePath": "props/ep01/butterfly_open.png",
+      "size": [
+        64,
+        56
+      ],
+      "frames": {
+        "open": "butterfly_open.png",
+        "half": "butterfly_half.png",
+        "closed": "butterfly_closed.png",
+        "glide": "butterfly_glide.png"
+      },
+      "restPoint": [
+        32,
+        48
+      ],
+      "scale1x": 1,
+      "scenes": [
+        9
+      ],
+      "notes": "4 frames share exact 64x56 canvas and body center [32, 28]. open & closed generated; half & glide derived at 0 cr by symmetric wing foreshortening around the fixed fuzzy body."
+    },
+    {
+      "id": "bee",
+      "title": "Fluffy round bee",
+      "file": "bee_wings_a.png",
+      "spritePath": "props/ep01/bee_wings_a.png",
+      "size": [
+        36,
+        36
+      ],
+      "frames": {
+        "wings_a": "bee_wings_a.png",
+        "wings_b": "bee_wings_b.png"
+      },
+      "restPoint": [
+        18,
+        30
+      ],
+      "scale1x": 1,
+      "scenes": [
+        8
+      ],
+      "notes": "2-frame buzz cycle for wide shot; exact same body aligned on union bbox 36x36 canvas."
     }
   ]
 }
