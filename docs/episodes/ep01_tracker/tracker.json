@@ -1643,7 +1643,7 @@
       "title": "Dippa art: seated parts, 3/4-right accessories, rear 3/4, front, bare side, satchel states",
       "who": "Dippa",
       "priority": "P1",
-      "status": "partial",
+      "status": "built",
       "scenes": [
         3,
         4,
@@ -1654,9 +1654,9 @@
         12,
         13
       ],
-      "where": "gemini/ep01-world-kit-dippa-satchel-states · world-kit/characters/dippa/satchel_states/ · seated_34/",
-      "next": "Todd reviews Dippa satchel_states (open, bulge, check, flap_open_back); next is Brief 2 Step 4 (acc_34R, rear_34, front, side).",
-      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png.",
+      "where": "gemini/ep01-world-kit-dippa-views · world-kit/characters/dippa/{seated_34,satchel_states,acc_34R,rear_34,front,side}/",
+      "next": "Todd reviews Dippa acc_34R, rear_34, front, and side views; satchel_states review still pending; next is Brief 2 Step 5 (ART-DOZLO-VIEWS).",
+      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png. Brief 2 Step 4 delivered: acc_34R, rear_34, front, and side sets with parts, parts.json, and fit previews.",
       "owner": "Gemini",
       "updated": "2026-12-17",
       "lead": "Gemini"
@@ -2830,6 +2830,12 @@
       "who": "Gemini · brief 2 Step 3 (Dippa satchel_states)",
       "did": "Delivered Dippa satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) matched to rig satchel_front.png (316x371 canvas & anchor) with parts.json, 5-panel fit_preview.png, registered in kit.json, passed check_kit.py and refreshed contact_sheet.png (spent 12 credits / ~$0.06 via kie.ai nano-banana-2).",
       "next": "Todd reviews satchel_states PR; proceed to Brief 2 Step 4 (Dippa acc_34R, rear_34, front, side)."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 2 Step 4 (Dippa acc_34R, rear_34, front, side)",
+      "did": "Delivered all four remaining Episode 1 Dippa view sets (acc_34R, rear_34, front, side) with 26 transparent-PNG cut-out parts, parts.json pivots, and assembled fit previews on gemini/ep01-world-kit-dippa-views. Registered in kit.json, passed check_kit.py, and refreshed contact_sheet.png (spent 48 credits / ~$0.24 via kie.ai nano-banana-2).",
+      "next": "Todd reviews Dippa views PR; proceed to Brief 2 Step 5 (Dozlo views + mirror_check.png)."
     }
   ]
 }
