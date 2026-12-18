@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "who": "Codex (Dippa head turn, production/pip)",
+  "did": "Saved all five references in 7825d0e. Added independent yaw and pitch in bacda74. Reviewed 660 turned frames. Both rigs verified cleanly and all 197 accepted Dippa PNGs matched byte for byte. P1-HEAD remains partial for frontal bill polish and the other rig. No episode animation.",
+  "next": "Review the frontal pucker in docs/production-qa/dippa-pitch.jpg. PIPE-BIND must forward headYaw and headTilt through bind() on production/pipeline. Refresh the Claude tracker dashboard from tracker.json."
+}

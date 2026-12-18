@@ -1,0 +1,19 @@
+{
+  "id": "BG-GLADE",
+  "track": "bg",
+  "title": "Gum tree and sloping log by the creek, wattle corner, canopy corner (plate P05 glade)",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    8,
+    9
+  ],
+  "where": "gemini/ep01-world-kit-p1c-glade-v3 · world-kit/plates/ep01/glade/concept_v3.png",
+  "next": "Todd reviews glade concept_v3 (side-on ramp log on stump 480 px high + vibrant native glade accents, canopy yellow 0.067% < 0.1%) before final layers.",
+  "notes": "Split out of BG-TRAIL on Dec 17 for the Gemini world kit. Canopy corner must have zero yellow (V4). Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; canopy yellow share 0.185% passes check_kit.py. Phase 1b concept_v2 + concept_v2_marks delivered: steeply sloping log (~475-480 px rise), low reachable cool blue-green canopy corner measuring 0.000% yellow (down from 0.185%), separatePieces added & outlined. Phase 1c concept_v3 + concept_v3_marks delivered: side-on ramp log on mossy stump (bark top 480 px above floorLine, Dozlo 495 px standee height-proven), Hardenbergia/Scaevola/pink Leptospermum accents, canopy yellow 0.067% (<0.1%).",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 830
+}

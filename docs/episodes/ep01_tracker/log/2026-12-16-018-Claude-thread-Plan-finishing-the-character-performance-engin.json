@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Claude · thread \"Plan finishing the character performance engine\"",
+  "did": "Todd approved Dozlo viewer gaze (-0.35, 0) and lifted the mixer hold. Built the layer mixer, eyes-head-body timing, seeded variation and personality profiles in performance-engine (opt-in, plan mode, 17 new tests, 106 total) plus a curve preview. Wrote Astra's Dozlo attention handoff.",
+  "next": "Astra: docs/native/ASTRA_HANDOFF_dozlo_attention.md. Claude: PIPE-PROPS. Then promote verified controls and PIPE-BIND."
+}

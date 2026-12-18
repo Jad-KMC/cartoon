@@ -1,0 +1,21 @@
+{
+  "id": "P1-SEATED",
+  "track": "p1",
+  "title": "Seated idle and breathing",
+  "who": "Both",
+  "priority": "P1",
+  "status": "built",
+  "scenes": [
+    3,
+    10,
+    12,
+    13
+  ],
+  "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F3.mp4 · remotion-studio/src/episodes/moves/P1-SEATED.json · docs/native/probe-round/moves/P1-SEATED.mp4 · docs/native/moves/REVIEW.md · astra/dippa-seated · rive-projects/duck/scene.rml · rive-projects/duck/seated.py · docs/native/dippa-seated/seated-idle.mp4 · docs/native/dippa-seated/seated-head-turn.mp4 · docs/native/dippa-seated/contact-sheet.jpg",
+  "next": "Claude binds the approved seated calmIdle/breath controls.",
+  "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s head stayed fixed during the 15-second native check. Dec 17: the engine drives breath (Dozlo 0:71, Dippa 0:81) only on the calm base (mixer.calm), probe-only. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-SEATED.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd for the Dozlo-only seated clip; no Todd reference video required. Dozlo-only scope; remains partial for broader requirements beyond the approved clip. Dec 18 (astra/dippa-seated): Dippa native seated idle built on accepted seated_34 cut-outs with calmIdle/breath at 0:81; head turn/blink/gaze/bill and wing reach exercised. Both rigs verify 0/0. Evidence: docs/native/dippa-seated/seated-idle.mp4, seated-head-turn.mp4, contact-sheet.jpg. Status built (native candidate); Todd review and Claude bind pending. Dec 18 (Todd review): PASS — approved seated idle and head turn. Front bandana now covers the wing root in standing and seated poses.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra",
+  "order": 270
+}

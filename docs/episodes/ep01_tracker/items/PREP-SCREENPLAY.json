@@ -1,0 +1,15 @@
+{
+  "id": "PREP-SCREENPLAY",
+  "track": "prep",
+  "title": "Screenplay 2 (9:17, 13 scenes)",
+  "who": "—",
+  "priority": "P1",
+  "status": "done",
+  "scenes": [],
+  "where": "docs/episodes/ep01_screenplay.md",
+  "next": "",
+  "notes": "Merged to main in PR 7.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1130
+}

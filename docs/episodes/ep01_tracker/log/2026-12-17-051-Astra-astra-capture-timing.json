@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Astra (astra/capture-timing)",
+  "did": "Built the capture-timing prototype. Native Rive CLI 1.14.1 costs one 60 Hz tick per data line and zero for advance 0ms. A capture-only numeric binding packet proved exact timing at 30 fps in both rig comparisons. Recorded E9 ear-lift evidence in docs/native/capture-timing/E9.mp4 with separate normalized earR/earL lifts on the existing cutouts in both views. ENG-QA and P2-D-EARLIFT updated, ENG-TEST remains paused.",
+  "next": "Todd reviews the ear bases before Claude wires them. Claude integrates docs/native/capture-timing/PROPOSAL.md and reruns the timed-motion QA."
+}

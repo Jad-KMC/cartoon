@@ -1,0 +1,15 @@
+{
+  "id": "PIPE-NAMES",
+  "track": "pipe",
+  "title": "Show Dozlo/Dippa on screen while rig ids stay koala/duck",
+  "who": "—",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [],
+  "where": "remotion-studio/",
+  "next": "Display names only. Names not cleared yet.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1110
+}

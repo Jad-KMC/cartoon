@@ -1,0 +1,33 @@
+{
+  "id": "ENG-LAYERS",
+  "track": "eng",
+  "title": "Layer mixer: body, posture, head, eyes, brows, mouth, each paw/wing, ears, breathing, emotion running together",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "performance-engine/src/mixer.ts (PR on claude/project-thread-i43xn2) · claude/project-thread-tuvxlv (F5 breath drive, H7 gaze lock, H15 moving look targets) · docs/native/probe-round/CLAUDE_HANDOFF.md · docs/native/probe-round/A14-path-copy-legacy.mp4",
+  "next": "Claude: connect the resolved A14 placement to the compositor (EpisodeComposition.tsx currently samples the original characters.duck keyframes) per docs/native/probe-round/CLAUDE_HANDOFF.md.",
+  "notes": "Can only drive inputs that exist in the rigs, so it grows as P1 inputs land. BLOCKED (Todd, Dec 15): the full mixer waits for native probes A and B. Per-channel ownership trace, no array-order tie breaking (final plan section 2). Dec 16: Todd lifted the hold. Built in the cloud: rest < idle < acting < override layers, per-channel owner trace, speech owns mouthCurve, viewer holds protected from blinks and eye wander, overrides ease against the live value, attention conflicts rejected (E_ATTENTION_CONFLICT), saturation reported (W_SATURATED). Opt-in (PlanOptions.mixer) until PIPE-BIND forwards the controls. Plan mode only; no native evidence. Dec 17 (Claude): probe-only scene opt-ins mixer.gazeLock (eyes carry the part of a look the head cannot show; same-target gaps bridged; W_GAZE_LOCK check) and mixer.calm (calmIdle 1 at rest + breath lowered with an inhale before lines). Look targets path and fx follow scene.worldFx through evaluateWorldFx. The ENG-TEST drift was Dozlo's unlowered headTurn: his eyes showed about 40% of each look. Dec 17 (astra/probe-round): Part 1 (docs/native/probe-round/CLAUDE_HANDOFF.md) A14 path copy: Dippa begins walk 600 ms behind Dozlo as planned, but the compositor keeps Dippa at x=290, producing 32.8 px planted-foot slide (41 native artboard px); clip docs/native/probe-round/A14-path-copy-legacy.mp4. B11 pencil contact has center steps of 12.53/9.68/3.25 px; B13 feather handoff is smooth (0.69 px maximum center step). Review the clip evidence. Claude next: connect the resolved A14 placement to the compositor (EpisodeComposition.tsx currently samples the original characters.duck keyframes).",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Claude",
+  "depends": [
+    "ENG-PROBE-XFER"
+  ],
+  "order": 410
+}

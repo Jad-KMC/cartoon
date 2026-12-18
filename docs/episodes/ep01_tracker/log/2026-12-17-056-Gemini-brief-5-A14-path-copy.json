@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Gemini · brief 5 (A14 path copy)",
+  "did": "Added opt-in walk action and path: {copyOf, delayMs, offset?} in performance-engine (src/path-copy.ts, schema.ts, mixer.ts, manifest.ts, diagnostics.ts), with E_PATH_COPY and W_PATH_OVERLAP (< 120 px at scale 0.8) diagnostics and reused E_FOOT_SLIDE/W_FOOT_SLIDE stride checks. Added test/path-copy.test.ts (146/146 tests pass, legacy oracle byte-identical) and remotion-studio/src/episodes/path_copy_probe.json (4.5 s, Dippa copies Dozlo walk with 600 ms delay).",
+  "next": "Todd reviews and merges PR; Astra renders remotion-studio/src/episodes/path_copy_probe.json."
+}

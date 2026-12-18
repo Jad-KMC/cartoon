@@ -1,0 +1,17 @@
+name: Ep 1 tracker check
+on:
+  pull_request:
+    paths: ["docs/episodes/ep01_tracker/**", "scripts/ep01_tracker.py"]
+  push:
+    branches: [main]
+    paths: ["docs/episodes/ep01_tracker/**", "scripts/ep01_tracker.py"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generated files must not be committed
+        run: |
+          if git ls-files --error-unmatch docs/episodes/ep01_tracker/tracker.json docs/episodes/ep01_tracker/STATUS.md 2>/dev/null; then
+            echo "tracker.json / STATUS.md are generated. Remove them: git rm --cached (see HANDOFF.md)"; exit 1; fi
+      - run: python3 scripts/ep01_tracker.py status

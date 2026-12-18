@@ -1,0 +1,19 @@
+{
+  "id": "PR-FEATHER",
+  "track": "props",
+  "title": "Small yellow feather",
+  "who": "—",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    11,
+    12
+  ],
+  "where": "remotion-studio/public/assets/props/",
+  "next": "Make the sprite and register it with the compositor.",
+  "notes": "Existing blue_feather.png is the wrong colour. Brief: docs/handoffs/gemini/README.md.",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 940
+}

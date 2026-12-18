@@ -1,0 +1,19 @@
+{
+  "id": "PR-PENCIL",
+  "track": "props",
+  "title": "Stubby pencil",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    3,
+    12
+  ],
+  "where": "remotion-studio/public/assets/props/",
+  "next": "Code-drawn pencil at remotion-studio/public/assets/props/eng_test/pencil.png (tools/props/pencil.py). Needs Todd OK and the compositor grip offset.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "lead": "Claude",
+  "order": 880
+}

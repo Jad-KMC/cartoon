@@ -1,0 +1,18 @@
+{
+  "id": "P2-D-WET",
+  "track": "p2",
+  "title": "Wet fur reaction",
+  "who": "Dozlo",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [
+    7,
+    8
+  ],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "Squeezing water from his ears.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 560
+}

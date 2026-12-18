@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Gemini · brief 2 Step 2 (Phase 2 hollow_int)",
+  "did": "Delivered final 2880x1620 layered hollow_int plate (sky, window_view, empty stage with 4 punched window panes, set_pantry, set_peg, set_cushion, set_table, light), golden late-afternoon variant (window_view + light), 1920x1080 insert_board_table/base.png, and flattened preview.png on gemini/ep01-world-kit-p2-hollow-int. Passed check_kit.py and updated contact_sheet.png (spent 36 credits / ~$0.18 via kie.ai nano-banana-2).",
+  "next": "Todd reviews and merges hollow_int PR; proceed to Brief 2 Step 3 (Dippa satchel_states)."
+}

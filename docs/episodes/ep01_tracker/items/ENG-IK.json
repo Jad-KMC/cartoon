@@ -1,0 +1,27 @@
+{
+  "id": "ENG-IK",
+  "track": "eng",
+  "title": "Reach to a point (IK): paw or wing moves to a target coordinate",
+  "who": "Both",
+  "priority": "P1",
+  "status": "built",
+  "scenes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+  ],
+  "where": "native/transfer-matrix · docs/native/matrix/README.md · PR 36 · astra/grips · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md · gemini/contact-props (B11/B13 contact, P3/P5 held-props blend, P7 DrawnLine clip + plan-check) · remotion-studio/src/episodes/moves/ENG-IK.json · docs/native/probe-round/moves/ENG-IK.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Claude retains the production adapter.",
+  "notes": "Both right chains followed moving donors in the probe. Measured 0, 0.5, 1 and release against live idle with independent left influence. Dec 16 (astra/grips, PR 36): Native reach controls reachRX/RY/reachRWeight and reachLX/LY/reachLWeight implemented on both production rigs with per-actor neutrals from scene.rml. Built pending Todd review; walking reach and release also passed. Dec 17 (Gemini, gemini/contact-props): added B11/B13 contact performance (contact: {target, holdMs}, 150 ms ease in/out, E_REACH reuse, <= 3 px slide on REACH_CALIBRATION), P3/P5 display-frame contact-window blends in held-props.ts (<= 6 px/frame on hands-round2), and P7 DrawnLine boardRect clipping + > 5% outside plan-check failure. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/ENG-IK.mp4; Todd review pending. Reach probe unresolved: worst 15.9 px (round 2; 74 of 148 sockets beyond 3 px tolerance). Dec 18 (Todd review): PASS — approved by Todd (Todd creative approval); no Todd reference video required. Remains built with independent reach diagnostics retained.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra + Claude",
+  "depends": [
+    "ENG-PROBE-XFER"
+  ],
+  "order": 450
+}

@@ -1,0 +1,29 @@
+{
+  "id": "PREP-SCRATCH",
+  "track": "prep",
+  "title": "Scratch voices for every line",
+  "who": "—",
+  "priority": "P1",
+  "status": "built",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "gemini/ep01-animatic · remotion-studio/scripts/animatic/make-voices.py · lines.json · public/audio/animatic/",
+  "next": "Todd reviews timing with scratch audio; regenerate with --engine espeak or final casting later.",
+  "notes": "Brief 4 Part A: 141 WAVs (7.79 MB total, 22.05 kHz mono) generated via make-voices.py (--engine auto|espeak|say; fell back to macOS say: Samantha@215 Dippa, Daniel@145 Dozlo, Karen@175 Both) with actual measured durations recorded in lines.json.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "order": 1150
+}
