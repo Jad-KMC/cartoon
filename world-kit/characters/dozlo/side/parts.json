@@ -1,0 +1,164 @@
+{
+  "set": "side",
+  "view": "side",
+  "scaleReference": "head_blank_34.png 414x284, torso_stand.png 360x419, sleeve_left.png 148x242, leg_left.png 136x228, foot_left.png 118x132",
+  "reuses": [
+    "hand_relaxed.png"
+  ],
+  "parts": [
+    {
+      "name": "head_side",
+      "file": "parts/head_side.png",
+      "size": [
+        414,
+        284
+      ],
+      "z": 1,
+      "pivots": {
+        "neck": [
+          188,
+          252
+        ]
+      }
+    },
+    {
+      "name": "torso_side",
+      "file": "parts/torso_side.png",
+      "size": [
+        360,
+        419
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          180,
+          56
+        ],
+        "shoulderL": [
+          154,
+          134
+        ],
+        "shoulderR": [
+          216,
+          132
+        ],
+        "hipL": [
+          164,
+          342
+        ],
+        "hipR": [
+          196,
+          340
+        ]
+      }
+    },
+    {
+      "name": "sleeve_side_near",
+      "file": "parts/sleeve_side_near.png",
+      "size": [
+        148,
+        242
+      ],
+      "z": 2,
+      "pivots": {
+        "shoulderL": [
+          74,
+          48
+        ],
+        "elbowL": [
+          62,
+          146
+        ]
+      }
+    },
+    {
+      "name": "sleeve_side_far",
+      "file": "parts/sleeve_side_far.png",
+      "size": [
+        148,
+        242
+      ],
+      "z": -1,
+      "pivots": {
+        "shoulderR": [
+          74,
+          48
+        ],
+        "elbowR": [
+          62,
+          146
+        ]
+      }
+    },
+    {
+      "name": "leg_side_near",
+      "file": "parts/leg_side_near.png",
+      "size": [
+        136,
+        228
+      ],
+      "z": -2,
+      "pivots": {
+        "hipL": [
+          68,
+          42
+        ],
+        "kneeL": [
+          68,
+          178
+        ]
+      }
+    },
+    {
+      "name": "leg_side_far",
+      "file": "parts/leg_side_far.png",
+      "size": [
+        136,
+        228
+      ],
+      "z": -4,
+      "pivots": {
+        "hipR": [
+          68,
+          42
+        ],
+        "kneeR": [
+          68,
+          178
+        ]
+      }
+    },
+    {
+      "name": "foot_side_near",
+      "file": "parts/foot_side_near.png",
+      "size": [
+        118,
+        132
+      ],
+      "z": -3,
+      "pivots": {
+        "ankleL": [
+          59,
+          34
+        ]
+      }
+    },
+    {
+      "name": "foot_side_far",
+      "file": "parts/foot_side_far.png",
+      "size": [
+        118,
+        132
+      ],
+      "z": -5,
+      "pivots": {
+        "ankleR": [
+          59,
+          34
+        ]
+      }
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "CP7 Dozlo pure side-profile set facing screen right (scenes 5 & 11: changing sides at creek, walk home). Blank head omits eye and nose (rig layers them separately); cardigan fair-isle band wraps cleanly around torso and sleeves; legs alpha-faded at bottom over flat-bottomed 3-toe feet."
+}
