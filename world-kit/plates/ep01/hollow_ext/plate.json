@@ -182,7 +182,11 @@
       ],
       "files": {
         "door": "inserts/insert_slot/insert_slot_door.png",
-        "flap": "inserts/insert_slot/insert_slot_flap.png"
+        "flap": "inserts/insert_slot/insert_slot_flap.png",
+        "eye_open": "inserts/insert_slot/slot_eye_open.png",
+        "eye_half": "inserts/insert_slot/slot_eye_half.png",
+        "eye_droop": "inserts/insert_slot/slot_eye_droop.png",
+        "eye_closed": "inserts/insert_slot/slot_eye_closed.png"
       },
       "pivots": {
         "flap": [
@@ -193,7 +197,7 @@
       "scenes": [
         1
       ],
-      "note": "close-up of mail slot and surrounding green wooden door"
+      "note": "close-up of mail slot and surrounding green wooden door; CP9 adds Dozlo's 4 sleepy slot eye states (1920x1080 RGBA) behind the flap opening; final door/flap art painted in CP14."
     }
   ],
   "colourRules": [

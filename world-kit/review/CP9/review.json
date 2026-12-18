@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "id": "slot_eye_open",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_open.png",
+    "check": "Huge cute koala eye matching eyes_open.png; cozy, curious, not creepy."
+  },
+  {
+    "n": 2,
+    "id": "slot_eye_half",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_half.png",
+    "check": "Sleepy half-lidded eye matching eyes_sleepy.png; zero jump from open."
+  },
+  {
+    "n": 3,
+    "id": "slot_eye_droop",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_droop.png",
+    "check": "Extra heavy droopy lid shifted +46 px lower inside the mail slot."
+  },
+  {
+    "n": 4,
+    "id": "slot_eye_closed",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_closed.png",
+    "check": "Peaceful closed sleepy eye arc on matching fur canvas."
+  }
+]
