@@ -42,8 +42,11 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 | 6 | [Stillness, rest pose and the no-clip review reel](6-stillness-and-rest-pose.md) | — | PR #56 |
 | 7 | [Capture timing and Dozlo's ear lift](7-capture-timing-and-ears.md) | after #56 merges | PR #61 |
 | 7b | [Packet timing in the real capture pipeline](7b-packet-capture.md) | after #61 and Claude's packet PR merge | PR #68 |
-| 8 | [Probe render round: path copy, contact, move clips](8-probe-render-round.md) | now (part 2 after Gemini brief 7) | not started |
-| 9 | [Dippa sits: seated parts and satchel states](9-dippa-seated-and-satchel.md) | after Todd passes Gemini's seated_34 | not started |
+| 8 | [Probe render round: path copy, contact, move clips](8-probe-render-round.md) | — | Done (#74) |
+| 9 | [Dippa sits: seated parts and satchel states](9-dippa-seated-and-satchel.md) | — | Done (#76) |
+| 10 | [Dippa's other views and turns](10-dippa-views.md) | now | not started |
+| 11 | [Surprised, thinking and sad faces](11-expression-presets.md) | now (alongside 10) | not started |
+| 12 | [Resolution test and a clean Dippa baseline](12-resolution-and-baseline.md) | now (no rig changes) | not started |
 
 ## Running 4 and 5 at the same time
 
