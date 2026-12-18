@@ -51,3 +51,7 @@ Claude should stage or recalibrate the three out-of-reach moves and supply the m
 - Cold replay matched all 324 default PNGs byte for byte across independent sequential passes. A14 also matched all 273 captured files (270 PNGs and 3 JSON records) on cold replay. The ENG-TEST capture was performed once as requested.
 - Six Part 1 clips, one contact sheet, 32 individual move clips, and the reel are in this folder. [Controls](controls.json) is an empty inventory because this section creates no native inputs.
 - The Episode 1 tracker and generated status accompany this evidence. Claude should refresh the visual tracker from the updated JSON; the artifact dashboard upload and database tools are unavailable in this session.
+
+## Todd review · Dec 18, 2026
+
+Todd passed 20 of the 32 move clips and failed 12. His exact feedback and the individual verdicts are in the [move review checklist](../moves/REVIEW.md) and Episode 1 tracker. The failed items wait for Todd’s reference videos: 13 demonstrations in total, including two giggle variants. The earlier PR #63 ear-lift approval stands; the new whole-body-wiggle placeholder failed. Claude and Astra should use the references to correct and rerender the failed moves, while completing the independent technical tasks recorded on the seven broader approved items. Refresh the visual tracker from the updated JSON.
