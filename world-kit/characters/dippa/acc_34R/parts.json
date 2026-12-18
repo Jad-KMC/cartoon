@@ -12,7 +12,7 @@
   "parts": [
     {
       "name": "bandana_34R_back",
-      "file": "parts/bandana_34R_back.png",
+      "file": "parts/bandana_34R_back_v2.png",
       "size": [
         351,
         281
@@ -27,7 +27,7 @@
     },
     {
       "name": "satchel_34R_back",
-      "file": "parts/satchel_34R_back.png",
+      "file": "parts/satchel_34R_back_v2.png",
       "size": [
         316,
         371
@@ -42,7 +42,7 @@
     },
     {
       "name": "satchel_34R_front",
-      "file": "parts/satchel_34R_front.png",
+      "file": "parts/satchel_34R_front_v2.png",
       "size": [
         316,
         371
@@ -57,7 +57,7 @@
     },
     {
       "name": "bandana_34R_front",
-      "file": "parts/bandana_34R_front.png",
+      "file": "parts/bandana_34R_front_v2.png",
       "size": [
         351,
         281
@@ -71,6 +71,6 @@
       }
     }
   ],
-  "fitPreview": "fit_preview.png",
-  "notes": "Already mirrored-correct 3/4 right-facing bandana & satchel. Single front strap on satchel_34R_front; rear strap split to satchel_34R_back."
+  "fitPreview": "fit_preview_v2.png",
+  "notes": "CP2 v2 \u2014 anatomically correct 3/4 right-facing bandana & satchel painted with upper-left light. Strap stays on Dippa's anatomical RIGHT shoulder (screen-left/near) and satchel bag stays on her anatomical LEFT hip (screen-right/far); bandana knot stays at the back of her neck (screen-left). Clean split front/back layers, zero jagged cuts."
 }

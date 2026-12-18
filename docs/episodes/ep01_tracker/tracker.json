@@ -1654,9 +1654,9 @@
         12,
         13
       ],
-      "where": "gemini/ep01-world-kit-cp0-satchel-review · world-kit/characters/dippa/{seated_34,satchel_states,acc_34R,rear_34,front,side}/ · world-kit/review/CP0/ · PR #75 · astra/dippa-seated",
-      "next": "Todd reviews the ground satchel alpha correction.",
-      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png. Brief 2 Step 4 delivered: acc_34R, rear_34, front, and side sets with parts, parts.json, and fit previews. CP0 review sheet (world-kit/review/CP0/review.png + review.json) added for satchel_states sign-off. Dec 18 (astra/dippa-seated): Todd approved the satchel from PR #75 (CP0 approved v3 front and v2 back flap used by the native Dippa seated/satchel candidate). Gemini art followup, no repaint: ground satchel has a different button/buckle/strap silhouette versus approved worn v3, and the standing near-wing art pinches into a sharp fold in extreme seated reach. The upturned seated feet have no intermediate drawing, so the rig uses a visible discrete cut at the deepest bend. Dec 18 (Todd review): Other native clips approved. Ground satchel white interiors removed in the rig copy; front bandana placed above near wing in both postures. Ground set-down revision awaits Todd.",
+      "where": "gemini/ep01-world-kit-cp2-acc34r · world-kit/characters/dippa/acc_34R/ · world-kit/review/CP2/",
+      "next": "Todd reviews CP2 (acc_34R v2) via world-kit/review/CP2/review.png and returns pass/redo list before CP3 starts.",
+      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png. Brief 2 Step 4 delivered: acc_34R, rear_34, front, and side sets with parts, parts.json, and fit previews. CP0 review sheet (world-kit/review/CP0/review.png + review.json) added for satchel_states sign-off. Dec 18 (astra/dippa-seated): Todd approved the satchel from PR #75 (CP0 approved v3 front and v2 back flap used by the native Dippa seated/satchel candidate). Gemini art followup, no repaint: ground satchel has a different button/buckle/strap silhouette versus approved worn v3, and the standing near-wing art pinches into a sharp fold in extreme seated reach. The upturned seated feet have no intermediate drawing, so the rig uses a visible discrete cut at the deepest bend. Dec 18 (Todd review): Other native clips approved. Ground satchel white interiors removed in the rig copy; front bandana placed above near wing in both postures. Ground set-down revision awaits Todd. CP2 acc_34R v2 delivered (48 cr): anatomically mirrored-correct bandana_34R_front/back_v2 and satchel_34R_front/back_v2 with side-by-side 34L vs 34R fit_preview_v2.png and world-kit/review/CP2/.",
       "owner": "Gemini",
       "updated": "2026-12-18",
       "lead": "Gemini"
@@ -2866,6 +2866,12 @@
       "who": "Astra · astra/dippa-seated",
       "did": "Recorded Todd approval of sit, stand, seated idle/head turn and satchel states. Corrected ground satchel white strap interiors and moved the front bandana above the near wing in both postures.",
       "next": "Todd reviews the corrected ground set-down. Claude binds approved controls."
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Gemini",
+      "did": "Built CP2 Dippa acc_34R v2 (anatomically mirrored-correct bandana & satchel front/back layers, 48 cr under 100 cr standing cap) and CP2 review sheet.",
+      "next": "Todd reviews CP2 PR and returns pass/redo list before CP3 (rear_34)."
     }
   ]
 }

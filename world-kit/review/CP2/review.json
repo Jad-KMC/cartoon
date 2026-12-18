@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "id": "bandana_34R_front_v2",
+    "file": "world-kit/characters/dippa/acc_34R/parts/bandana_34R_front_v2.png",
+    "check": "Triangle drapes down-right on chest; wooden bead knot & tails at back-left of neck; upper-left lighting."
+  },
+  {
+    "n": 2,
+    "id": "bandana_34R_back_v2",
+    "file": "world-kit/characters/dippa/acc_34R/parts/bandana_34R_back_v2.png",
+    "check": "Clean back inner neck-collar arch (z=-2) behind Dippa's neck, zero jagged cuts."
+  },
+  {
+    "n": 3,
+    "id": "satchel_34R_front_v2",
+    "file": "world-kit/characters/dippa/acc_34R/parts/satchel_34R_front_v2.png",
+    "check": "Strap over near/right shoulder (top-left) down to bag on anatomical LEFT hip (bottom-right); no stray back-strap."
+  },
+  {
+    "n": 4,
+    "id": "satchel_34R_back_v2",
+    "file": "world-kit/characters/dippa/acc_34R/parts/satchel_34R_back_v2.png",
+    "check": "Back strap segment (z=-1) behind far side of torso, cleanly split along leather flap outline."
+  },
+  {
+    "n": 5,
+    "id": "fit_preview_v2",
+    "file": "world-kit/characters/dippa/acc_34R/fit_preview_v2.png",
+    "check": "Side-by-side 34L vs 34R: verify satchel bag stays on Dippa's anatomical LEFT hip, strap on RIGHT shoulder, and bandana knot at back of neck."
+  }
+]
