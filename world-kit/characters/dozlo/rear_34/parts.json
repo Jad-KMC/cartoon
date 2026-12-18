@@ -1,140 +1,154 @@
 {
   "set": "rear_34",
   "view": "rear34",
-  "scaleReference": "head_blank_34.png 414x284, torso_stand.png 360x419, sleeve_left.png 148x242",
+  "scaleReference": "head_blank_34.png 414x284 at .86; torso_stand.png 360x419 at .58; leg mesh ~.62",
   "reuses": [],
   "parts": [
     {
       "name": "head_rear_34",
-      "file": "parts/head_rear_34.png",
+      "file": "parts/head_rear_34_redo_v2.png",
       "size": [
         414,
         284
       ],
-      "z": 1,
+      "z": 3,
       "pivots": {
         "neck": [
           207,
           250
         ]
-      }
+      },
+      "nativeScale": 0.86
     },
     {
       "name": "torso_rear_34",
-      "file": "parts/torso_rear_34_v2.png",
+      "file": "parts/torso_rear_34_redo_v2.png",
       "size": [
         360,
         424
       ],
-      "z": 0,
+      "z": 1,
       "pivots": {
         "neck": [
           155,
           56
         ],
         "shoulderL": [
-          70,
-          128
+          65,
+          125
         ],
         "shoulderR": [
-          316,
-          128
+          296,
+          124
         ],
         "hipL": [
-          99,
-          358
+          104,
+          362
         ],
         "hipR": [
-          248,
-          358
+          244,
+          362
         ]
-      }
+      },
+      "nativeScale": 0.58
     },
     {
       "name": "sleeve_rear_34_near",
-      "file": "parts/sleeve_rear_34_near.png",
+      "file": "parts/sleeve_rear_34_near_v3.png",
       "size": [
         118,
-        319
+        286
       ],
       "z": 2,
       "pivots": {
         "shoulderL": [
-          69,
-          54
+          69.0,
+          48.41
         ],
         "elbowL": [
-          45,
-          161
+          45.0,
+          138.97
         ],
         "wristL": [
-          43,
-          257
+          43.0,
+          237.59
         ]
-      }
+      },
+      "nativeScale": 0.58
     },
     {
       "name": "sleeve_rear_34_far",
-      "file": "parts/sleeve_rear_34_far.png",
+      "file": "parts/sleeve_rear_34_far_v3.png",
       "size": [
         104,
-        293
+        263
       ],
-      "z": -1,
+      "z": 0,
       "pivots": {
         "shoulderR": [
-          39,
-          54
+          39.0,
+          48.47
         ],
         "elbowR": [
-          65,
-          149
+          65.0,
+          129.26
         ],
         "wristR": [
-          65,
-          238
+          65.0,
+          216.32
         ]
-      }
+      },
+      "nativeScale": 0.58
     },
     {
       "name": "leg_rear_34_near",
-      "file": "parts/leg_foot_rear_34_near_v2.png",
+      "file": "parts/leg_rear_34_near_v3.png",
       "size": [
         163,
-        255
+        212
       ],
-      "z": -2,
+      "z": -1,
       "pivots": {
         "hipL": [
-          74,
-          35
+          74.0,
+          29.1
+        ],
+        "kneeL": [
+          82.0,
+          117.22
         ],
         "ankleL": [
-          93,
-          205
+          95.0,
+          170.43
         ]
-      }
+      },
+      "nativeScale": 0.62
     },
     {
       "name": "leg_rear_34_far",
-      "file": "parts/leg_foot_rear_34_far_v2.png",
+      "file": "parts/leg_rear_34_far_v3.png",
       "size": [
         183,
-        255
+        212
       ],
-      "z": -3,
+      "z": -2,
       "pivots": {
         "hipR": [
-          96,
-          35
+          96.0,
+          29.1
+        ],
+        "kneeR": [
+          101.0,
+          119.72
         ],
         "ankleR": [
-          99,
-          205
+          111.0,
+          170.43
         ]
-      }
+      },
+      "nativeScale": 0.62
     }
   ],
-  "fitPreview": "fit_preview_v2.png",
-  "notes": "Screen-left rear three-quarter walk. Near is anatomical left. Each sleeve includes its paw. Each leg includes its foot and overlaps the feathered rump. Align matching pivots with torso origin at (150,232)."
+  "fitPreview": "fit_preview_v3.png",
+  "notes": "Astra CP8 static salvage candidate. Source 7fc61e9. Individual nativeScale values apply before aligning same-name pivots to torso. Rear view near is anatomical left. Limbs include paws/feet. Leg upper edges use a crop mask from the matching native leg silhouette. Static fit only; blocked on opaque rear pelvis / upper-thigh overlap art at +20\u00b0. No native view or real walk implemented."
 }
