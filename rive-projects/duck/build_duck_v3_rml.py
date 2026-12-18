@@ -1038,7 +1038,14 @@ def build_rml(output=OUT_RML):
         <!-- [LAYER 1] FEATHERED WING-MITTEN BLOCK GRAB ASSEMBLY (SLIMMED TO MATCH NORMAL WING WIDTH!) -->
 
 
-        <!-- [LAYER 2] NEAR / RIGHT SOFT-MESH WING (IN FRONT OF SATCHEL STRAP & BANDANA!) -->
+        <!-- FRONT BANDANA: cover the near wing root in standing and seated poses. -->
+        <Node x="0" y="0" rotation="1.5707963" name="BandanaFrontAnchor" id="0:80037">
+            <TranslationConstraint targetId="0:231" strength="1" name="BandFPos"/>
+            <RotationConstraint targetId="0:231" strength="1" copyFactor="1" offset="true" name="BandFRot"/>
+            <Image x="12" y="-20" scaleX="0.54" scaleY="0.54" rotation="-0.08" assetId="0:160" name="BandanaFrontImg" id="0:410"/>
+        </Node>
+
+        <!-- [LAYER 2] NEAR / RIGHT SOFT-MESH WING (IN FRONT OF SATCHEL STRAP) -->
         <Solo activeComponentId="0:310" name="WingNearModeSolo" id="0:309">
             <Image x="422" y="458" assetId="0:103" name="WingNearSoft" id="0:310">
                 {wing_r_mesh}
@@ -1116,11 +1123,10 @@ def build_rml(output=OUT_RML):
             </Solo>
         </Node>
 
-        <!-- [LAYER 4] OUTFIT FRONT LAYERS (RED KNIT BANDANA #3 + TAN EXPLORER SATCHEL #10 ON TORSO!) -->
+        <!-- [LAYER 4] OUTFIT FRONT SATCHEL #10 ON TORSO -->
         <Node x="0" y="0" rotation="1.5707963" name="OutfitFrontAnchor" id="0:409">
             <TranslationConstraint targetId="0:231" strength="1" name="OutFPos"/>
             <RotationConstraint targetId="0:231" strength="1" copyFactor="1" offset="true" name="OutFRot"/>
-            <Image x="12" y="-20" scaleX="0.54" scaleY="0.54" rotation="-0.08" assetId="0:160" name="BandanaFrontImg" id="0:410"/>
             <Solo activeComponentId="0:411" id="0:832">
                 <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:162" name="SatchelFrontImg" id="0:411"/>
                 <Image x="20" y="44" scaleX="0.58" scaleY="0.58" rotation="0.06" assetId="0:162" name="TurnSatchelFrontImg" id="0:911">{straps[0]}</Image>
@@ -1258,6 +1264,8 @@ def build_rml(output=OUT_RML):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from grips import install
     rml = install(rml, "duck")
+    from seated import install as install_seated
+    rml = install_seated(rml, keyed_obj, kf_double, kf_id, make_sm_layer)
     with open(output, "w", encoding="utf-8") as f:
         f.write(rml)
     print(f"Wrote {output} ({len(rml.encode())} bytes)")

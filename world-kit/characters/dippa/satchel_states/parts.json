@@ -11,7 +11,7 @@
   "parts": [
     {
       "name": "satchel_flap_open_back",
-      "file": "parts/satchel_flap_open_back.png",
+      "file": "parts/satchel_flap_open_back_v2.png",
       "size": [
         316,
         371
@@ -31,7 +31,7 @@
     },
     {
       "name": "satchel_open_front",
-      "file": "parts/satchel_open_front.png",
+      "file": "parts/satchel_open_front_v3.png",
       "size": [
         316,
         371
@@ -51,7 +51,7 @@
     },
     {
       "name": "satchel_bulge_front",
-      "file": "parts/satchel_bulge_front.png",
+      "file": "parts/satchel_bulge_front_v3.png",
       "size": [
         316,
         371
@@ -71,7 +71,7 @@
     },
     {
       "name": "satchel_check",
-      "file": "parts/satchel_check.png",
+      "file": "parts/satchel_check_v3.png",
       "size": [
         316,
         371
@@ -90,6 +90,6 @@
       "note": "Flap lifted halfway open for peeking/checking treasures (scenes 4, 8, 12)"
     }
   ],
-  "fitPreview": "fit_preview.png",
-  "notes": "Brief 2 Step 3 (move P21, scenes 4/6/7/8/12). All four states share the exact 316x371 canvas and strap/pouch anchor of rive-projects/duck/assets/satchel_front.png so swapping states never jumps."
+  "fitPreview": "fit_preview_v3.png",
+  "notes": "Brief 2 Step 3 (move P21, scenes 4/6/7/8/12) \u2014 v3 clean pass. All front states share the exact 316x371 canvas, anchor, and snug shoulder-hugging rig strap of rive-projects/duck/assets/satchel_front.png blended perpendicularly into each pouch's intact X-stitched buckle and unbroken left canvas wall. All stray remnants removed; fit_preview_v3.png uses exact Rive rig transforms."
 }

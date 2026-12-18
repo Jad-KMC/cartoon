@@ -627,16 +627,16 @@
       "title": "Sit down and stand up",
       "who": "Both",
       "priority": "P1",
-      "status": "partial",
+      "status": "built",
       "scenes": [
         3,
         10,
         12,
         13
       ],
-      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F4.mp4 · remotion-studio/src/episodes/moves/P1-SIT.json · docs/native/probe-round/moves/P1-SIT.mp4 · docs/native/moves/REVIEW.md",
-      "next": "Wire Dozlo’s approved calm posture, then complete Dippa’s seated rig and review her sit/stand clip.",
-      "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s seated resting elbows measured about 15°. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-SIT.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd for the Dozlo-only sit clip; no Todd reference video required. Dozlo-only scope; remains partial for broader requirements beyond the approved clip.",
+      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F4.mp4 · remotion-studio/src/episodes/moves/P1-SIT.json · docs/native/probe-round/moves/P1-SIT.mp4 · docs/native/moves/REVIEW.md · astra/dippa-seated · rive-projects/duck/scene.rml · rive-projects/duck/seated.py · docs/native/dippa-seated/sit-down.mp4 · docs/native/dippa-seated/stand-up.mp4 · docs/native/dippa-seated/contact-sheet.jpg",
+      "next": "Claude binds the approved native posture controls.",
+      "notes": "Dippa poses on the cushion; both sit by the puddle. Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s seated resting elbows measured about 15°. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-SIT.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd for the Dozlo-only sit clip; no Todd reference video required. Dozlo-only scope; remains partial for broader requirements beyond the approved clip. Dec 18 (astra/dippa-seated): Dippa native candidate built on accepted seated_34 cut-outs: native posture 0:83 sit/rise 600 ms and seated idle with calmIdle/breath; head turn/blink/gaze/bill and wing reach exercised. satchelState 0:84 closed/check/open/bulge and satchel_ground 0:85 ground toggle use CP0 approved v3 front and v2 back flap (satchel approved PR #75). Both rigs verify 0/0. Evidence: docs/native/dippa-seated/sit-down.mp4, stand-up.mp4, contact-sheet.jpg. Status built (native candidate); Todd review and Claude bind pending. Dec 18 (Todd review): PASS — approved Dippa’s sit and stand clips. Requested the front bandana cover the near wing in both postures; rig layer revised.",
       "owner": "",
       "updated": "2026-12-18",
       "lead": "Astra"
@@ -647,16 +647,16 @@
       "title": "Seated idle and breathing",
       "who": "Both",
       "priority": "P1",
-      "status": "partial",
+      "status": "built",
       "scenes": [
         3,
         10,
         12,
         13
       ],
-      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F3.mp4 · remotion-studio/src/episodes/moves/P1-SEATED.json · docs/native/probe-round/moves/P1-SEATED.mp4 · docs/native/moves/REVIEW.md",
-      "next": "Wire Dozlo’s approved calmIdle and drive breath, then complete and review Dippa’s seated idle.",
-      "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s head stayed fixed during the 15-second native check. Dec 17: the engine drives breath (Dozlo 0:71, Dippa 0:81) only on the calm base (mixer.calm), probe-only. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-SEATED.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd for the Dozlo-only seated clip; no Todd reference video required. Dozlo-only scope; remains partial for broader requirements beyond the approved clip.",
+      "where": "astra/seated · docs/native/seated/dozlo-sit.mp4 · astra/stillness · docs/native/stillness/F3.mp4 · remotion-studio/src/episodes/moves/P1-SEATED.json · docs/native/probe-round/moves/P1-SEATED.mp4 · docs/native/moves/REVIEW.md · astra/dippa-seated · rive-projects/duck/scene.rml · rive-projects/duck/seated.py · docs/native/dippa-seated/seated-idle.mp4 · docs/native/dippa-seated/seated-head-turn.mp4 · docs/native/dippa-seated/contact-sheet.jpg",
+      "next": "Claude binds the approved seated calmIdle/breath controls.",
+      "notes": "Dozlo only. Seat and feet planted during idle. Dippa seat excluded from section 5. Dec 17: Dozlo’s head stayed fixed during the 15-second native check. Dec 17: the engine drives breath (Dozlo 0:71, Dippa 0:81) only on the calm base (mixer.calm), probe-only. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-SEATED.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd for the Dozlo-only seated clip; no Todd reference video required. Dozlo-only scope; remains partial for broader requirements beyond the approved clip. Dec 18 (astra/dippa-seated): Dippa native seated idle built on accepted seated_34 cut-outs with calmIdle/breath at 0:81; head turn/blink/gaze/bill and wing reach exercised. Both rigs verify 0/0. Evidence: docs/native/dippa-seated/seated-idle.mp4, seated-head-turn.mp4, contact-sheet.jpg. Status built (native candidate); Todd review and Claude bind pending. Dec 18 (Todd review): PASS — approved seated idle and head turn. Front bandana now covers the wing root in standing and seated poses.",
       "owner": "",
       "updated": "2026-12-18",
       "lead": "Astra"
@@ -1427,7 +1427,7 @@
       "title": "Satchel interaction (open, tuck in, check)",
       "who": "Dippa",
       "priority": "P2",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         4,
         6,
@@ -1435,11 +1435,11 @@
         8,
         12
       ],
-      "where": "",
-      "next": "Build as a reusable action once P1 is in.",
-      "notes": "",
+      "where": "astra/dippa-seated · rive-projects/duck/scene.rml · rive-projects/duck/seated.py · docs/native/dippa-seated/satchel-states.mp4 · docs/native/dippa-seated/satchel-set-down.mp4 · docs/native/dippa-seated/contact-sheet.jpg",
+      "next": "Todd reviews the corrected ground satchel clip; Claude binds the approved satchelState and satchel_ground controls.",
+      "notes": "Dec 18 (astra/dippa-seated): Native candidate built: satchelState 0:84 closed/check/open/bulge and satchel_ground 0:85 ground toggle, using CP0 approved v3 front and v2 back flap (satchel approved PR #75); head turn/blink/gaze/bill and wing reach exercised. Both rigs verify 0/0. Evidence: docs/native/dippa-seated/satchel-states.mp4, satchel-set-down.mp4, contact-sheet.jpg. Status built (native candidate); Todd review and Claude bind pending. ART-DIPPA-KIT followup noted: ground satchel has a different button/buckle/strap silhouette versus approved worn v3, and the standing near-wing art pinches into a sharp fold in extreme seated reach; Gemini art followup, no repaint. Dec 18 (Todd review): PASS — standing satchel states approved. Set-down withheld approval due to white strap interiors; alpha cutout applied, revised clip awaits Todd.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-18"
     },
     {
       "id": "P2-P-LEAN",
@@ -1654,11 +1654,11 @@
         12,
         13
       ],
-      "where": "gemini/ep01-world-kit-dippa-views · world-kit/characters/dippa/{seated_34,satchel_states,acc_34R,rear_34,front,side}/",
-      "next": "Todd reviews Dippa acc_34R, rear_34, front, and side views; satchel_states review still pending; next is Brief 2 Step 5 (ART-DOZLO-VIEWS).",
-      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png. Brief 2 Step 4 delivered: acc_34R, rear_34, front, and side sets with parts, parts.json, and fit previews.",
+      "where": "gemini/ep01-world-kit-cp0-satchel-review · world-kit/characters/dippa/{seated_34,satchel_states,acc_34R,rear_34,front,side}/ · world-kit/review/CP0/ · PR #75 · astra/dippa-seated",
+      "next": "Todd reviews the ground satchel alpha correction.",
+      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png. Brief 2 Step 4 delivered: acc_34R, rear_34, front, and side sets with parts, parts.json, and fit previews. CP0 review sheet (world-kit/review/CP0/review.png + review.json) added for satchel_states sign-off. Dec 18 (astra/dippa-seated): Todd approved the satchel from PR #75 (CP0 approved v3 front and v2 back flap used by the native Dippa seated/satchel candidate). Gemini art followup, no repaint: ground satchel has a different button/buckle/strap silhouette versus approved worn v3, and the standing near-wing art pinches into a sharp fold in extreme seated reach. The upturned seated feet have no intermediate drawing, so the rig uses a visible discrete cut at the deepest bend. Dec 18 (Todd review): Other native clips approved. Ground satchel white interiors removed in the rig copy; front bandana placed above near wing in both postures. Ground set-down revision awaits Todd.",
       "owner": "Gemini",
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "lead": "Gemini"
     },
     {
@@ -1848,14 +1848,14 @@
       "title": "Drawing board in stages: pencil only → leaf → pebble → Dippa drawn → feather",
       "who": "—",
       "priority": "P1",
-      "status": "built",
+      "status": "done",
       "scenes": [
         3,
         12
       ],
       "where": "gemini/ep01-world-kit-cp1-props · world-kit/props/ep01/drawing_board*.png + closeup/ · world-kit/review/CP1/",
-      "next": "Todd reviews CP1 (world-kit/review/CP1/review.png) and returns pass/redo list.",
-      "notes": "CP1 built: drawing_board (380x290 1x + 760x580 @2x + 1600x1221 closeup master) with board_base, back, lines_base, lines_dippa (one wing raised, open tummy), and attach points for slot_leaf, slot_pebble, slot_feather.",
+      "next": "Approved by Todd in CP1; ready for Claude engine integration.",
+      "notes": "CP1 approved: drawing_board (380x290 1x + 760x580 @2x + 1600x1221 closeup master) with board_base, back, lines_base, lines_dippa (one wing raised, open tummy), and attach points for slot_leaf, slot_pebble, slot_feather.",
       "owner": "Gemini",
       "updated": "2026-12-18",
       "lead": "Gemini"
@@ -1884,15 +1884,15 @@
       "title": "Gum leaves (2 near-identical), red gum leaf, green canopy leaf",
       "who": "—",
       "priority": "P1",
-      "status": "built",
+      "status": "done",
       "scenes": [
         3,
         4,
         8
       ],
       "where": "gemini/ep01-world-kit-cp1-props · world-kit/props/ep01/{gum_leaf_a,gum_leaf_b,gum_leaf_b_bitten,red_leaf,red_leaf_flat,red_leaf_edge,red_leaf_draped}.png · world-kit/review/CP1/",
-      "next": "Todd reviews CP1 (world-kit/review/CP1/review.png) and returns pass/redo list.",
-      "notes": "CP1 built (1x + @2x): gum_leaf_a, gum_leaf_b (+ bitten state, shared 90x54 canvas & stem grip), red_leaf (+ flat, edge, draped lengthwise over Dippa 3/4-left bill w/ beakAnchor=[34,24]).",
+      "next": "Approved by Todd in CP1; ready for Claude engine integration.",
+      "notes": "CP1 approved (1x + @2x): gum_leaf_a, gum_leaf_b (+ bitten state, shared 90x54 canvas & stem grip), red_leaf (+ flat, edge, draped lengthwise over Dippa 3/4-left bill w/ beakAnchor=[34,24]).",
       "owner": "Gemini",
       "updated": "2026-12-18",
       "lead": "Gemini"
@@ -2852,8 +2852,26 @@
     {
       "date": "2026-12-18",
       "who": "Gemini",
-      "did": "Built CP1 props for scenes 3 & 12 (gum_leaf_a/b + bitten, red_leaf + flat/edge/draped, drawing_board + back + lines_base + lines_dippa + 1600px close-up master, 100 cr total) and CP1 review sheet.",
-      "next": "Todd reviews CP1 PR and returns pass/redo list before CP2 starts."
+      "did": "Added 0-credit CP0 review sheet (world-kit/review/CP0/review.png + review.json) for Dippa satchel_states.",
+      "next": "Todd reviews CP0 (satchel_states) and returns pass/redo list before CP1 starts."
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Astra · astra/dippa-seated",
+      "did": "Built Dippa native seated candidate in rive-projects/duck: native posture 0:83 sit/rise 600 ms and seated idle with calmIdle/breath on accepted seated_34 cut-outs, with head turn/blink/gaze/bill and wing reach exercised; satchelState 0:84 closed/check/open/bulge and satchel_ground 0:85 ground toggle use CP0 approved v3 front and v2 back flap (satchel approved PR #75). Both rigs verify 0/0. Evidence in docs/native/dippa-seated/: sit-down.mp4, seated-idle.mp4, seated-head-turn.mp4, stand-up.mp4, satchel-states.mp4, satchel-set-down.mp4, contact-sheet.jpg. Updated P1-SIT, P1-SEATED and P2-P-SATCHEL to built (native candidate; Todd review and Claude bind pending) and noted ART-DIPPA-KIT followups: ground satchel button/buckle/strap silhouette differs from approved worn v3 and standing near-wing pinches into a sharp fold in extreme seated reach (Gemini art followup, no repaint).",
+      "next": "Todd reviews the six Dippa native clips; Claude binds the approved controls and refreshes the dashboard from tracker.json."
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Astra · astra/dippa-seated",
+      "did": "Recorded Todd approval of sit, stand, seated idle/head turn and satchel states. Corrected ground satchel white strap interiors and moved the front bandana above the near wing in both postures.",
+      "next": "Todd reviews the corrected ground set-down. Claude binds approved controls."
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Gemini",
+      "did": "Built and got Todd approval on CP1 props for scenes 3 & 12 (gum_leaf_a/b + bitten, red_leaf + flat/edge/draped, drawing_board + back + lines_base + lines_dippa + 1600px close-up master, 100 cr total) and resolved merge conflicts with main.",
+      "next": "Begin CP2 (Dippa acc_34R)."
     }
   ]
 }
