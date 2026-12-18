@@ -733,6 +733,186 @@
         8
       ],
       "notes": "2-frame buzz cycle for wide shot; exact same body aligned on union bbox 36x36 canvas."
+    },
+    {
+      "id": "water_drop_s",
+      "title": "Water drop (small)",
+      "file": "water_drop_s.png",
+      "spritePath": "props/ep01/water_drop_s.png",
+      "size": [
+        16,
+        22
+      ],
+      "restPoint": [
+        8,
+        20
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7,
+        11
+      ],
+      "notes": "Hand-painted pale translucent watercolour drop (white-matted straight alpha)."
+    },
+    {
+      "id": "water_drop_m",
+      "title": "Water drop (medium)",
+      "file": "water_drop_m.png",
+      "spritePath": "props/ep01/water_drop_m.png",
+      "size": [
+        26,
+        36
+      ],
+      "restPoint": [
+        13,
+        33
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7,
+        11
+      ],
+      "notes": "Hand-painted pale translucent watercolour drop (medium)."
+    },
+    {
+      "id": "water_splash_1",
+      "title": "Water splash 1 (initial crown)",
+      "file": "water_splash_1.png",
+      "spritePath": "props/ep01/water_splash_1.png",
+      "size": [
+        120,
+        72
+      ],
+      "restPoint": [
+        60,
+        66
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Gentle painted splash crown."
+    },
+    {
+      "id": "water_splash_2",
+      "title": "Water splash 2 (peak burst)",
+      "file": "water_splash_2.png",
+      "spritePath": "props/ep01/water_splash_2.png",
+      "size": [
+        150,
+        90
+      ],
+      "restPoint": [
+        75,
+        82
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Peak painted splash burst."
+    },
+    {
+      "id": "water_splash_3",
+      "title": "Water splash 3 (settling)",
+      "file": "water_splash_3.png",
+      "spritePath": "props/ep01/water_splash_3.png",
+      "size": [
+        130,
+        68
+      ],
+      "restPoint": [
+        65,
+        62
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7
+      ],
+      "notes": "Late settling painted splash rim & droplets."
+    },
+    {
+      "id": "water_ring",
+      "title": "Water ripple ring",
+      "file": "water_ring.png",
+      "spritePath": "props/ep01/water_ring.png",
+      "size": [
+        180,
+        56
+      ],
+      "restPoint": [
+        90,
+        28
+      ],
+      "scale1x": 1,
+      "scenes": [
+        5,
+        7,
+        11
+      ],
+      "notes": "Thin delicate dry-brush ellipse ripple, hollow translucent center."
+    },
+    {
+      "id": "water_spray_1",
+      "title": "Water shake spray 1 (start)",
+      "file": "water_spray_1.png",
+      "spritePath": "props/ep01/water_spray_1.png",
+      "size": [
+        96,
+        62
+      ],
+      "restPoint": [
+        18,
+        52
+      ],
+      "scale1x": 1,
+      "scenes": [
+        7
+      ],
+      "notes": "Dippa shake-off spray frame 1."
+    },
+    {
+      "id": "water_spray_2",
+      "title": "Water shake spray 2 (arc)",
+      "file": "water_spray_2.png",
+      "spritePath": "props/ep01/water_spray_2.png",
+      "size": [
+        136,
+        80
+      ],
+      "restPoint": [
+        16,
+        68
+      ],
+      "scale1x": 1,
+      "scenes": [
+        7
+      ],
+      "notes": "Dippa shake-off spray frame 2."
+    },
+    {
+      "id": "water_spray_3",
+      "title": "Water shake spray 3 (mist tail)",
+      "file": "water_spray_3.png",
+      "spritePath": "props/ep01/water_spray_3.png",
+      "size": [
+        128,
+        66
+      ],
+      "restPoint": [
+        20,
+        54
+      ],
+      "scale1x": 1,
+      "scenes": [
+        7
+      ],
+      "notes": "Dippa shake-off spray frame 3 (dispersing mist)."
     }
   ]
 }

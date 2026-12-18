@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "id": "water_drop_s",
+    "file": "world-kit/props/ep01/water_drop_s.png",
+    "check": "Tiny translucent painted teardrop; 3x zoom shown."
+  },
+  {
+    "n": 2,
+    "id": "water_drop_m",
+    "file": "world-kit/props/ep01/water_drop_m.png",
+    "check": "Medium painted teardrop with soft upper-left highlight."
+  },
+  {
+    "n": 3,
+    "id": "water_splash_1",
+    "file": "world-kit/props/ep01/water_splash_1.png",
+    "check": "Initial splash crown; soft rounded storybook arcs."
+  },
+  {
+    "n": 4,
+    "id": "water_splash_2",
+    "file": "world-kit/props/ep01/water_splash_2.png",
+    "check": "Peak splash burst; graceful watercolour ribbons."
+  },
+  {
+    "n": 5,
+    "id": "water_splash_3",
+    "file": "world-kit/props/ep01/water_splash_3.png",
+    "check": "Settling splash rim + airborne droplets."
+  },
+  {
+    "n": 6,
+    "id": "water_ring",
+    "file": "world-kit/props/ep01/water_ring.png",
+    "check": "Hollow dry-brush ellipse ripple; transparent center."
+  },
+  {
+    "n": 7,
+    "id": "water_spray_1",
+    "file": "world-kit/props/ep01/water_spray_1.png",
+    "check": "Shake-off spray start arc."
+  },
+  {
+    "n": 8,
+    "id": "water_spray_2",
+    "file": "world-kit/props/ep01/water_spray_2.png",
+    "check": "Shake-off spray peak fan."
+  },
+  {
+    "n": 9,
+    "id": "water_spray_3",
+    "file": "world-kit/props/ep01/water_spray_3.png",
+    "check": "Shake-off dispersing mist tail."
+  }
+]
