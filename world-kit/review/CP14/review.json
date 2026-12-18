@@ -1,32 +1,26 @@
 [
   {
     "n": 1,
-    "id": "hollow_ext_closed",
-    "file": "world-kit/plates/ep01/hollow_ext/preview.png",
-    "check": "Matches concept_v2: round green door, hinges left, knob right, brass mail slot, stone doorstep."
+    "id": "hollow_ext_wide_v3",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/set_door_closed_v3.png",
+    "check": "30%-smaller slot (185x53 px) with Dozlo's soft grey face edge-to-edge (zero black border)."
   },
   {
     "n": 2,
-    "id": "hollow_ext_open",
-    "file": "world-kit/plates/ep01/hollow_ext/layers/set_door_open.png",
-    "check": "Door swung inward showing warm sunlit curved wooden hollow interior."
+    "id": "wide_slot_zoom_v3",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/stage_v3.png",
+    "check": "Close-up of wide door slot showing clean brass frame and zero black surround."
   },
   {
     "n": 3,
-    "id": "insert_slot_combo",
+    "id": "insert_slot_v3",
     "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/insert_slot_door.png",
-    "check": "Transparent cutout in brass slot frames CP9 v2 two-eye Dozlo peek cleanly."
+    "check": "Tight edge-to-edge face crop with ~10 px gap below eyes above bottom brass lip."
   },
   {
     "n": 4,
-    "id": "hollow_ext_portrait",
-    "file": "world-kit/plates/ep01/hollow_ext/layers/stage.png",
-    "check": "9:16 portrait crop frames round green door & doorstep cleanly."
-  },
-  {
-    "n": 5,
-    "id": "layers_strip",
-    "file": "world-kit/plates/ep01/hollow_ext/layers/",
-    "check": "sky opaque; far/mid/front clean alpha cutouts with zero white fringe."
+    "id": "open_door_with_slot",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/set_door_open_v2.png",
+    "check": "Foreshortened closed brass mail slot added in post onto open inward-swung door."
   }
 ]

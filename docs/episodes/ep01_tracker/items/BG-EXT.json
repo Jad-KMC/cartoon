@@ -10,8 +10,8 @@
     2
   ],
   "where": "gemini/ep01-world-kit-cp14-hollow-ext · world-kit/plates/ep01/hollow_ext/ · world-kit/review/CP14/",
-  "next": "Todd reviews CP14 (hollow_ext final + insert_slot) via world-kit/review/CP14/review.png; next is CP15 (trail final).",
-  "notes": "CP14 built (90 cr: 1x4K master_closed + 6x2K master_open/sky/far/mid/front/insert_slot_door, 0 retries): full 2880x1620 RGBA layers (sky opaque, far, mid, stage, set_door_closed, set_door_open inward sunlit hollow, set_slot_flap, front, light), preview.png, and 1920x1080 insert_slot_door/flap with true transparent 883x222 opening matched to CP9 v2 two-eye Dozlo peek.",
+  "next": "Todd reviews CP14 v3 (30%-smaller wide slot, zero black border, ~10px eye gap, slot on open door) via world-kit/review/CP14/review_v3.png; next is CP15 (trail final).",
+  "notes": "CP14 v1 (90 cr) + v2 raw (18 cr) + v3 post pass (0 cr) = 108 cr total. Mail slot shrunk 30% (185x53 px at [1049,908]) grafted seamlessly onto green planks; Dozlo fills slot edge-to-edge with zero black border and ~10px gap below eyes; foreshortened closed mail slot added to set_door_open_v2.png. review_v2.png removed from GitHub.",
   "owner": "Gemini",
   "updated": "2026-12-18",
   "lead": "Gemini",
