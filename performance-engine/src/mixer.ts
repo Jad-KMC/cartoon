@@ -20,7 +20,7 @@ import {canonical, digest} from './hash';
 import {placementAt, resolvePathCopies} from './path-copy';
 import {ANCHORS, FACE_PRESETS, FaceChannel, PERSONAS, Persona, personaDigest} from './persona';
 import {RANDOM_ALGORITHM, stream} from './random';
-import type {Resolved, ResolvedEvent, Target} from './schema';
+import type {ContactTarget, Resolved, ResolvedEvent, Target} from './schema';
 import {Point, localToWorld, worldToLocal} from './transform';
 import {REACH_CALIBRATION, ReachCalibration, ReachGoal, aim, beyondReach, postureOf, reachKey} from './reach';
 import {ActorId, PerformanceScene} from './types';
@@ -35,9 +35,10 @@ export const MIXER_CHANNELS = ['gazeX', 'gazeY', 'headTurn', 'headTilt', 'headPi
   'reachRX', 'reachRY', 'reachRWeight', 'reachLX', 'reachLY', 'reachLWeight', 'gripR', 'gripL'] as const;
 /** Hand channels: only an actor with reach, give or draw_stroke events writes them (no extra native writes elsewhere). */
 const HAND_CHANNELS = new Set<string>(['reachRX', 'reachRY', 'reachRWeight', 'reachLX', 'reachLY', 'reachLWeight', 'gripR', 'gripL']);
-const HAND_ACTIONS = new Set(['reach', 'give', 'draw_stroke']);
-/** Reach weight ease in/out (ms), capped at 40% of the event. Grip keys: 0 open, 5 pencil, 8 closed, -1 the live action. */
+const HAND_ACTIONS = new Set(['reach', 'give', 'draw_stroke', 'contact']);
+/** Reach weight ease in/out (ms), capped at 40% of the event. Contact (B11/B13) eases 150 ms in/out. Grip keys: 0 open, 5 pencil, 8 closed, -1 the live action. */
 const REACH_EASE_MS = 350;
+export const CONTACT_EASE_MS = 150;
 const GRIP = {open: 0, pencil: 5, closed: 8, live: -1};
 export type MixerChannel = typeof MIXER_CHANNELS[number];
 
@@ -211,6 +212,19 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
   const characters = resolvePathCopies(scene, resolved.events);
   const anchorWorld = (actor: ActorId, anchor: keyof typeof ANCHORS['koala'], ms: number) =>
     localToWorld(ANCHORS[actor][anchor], placementAt(characters[actor], ms), foot(actor, contract));
+  const contactTargetWorld = (t: ContactTarget, ms: number): Point | undefined => {
+    if (t.kind === 'actor') return anchorWorld(t.id, t.anchor, ms);
+    const base = propAt(scene, t.id, ms);
+    if (!base) return undefined;
+    const prop = scene.props?.find(p => p.id === t.id);
+    const key = (t.anchor ?? t.socket) as ActorId | undefined;
+    const g = key && prop?.grips?.[key];
+    if (!prop?.size || !g) return base;
+    const kf = prop.keyframes.filter(f => f.sec * 1000 <= ms).at(-1) ?? prop.keyframes[0];
+    const s = kf?.scale ?? 1, rot = kf?.rotation ?? 0;
+    const dx = (g[0] - prop.size[0] / 2) * s, dy = (g[1] - prop.size[1] / 2) * s;
+    return {x: base.x + dx * Math.cos(rot) - dy * Math.sin(rot), y: base.y + dx * Math.sin(rot) + dy * Math.cos(rot)};
+  };
   const targetWorld = (t: Target, ms: number): Point | undefined => {
     if (t.kind === 'point') return {x: t.x, y: t.y};
     if (t.kind === 'actor') return anchorWorld(t.id, t.anchor, ms);
@@ -493,19 +507,21 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
     for (const side of ['R', 'L'] as const) {
       const evs = handEvents.filter(e => sideOf(e) === side);
       const weight = new Track();
-      const ease = (e: ResolvedEvent) => Math.max(1, Math.min(REACH_EASE_MS, Math.round(e.durationMs * 0.4)));
+      const ease = (e: ResolvedEvent) => e.contact ? CONTACT_EASE_MS : Math.max(1, Math.min(REACH_EASE_MS, Math.round(e.durationMs * 0.4)));
+      const holdEnd = (e: ResolvedEvent) => e.contact ? e.startMs + CONTACT_EASE_MS + e.contact.holdMs : e.endMs;
       for (const e of evs) {
+        const end = holdEnd(e);
         weight.add(e.startMs, ease(e), 1, e.id);
-        const covered = evs.some(o => o !== e && o.startMs <= e.endMs && o.endMs > e.endMs);
-        if (!covered) weight.add(e.endMs, ease(e), 0, 'release:' + e.id);
+        const covered = evs.some(o => o !== e && o.startMs <= end && holdEnd(o) > end);
+        if (!covered) weight.add(end, ease(e), 0, 'release:' + e.id);
         mark(e.startMs, 'reach:' + e.id); mark(e.startMs + ease(e), 'reach-arrive:' + e.id);
-        if (!covered) { mark(e.endMs, 'reach-release:' + e.id); mark(e.endMs + ease(e), 'reach-rest:' + e.id); }
+        if (!covered) { mark(end, 'reach-release:' + e.id); mark(end + ease(e), 'reach-rest:' + e.id); }
       }
       const governing = (ms: number) => {
         const started = evs.filter(e => e.startMs <= ms);
         const last = started.at(-1);
-        if (!last || ms > Math.max(...started.map(e => e.endMs + ease(e)))) return undefined;
-        return [...started].reverse().find(e => e.target);
+        if (!last || ms > Math.max(...started.map(e => holdEnd(e) + ease(e)))) return undefined;
+        return [...started].reverse().find(e => e.target || e.contact);
       };
       // goal: where the grip socket must be (rig-local). target: the IK input that puts it there.
       const goal = (ms: number) => {
@@ -516,7 +532,11 @@ export function mix(scene: PerformanceScene, resolved: Resolved, opts: MixerOpti
         if (g) {
           const M = targetWorld(g.anchor.target!, ms);
           w = M && {x: M.x + g.offset.x, y: M.y + g.offset.y};
-        } else w = targetWorld(e.target!, ms);
+        } else if (e.contact) {
+          w = contactTargetWorld(e.contact.target, ms);
+        } else {
+          w = targetWorld(e.target!, ms);
+        }
         return w && worldToLocal(w, placeAt(ms), foot(actor, contract));
       };
       const target = (ms: number) => {
