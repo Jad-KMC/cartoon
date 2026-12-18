@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "id": "CP2 \u00b7 acc_34R (PR #80 satchel)",
+    "file": "world-kit/characters/dippa/acc_34R/fit_preview.png",
+    "check": "PR #80 approved satchel (right shoulder -> left hip); verify 3/4R bandana & strap fit."
+  },
+  {
+    "n": 2,
+    "id": "CP3 \u00b7 rear_34 (PR #80 + torso_v2)",
+    "file": "world-kit/characters/dippa/rear_34/parts/torso_rear_34_v2.png",
+    "check": "Detached floating fragment permanently removed in torso_rear_34_v2.png; PR #80 satchel intact."
+  },
+  {
+    "n": 3,
+    "id": "CP4 \u00b7 front (PR #80 + torso_v2)",
+    "file": "world-kit/characters/dippa/front/parts/torso_front_v2.png",
+    "check": "Dark stray belly mark healed in torso_front_v2.png; PR #80 angled-flap satchel intact."
+  },
+  {
+    "n": 4,
+    "id": "CP5 \u00b7 side (PR #80 satchel)",
+    "file": "world-kit/characters/dippa/side/fit_preview.png",
+    "check": "PR #80 full-flap side satchel on bare fluff torso; verify neck/bandana join."
+  }
+]
