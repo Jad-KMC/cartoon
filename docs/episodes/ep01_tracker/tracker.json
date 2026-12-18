@@ -2340,7 +2340,7 @@
       "title": "Scratch voices for every line",
       "who": "—",
       "priority": "P1",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         1,
         2,
@@ -2356,11 +2356,11 @@
         12,
         13
       ],
-      "where": "remotion-studio/scripts/generate_tts.sh",
-      "next": "edge-tts scratch reads for timing.",
-      "notes": "",
-      "owner": "",
-      "updated": "2026-12-15"
+      "where": "gemini/ep01-animatic · remotion-studio/scripts/animatic/make-voices.py · lines.json · public/audio/animatic/",
+      "next": "Todd reviews timing with scratch audio; regenerate with --engine espeak or final casting later.",
+      "notes": "Brief 4 Part A: 141 WAVs (7.79 MB total, 22.05 kHz mono) generated via make-voices.py (--engine auto|espeak|say; fell back to macOS say: Samantha@215 Dippa, Daniel@145 Dozlo, Karen@175 Both) with actual measured durations recorded in lines.json.",
+      "owner": "Gemini",
+      "updated": "2026-12-17"
     },
     {
       "id": "PREP-ANIMATIC",
@@ -2368,7 +2368,7 @@
       "title": "Timed animatic",
       "who": "—",
       "priority": "P1",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         1,
         2,
@@ -2384,11 +2384,11 @@
         12,
         13
       ],
-      "where": "",
-      "next": "Stills + scratch audio. Gate for judging scenes 5-7 length.",
-      "notes": "Watch with a real 2-year-old before trimming 5-7.",
-      "owner": "",
-      "updated": "2026-12-15"
+      "where": "gemini/ep01-animatic · remotion-studio/src/episodes/animatic/ep01_animatic.json · src/components/animatic/AnimaticComposition.tsx · docs/world-kit-previews/ep01-animatic.mp4",
+      "next": "Todd watches ep01-animatic.mp4 (9:17, 960x540) to judge pacing and scenes 5–7 length.",
+      "notes": "Watch with a real 2-year-old before trimming 5-7. Brief 4 Part B: 13 timed scenes on world-kit plates/marks, grey stand-in silhouettes, Brief 3 Part B worldFx, move-ID labels, captions, and scratch audio; animatic.test.cjs passes.",
+      "owner": "Gemini",
+      "updated": "2026-12-17"
     },
     {
       "id": "PREP-THEME",
@@ -2788,6 +2788,12 @@
       "who": "Astra (E9 approval)",
       "did": "Recorded Todd’s approval in PR #63 of the stronger E9 ear wiggle: pinned bases and five more artboard pixels of travel in both head views. Updated P2-D-EARLIFT to done.",
       "next": "Claude wires the approved earR and earL controls independently for Episode 1."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 4 (Episode 1 timed animatic)",
+      "did": "Built Episode 1 scratch voices (141 WAVs, 7.79 MB, make-voices.py with --engine espeak|say fallback + actual measured durations in lines.json) and the full 9:17 timed animatic (ep01_animatic.json, AnimaticComposition.tsx, Ep01Animatic rendered at 960x540 to docs/world-kit-previews/ep01-animatic.mp4, animatic.test.cjs). typecheck, test:plates, test:fx, test:animatic, and test:rig all pass.",
+      "next": "Todd reviews ep01-animatic.mp4 for Episode 1 pacing and merges PR."
     }
   ]
 }
