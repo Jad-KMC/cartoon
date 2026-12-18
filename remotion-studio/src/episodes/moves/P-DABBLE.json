@@ -1,0 +1,54 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P-DABBLE: Dippa dabble (tail up, beak down)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P-DABBLE",
+      "title": "Dippa dabble (tail up, beak down)",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 208,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          },
+          {
+            "sec": 0.7,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "dabble"
+          },
+          {
+            "sec": 3.2,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": []
+    }
+  ]
+}
