@@ -155,8 +155,8 @@
   ],
   "pivots": {
     "set_slot_flap": [
-      1235,
-      920
+      1142,
+      886
     ]
   },
   "crops": {
@@ -191,21 +191,21 @@
       "pivots": {
         "flap": [
           960,
-          440
+          430
         ]
       },
       "scenes": [
         1
       ],
-      "note": "close-up of mail slot and surrounding green wooden door; CP9 v2 uses Dozlo's full cute upper-face peek (both eyes, brows, rosy cheeks, crown tuft, nose tip) on 1920x1080 RGBA canvas; final door/flap art in CP14."
+      "note": "CP14 final close-up insert_slot_door.png (transparent cutout) & insert_slot_flap.png (1920x1080 RGBA), matched to CP9 v2 two-eye Dozlo mail-slot peek."
     }
   ],
   "colourRules": [
     "No yellow flowers or strong yellow objects near where Dippa stands (README 5.3)"
   ],
   "concept": "concept_v2.png",
-  "approvedBy": "",
-  "notes": "Phase 1b concept_v2 ready for Todd's review: ~545 px tall round green door + round wooden door knob opposite hinges.",
+  "approvedBy": "Todd",
+  "notes": "CP14 final 2880x1620 layered hollow_ext plate (sky opaque, far, mid, stage 4K master, set_door_closed, set_door_open inward sunlit interior, set_slot_flap, front, light) + 1920x1080 insert_slot_door/flap with true transparent opening.",
   "separatePieces": [
     {
       "id": "door",

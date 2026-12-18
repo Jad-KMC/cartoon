@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "id": "hollow_ext_closed",
+    "file": "world-kit/plates/ep01/hollow_ext/preview.png",
+    "check": "Matches concept_v2: round green door, hinges left, knob right, brass mail slot, stone doorstep."
+  },
+  {
+    "n": 2,
+    "id": "hollow_ext_open",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/set_door_open.png",
+    "check": "Door swung inward showing warm sunlit curved wooden hollow interior."
+  },
+  {
+    "n": 3,
+    "id": "insert_slot_combo",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/insert_slot_door.png",
+    "check": "Transparent cutout in brass slot frames CP9 v2 two-eye Dozlo peek cleanly."
+  },
+  {
+    "n": 4,
+    "id": "hollow_ext_portrait",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/stage.png",
+    "check": "9:16 portrait crop frames round green door & doorstep cleanly."
+  },
+  {
+    "n": 5,
+    "id": "layers_strip",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/",
+    "check": "sky opaque; far/mid/front clean alpha cutouts with zero white fringe."
+  }
+]
