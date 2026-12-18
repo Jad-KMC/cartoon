@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import mimetypes
 import os
+import ssl
 import sys
 import time
 import urllib.error
@@ -22,6 +23,17 @@ try:
     import requests as _requests
 except ImportError:
     _requests = None
+
+
+def _ssl_context() -> ssl.SSLContext:
+    for candidate in ("/etc/ssl/cert.pem", "/private/etc/ssl/cert.pem"):
+        if os.path.exists(candidate):
+            return ssl.create_default_context(cafile=candidate)
+    try:
+        import certifi  # type: ignore
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
 
 API_BASE = "https://api.kie.ai/api/v1"
 UPLOAD_URL = "https://kieai.redpandaai.co/api/file-stream-upload"
@@ -122,7 +134,7 @@ def _http_get_json(url: str, headers: dict, params: dict | None = None, timeout:
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers=headers, method="GET")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -133,7 +145,7 @@ def _http_post_json(url: str, headers: dict, body: dict, timeout: int = 60):
         return resp.json()
     raw = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(url, data=raw, headers={**headers, "Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -143,7 +155,7 @@ def _http_get_bytes(url: str, timeout: int = 120) -> bytes:
         resp.raise_for_status()
         return resp.content
     req = urllib.request.Request(url, method="GET")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as r:
         return r.read()
 
 
@@ -173,7 +185,7 @@ def _http_post_multipart(url: str, headers: dict, fields: dict, file_field: str,
         headers={**headers, "Content-Type": f"multipart/form-data; boundary={boundary}"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
