@@ -1,0 +1,8 @@
+[
+  {
+    "n": 10,
+    "id": "spoon_v2",
+    "file": "world-kit/props/ep01/spoon_v2.png",
+    "check": "Doubled to 520x284 (0-cr rescale from 1K master); bowl is now way wider than Dippa head. All other CP10 tiles passed."
+  }
+]

@@ -4,12 +4,12 @@
   "title": "Curved bark + twig",
   "who": "—",
   "priority": "P1",
-  "status": "built",
+  "status": "done",
   "scenes": [
     5
   ],
   "where": "world-kit/props/ep01/{bark_boat,bark_boat_floating,twig}.png (+ @2x, props.json); review: world-kit/review/CP10/review.png",
-  "next": "Todd checkpoint review on CP10 PR; then Claude registers in compositor.",
+  "next": "Claude registers bark_boat, bark_boat_floating, twig, and brown_stone_1..5 in compositor.",
   "notes": "CP10 built (branch gemini/ep01-world-kit-cp10-creek-props): bark_boat (150x62) + bark_boat_floating (0-cr local waterline grade) + twig (120x32), plus brown_stone_1..5 (one larger nudge stone).",
   "owner": "",
   "updated": "2026-12-18",

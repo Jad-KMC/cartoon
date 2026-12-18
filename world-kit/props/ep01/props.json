@@ -498,38 +498,38 @@
     {
       "id": "spoon",
       "title": "Giant-bowl wooden spoon",
-      "file": "spoon.png",
-      "spritePath": "props/ep01/spoon.png",
+      "file": "spoon_v2.png",
+      "spritePath": "props/ep01/spoon_v2.png",
       "size": [
-        260,
-        142
+        520,
+        284
       ],
       "grips": {
         "duck": [
-          46,
-          71
+          92,
+          142
         ]
       },
       "holdAngle": 0.22,
       "restPoint": [
-        182,
-        134
+        364,
+        268
       ],
       "handleAxis": [
         [
-          16,
-          71
+          32,
+          142
         ],
         [
-          238,
-          71
+          476,
+          142
         ]
       ],
       "scale1x": 1,
       "scenes": [
         6
       ],
-      "notes": "Lovable wooden spoon with huge round bowl and chunky short handle for Dippa's satchel."
+      "notes": "v2 doubled per Todd CP10 review (520x284 at 1x, 0-cr rescale from 1K master). Lovable huge wooden bowl wider than Dippa head."
     }
   ]
 }
