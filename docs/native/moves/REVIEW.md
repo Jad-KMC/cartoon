@@ -4,42 +4,42 @@ One 3–5 s native probe clip per `built` or `partial` Episode 1 move (30 fps, s
 
 - **Plan check:** `cd remotion-studio && npm run plan:moves`
 - **Capture (Astra, per move):** `node scripts/capture.cjs src/episodes/moves/<ID>.json --mode=probe`
-- **Review reel (Remotion):** `npm run render:moves` (`MoveReel` composition — plays all 32 moves in order with `<ID>` burned in the top-left corner)
+- **Review reel (Remotion):** `npm run render:moves` (`MoveReel` composition — plays all 32 moves in order with `<ID>` burned in the top-left corner) · native reel: [MoveReel.mp4](../probe-round/MoveReel.mp4)
 
 | id | clip | Todd pass/fail | notes |
 |---|---|---|---|
-| `D-IDLE` | `remotion-studio/src/episodes/moves/D-IDLE.json` (4.0 s) | pending | Dozlo calm standing idle (`mixer.calm`). |
-| `D-WALK` | `remotion-studio/src/episodes/moves/D-WALK.json` (4.0 s) | pending | Dozlo calm walk (`x=486 -> 646`, `walk_calm`). |
-| `D-WAVE` | `remotion-studio/src/episodes/moves/D-WAVE.json` (4.0 s) | pending | Dozlo wave. |
-| `D-POINT` | `remotion-studio/src/episodes/moves/D-POINT.json` (4.0 s) | pending | Dozlo point. |
-| `D-CROUCH` | `remotion-studio/src/episodes/moves/D-CROUCH.json` (4.0 s) | pending | Dozlo crouch. |
-| `D-HUG` | `remotion-studio/src/episodes/moves/D-HUG.json` (4.0 s) | pending | Dozlo hug (gum tree hug). |
-| `D-BLINK` | `remotion-studio/src/episodes/moves/D-BLINK.json` (4.0 s) | pending | Dozlo slow blink. |
-| `D-YAWN` | `remotion-studio/src/episodes/moves/D-YAWN.json` (4.0 s) | pending | Dozlo yawn (`yawn: true`). |
-| `D-REACH` | `remotion-studio/src/episodes/moves/D-REACH.json` (4.5 s) | pending | Dozlo reach, hold, and release (built-in feather). |
-| `D-FACE` | `remotion-studio/src/episodes/moves/D-FACE.json` (4.5 s) | pending | Dozlo faces: open, laugh, worried, sleepy. |
-| `P-IDLE` | `remotion-studio/src/episodes/moves/P-IDLE.json` (4.0 s) | pending | Dippa calm standing idle (`mixer.calm`). |
-| `P-HOP` | `remotion-studio/src/episodes/moves/P-HOP.json` (4.0 s) | pending | Dippa bouncy hop. |
-| `P-FLAP` | `remotion-studio/src/episodes/moves/P-FLAP.json` (4.0 s) | pending | Dippa flutter / flap. |
-| `P-WAVE` | `remotion-studio/src/episodes/moves/P-WAVE.json` (4.0 s) | pending | Dippa wave. |
-| `P-POINT` | `remotion-studio/src/episodes/moves/P-POINT.json` (4.0 s) | pending | Dippa point. |
-| `P-GIGGLE` | `remotion-studio/src/episodes/moves/P-GIGGLE.json` (4.0 s) | pending | Dippa giggle. |
-| `P-BLINK` | `remotion-studio/src/episodes/moves/P-BLINK.json` (4.0 s) | pending | Dippa blink. |
-| `P-DABBLE` | `remotion-studio/src/episodes/moves/P-DABBLE.json` (4.0 s) | pending | Dippa dabble (tail up, beak down). |
-| `P-GRAB` | `remotion-studio/src/episodes/moves/P-GRAB.json` (4.5 s) | pending | Dippa grab and release (built-in block). |
-| `P-FACE` | `remotion-studio/src/episodes/moves/P-FACE.json` (4.5 s) | pending | Dippa faces: open, giggle, worried, sleepy (satchel). |
-| `P1-GAZE` | `remotion-studio/src/episodes/moves/P1-GAZE.json` (4.5 s) | pending | Independent eye gaze left/right and up/down (both, `gazeLock`). |
-| `P1-HEAD` | `remotion-studio/src/episodes/moves/P1-HEAD.json` (4.5 s) | pending | Head turn and tilt: Dozlo drawn front/3-4 turn + Dippa yaw/tilt. |
-| `P1-VIEWER` | `remotion-studio/src/episodes/moves/P1-VIEWER.json` (4.0 s) | pending | Look toward viewer (both, `gazeLock`). |
-| `P1-SIT` | `remotion-studio/src/episodes/moves/P1-SIT.json` (5.0 s) | pending | Sit down and stand up (Dozlo only; Dippa seated rig pending). |
-| `P1-SEATED` | `remotion-studio/src/episodes/moves/P1-SEATED.json` (4.5 s) | pending | Seated idle and breathing (Dozlo `mixer.calm`; Dippa seated rig pending). |
-| `P1-LEAN` | `remotion-studio/src/episodes/moves/P1-LEAN.json` (4.5 s) | pending | Lean forward and back (both). |
-| `P1-GRIP` | `remotion-studio/src/episodes/moves/P1-GRIP.json` (5.0 s) | pending | General grip and release: Dippa steps in and hands feather to Dozlo (`reach` + `give`). |
-| `P1-ATTACH` | `remotion-studio/src/episodes/moves/P1-ATTACH.json` (4.5 s) | pending | Tracked prop attachment sockets on both rigs (pencil + feather). |
-| `ENG-IK` | `remotion-studio/src/episodes/moves/ENG-IK.json` (4.5 s) | pending | Reach to a point (IK) on both rigs. |
-| `P2-D-DRAW` | `remotion-studio/src/episodes/moves/P2-D-DRAW.json` (4.5 s) | pending | Dozlo seated drawing stroke with held pencil. |
-| `P2-D-EARLIFT` | `remotion-studio/src/episodes/moves/P2-D-EARLIFT.json` (4.0 s) | pending | Dozlo ear lift / ear wiggle (E9 already approved in PR #63; probe placeholder until `earR`/`earL` action is exposed in schema). |
-| `P2-P-TILT` | `remotion-studio/src/episodes/moves/P2-P-TILT.json` (4.0 s) | pending | Dippa curious head tilt (`look_at` up/down pitch). |
+| `D-IDLE` | [D-IDLE.mp4](../probe-round/moves/D-IDLE.mp4) (4.0 s) |  | Dozlo calm standing idle (`mixer.calm`). |
+| `D-WALK` | [D-WALK.mp4](../probe-round/moves/D-WALK.mp4) (4.0 s) |  | Dozlo calm walk (`x=486 -> 646`, `walk_calm`). |
+| `D-WAVE` | [D-WAVE.mp4](../probe-round/moves/D-WAVE.mp4) (4.0 s) |  | Dozlo wave. |
+| `D-POINT` | [D-POINT.mp4](../probe-round/moves/D-POINT.mp4) (4.0 s) |  | Dozlo point. |
+| `D-CROUCH` | [D-CROUCH.mp4](../probe-round/moves/D-CROUCH.mp4) (4.0 s) |  | Dozlo crouch. |
+| `D-HUG` | [D-HUG.mp4](../probe-round/moves/D-HUG.mp4) (4.0 s) |  | Dozlo hug (gum tree hug). |
+| `D-BLINK` | [D-BLINK.mp4](../probe-round/moves/D-BLINK.mp4) (4.0 s) |  | Dozlo slow blink. |
+| `D-YAWN` | [D-YAWN.mp4](../probe-round/moves/D-YAWN.mp4) (4.0 s) |  | Dozlo yawn (`yawn: true`). |
+| `D-REACH` | [D-REACH.mp4](../probe-round/moves/D-REACH.mp4) (4.5 s) |  | Dozlo reach, hold, and release (built-in feather). |
+| `D-FACE` | [D-FACE.mp4](../probe-round/moves/D-FACE.mp4) (4.5 s) |  | Dozlo faces: open, laugh, worried, sleepy. |
+| `P-IDLE` | [P-IDLE.mp4](../probe-round/moves/P-IDLE.mp4) (4.0 s) |  | Dippa calm standing idle (`mixer.calm`). |
+| `P-HOP` | [P-HOP.mp4](../probe-round/moves/P-HOP.mp4) (4.0 s) |  | Dippa bouncy hop. |
+| `P-FLAP` | [P-FLAP.mp4](../probe-round/moves/P-FLAP.mp4) (4.0 s) |  | Dippa flutter / flap. |
+| `P-WAVE` | [P-WAVE.mp4](../probe-round/moves/P-WAVE.mp4) (4.0 s) |  | Dippa wave. |
+| `P-POINT` | [P-POINT.mp4](../probe-round/moves/P-POINT.mp4) (4.0 s) |  | Dippa point. |
+| `P-GIGGLE` | [P-GIGGLE.mp4](../probe-round/moves/P-GIGGLE.mp4) (4.0 s) |  | Dippa giggle. |
+| `P-BLINK` | [P-BLINK.mp4](../probe-round/moves/P-BLINK.mp4) (4.0 s) |  | Dippa blink. |
+| `P-DABBLE` | [P-DABBLE.mp4](../probe-round/moves/P-DABBLE.mp4) (4.0 s) |  | Dippa dabble (tail up, beak down). |
+| `P-GRAB` | [P-GRAB.mp4](../probe-round/moves/P-GRAB.mp4) (4.5 s) |  | Dippa grab and release (built-in block). |
+| `P-FACE` | [P-FACE.mp4](../probe-round/moves/P-FACE.mp4) (4.5 s) |  | Dippa faces: open, giggle, worried, sleepy (satchel). |
+| `P1-GAZE` | [P1-GAZE.mp4](../probe-round/moves/P1-GAZE.mp4) (4.5 s) |  | Independent eye gaze left/right and up/down (both, `gazeLock`). |
+| `P1-HEAD` | [P1-HEAD.mp4](../probe-round/moves/P1-HEAD.mp4) (4.5 s) |  | Head turn and tilt: Dozlo drawn front/3-4 turn + Dippa yaw/tilt. |
+| `P1-VIEWER` | [P1-VIEWER.mp4](../probe-round/moves/P1-VIEWER.mp4) (4.0 s) |  | Look toward viewer (both, `gazeLock`). |
+| `P1-SIT` | [P1-SIT.mp4](../probe-round/moves/P1-SIT.mp4) (5.0 s) |  | Sit down and stand up (Dozlo only; Dippa seated rig pending). |
+| `P1-SEATED` | [P1-SEATED.mp4](../probe-round/moves/P1-SEATED.mp4) (4.5 s) |  | Seated idle and breathing (Dozlo `mixer.calm`; Dippa seated rig pending). |
+| `P1-LEAN` | [P1-LEAN.mp4](../probe-round/moves/P1-LEAN.mp4) (4.5 s) |  | Lean forward and back (both). |
+| `P1-GRIP` | [P1-GRIP.mp4](../probe-round/moves/P1-GRIP.mp4) (5.0 s) |  | General grip and release: Dippa steps in and hands feather to Dozlo (`reach` + `give`). Plan warning `W_REACH_UNLEARNED` (koala R goal at 2050 ms >35 px from either measured koala.R.standing socket; extrapolated aim); unresolved reach probe worst 27.8 px. |
+| `P1-ATTACH` | [P1-ATTACH.mp4](../probe-round/moves/P1-ATTACH.mp4) (4.5 s) |  | Tracked prop attachment sockets on both rigs (pencil + feather). Unresolved reach probe worst 16.4 px. |
+| `ENG-IK` | [ENG-IK.mp4](../probe-round/moves/ENG-IK.mp4) (4.5 s) |  | Reach to a point (IK) on both rigs. Unresolved reach probe worst 15.9 px. |
+| `P2-D-DRAW` | [P2-D-DRAW.mp4](../probe-round/moves/P2-D-DRAW.mp4) (4.5 s) |  | Dozlo seated drawing stroke with held pencil. Reach probe reached worst 2.1 px. |
+| `P2-D-EARLIFT` | [P2-D-EARLIFT.mp4](../probe-round/moves/P2-D-EARLIFT.mp4) (4.0 s) |  | Dozlo ear lift / ear wiggle (E9 already approved in PR #63; probe placeholder until `earR`/`earL` action is exposed in schema). |
+| `P2-P-TILT` | [P2-P-TILT.mp4](../probe-round/moves/P2-P-TILT.mp4) (4.0 s) |  | Dippa curious head tilt (`look_at` up/down pitch). |
 
 ## Skipped moves
 
