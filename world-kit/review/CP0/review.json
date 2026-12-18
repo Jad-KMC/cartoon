@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "id": "satchel_open_front",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_open_front.png",
+    "check": "Flap fully raised with dark pouch opening; strap/pouch anchor matches rig satchel_front.png (flag: stray strap stub at top-left and brown triangle behind right flap edge)."
+  },
+  {
+    "n": 2,
+    "id": "satchel_bulge_front",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_bulge_front.png",
+    "check": "Canvas stretched round for the rising spoon; anchor matches rig (flag: strap top hook bends wider than rig and small grey corner peeks at left of flap)."
+  },
+  {
+    "n": 3,
+    "id": "satchel_check",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_check.png",
+    "check": "Flap lifted halfway for peeking; anchor matches rig (flag: stray brown tab sticking up behind flap)."
+  },
+  {
+    "n": 4,
+    "id": "satchel_flap_open_back",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_flap_open_back.png",
+    "check": "Clean underside of raised leather flap aligned to satchel_open_front for layering a wing/hand reaching in."
+  },
+  {
+    "n": 5,
+    "id": "fit_preview",
+    "file": "world-kit/characters/dippa/satchel_states/fit_preview.png",
+    "check": "Side-by-side fit on torso_naked_34 next to closed rig satchel; verify strap alignment and zero canvas jump across states."
+  }
+]
