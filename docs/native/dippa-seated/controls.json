@@ -1,0 +1,44 @@
+[
+  {
+    "rig": "duck",
+    "name": "posture",
+    "propertyId": "0:83",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      3
+    ],
+    "units": "integer enum",
+    "sign": "Discrete",
+    "notes": "0 stand, 1 sit_down (600 ms), 2 seated_idle, 3 stand_up (600 ms). Select the next state explicitly. Use locomotionState 0. While seated, calmIdle=1 and breath 0..1 (0:81) are supported. See ../seated/controls.json for Dozlo's posture."
+  },
+  {
+    "rig": "duck",
+    "name": "satchelState",
+    "propertyId": "0:84",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      3
+    ],
+    "units": "integer enum",
+    "sign": "Discrete",
+    "notes": "0 closed, 1 check, 2 open, 3 bulge. Swaps the satchel front layer. Open and bulge expose satchel_flap_open_back behind a wing for reach-in. Independent of satchel_ground."
+  },
+  {
+    "rig": "duck",
+    "name": "satchel_ground",
+    "propertyId": "0:85",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "numeric toggle",
+    "sign": "0 = worn, 1 = beside seated",
+    "notes": "Independent of satchelState. Use 1 to set the satchel down beside her while seated; keep 0 for worn."
+  }
+]

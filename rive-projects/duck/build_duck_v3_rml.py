@@ -1258,6 +1258,8 @@ def build_rml(output=OUT_RML):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from grips import install
     rml = install(rml, "duck")
+    from seated import install as install_seated
+    rml = install_seated(rml, keyed_obj, kf_double, kf_id, make_sm_layer)
     with open(output, "w", encoding="utf-8") as f:
         f.write(rml)
     print(f"Wrote {output} ({len(rml.encode())} bytes)")
