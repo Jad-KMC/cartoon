@@ -4,16 +4,16 @@
   "title": "Woodland trail: path, fallen log, stone, prickly branch (plate P03 trail)",
   "who": "—",
   "priority": "P1",
-  "status": "partial",
+  "status": "built",
   "scenes": [
     4,
     11
   ],
-  "where": "gemini/ep01-world-kit-p1-concepts · world-kit/plates/ep01/trail/concept_v1.png",
-  "next": "Todd reviews Phase 1 concept_v1 (Australian flora, zero red/yellow near stage) before final layers.",
-  "notes": "One flat plate exists. Needs layers, wider overscan and a portrait crop. Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+  "where": "gemini/ep01-world-kit-cp15-trail · world-kit/plates/ep01/trail/ · world-kit/review/CP15/",
+  "next": "Todd reviews CP15 (trail final) via world-kit/review/CP15/review.png; next is CP16 (glade final + insert_sky_track, ~140 cr quote).",
+  "notes": "CP15 built (78 cr: 1x4K master + 5x2K sky/far/mid/set_log/front, 0 retries): full 2880x1620 pan-ready Australian bush trail layers (sky opaque, far, mid with overhead gum branch, stage, isolated set_log, set_stone, front, light) + preview.png. Zero birch/pine, zero red leaves, zero yellow flowers, zero characters.",
   "owner": "Gemini",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 810
 }

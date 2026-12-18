@@ -190,8 +190,8 @@
     "Plate leaves stay green and brown, no red accents near the stage (README 5.3)"
   ],
   "concept": "concept_v1.png",
-  "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+  "approvedBy": "Todd",
+  "notes": "CP15 final 2880x1620 layered woodland trail plate (sky opaque, far, mid with overhead gum branch, stage 4K pan master, set_log isolated mossy hollow log, set_stone stepping stone, front, light). Australian flora only (no birch/pine), zero red leaves, zero yellow flowers, zero characters.",
   "separatePieces": [
     {
       "id": "fallen_log",

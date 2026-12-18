@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "id": "trail_wide",
+    "file": "world-kit/plates/ep01/trail/preview.png",
+    "check": "Australian flora only (no birch/pine), zero red leaves, zero yellow, clear gap for prickly branch."
+  },
+  {
+    "n": 2,
+    "id": "trail_portrait",
+    "file": "world-kit/plates/ep01/trail/layers/stage.png",
+    "check": "9:16 portrait crop frames trail, stone, and overhead branch cleanly."
+  },
+  {
+    "n": 3,
+    "id": "trail_full_pan",
+    "file": "world-kit/plates/ep01/trail/layers/stage.png",
+    "check": "Full 2880x1620 pan canvas has no seams."
+  },
+  {
+    "n": 4,
+    "id": "set_log",
+    "file": "world-kit/plates/ep01/trail/layers/set_log.png",
+    "check": "Isolated mossy hollow fallen log with clean alpha cutout."
+  },
+  {
+    "n": 5,
+    "id": "layers_strip",
+    "file": "world-kit/plates/ep01/trail/layers/",
+    "check": "sky opaque; far/mid/front clean alpha cutouts with zero white fringe."
+  }
+]
