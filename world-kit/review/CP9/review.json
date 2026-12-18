@@ -1,26 +1,26 @@
 [
   {
     "n": 1,
-    "id": "slot_eye_open",
-    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_open.png",
-    "check": "Huge cute koala eye matching eyes_open.png; cozy, curious, not creepy."
+    "id": "slot_eye_open_v2",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_open_v2.png",
+    "check": "Both bright friendly eyes + brows + cheeks + crown tuft + nose tip peeking out."
   },
   {
     "n": 2,
-    "id": "slot_eye_half",
-    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_half.png",
-    "check": "Sleepy half-lidded eye matching eyes_sleepy.png; zero jump from open."
+    "id": "slot_eye_half_v2",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_half_v2.png",
+    "check": "Same face, both eyelids halfway down sleepy (pixel-locked to open_v2)."
   },
   {
     "n": 3,
-    "id": "slot_eye_droop",
-    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_droop.png",
-    "check": "Extra heavy droopy lid shifted +46 px lower inside the mail slot."
+    "id": "slot_eye_droop_v2",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_droop_v2.png",
+    "check": "Same sleepy face shifted +64 px lower behind the slot."
   },
   {
     "n": 4,
-    "id": "slot_eye_closed",
-    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_closed.png",
-    "check": "Peaceful closed sleepy eye arc on matching fur canvas."
+    "id": "slot_eye_closed_v2",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/slot_eye_closed_v2.png",
+    "check": "Peaceful closed eyes with tiny soft lashes, matching ears/tuft/nose."
   }
 ]

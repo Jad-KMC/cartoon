@@ -14,8 +14,8 @@
     12
   ],
   "where": "gemini/ep01-world-kit-cp9-slot-eye · world-kit/plates/ep01/hollow_ext/inserts/insert_slot/ · world-kit/review/CP9/",
-  "next": "Todd reviews CP9 (4 mail-slot eye states) via world-kit/review/CP9/review.png; final insert_slot_door/flap in CP14.",
-  "notes": "CP9 built (32 cr, 4x1K nano-banana-2, 0 retries): slot_eye_open, slot_eye_half, slot_eye_droop (+46px lower in slot), slot_eye_closed on 1920x1080 RGBA canvas matching eyes_open.png / eyes_sleepy.png. Registered in hollow_ext/plate.json.",
+  "next": "Todd reviews CP9 v2 (two-eye mail-slot peek) via world-kit/review/CP9/review_v2.png; final insert_slot_door/flap in CP14.",
+  "notes": "CP9 v1 (32 cr) superseded by CP9 v2 (32 cr, 4x1K nano-banana-2, 0 retries) per Todd's reference: both eyes + upper face (brows, cheeks, crown tuft, nose tip) peeking out of the dark hollow behind the horizontal mail slot (slot_eye_open_v2, slot_eye_half_v2, slot_eye_droop_v2 shifted +64px lower, slot_eye_closed_v2). Registered in hollow_ext/plate.json.",
   "owner": "Gemini",
   "updated": "2026-12-18",
   "lead": "Gemini",
