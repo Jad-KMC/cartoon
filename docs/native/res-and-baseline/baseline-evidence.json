@@ -1,0 +1,260 @@
+{
+  "helper_commit": "fb18c1afd1ba0edc2f3f03b07a747f8700f13a83",
+  "historical_manifest_commit": "0afa0a3413e845ba9ebcc1f481775dd833b3a580",
+  "rig_revisions": [
+    {
+      "commit": "eb2fde4afa1f96ba0f96ee0094c1fd6f6d9ad451",
+      "historical_matches": 197,
+      "changed_from_prior": null
+    },
+    {
+      "commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "historical_matches": 173,
+      "changed_from_prior": 24
+    },
+    {
+      "commit": "1d243f46c0ae27eaab70a098c934aa49a407fb1a",
+      "historical_matches": 173,
+      "changed_from_prior": 0
+    },
+    {
+      "commit": "0863b0f8018dd72d4da683131e3cb14ab8adbaf4",
+      "historical_matches": 173,
+      "changed_from_prior": 0
+    },
+    {
+      "commit": "1f1211a3f3a64ef678930d880d788498ce0bb9d8",
+      "historical_matches": 46,
+      "changed_from_prior": 143
+    },
+    {
+      "commit": "a0745c46c5e9ac4d9f1c44eb161f214688112c39",
+      "historical_matches": 46,
+      "changed_from_prior": 0
+    }
+  ],
+  "walk_mismatches": [
+    {
+      "file": "cut0_1_050.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "3f496494cdc17c9bf2b9cfb77f254cb15e6295b8ef0c8e4528a7557660fa2bf2",
+      "first_changed_sha256": "deea23e0e482a71ee584ef5d94a7262f06abbe2e4a37401c3dc86129d4334301",
+      "current_sha256": "19828a8712572212ea6a6221c71ff2dbc1d3c454112bbe3b6209eaf67a384494"
+    },
+    {
+      "file": "cut0_1_100.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "4c96cf063454f5cfecf51f4f39e5fc32dc1002933193ff0cf548eb5960d43333",
+      "first_changed_sha256": "2a09a10c740ab45926ebc8ea3ea43d001719518e417e231e3335f9f2ad88026b",
+      "current_sha256": "f97ec752a96117968018232da8424915b202e95b333c4363b49c527aa404bdeb"
+    },
+    {
+      "file": "cut0_1_200.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "dcfea0cfbd45ef1de463f7ce2cd2a9d1316bb5c41988b660a044304f4d784bc5",
+      "first_changed_sha256": "1167e373adf30617ce9bcef8ff25401980483a8ea105ec53d0f2b283e88a9942",
+      "current_sha256": "ab0136fd178452dac0dd183a3e2a8ba68f0121a6aac9bab04f1f8891da1ae7a3"
+    },
+    {
+      "file": "cut1_1_050.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "1fb4bddebe182489c5a5c80a312caa18b344de379ccfb7bbee20bb29d6ed0657",
+      "first_changed_sha256": "b87982cfc3f4a839e42d84a5aa59804681fca558f135da060caa407dd1de5117",
+      "current_sha256": "b823f27a9182b127995f9d6350ba890104fcb29aab49cb7a8cb9d299a73f7e25"
+    },
+    {
+      "file": "cut1_1_100.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "dd0d7f9a8695f1dfc3f8f2626257f4cc7af18f349a39466ee0b0303120e8667d",
+      "first_changed_sha256": "bbf0701927c912a2e38b3bb999526ff69885e15dcf6911b14a4442a9e079cfe8",
+      "current_sha256": "14d36545e83913d1ae2945d7a449c3e612b84a6220e8183a8e98034e3ac0eef0"
+    },
+    {
+      "file": "cut1_1_200.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "3c87a07c57c892768be1ab29b178373eed5d46a5a59a3a27cb890bb62e9a320c",
+      "first_changed_sha256": "861b464061d1e965b353d794bdd807a8b52d8658a41f060cb94b003c4a56f98d",
+      "current_sha256": "9b752de270febdb3ca7fb617010411f872756871f3602d0d93158df77946a5d3"
+    },
+    {
+      "file": "cut2_1_050.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "02cd23e6824d3704e7d888d653dabc21765ad37826be4a2baa8fdf6c8b067ab9",
+      "first_changed_sha256": "fa465174a7495e7c97c90f0ddaad7ccb9d887a7a6f358370a62431cb8cd202ca",
+      "current_sha256": "fa465174a7495e7c97c90f0ddaad7ccb9d887a7a6f358370a62431cb8cd202ca"
+    },
+    {
+      "file": "cut2_1_100.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "9f07bbfc5abeac3b5afabe590e26c2a7dfbf3886f73cc85a2570baa77954b16a",
+      "first_changed_sha256": "a8cd335aa0d51b9ca151288d4109ada28247c770825c01e5caf940aa3a8419e0",
+      "current_sha256": "a8cd335aa0d51b9ca151288d4109ada28247c770825c01e5caf940aa3a8419e0"
+    },
+    {
+      "file": "cut2_1_200.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "release into changed walk animation",
+      "accepted_sha256": "58acac4d20f8d7504867c07a3eea4ec1429c90424f6bf1d2e781dab6b0c7eb7c",
+      "first_changed_sha256": "a2246629ab6f22ecf059c980bd8ea0eca87f86b750e79fe724a8c291ba1c90ef",
+      "current_sha256": "a2246629ab6f22ecf059c980bd8ea0eca87f86b750e79fe724a8c291ba1c90ef"
+    },
+    {
+      "file": "o0_l1_003.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "03e0a5d72eeb1eeba36dded8b8baa8503e118b6024e5090c0635ef5f91b60a12",
+      "first_changed_sha256": "0989cbb7cba1ea17de53b4bc17ad84c0ee9b043ded2e2a9fe4e973e8ca9955a9",
+      "current_sha256": "4c782d22f23f4a1f7bcc4395199f6ff6bc80ada42d6f5814809a01c1342ac642"
+    },
+    {
+      "file": "o0_l1_006.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "03c4ad571c40a77fe1964e7ea1c4924ca20c7f7101c7a2c5847a3f2818d313b7",
+      "first_changed_sha256": "1108385171bb7184edba9197de24d38f7f689dd0b00922d431a4d1a61276f109",
+      "current_sha256": "3af6c7b9f608c69429b9ca75db3384d16dbc2843250c065f9219ce2699dc77ea"
+    },
+    {
+      "file": "o0_l1_012.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "7c4ac8cebbbe1ebb2144f49a1808bcce7385a3a0d34f2138c7070a0c65e1d1f4",
+      "first_changed_sha256": "daf4d0d93bb8228e1d7a748170d88c4e1747ad75b4b9ff9b0f1cb6f6249db79f",
+      "current_sha256": "40dd20195f0e3414341876d9688218c026e1613601be63443fdde03c0b2fae76"
+    },
+    {
+      "file": "o0_l1_018.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "ea8abfb96de7a34f3297112015ae9dfb5dd0439f528bb30df5d03cf4224f6bb3",
+      "first_changed_sha256": "3ed5a305d8ac3bec417efb59a19afb0f06cde69847057b295e278e8c93417d40",
+      "current_sha256": "8c18decb423c91f2468e83a55314c593706a82242a421e2f6f792b490294d5a3"
+    },
+    {
+      "file": "o0_l1_024.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "0f37bfdd9a326346125e4ad6c6d30c61b67fb7a8152b1e44036279f13b21c610",
+      "first_changed_sha256": "5fdea9d43c129584e4444a3d7e845f6bca8c3e6d7464b543a22731a313bff7ed",
+      "current_sha256": "0543c9886195e15ab9d71eb0adebb4600ef64d350eb8db218ebe6d897b311c57"
+    },
+    {
+      "file": "o1_l1_003.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "708b6ed3f2014f740c63012af8ce3cad1eb3c6f8be7f4a9eb4214b0f4cbb5990",
+      "first_changed_sha256": "02d2e3591e8ad66a74f4587856091955cc8a7c88878fbf6efc439e074a5f7a1f",
+      "current_sha256": "2df49d5489841b6e242bfcbff8b0322b9bff817b9f12531ab584506a94e1e1a0"
+    },
+    {
+      "file": "o1_l1_006.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "4dd290b4cc03b4d866465ebe4df9852ba3a5d23a9cc73900347e160a9d6bcd91",
+      "first_changed_sha256": "5c60fa3e5d217c105248f839e6ca770ecda82ffc9fc63aa43a4aefdfc95cfc23",
+      "current_sha256": "4c27c406b7c1562424e5a7f602b331990cf69a96af34a1c2991e6fb99c3a8e74"
+    },
+    {
+      "file": "o1_l1_012.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "c382836e8d1d9bc82b15e2b49e1a022b763dcca1feb769fc443b8b2895016ad5",
+      "first_changed_sha256": "dd244fe4204b14aaafe9f05174d618292190f0169e73cfd02b2613825363c7fb",
+      "current_sha256": "7dbaa0828ca2edbf1e2a6850ea39dc8010d7f0bf842b6bf62a98a111d5de99e5"
+    },
+    {
+      "file": "o1_l1_018.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "c007002ac02c899f27cbf8e993056dff8da98870d44dff900829f331588327d1",
+      "first_changed_sha256": "af4c55a9a7b99f7d3004a8754c88dc4023ee65f52ba385c448ce8f282ffb721c",
+      "current_sha256": "28b6ea5452179e1163f85ba91d1dcc8734382262eeb840795b31da1c807b1210"
+    },
+    {
+      "file": "o1_l1_024.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "3004109d5bf65c84f3c2df26be104f946ae123a338cb74f3c78bde7c7d33668c",
+      "first_changed_sha256": "2144935faf2fde7307fabd432a35a3c6a5fa45e1b77d24f92e3656d4675a5d2f",
+      "current_sha256": "4b911d082746ee0455038da6ffa9a9f117376857247bc4c9df6d1a87d712731d"
+    },
+    {
+      "file": "o2_l1_003.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "786243f6bb86ee37d8bebc69ebaca093247700c3ffab7ef9ff6e7aaeb5902560",
+      "first_changed_sha256": "fc1ff74ceb9dca390bcc52af85dedaf5ac0ea2fa9769edac4ac063ce2053585f",
+      "current_sha256": "fc1ff74ceb9dca390bcc52af85dedaf5ac0ea2fa9769edac4ac063ce2053585f"
+    },
+    {
+      "file": "o2_l1_006.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "fc5ccff71e88af06c7cc45f4e704675056fdd7cbd27c60e5ffe1ae02b720d385",
+      "first_changed_sha256": "a7839fe9c5db05e1bf2dc01f0a1abb938f873a5f09b3abac04e1368946a1d7c7",
+      "current_sha256": "a7839fe9c5db05e1bf2dc01f0a1abb938f873a5f09b3abac04e1368946a1d7c7"
+    },
+    {
+      "file": "o2_l1_012.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "a7c5a002409de90b961611e8351f64c3e73a81f0b18c003463b1a61d3b37c9b2",
+      "first_changed_sha256": "3fbd99e256c4245532e5283bef07fda22d1f1b153d3f90e5caddb157c80dde5a",
+      "current_sha256": "3fbd99e256c4245532e5283bef07fda22d1f1b153d3f90e5caddb157c80dde5a"
+    },
+    {
+      "file": "o2_l1_018.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "c3c9566f979a3ab93d6cb4e3f10e86b0090dfc7b79b8797b7940c692489b8f38",
+      "first_changed_sha256": "7a3039347cc65c7178abc57b78ad0e996eceece670ed6771ad4a0c475dcc7cbf",
+      "current_sha256": "7a3039347cc65c7178abc57b78ad0e996eceece670ed6771ad4a0c475dcc7cbf"
+    },
+    {
+      "file": "o2_l1_024.png",
+      "first_changed_commit": "147eaa378e94bf73838df0325f89004174dba139",
+      "category": "rig",
+      "reason": "changed walk animation",
+      "accepted_sha256": "eda4e46140ca838030c51b9d27797ddbe2156709d3067605fa5be008ce038288",
+      "first_changed_sha256": "1443a40d9fd5fa0d81c0adcc76643bbf0e5ec08b2463dea206c9d32d91aef38f",
+      "current_sha256": "1443a40d9fd5fa0d81c0adcc76643bbf0e5ec08b2463dea206c9d32d91aef38f"
+    }
+  ],
+  "cold_replay": {
+    "koala": 127,
+    "duck": 197,
+    "duplicates": 0,
+    "identical": 324
+  }
+}
