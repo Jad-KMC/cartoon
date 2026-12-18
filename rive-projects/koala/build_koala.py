@@ -127,6 +127,30 @@ for i in range(2):
                   {14: pivots[expr][i][1]-6*v, 15: math.radians((6-12*i)*v)})
         sub(blend, 'BlendAnimation1D', value=str(v), animationId=f'0:{aid}')
 
+# Stretch each existing mouth drawing about its horizontal centre or its
+# painted top edge. The latter prevents vertical stretch creeping into the nose.
+# The six top offsets are (image height / 2 - first alpha row) * 0.62,
+# in the order of MouthSolo children 371..376.
+mouth_top_offsets = (10.54, 15.19, 14.26, 14.88, 6.20, 13.02)
+for name, pid, base, axis in (
+    ('mouthStretchX', 92, 93000, 16),
+    ('mouthStretchY', 93, 93010, 17),
+):
+    root, _ = layer(name, base)
+    blend = sub(root, 'BlendState1DViewModel', id=f'0:{base}', x='160')
+    sub(sub(blend, 'BindablePropertyNumber'), 'DataBindContext',
+        sourcePathIds=f'0:40-0:{pid}', propertyKey='636')
+    for i, stretch in enumerate((0, 0.3)):
+        aid = f'0:{base+i+1}'
+        clip = ET.Element('LinearAnimation', name=f'{name}_{i}', duration='1', id=aid)
+        clips.append(clip)
+        for target, top in enumerate(mouth_top_offsets, 371):
+            values = {axis: round(0.62 * (1 + stretch), 6)}
+            if axis == 17:
+                values[14] = round(top * stretch, 6)
+            track(clip, target, values)
+        sub(blend, 'BlendAnimation1D', value=str(stretch), animationId=aid)
+
 # The original textures avoid resampling at exact rest. Every deviation enables
 # the drawn surfaces, including gaze-only shots at the default yaw.
 root, any_state = layer('PreserveRest', 88032)
@@ -421,9 +445,10 @@ parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(la
              properties=xml([ET.Element('ViewModelPropertyNumber', name=name, id=f'0:{p}')
                              for p, name in enumerate(props, 50)] + [ET.Element('ViewModelPropertyNumber', name=n, id=f'0:{p}')
                              for p, n in [(70, 'bodyLean'), (71, 'breath'), (72, 'posture'),
-                                          (80, 'calmIdle'), (90, 'earR'), (91, 'earL')]], 2),
+                                          (80, 'calmIdle'), (90, 'earR'), (91, 'earL'),
+                                          (92, 'mouthStretchX'), (93, 'mouthStretchY')]], 2),
              defaults=xml([ET.Element('ViewModelInstanceNumber', propertyValue='0',
-                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80, 90, 91]], 3))
+                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80, 90, 91, 92, 93]], 3))
 for key, content in parts.items():
     scene = scene.replace('@'+key+'@', content)
 import sys

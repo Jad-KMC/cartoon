@@ -21,7 +21,8 @@ function values(p, seed, ms) {
   const result = {};
   for (const [key,target] of Object.entries(p.controls)) {
     const start = seed[key];
-    const weight = blend(p.face==='think' && key==='headTilt' ? 250 : 0);
+    const followsGaze = p.face==='think' && (key==='headTilt' || key.startsWith('reach'));
+    const weight = blend(followsGaze ? 250 : 0);
     let value;
     if (key==='breath' && p.face==='sad') {
       // One slow shallow cycle over the expression's entire 2.8 second excursion.
@@ -29,6 +30,9 @@ function values(p, seed, ms) {
       value = target*Math.sin(Math.PI*phase)**2;
     } else if (discrete.has(key)) {
       value = weight>=0.5 ? target : start;
+    } else if (key.startsWith('mouthStretch') && p.controls.mouthPhoneme!==seed.mouthPhoneme) {
+      // Grow the round mouth after its discrete swap, then relax before restoring the smile.
+      value = target*Math.max(0, 2*weight-1);
     } else {
       value = start + (target-start)*weight;
     }
@@ -46,7 +50,11 @@ for (const p of presets) {
   fs.cpSync(path.join(project,'assets'),path.join(folder,'assets'),{recursive:true});
   fs.copyFileSync(path.join(project,'rive.yaml'),path.join(folder,'rive.yaml'));
   const seed = Object.fromEntries(Object.keys(p.controls).map(k=>[k,0]));
-  Object.assign(seed, {calmIdle:1, headYaw:p.character==='duck'?-1:1, locomotionState:0});
+  Object.assign(seed, {calmIdle:1, headYaw:'headYaw' in p.controls ? p.controls.headYaw : (p.character==='duck'?-1:1), locomotionState:0});
+  const reach = p.character==='duck'
+    ? {reachLX:274, reachLY:512, reachRX:422, reachRY:516}
+    : {reachLX:266, reachLY:514, reachRX:450, reachRY:514};
+  for (const [k,v] of Object.entries(reach)) if (k in p.controls) seed[k]=v;
   if (p.character==='duck') Object.assign(seed,{browDrop:16,beakPhoneme:7});
   const lines = ['advance 0ms'];
   if (p.character==='duck') for (let i=0;i<6;i++) lines.push('screenshot warmup.png');

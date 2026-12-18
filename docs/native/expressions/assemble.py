@@ -15,13 +15,17 @@ ordered = [p for face in ("surprise", "think", "sad") for p in presets if p["fac
 for i, p in enumerate(ordered):
     clip = "-".join(p[k] for k in ("character", "face", "candidate"))
     folder = scratch / clip
+    flip = ["-vf", "hflip"] if p.get("mirror") else []
     subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-framerate", "15",
-                    "-i", str(folder / "frame_%03d.png"), "-frames:v", "54",
+                    "-i", str(folder / "frame_%03d.png"), *flip, "-frames:v", "54",
                     "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(out / f"{clip}.mp4")], check=True)
     held = round((400 + p["onsetMs"] + p["holdMs"] / 2) * 15 / 1000)
     with Image.open(folder / f"frame_{held:03d}.png") as im:
-        tile = im.convert("RGB").crop((160, 70, 560, 470))
+        tile = im.convert("RGB")
+        if p.get("mirror"):
+            tile = tile.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        tile = tile.crop((160, 70, 560, 470))
     x, y = i % 4 * 400, i // 4 * 434
     sheet.paste(tile, (x, y))
     char = "Dozlo" if p["character"] == "koala" else "Dippa"

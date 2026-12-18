@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "rig": "koala",
+    "name": "mouthStretchX",
+    "propertyId": "0:92",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      0.3
+    ],
+    "units": "fractional horizontal scale increase",
+    "sign": "Positive widens",
+    "notes": "Opt-in width of each existing mouth swap; 0.2 = 120% width. No change to vertical scale or phoneme selection."
+  },
+  {
+    "rig": "koala",
+    "name": "mouthStretchY",
+    "propertyId": "0:93",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      0.3
+    ],
+    "units": "fractional vertical scale increase",
+    "sign": "Positive heightens downward",
+    "notes": "Opt-in height of each existing mouth swap; 0.3 = 130% height. The painted top edge is pinned below the nose per mouth asset. Independent from X."
+  }
+]

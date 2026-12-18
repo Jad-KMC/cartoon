@@ -181,6 +181,8 @@
         <ViewModelPropertyNumber name="calmIdle" id="0:80" />
         <ViewModelPropertyNumber name="earR" id="0:90" />
         <ViewModelPropertyNumber name="earL" id="0:91" />
+        <ViewModelPropertyNumber name="mouthStretchX" id="0:92" />
+        <ViewModelPropertyNumber name="mouthStretchY" id="0:93" />
         <ViewModelPropertyNumber name="headYaw" id="0:47" />
         <ViewModelPropertyNumber name="headTilt" id="0:48" />
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
@@ -216,6 +218,8 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:80" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:90" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:91" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:92" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:93" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:44"/>
@@ -5990,6 +5994,170 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
+        <LinearAnimation name="mouthStretchX_0" duration="1" id="0:93001">
+            <KeyedObject objectId="0:371">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:372">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:373">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:374">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:375">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:376">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="mouthStretchX_1" duration="1" id="0:93002">
+            <KeyedObject objectId="0:371">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:372">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:373">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:374">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:375">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:376">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="mouthStretchY_0" duration="1" id="0:93011">
+            <KeyedObject objectId="0:371">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:372">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:373">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:374">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:375">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:376">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.62" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="mouthStretchY_1" duration="1" id="0:93012">
+            <KeyedObject objectId="0:371">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="3.162" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:372">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="4.557" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:373">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="4.278" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:374">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="4.464" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:375">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="1.86" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:376">
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble frame="0" value="0.806" interpolationType="hold" />
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="3.906" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
         <LinearAnimation name="bodyLean_0" duration="1" id="0:65011">
             <KeyedObject objectId="0:65000">
                 <KeyedProperty propertyKey="15">
@@ -7626,6 +7794,34 @@
                     <BlendAnimation1D value="-1" animationId="0:92179" />
                     <BlendAnimation1D value="0" animationId="0:92180" />
                     <BlendAnimation1D value="1" animationId="0:92181" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="mouthStretchX">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:93000" />
+                </EntryState>
+                <BlendState1DViewModel id="0:93000" x="160">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:92" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="0" animationId="0:93001" />
+                    <BlendAnimation1D value="0.3" animationId="0:93002" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="mouthStretchY">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:93010" />
+                </EntryState>
+                <BlendState1DViewModel id="0:93010" x="160">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:93" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="0" animationId="0:93011" />
+                    <BlendAnimation1D value="0.3" animationId="0:93012" />
                 </BlendState1DViewModel>
             </StateMachineLayer>
             <StateMachineLayer name="PreserveRest">
