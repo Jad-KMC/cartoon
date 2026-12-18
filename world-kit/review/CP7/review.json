@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "id": "head_side",
+    "file": "world-kit/characters/dozlo/side/parts/head_side.png",
+    "check": "Blank side head facing right (no eye/nose): check ear silhouette, cheek blush, muzzle curve."
+  },
+  {
+    "n": 2,
+    "id": "torso_side",
+    "file": "world-kit/characters/dozlo/side/parts/torso_side.png",
+    "check": "Side torso facing right: check fair-isle band wrap, 4 buttons down placket, tail tuft, no armhole cutout."
+  },
+  {
+    "n": 3,
+    "id": "sleeve_side_near",
+    "file": "world-kit/characters/dozlo/side/parts/sleeve_side_near.png",
+    "check": "Near cardigan sleeve: check fair-isle chevron alignment, knit texture, ribbed cuff."
+  },
+  {
+    "n": 4,
+    "id": "sleeve_side_far",
+    "file": "world-kit/characters/dozlo/side/parts/sleeve_side_far.png",
+    "check": "Far cardigan sleeve: check subtle depth shading and matched right-facing elbow curve."
+  },
+  {
+    "n": 5,
+    "id": "leg_side_near_v2",
+    "file": "world-kit/characters/dozlo/side/parts/leg_side_near_v2.png",
+    "check": "v2 (0 cr): squashed horizontally (0.86x) to flow into foot as one continuous outline."
+  },
+  {
+    "n": 6,
+    "id": "leg_side_far_v2",
+    "file": "world-kit/characters/dozlo/side/parts/leg_side_far_v2.png",
+    "check": "v2 (0 cr): matched far leg with subtle 11% depth shade."
+  },
+  {
+    "n": 7,
+    "id": "foot_side_near_v2",
+    "file": "world-kit/characters/dozlo/side/parts/foot_side_near_v2.png",
+    "check": "v2 (0 cr): flared ankle spike trimmed with 4x AA mask; ankle width matched to leg (63px)."
+  },
+  {
+    "n": 8,
+    "id": "foot_side_far_v2",
+    "file": "world-kit/characters/dozlo/side/parts/foot_side_far_v2.png",
+    "check": "v2 (0 cr): matching trimmed 3-toe profile with subtle 11% depth shade."
+  }
+]

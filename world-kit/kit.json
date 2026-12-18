@@ -74,6 +74,11 @@
       "path": "characters/dozlo/front/parts.json"
     },
     {
+      "set": "side",
+      "title": "Dozlo side profile, facing screen right",
+      "path": "characters/dozlo/side/parts.json"
+      },
+      {
       "set": "rear_34",
       "title": "Dozlo rear three-quarter (walking away left)",
       "path": "characters/dozlo/rear_34/parts.json"
