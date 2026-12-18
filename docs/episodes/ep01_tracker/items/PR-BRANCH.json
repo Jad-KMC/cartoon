@@ -1,0 +1,19 @@
+{
+  "id": "PR-BRANCH",
+  "track": "props",
+  "title": "Prickly branch, wattle branch",
+  "who": "—",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    4,
+    8
+  ],
+  "where": "remotion-studio/public/assets/props/",
+  "next": "Make the sprite and register it with the compositor.",
+  "notes": "Brief: docs/handoffs/gemini/README.md.",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 930
+}

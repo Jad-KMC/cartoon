@@ -1,0 +1,18 @@
+{
+  "id": "P3-SIDE",
+  "track": "p3",
+  "title": "Side profile",
+  "who": "Both",
+  "priority": "P3",
+  "status": "blocked",
+  "scenes": [
+    5,
+    11
+  ],
+  "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+  "next": "Gemini paints the missing Dippa side profile head art (only head_blank_34 exists); then resume Dippa rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md. Dozlo views wait for Gemini CP6-CP8.",
+  "notes": "Side reference sheets already exist in reference-sheets/. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific finding: side profile head art is absent (only head_blank_34 exists). Blocked on missing profile head art; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 750
+}

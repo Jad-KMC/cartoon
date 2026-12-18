@@ -1,0 +1,19 @@
+{
+  "id": "PR-BOARD",
+  "track": "props",
+  "title": "Drawing board in stages: pencil only → leaf → pebble → Dippa drawn → feather",
+  "who": "—",
+  "priority": "P1",
+  "status": "done",
+  "scenes": [
+    3,
+    12
+  ],
+  "where": "gemini/ep01-world-kit-cp1-props · world-kit/props/ep01/drawing_board*.png + closeup/ · world-kit/review/CP1/",
+  "next": "Approved by Todd in CP1; ready for Claude engine integration.",
+  "notes": "CP1 approved: drawing_board (380x290 1x + 760x580 @2x + 1600x1221 closeup master) with board_base, back, lines_base, lines_dippa (one wing raised, open tummy), and attach points for slot_leaf, slot_pebble, slot_feather.",
+  "owner": "Gemini",
+  "updated": "2026-12-18",
+  "lead": "Gemini",
+  "order": 870
+}

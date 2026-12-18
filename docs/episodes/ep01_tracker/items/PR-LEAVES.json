@@ -1,0 +1,20 @@
+{
+  "id": "PR-LEAVES",
+  "track": "props",
+  "title": "Gum leaves (2 near-identical), red gum leaf, green canopy leaf",
+  "who": "—",
+  "priority": "P1",
+  "status": "done",
+  "scenes": [
+    3,
+    4,
+    8
+  ],
+  "where": "gemini/ep01-world-kit-cp1-props · world-kit/props/ep01/{gum_leaf_a,gum_leaf_b,gum_leaf_b_bitten,red_leaf,red_leaf_flat,red_leaf_edge,red_leaf_draped}.png · world-kit/review/CP1/",
+  "next": "Approved by Todd in CP1; ready for Claude engine integration.",
+  "notes": "CP1 approved (1x + @2x): gum_leaf_a, gum_leaf_b (+ bitten state, shared 90x54 canvas & stem grip), red_leaf (+ flat, edge, draped lengthwise over Dippa 3/4-left bill w/ beakAnchor=[34,24]).",
+  "owner": "Gemini",
+  "updated": "2026-12-18",
+  "lead": "Gemini",
+  "order": 890
+}

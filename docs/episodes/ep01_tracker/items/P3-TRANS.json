@@ -1,0 +1,17 @@
+{
+  "id": "P3-TRANS",
+  "track": "p3",
+  "title": "Animated transitions between views",
+  "who": "Both",
+  "priority": "P3",
+  "status": "blocked",
+  "scenes": [
+    4
+  ],
+  "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+  "next": "Hold Dippa transition rig changes until view integration lands; resume per docs/native/dippa-views/CLAUDE_HANDOFF.md after P3-OPP34, P3-FRONT, P3-REAR34 and P3-SIDE are integrated. Dozlo views wait for Gemini CP6-CP8.",
+  "notes": "Dippa's accessories must keep their placement. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific findings block the source views: front wing left stray painted islands at right and bottom, front torso cut-flat silhouette at base, rear torso detached fragment bottom left masked in fit preview, and side profile head art absent (only head_blank_34 exists). Transitions wait for view integration; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 760
+}

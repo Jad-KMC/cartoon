@@ -1,0 +1,19 @@
+{
+  "id": "FX-WATER",
+  "track": "fx",
+  "title": "Water droplets, splashes, shake spray, nose drip, puddle ring",
+  "who": "—",
+  "priority": "P4",
+  "status": "built",
+  "scenes": [
+    5,
+    7,
+    11
+  ],
+  "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/ripple.ts · drop.ts · src/components/world/fx/ · docs/world-kit-previews/fx-preview.mp4",
+  "next": "Claude wires evaluateWorldFx and plate water masks into scenes 5, 7, and 11.",
+  "notes": "Brief 3 Part B: deterministic expanding/fading elliptical water ripple (with optional water mask clipping) and gravity-accelerated falling drop + splash burst.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "order": 1000
+}

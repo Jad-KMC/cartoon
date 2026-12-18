@@ -1,0 +1,20 @@
+{
+  "id": "P1-SURPRISE",
+  "track": "p1",
+  "title": "Surprised expression",
+  "who": "Both",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    1,
+    4,
+    5,
+    11
+  ],
+  "where": "",
+  "next": "Build as a preset of ENG-FACE sliders (fall back to a fixed pose only if the artwork cannot support sliders).",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 290
+}

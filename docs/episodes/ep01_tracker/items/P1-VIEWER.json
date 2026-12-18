@@ -1,0 +1,31 @@
+{
+  "id": "P1-VIEWER",
+  "track": "p1",
+  "title": "Look toward viewer",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "rive-projects/duck (generator) · docs/native/dippa-attention/controls.json · docs/native/dippa-attention/CLAUDE_HANDOFF.md · astra/dippa-attention · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/ · remotion-studio/src/episodes/moves/P1-VIEWER.json · docs/native/probe-round/moves/P1-VIEWER.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Claude binds Dozlo viewer (−0.35, 0) and Dippa (+0.35, 0) with Dippa browDrop=16.",
+  "notes": "All six viewer beats (V1-V6) use it. Todd judges the 3/4 viewer pose; candidates in art/eye_kit/duck/review/viewer_candidates.png. Todd APPROVED Dec 15: Dippa's 3/4 viewer gaze = gazeX 0.35, gazeY 0 (layered eye kit). Dozlo's value still to set once his eye kit exists. Dec 16: Todd approved Dozlo viewer gaze (-0.35, 0), the native value in docs/native/koala.mp4. Both viewer poses are now approved (Dippa +0.35, 0). Dec 16 (astra/dippa-attention): Dippa production layered eyes support approved viewer gaze (+0.35, 0) via pupil offsets; exact per-expression viewer offsets in docs/native/dippa-attention/controls.json. Both rigs verified; 197/197 default PNGs identical to bacda74. Dippa side partial pending Claude bind(); Dozlo production rig remains open. Dec 16 (PR 27 @ 87bc981) Todd approved Dippa's lower brows and new frontal bill, completing section 2 creative approval (gaze and blinks previously approved). Production browDrop is 16 source px (native neutral 0). A separate front painting covers all 85 speech slots through frontal yaw. See docs/native/dippa-attention/CLAUDE_HANDOFF.md. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-VIEWER.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd; no Todd reference video required. Remains partial for broader requirements beyond the approved clip.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra",
+  "depends": [
+    "P1-GAZE",
+    "P1-HEAD"
+  ],
+  "order": 240
+}

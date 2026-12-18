@@ -1,0 +1,104 @@
+{
+  "episode": "Episode 1 — Where's Yellow?",
+  "source": "docs/episodes/ep01_screenplay.md (Screenplay 2, 9:17)",
+  "statuses": {
+    "done": "Finished and checked",
+    "built": "Exists and passed rig QA; still needs an Ep 1 render check",
+    "partial": "Started or partly usable",
+    "in_progress": "Someone is working on it now",
+    "todo": "Not started",
+    "blocked": "Waiting on something else"
+  },
+  "tracks": {
+    "existing": "Rig actions we already have",
+    "p1": "Priority 1 · Foundational performance",
+    "eng": "Performance engine (layer above Rive)",
+    "p2": "Priority 2 · Character acting",
+    "p3": "Priority 3 · Extra views",
+    "bg": "Backgrounds",
+    "props": "Props",
+    "fx": "Priority 4 · Effects (Remotion)",
+    "pipe": "Pipeline and tech checks",
+    "prep": "Story and audio prep"
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "title": "The knock",
+      "start": "0:00",
+      "background": "BG-EXT"
+    },
+    {
+      "n": 2,
+      "title": "Theme",
+      "start": "0:25",
+      "background": "BG-EXT"
+    },
+    {
+      "n": 3,
+      "title": "Hold still",
+      "start": "0:40",
+      "background": "BG-INT"
+    },
+    {
+      "n": 4,
+      "title": "The runaway leaf",
+      "start": "1:40",
+      "background": "BG-TRAIL"
+    },
+    {
+      "n": 5,
+      "title": "A very careful plan",
+      "start": "2:35",
+      "background": "BG-CREEK"
+    },
+    {
+      "n": 6,
+      "title": "Dippa's Treasure Satchel",
+      "start": "3:15",
+      "background": "BG-CREEK"
+    },
+    {
+      "n": 7,
+      "title": "Staying dry",
+      "start": "4:12",
+      "background": "BG-CREEK"
+    },
+    {
+      "n": 8,
+      "title": "Where's yellow?",
+      "start": "4:52",
+      "background": "BG-TRAIL"
+    },
+    {
+      "n": 9,
+      "title": "First flight",
+      "start": "5:37",
+      "background": "BG-TRAIL"
+    },
+    {
+      "n": 10,
+      "title": "A little disappointment",
+      "start": "6:32",
+      "background": "BG-TRAIL"
+    },
+    {
+      "n": 11,
+      "title": "Someone in the water",
+      "start": "6:57",
+      "background": "BG-CREEK"
+    },
+    {
+      "n": 12,
+      "title": "Now it's home",
+      "start": "7:52",
+      "background": "BG-INT"
+    },
+    {
+      "n": 13,
+      "title": "Come knock again",
+      "start": "8:52",
+      "background": "BG-INT"
+    }
+  ]
+}

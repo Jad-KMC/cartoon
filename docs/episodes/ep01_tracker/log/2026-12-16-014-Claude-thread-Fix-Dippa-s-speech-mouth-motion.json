@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Claude · thread \"Fix Dippa's speech mouth motion\"",
+  "did": "Round 2 (28/34 px) and Todd picked 34 px. Winner preview: 34 px jaw + gaze, blinks, head tilt on \"Ooh, a treasure!\" and a second line with contacts, held vowel, fast phrase and silence (all contacts closed). Native --winner route written (attention probe controls + SpeechBill). Probes stay partial.",
+  "next": "Astra: native speech_render runs (commands in docs/native/speech/README.md). Todd: review native winner."
+}
