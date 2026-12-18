@@ -278,7 +278,7 @@ Extra fields only the kit uses (Claude reads them during integration; the engine
 | `scenes` | Scene numbers that use it. |
 | `notes` | Anything Claude should know. |
 
-All props for the episode go in one file, `world-kit/props/ep01/props.json` (schema `schemas/props.schema.json`, example `examples/props.example.json`).
+Props for the episode live in `world-kit/props/ep01/props.json` plus one file per new prop in `world-kit/props/ep01/props.d/<id>.json` (each file is one prop object from schema `schemas/props.schema.json`, example `examples/props.example.json`). Add new props as `props.d/` files, not to the end of `props.json`.
 
 **Painting props for grips:** leave the gripped part of the prop clear of fussy detail and make it 14 to 24 px thick at 1x, so the drawn paw or wing (a separate "grip key" image drawn on top) covers it believably. Paint the prop as if lying flat to the camera; don't paint fingers. No cast shadow.
 
@@ -375,11 +375,21 @@ world-kit/characters/dippa/<set>/
   sketch_v1.png        # Phase 1 only, for seated_34
 ```
 
+## Avoiding merge conflicts (December 18, 2026)
+
+Several world-kit PRs are often open at once. Shared files that every PR appends to made them conflict, so:
+
+- **Never commit** `world-kit/contact_sheet.png` or `world-kit/kit.index.json`. `check_kit.py` builds both and `.gitignore` keeps them out. Put review images in `world-kit/review/<checkpoint>/` instead.
+- **New character set:** just add `world-kit/characters/<dippa|dozlo>/<set>/parts.json` with a `"title"` field. Don't add it to `kit.json`; `check_kit.py` finds it.
+- **New plate:** add `world-kit/plates/ep01/<id>/plate.json` with a `"title"`. Don't add it to `kit.json`.
+- **New prop:** add `world-kit/props/ep01/props.d/<id>.json` (one prop object). Don't append to `props.json`. Editing an existing prop in `props.json` is fine.
+- **Tracker:** edit only `docs/episodes/ep01_tracker/items/<ID>.json` and add a log file (`python3 scripts/ep01_tracker.py log ...`); see the tracker HANDOFF.md.
+
 ## 9. Preview page, checker and style guide
 
 ### 9.1 `world-kit/viewer/index.html`
 
-One static page, plain HTML, CSS and JavaScript, **no build step and no network**: it must work with `python3 -m http.server` run from `world-kit/` and opening `http://localhost:8000/viewer/`. It reads a small `world-kit/kit.json` index (list of plates, props file, Dippa sets) that you keep up to date.
+One static page, plain HTML, CSS and JavaScript, **no build step and no network**: it must work with `python3 -m http.server` run from `world-kit/` and opening `http://localhost:8000/viewer/`. It reads `world-kit/kit.index.json`, which `check_kit.py` builds from `kit.json` plus every plate, prop and character set it finds on disk (see "Avoiding merge conflicts" below).
 
 Must have:
 1. Plate picker; layer list with show/hide toggles; variant switch (e.g. morning/golden).
@@ -400,7 +410,7 @@ Python 3 with only Pillow. Run `python3 world-kit/tools/check_kit.py` from the r
 - Alpha edges: no semi-transparent pixel whose colour is near white or near black (fringe check) beyond a small tolerance.
 - Marks sit within 12 px of the floor line (unless marked `offFloor: true`, e.g. `log_high`), and each mark's scale matches the depth-scale rule within 0.05 (unless `scale` is set on purpose and `note` says why).
 - **Colour rules (5.3):** inside the crops `glade.canopy` and every crop of `puddle_bend`, the share of strongly yellow pixels (hue 40°–65°, saturation > 0.45, value > 0.55) is below 0.2 %. Print the measured share for every crop of every plate.
-- Writes `world-kit/contact_sheet.png` with every plate preview and every prop at 1x on a grey background.
+- Writes `world-kit/contact_sheet.png` with every plate preview and every prop at 1x on a grey background, and `world-kit/kit.index.json` for the viewer. Both are git-ignored: never commit them.
 
 ### 9.3 `world-kit/STYLE_GUIDE.md`
 
@@ -449,6 +459,6 @@ When unsure about the engine format (grips, angles, layer order), choose the sim
 - Six plates with all layers, masks, variants, inserts and a `plate.json` each; Todd has approved every concept.
 - Every prop in 7.3 with `props.json` entries, 1x and @2x, states and board stages.
 - Dippa sets 1 to 5 with parts, `parts.json` and fit previews.
-- The viewer shows all of it; `check_kit.py` passes; `contact_sheet.png` is current.
+- The viewer shows all of it; `check_kit.py` passes.
 - `STYLE_GUIDE.md` is written.
 - Tracker rows updated.
