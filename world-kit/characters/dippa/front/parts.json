@@ -38,7 +38,7 @@
     },
     {
       "name": "leg_front_left",
-      "file": "parts/leg_front_left.png",
+      "file": "parts/leg_front_left_v2.png",
       "size": [
         110,
         130
@@ -51,7 +51,7 @@
         ],
         "ankle": [
           55,
-          114
+          108
         ]
       },
       "attachTo": {
@@ -61,7 +61,7 @@
     },
     {
       "name": "leg_front_right",
-      "file": "parts/leg_front_right.png",
+      "file": "parts/leg_front_right_v2.png",
       "size": [
         110,
         130
@@ -74,7 +74,7 @@
         ],
         "ankle": [
           55,
-          114
+          108
         ]
       },
       "attachTo": {
@@ -123,7 +123,7 @@
     },
     {
       "name": "wing_front_left",
-      "file": "parts/wing_front_left.png",
+      "file": "parts/wing_front_left_v2.png",
       "size": [
         130,
         224
@@ -209,6 +209,6 @@
       }
     }
   ],
-  "fitPreview": "fit_preview.png",
-  "notes": "Right shoulder to anatomical left hip. Angled flap on screen right. Align both satchelAnchor pivots to the torso satchelAnchor. Source: reference-sheets/dippa/satchel-angles.png."
+  "fitPreview": "fit_preview_v2.png",
+  "notes": "Right shoulder to anatomical left hip. Angled flap on screen right. Align both satchelAnchor pivots to the torso satchelAnchor. v2: cleaned detached fragments on wing_front_left_v2 (pivot [88,32]); rounded lower belly contour on torso_front_v2 overlapping hipL [118,420] and hipR [214,420]; tapered/color-matched leg_front_left_v2 & leg_front_right_v2 over foot_flat_front.png (ankle [55,108]). satchelState (check, open, bulge) is 34L-only (world-kit/characters/dippa/satchel_states/); this alternate view preserves the approved #80 closed satchel layers."
 }

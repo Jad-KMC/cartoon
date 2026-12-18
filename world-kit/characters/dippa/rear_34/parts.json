@@ -5,7 +5,9 @@
   "reuses": [
     "wing_left.png",
     "wing_right.png",
-    "foot_flat_front.png"
+    "foot_flat_front.png",
+    "leg_left.png",
+    "leg_right.png"
   ],
   "parts": [
     {
@@ -150,6 +152,6 @@
       }
     }
   ],
-  "fitPreview": "fit_preview.png",
-  "notes": "Right shoulder to anatomical left hip. Back view, narrow gusset at screen left. Align both satchelAnchor pivots to the torso satchelAnchor. Source: reference-sheets/dippa/satchel-angles.png."
+  "fitPreview": "fit_preview_v2.png",
+  "notes": "Right shoulder to anatomical left hip. Back view, narrow gusset at screen left. Align both satchelAnchor pivots to the torso satchelAnchor. v2: removed bottom-left detached fragment from torso_rear_34_v2; unmasked fit_preview_v2 includes rig legs/feet overlap check. satchelState (check, open, bulge) is 34L-only (world-kit/characters/dippa/satchel_states/); this alternate view preserves the approved #80 closed satchel layers."
 }

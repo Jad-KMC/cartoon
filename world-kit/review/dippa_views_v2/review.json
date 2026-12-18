@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "id": "front_fit_preview_v2",
+    "file": "world-kit/characters/dippa/front/fit_preview_v2.png",
+    "check": "Clean left wing (zero belly mark), rounded lower torso overlapping hips, seamless front leg-to-foot joins, #80 closed satchel preserved."
+  },
+  {
+    "n": 2,
+    "id": "rear_34_fit_preview_v2",
+    "file": "world-kit/characters/dippa/rear_34/fit_preview_v2.png",
+    "check": "Unmasked rear_34 fit preview with clean torso_rear_34_v2 (bottom-left fragment removed) and standing leg/foot overlap check."
+  },
+  {
+    "n": 3,
+    "id": "side_fit_preview_v2",
+    "file": "world-kit/characters/dippa/side/fit_preview_v2.png",
+    "check": "True-profile head_blank_side_v2 + beak_side_v2 + rig eye/brow registration + walk-past legs with foot_flat_side.png + near wing."
+  },
+  {
+    "n": 4,
+    "id": "wing_front_left_v2",
+    "file": "world-kit/characters/dippa/front/parts/wing_front_left_v2.png",
+    "check": "Single connected component (right & bottom detached fragments removed); exact [88,32] shoulder pivot preserved."
+  },
+  {
+    "n": 5,
+    "id": "torso_front_v2",
+    "file": "world-kit/characters/dippa/front/parts/torso_front_v2.png",
+    "check": "Continuous rounded lower belly contour extending to y=463 for ~43px overlap over hipL/hipR."
+  },
+  {
+    "n": 6,
+    "id": "leg_front_v2",
+    "file": "world-kit/characters/dippa/front/parts/leg_front_left_v2.png",
+    "check": "Tapered rounded ankle ends matching foot_flat_front.png shaft width and orange palette (eliminates horizontal cut ledge)."
+  },
+  {
+    "n": 7,
+    "id": "torso_rear_34_v2",
+    "file": "world-kit/characters/dippa/rear_34/parts/torso_rear_34_v2.png",
+    "check": "Single connected component; detached bottom-left fragment (x6-35, y403-422) removed."
+  },
+  {
+    "n": 8,
+    "id": "head_blank_side_v2",
+    "file": "world-kit/characters/dippa/side/parts/head_blank_side_v2.png",
+    "check": "True-profile blank head (296x298, width 283px within 0.7% of head_blank_34) with neck/eye/brow/bill pivots in side/parts.json."
+  },
+  {
+    "n": 9,
+    "id": "beak_side_v2",
+    "file": "world-kit/characters/dippa/side/parts/beak_side_v2.png",
+    "check": "True-profile closed/rest bill (120x80, billAnchor [77,39]) aligned to head_blank_side_v2."
+  }
+]
