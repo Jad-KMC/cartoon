@@ -1547,16 +1547,16 @@
       "title": "Opposite three-quarter view",
       "who": "Both",
       "priority": "P3",
-      "status": "todo",
+      "status": "partial",
       "scenes": [
         4,
         5
       ],
-      "where": "",
-      "next": "Plan per docs/multi_angle_rig_plan.md.",
-      "notes": "Priority view. Dozlo changes sides of the bank; Dippa turns in a circle.",
+      "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+      "next": "Use approved PR80 satchel layers as Dippa rig input and resume Dippa opposite three-quarter rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md; hold Dozlo rig work until Gemini delivers Dozlo views CP6-CP8.",
+      "notes": "Priority view. Dozlo changes sides of the bank; Dippa turns in a circle. Dec 18 (Astra section 10): Art preflight stopped per Todd; approved PR80 satchel layers are input. Dippa status partial (approved accessories available, rig integration pending); rig changes paused. Dozlo views wait for Gemini CP6-CP8.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-18"
     },
     {
       "id": "P3-FRONT",
@@ -1564,15 +1564,15 @@
       "title": "Front-facing view",
       "who": "Both",
       "priority": "P3",
-      "status": "todo",
+      "status": "blocked",
       "scenes": [
         13
       ],
-      "where": "",
-      "next": "Plan per docs/multi_angle_rig_plan.md.",
-      "notes": "Nice for the goodbye.",
+      "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+      "next": "Gemini supplies a corrected Dippa front left wing without stray fragments at right and bottom and fixes the front torso cut-flat silhouette at base; then resume Dippa rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md. Dozlo views wait for Gemini CP6-CP8.",
+      "notes": "Nice for the goodbye. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific findings: front wing left contains stray painted islands at right and bottom; front torso has a cut-flat silhouette at base. Blocked on art defects; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-18"
     },
     {
       "id": "P3-REAR34",
@@ -1580,15 +1580,15 @@
       "title": "Rear three-quarter view",
       "who": "Both",
       "priority": "P3",
-      "status": "todo",
+      "status": "blocked",
       "scenes": [
         4
       ],
-      "where": "",
-      "next": "Plan per docs/multi_angle_rig_plan.md.",
-      "notes": "Dippa turning in a circle.",
+      "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+      "next": "Gemini removes the detached fragment at bottom left of Dippa rear torso that is masked in the fit preview; then resume Dippa rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md. Dozlo views wait for Gemini CP6-CP8.",
+      "notes": "Dippa turning in a circle. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific finding: rear torso contains a detached fragment bottom left masked in the fit preview. Blocked on art defects; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-18"
     },
     {
       "id": "P3-REAR",
@@ -1610,16 +1610,16 @@
       "title": "Side profile",
       "who": "Both",
       "priority": "P3",
-      "status": "todo",
+      "status": "blocked",
       "scenes": [
         5,
         11
       ],
-      "where": "",
-      "next": "Plan per docs/multi_angle_rig_plan.md.",
-      "notes": "Side reference sheets already exist in reference-sheets/.",
+      "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+      "next": "Gemini paints the missing Dippa side profile head art (only head_blank_34 exists); then resume Dippa rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md. Dozlo views wait for Gemini CP6-CP8.",
+      "notes": "Side reference sheets already exist in reference-sheets/. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific finding: side profile head art is absent (only head_blank_34 exists). Blocked on missing profile head art; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-18"
     },
     {
       "id": "P3-TRANS",
@@ -1627,15 +1627,15 @@
       "title": "Animated transitions between views",
       "who": "Both",
       "priority": "P3",
-      "status": "todo",
+      "status": "blocked",
       "scenes": [
         4
       ],
-      "where": "",
-      "next": "Plan per docs/multi_angle_rig_plan.md.",
-      "notes": "Dippa's accessories must keep their placement.",
+      "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+      "next": "Hold Dippa transition rig changes until view integration lands; resume per docs/native/dippa-views/CLAUDE_HANDOFF.md after P3-OPP34, P3-FRONT, P3-REAR34 and P3-SIDE are integrated. Dozlo views wait for Gemini CP6-CP8.",
+      "notes": "Dippa's accessories must keep their placement. Dec 18 (Astra section 10): Art preflight stopped per Todd. Dippa-specific findings block the source views: front wing left stray painted islands at right and bottom, front torso cut-flat silhouette at base, rear torso detached fragment bottom left masked in fit preview, and side profile head art absent (only head_blank_34 exists). Transitions wait for view integration; approved PR80 satchel layers are input. Dozlo views wait for Gemini CP6-CP8.",
       "owner": "",
-      "updated": "2026-12-15"
+      "updated": "2026-12-18"
     },
     {
       "id": "ART-DIPPA-KIT",
@@ -2878,6 +2878,12 @@
       "who": "codex/dippa-approved-satchels",
       "did": "Handoff: world-kit/characters/dippa/{front,side,rear_34,acc_34R} split satchel layers and fit previews from reference-sheets/dippa/satchel-angles.png, right shoulder to left hip. Returned ART-DIPPA-KIT to built and cleared owner. Assemblies are not approved.",
       "next": "Todd reviews the ground satchel alpha correction. Review the four satchel fit previews (front, side, rear_34, acc_34R) before binding."
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Astra · section 10 (Dippa views)",
+      "did": "Art preflight stopped per Todd; paused before rig changes; all new view controls and clips await integration. Dippa findings: front wing left has stray painted islands at right and bottom; front torso has a cut-flat silhouette at base; rear torso has a detached fragment bottom left masked in the fit preview; side profile head art is absent (only head_blank_34 exists). Approved PR80 satchel layers are input. Set P3-OPP34 partial (approved accessories available, rig integration pending); set P3-FRONT, P3-REAR34, P3-SIDE and P3-TRANS blocked (art defects, profile head missing, transitions wait for view integration). Dozlo views wait for Gemini CP6-CP8. Points to docs/native/dippa-views/CLAUDE_HANDOFF.md.",
+      "next": "Gemini fixes Dippa front wing stray painted islands and front torso cut-flat base, removes the rear torso detached fragment, paints the missing side profile head art, and delivers Dozlo views CP6-CP8; then Astra resumes section 10 rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md."
     }
   ]
 }
