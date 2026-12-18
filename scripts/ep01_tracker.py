@@ -242,7 +242,10 @@ def absorb(old_path, base_rev):
     for n, e in enumerate(old.get("log", [])):
         if e in existing or e in base_log:
             continue
-        stamp = f"{e.get('date', 'undated')}-{n:03d}" if base is None else None
+        if base is None:
+            stamp = f"{e.get('date', 'undated')}-{n:03d}"
+        else:
+            stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%S") + f"-{added:02d}"
         write_log(e, stamp)
         added += 1
     print(f"absorbed {old_path}: {changed} item files written, {len(removed)} removed, {added} log entries added")
