@@ -41,7 +41,9 @@ read this page (shared context, 2 minutes), then only your section file. **Do no
 | — | ENG-TEST native render | — | Rendered twice (PRs #44, #48); failed. Full scenes paused, see below |
 | 6 | [Stillness, rest pose and the no-clip review reel](6-stillness-and-rest-pose.md) | — | PR #56 |
 | 7 | [Capture timing and Dozlo's ear lift](7-capture-timing-and-ears.md) | after #56 merges | PR #61 |
-| 7b | [Packet timing in the real capture pipeline](7b-packet-capture.md) | after #61 and Claude's packet PR merge | not started |
+| 7b | [Packet timing in the real capture pipeline](7b-packet-capture.md) | after #61 and Claude's packet PR merge | PR #68 |
+| 8 | [Probe render round: path copy, contact, move clips](8-probe-render-round.md) | now (part 2 after Gemini brief 7) | not started |
+| 9 | [Dippa sits: seated parts and satchel states](9-dippa-seated-and-satchel.md) | after Todd passes Gemini's seated_34 | not started |
 
 ## Running 4 and 5 at the same time
 

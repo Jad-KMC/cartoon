@@ -1,0 +1,56 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P2-D-EARLIFT: Dozlo ear lift / ear wiggle",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P2-D-EARLIFT",
+      "title": "Dozlo ear lift / ear wiggle",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 502,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.ear",
+          "actor": "koala",
+          "start": {
+            "atMs": 600
+          },
+          "durationMs": 2400,
+          "action": "hold_focus",
+          "target": {
+            "kind": "actor",
+            "id": "duck",
+            "anchor": "eyes"
+          },
+          "intensity": 0.7
+        }
+      ]
+    }
+  ]
+}

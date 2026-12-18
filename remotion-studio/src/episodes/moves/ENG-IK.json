@@ -1,0 +1,99 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe ENG-IK: Reach to a point (IK) on both rigs",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "ENG-IK",
+      "title": "Reach to a point (IK) on both rigs",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 401,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.reach",
+          "actor": "koala",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 2800,
+          "action": "reach",
+          "side": "R",
+          "target": {
+            "kind": "point",
+            "x": 615,
+            "y": 490
+          }
+        },
+        {
+          "id": "d.reach",
+          "actor": "duck",
+          "start": {
+            "atMs": 700
+          },
+          "durationMs": 2800,
+          "action": "reach",
+          "side": "R",
+          "target": {
+            "kind": "point",
+            "x": 785,
+            "y": 475
+          }
+        },
+        {
+          "id": "k.look",
+          "actor": "koala",
+          "start": {
+            "atMs": 400
+          },
+          "durationMs": 3200,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 615,
+            "y": 490
+          }
+        },
+        {
+          "id": "d.look",
+          "actor": "duck",
+          "start": {
+            "atMs": 600
+          },
+          "durationMs": 3200,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 785,
+            "y": 475
+          }
+        }
+      ]
+    }
+  ]
+}

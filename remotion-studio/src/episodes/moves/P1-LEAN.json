@@ -1,0 +1,71 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P1-LEAN: Lean forward and back (both)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P1-LEAN",
+      "title": "Lean forward and back (both)",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 306,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.lean",
+          "actor": "koala",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 2800,
+          "action": "reach",
+          "side": "R",
+          "target": {
+            "kind": "point",
+            "x": 610,
+            "y": 490
+          }
+        },
+        {
+          "id": "d.lean",
+          "actor": "duck",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 2800,
+          "action": "look_at",
+          "target": {
+            "kind": "point",
+            "x": 560,
+            "y": 520
+          },
+          "intensity": 1
+        }
+      ]
+    }
+  ]
+}
