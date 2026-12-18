@@ -2,7 +2,9 @@
 
 **Fresh chat? Read [README.md](README.md) first (2 minutes), then only this file.** No image generation in this section.
 
-- **Start:** now. Gemini's Dippa view art is on main (PR #73).
+- **Start:** after PR #80 merges. Gemini's Dippa view art came in with PR #73; PR #80 replaced the satchel layers in all
+  four views with the approved pouches (Todd approved #80 on Dec 18 and closed Gemini's competing #79, so ignore any
+  `acc_34R` `_v2` files if you see them).
 - **Branch:** `astra/dippa-views` from the latest `main`. **Output folder:** `docs/native/dippa-views/`.
 - **Ids:** take the next free view-model block on the duck rig (section 9 found `0:100`–`0:109` taken by image assets and
   used `0:83`–`0:85`). Use objects `0:85000`–`0:89999`. Say which ids you used in the handoff.
@@ -12,7 +14,9 @@
 ## Inputs (read only)
 
 `world-kit/characters/dippa/<set>/parts/*.png` + `parts.json` + `fit_preview.png` for `acc_34R`, `rear_34`, `front`,
-`side`. Plan notes: `docs/multi_angle_rig_plan.md` (multi-artboard vs one artboard with view swaps; your call, explain
+`side`. Use the satchel files exactly as PR #80 left them (same filenames, new art, attachment coordinates updated in
+each `parts.json`; straps run from Dippa's right shoulder to her left hip). PR #80 notes that the rear preview masks a
+detached fragment of the existing torso: check that in the rig and list it if it shows. Plan notes: `docs/multi_angle_rig_plan.md` (multi-artboard vs one artboard with view swaps; your call, explain
 it). Existing rig: `rive-projects/duck/` (generator `build_duck_v3_rml.py`).
 
 ## Do
