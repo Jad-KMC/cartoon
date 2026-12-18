@@ -6,7 +6,7 @@
   "parts": [
     {
       "name": "head_rear_34",
-      "file": "parts/head_rear_34_redo_v2.png",
+      "file": "parts/head_rear_34.png",
       "size": [
         414,
         284
@@ -21,7 +21,7 @@
     },
     {
       "name": "torso_rear_34",
-      "file": "parts/torso_rear_34_redo_v2.png",
+      "file": "parts/torso_rear_34_v2.png",
       "size": [
         360,
         424
@@ -52,7 +52,7 @@
     },
     {
       "name": "sleeve_rear_34_near",
-      "file": "parts/sleeve_rear_34_near_redo_v2.png",
+      "file": "parts/sleeve_rear_34_near.png",
       "size": [
         118,
         319
@@ -75,7 +75,7 @@
     },
     {
       "name": "sleeve_rear_34_far",
-      "file": "parts/sleeve_rear_34_far_redo_v2.png",
+      "file": "parts/sleeve_rear_34_far.png",
       "size": [
         104,
         293
@@ -98,7 +98,7 @@
     },
     {
       "name": "leg_rear_34_near",
-      "file": "parts/leg_rear_34_near_redo_v2.png",
+      "file": "parts/leg_foot_rear_34_near_v2.png",
       "size": [
         163,
         255
@@ -117,7 +117,7 @@
     },
     {
       "name": "leg_rear_34_far",
-      "file": "parts/leg_rear_34_far_redo_v2.png",
+      "file": "parts/leg_foot_rear_34_far_v2.png",
       "size": [
         183,
         255
@@ -135,6 +135,6 @@
       }
     }
   ],
-  "fitPreview": "fit_preview_redo_v2.png",
+  "fitPreview": "fit_preview_v2.png",
   "notes": "Screen-left rear three-quarter walk. Near is anatomical left. Each sleeve includes its paw. Each leg includes its foot and overlaps the feathered rump. Align matching pivots with torso origin at (150,232)."
 }
