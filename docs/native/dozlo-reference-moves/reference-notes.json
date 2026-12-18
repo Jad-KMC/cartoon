@@ -1,0 +1,169 @@
+{
+  "method": "Approximate visual landmarks in source ms. No full standing neutral in these crops. Use the first quiet pose where available, midstance for walk. Scale excursions to local anatomy (about 125 px hip to ankle, 118 px spine, 510 px visible rig height). Angles and lead times are estimates. Amounts are adapted native targets, not measurements of absolute human height.",
+  "D-WALK": {
+    "reference": "Rightward crossing. Ankle spread about 45–50 per 70 visible leg units suggests ~85 px. Shorten to 48 px per step for IK clearance. Reverse and frontal crossings excluded.",
+    "leadingPart": "Leading heel before hip low",
+    "leadMs": 100,
+    "phases": [
+      {
+        "phase": "contact to down",
+        "startMs": 2100,
+        "endMs": 2200,
+        "durationMs": 100
+      },
+      {
+        "phase": "weight transfer to pass",
+        "startMs": 2200,
+        "endMs": 2500,
+        "durationMs": 300
+      },
+      {
+        "phase": "rise",
+        "startMs": 2500,
+        "endMs": 2650,
+        "durationMs": 150
+      },
+      {
+        "phase": "opposite contact",
+        "startMs": 2650,
+        "endMs": 2900,
+        "durationMs": 250
+      }
+    ],
+    "nativeAmounts": {
+      "stridePx": 96,
+      "swingLiftPx": 16,
+      "pelvisVerticalSpanPx": 4,
+      "pelvisHorizontalSpanPx": 4,
+      "torsoRad": [
+        0.004,
+        0.025
+      ],
+      "headRad": [
+        -0.021,
+        -0.005
+      ],
+      "handSwingPx": 27
+    }
+  },
+  "P1-LEAN": {
+    "reference": "First bend, 0–1400 neutral. Torso nearly horizontal (~1.3 rad). Hand comes to hip. Second bend adds a low reach at ~11000, excluded. Compress hold to 2000 ms.",
+    "leadingPart": "Torso before hand braces",
+    "leadMs": 200,
+    "phases": [
+      {
+        "phase": "incline",
+        "startMs": 2000,
+        "endMs": 2600,
+        "durationMs": 600
+      },
+      {
+        "phase": "deepen",
+        "startMs": 2600,
+        "endMs": 3200,
+        "durationMs": 600
+      },
+      {
+        "phase": "hold",
+        "startMs": 3200,
+        "endMs": 6200,
+        "durationMs": 3000
+      },
+      {
+        "phase": "return",
+        "startMs": 6200,
+        "endMs": 7400,
+        "durationMs": 1200
+      }
+    ],
+    "nativeAmounts": {
+      "spineRad": 0.48,
+      "counterPitchRad": -0.32,
+      "headJointForwardPx": 55,
+      "footTravelPx": 0
+    }
+  },
+  "D-YAWN": {
+    "reference": "Seated. Use quiet reset near 3900 after preliminary mouth movement. Adapt overhead extension to shoulder lift. Compress about 8.7 s into 4.4 s.",
+    "leadingPart": "Shoulders and hands before widest mouth",
+    "leadMs": 2100,
+    "phases": [
+      {
+        "phase": "arms rise",
+        "startMs": 4100,
+        "endMs": 4900,
+        "durationMs": 800
+      },
+      {
+        "phase": "tip and stretch",
+        "startMs": 4900,
+        "endMs": 5900,
+        "durationMs": 1000
+      },
+      {
+        "phase": "open wide",
+        "startMs": 5900,
+        "endMs": 6300,
+        "durationMs": 400
+      },
+      {
+        "phase": "squeeze and hold",
+        "startMs": 6300,
+        "endMs": 8800,
+        "durationMs": 2500
+      },
+      {
+        "phase": "release",
+        "startMs": 8800,
+        "endMs": 10800,
+        "durationMs": 2000
+      },
+      {
+        "phase": "settle",
+        "startMs": 10800,
+        "endMs": 12800,
+        "durationMs": 2000
+      }
+    ],
+    "nativeAmounts": {
+      "shoulderLiftPx": 14,
+      "handLiftPx": 69,
+      "handOutPx": 53,
+      "headRad": -0.15,
+      "openMouthHeightPx": 39.5,
+      "lidClosure": 1
+    }
+  },
+  "P2-D-EARLIFT": {
+    "reference": "Neutral 0–900. Hand cups ear and head turns to listen. Map hand cue to approved bilateral perk only. No new listening action.",
+    "leadingPart": "Hand before brow lift",
+    "leadMs": 500,
+    "phases": [
+      {
+        "phase": "raise and cup",
+        "startMs": 1000,
+        "endMs": 1500,
+        "durationMs": 500
+      },
+      {
+        "phase": "brows and chin lift",
+        "startMs": 1500,
+        "endMs": 1800,
+        "durationMs": 300
+      },
+      {
+        "phase": "sustain to cut",
+        "startMs": 1800,
+        "endMs": 5677,
+        "durationMs": 3877
+      }
+    ],
+    "nativeAmounts": {
+      "earR": 1,
+      "earL": 1,
+      "browLiftPx": 3.3,
+      "headPitchRad": -0.0144,
+      "bodyTranslationPx": 0
+    }
+  }
+}
