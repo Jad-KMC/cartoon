@@ -14,7 +14,9 @@ section (Todd's rule: Astra doesn't generate images). Editing existing pixels in
 
 ## Gemini's CP8 work (the thing you are judging)
 
-PR #91, branch `origin/gemini/ep01-world-kit-cp8-dozlo-rear34` (2 commits on top of main: `efb2f64` v1, `63aedf6` v2).
+PR #91, branch `origin/gemini/ep01-world-kit-cp8-dozlo-rear34` (commits on top of main: `efb2f64` v1, `63aedf6` v2, and `7fc61e9` **redo_v2**, pushed after this file was written).
+**Judge redo_v2 first:** it is Gemini's newest and cleanest attempt (shorter grey legs, rounded rump, tail tuft,
+sleeves with paws), but it is still a square-on back view, so point 1 below still applies.
 **Do not merge or check out that branch.** Read its files with `git show <ref>:<path>` or copy single files into your
 branch with `git checkout origin/gemini/ep01-world-kit-cp8-dozlo-rear34 -- <path>` once you've decided to keep them.
 
@@ -28,7 +30,9 @@ branch with `git checkout origin/gemini/ep01-world-kit-cp8-dozlo-rear34 -- <path
 | `parts/foot_rear_34_near.png`, `_far.png` (v1) | 118×132 | tiny heel blobs |
 | `parts/leg_foot_rear_34_near_v2.png`, `_far_v2.png` | 148×286 | v2: one-piece leg + foot |
 | `parts.json`, `fit_preview.png`, `fit_preview_v2.png` | | assembly, uses `hand_relaxed.png` |
-| `world-kit/review/CP8/review.png`, `review_v2.png`, `review.json` | | Gemini's review boards |
+| `parts/*_redo_v2.png` (head, torso, sleeve near/far, leg near/far) | | redo_v2: rounded rump + tail, sleeved paws, one-piece legs with feet |
+| `fit_preview_redo_v2.png`, updated `parts.json` | 660×860 | redo_v2 assembly |
+| `world-kit/review/CP8/review.png`, `review_v2.png`, `review_redo_v2.png`, `review.json` | | Gemini's review boards |
 
 Claude's first look (confirm or overrule each point natively; these are leads, not verdicts):
 
