@@ -26,13 +26,13 @@
       "name": "satchel_side_back",
       "file": "parts/satchel_side_back.png",
       "size": [
-        316,
+        220,
         371
       ],
       "z": -1,
       "pivots": {
         "satchelAnchor": [
-          158,
+          110,
           185
         ]
       }
@@ -71,8 +71,8 @@
           90
         ],
         "satchelAnchor": [
-          175,
-          200
+          135,
+          220
         ]
       }
     },
@@ -80,13 +80,13 @@
       "name": "satchel_side_front",
       "file": "parts/satchel_side_front.png",
       "size": [
-        316,
+        220,
         371
       ],
       "z": 1,
       "pivots": {
         "satchelAnchor": [
-          158,
+          110,
           185
         ]
       }
@@ -108,5 +108,5 @@
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "Bare yellow fluff side profile (facing screen left) replacing retired overalls torso_side.png (scenes 5, 11)."
+  "notes": "Bare yellow fluff side profile (facing screen left) with true side-profile satchel positioned forward on hip and clean continuous bandana collar."
 }

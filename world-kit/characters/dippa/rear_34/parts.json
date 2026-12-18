@@ -13,13 +13,13 @@
       "file": "parts/bandana_rear_34_back.png",
       "size": [
         351,
-        281
+        200
       ],
       "z": -2,
       "pivots": {
         "bandanaAnchor": [
-          165,
-          95
+          155,
+          100
         ]
       }
     },
@@ -120,13 +120,13 @@
       "file": "parts/bandana_rear_34_front.png",
       "size": [
         351,
-        281
+        200
       ],
       "z": 3,
       "pivots": {
         "bandanaAnchor": [
-          165,
-          95
+          155,
+          100
         ]
       }
     },
@@ -151,5 +151,5 @@
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "Rear three-quarter walking-away view (scenes 4, 11). Bandana knot visible at back of neck."
+  "notes": "True rear three-quarter view: narrow back neckerchief collar + knot/tails (no chest triangle), and back canvas panel of satchel (no front button)."
 }
