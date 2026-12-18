@@ -4,16 +4,16 @@
   "title": "Hollow exterior: round green door, mail slot, doorstep, nearby trees",
   "who": "—",
   "priority": "P1",
-  "status": "partial",
+  "status": "built",
   "scenes": [
     1,
     2
   ],
-  "where": "gemini/ep01-world-kit-p1b-concepts · world-kit/plates/ep01/hollow_ext/concept_v2.png",
-  "next": "Todd reviews Phase 1b concept_v2 (~545 px tall door + round wooden knob + separatePieces) before final layers.",
-  "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py. Phase 1b concept_v2 + concept_v2_marks delivered: door scaled to ~545 px tall (~10% taller than 495 px Dozlo), round wooden door knob added opposite hinges, separatePieces added & outlined.",
+  "where": "gemini/ep01-world-kit-cp14-hollow-ext · world-kit/plates/ep01/hollow_ext/ · world-kit/review/CP14/",
+  "next": "Todd reviews CP14 v3 (30%-smaller wide slot, zero black border, ~10px eye gap, slot on open door) via world-kit/review/CP14/review_v3.png; next is CP15 (trail final).",
+  "notes": "CP14 v1 (90 cr) + v2 raw (18 cr) + v3 post pass (0 cr) = 108 cr total. Mail slot shrunk 30% (185x53 px at [1049,908]) grafted seamlessly onto green planks; Dozlo fills slot edge-to-edge with zero black border and ~10px gap below eyes; foreshortened closed mail slot added to set_door_open_v2.png. review_v2.png removed from GitHub.",
   "owner": "Gemini",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 790
 }

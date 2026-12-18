@@ -1,0 +1,26 @@
+[
+  {
+    "n": 1,
+    "id": "hollow_ext_wide_v3",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/set_door_closed_v3.png",
+    "check": "30%-smaller slot (185x53 px) with Dozlo's soft grey face edge-to-edge (zero black border)."
+  },
+  {
+    "n": 2,
+    "id": "wide_slot_zoom_v3",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/stage_v3.png",
+    "check": "Close-up of wide door slot showing clean brass frame and zero black surround."
+  },
+  {
+    "n": 3,
+    "id": "insert_slot_v3",
+    "file": "world-kit/plates/ep01/hollow_ext/inserts/insert_slot/insert_slot_door.png",
+    "check": "Tight edge-to-edge face crop with ~10 px gap below eyes above bottom brass lip."
+  },
+  {
+    "n": 4,
+    "id": "open_door_with_slot",
+    "file": "world-kit/plates/ep01/hollow_ext/layers/set_door_open_v2.png",
+    "check": "Foreshortened closed brass mail slot added in post onto open inward-swung door."
+  }
+]
