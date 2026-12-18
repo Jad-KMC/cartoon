@@ -1,0 +1,27 @@
+{
+  "id": "P1-GRIP",
+  "track": "p1",
+  "title": "General grip and release (any prop)",
+  "who": "Both",
+  "priority": "P1",
+  "status": "blocked",
+  "scenes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+  ],
+  "where": "astra/grips · PR 36 · rive-projects/grips.py · rive-projects/koala/scene.rml · rive-projects/duck/scene.rml · docs/native/grips/controls.json · docs/native/grips/CLAUDE_HANDOFF.md · remotion-studio/src/episodes/moves/P1-GRIP.json · docs/native/probe-round/moves/P1-GRIP.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films a reference video, then Astra/Claude correct Dippa’s shoulder and rerender.",
+  "notes": "PR 37 supplied the registered keys. Socket angles are radians. Dec 16 (astra/grips, PR 36): Native section 4 controls implemented on both production rigs per section: reach, gripR/gripL (-1 legacy, integer 0..8), hideNativeProps and socketPass; per-actor neutrals from scene.rml; socket angles in radians. All four hands had nine distinct native PNG hashes each; legacy triangle and feather hide and restore exactly. Built pending Todd review. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-GRIP.mp4; Todd review pending. Reach probe unresolved: worst 27.8 px (round 2; 53 of 121 sockets beyond 3 px tolerance). Plan warned W_REACH_UNLEARNED: koala R goal at 2050 ms is more than 35 px from either measured koala.R.standing socket; extrapolated aim. Dec 18 (Todd review): FAIL — something really odd with Dippa shoulder. Todd reference video required.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra",
+  "depends": [
+    "ENG-PROBE-XFER"
+  ],
+  "order": 320
+}

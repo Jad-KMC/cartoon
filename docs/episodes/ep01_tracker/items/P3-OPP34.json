@@ -1,0 +1,18 @@
+{
+  "id": "P3-OPP34",
+  "track": "p3",
+  "title": "Opposite three-quarter view",
+  "who": "Both",
+  "priority": "P3",
+  "status": "partial",
+  "scenes": [
+    4,
+    5
+  ],
+  "where": "docs/native/dippa-views/CLAUDE_HANDOFF.md",
+  "next": "Use approved PR80 satchel layers as Dippa rig input and resume Dippa opposite three-quarter rig integration per docs/native/dippa-views/CLAUDE_HANDOFF.md; hold Dozlo rig work until Gemini delivers Dozlo views CP6-CP8.",
+  "notes": "Priority view. Dozlo changes sides of the bank; Dippa turns in a circle. Dec 18 (Astra section 10): Art preflight stopped per Todd; approved PR80 satchel layers are input. Dippa status partial (approved accessories available, rig integration pending); rig changes paused. Dozlo views wait for Gemini CP6-CP8.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 710
+}

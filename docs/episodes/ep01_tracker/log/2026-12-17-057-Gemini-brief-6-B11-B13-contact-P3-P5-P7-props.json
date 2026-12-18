@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Gemini · brief 6 (B11/B13 contact & P3/P5/P7 props)",
+  "did": "Implemented B11/B13 contact in performance-engine (schema.ts, mixer.ts, test/contact.test.ts: 150 ms ease in/out, E_REACH reuse, <= 3 px slide on REACH_CALIBRATION), fixed P3 pickup jump and P5 handoff snap in remotion-studio/src/lib/held-props.ts (<= 6 px/frame on hands-round2), and implemented P7 DrawnLine boardRect clipping + > 5% plan-check failure (DrawnLine.tsx, drawn-line.ts, plan-check.cjs, eng_test.json). Added scripts/contact-props.test.cjs to test:rig.",
+  "next": "Todd reviews and merges PR."
+}

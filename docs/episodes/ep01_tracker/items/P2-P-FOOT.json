@@ -1,0 +1,19 @@
+{
+  "id": "P2-P-FOOT",
+  "track": "p2",
+  "title": "Foot tapping and foot-on-foot balance",
+  "who": "Dippa",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [
+    3,
+    6,
+    12
+  ],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "Also pressing the spoon down with one foot.",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 680
+}

@@ -3,8 +3,15 @@
   "view": "side",
   "scaleReference": "torso_naked_34.png width 332 (bare fluff, replacing retired overalls torso_side.png)",
   "reuses": [
-    "head_blank_34.png",
-    "wing_right.png"
+    "eye_open_near_white.png",
+    "eye_open_near_pupil.png",
+    "eye_open_near_rim.png",
+    "eye_open_near_lid_005.png",
+    "eye_open_brow_near.png",
+    "wing_right.png",
+    "leg_left.png",
+    "leg_right.png",
+    "foot_flat_side.png"
   ],
   "parts": [
     {
@@ -105,8 +112,60 @@
           95
         ]
       }
+    },
+    {
+      "name": "head_blank_side",
+      "file": "parts/head_blank_side_v2.png",
+      "size": [
+        296,
+        298
+      ],
+      "z": 4,
+      "pivots": {
+        "neck": [
+          133,
+          280
+        ],
+        "eyeCenter": [
+          56,
+          166
+        ],
+        "browCenter": [
+          68,
+          101
+        ],
+        "billAnchor": [
+          12,
+          207
+        ]
+      },
+      "attachTo": {
+        "part": "torso_side_bare",
+        "pivot": "neck"
+      },
+      "note": "True-profile blank head facing screen left (width 283px, within 0.7% of head_blank_34 285px). Register rig eye_open_near_* (scaleX=0.78, scaleY=1.0) at eyeCenter and eye_open_brow_near (scaleX=0.85, scaleY=1.0) at browCenter for gaze/blinks."
+    },
+    {
+      "name": "beak_side",
+      "file": "parts/beak_side_v2.png",
+      "size": [
+        120,
+        80
+      ],
+      "z": 5,
+      "pivots": {
+        "billAnchor": [
+          77,
+          39
+        ]
+      },
+      "attachTo": {
+        "part": "head_blank_side",
+        "pivot": "billAnchor"
+      },
+      "note": "True-profile closed/rest bill facing screen left; attaches to head_blank_side billAnchor [12,207]."
     }
   ],
-  "fitPreview": "fit_preview.png",
-  "notes": "Right shoulder to anatomical left hip. Facing screen left, broad flap toward camera under the near wing. Align both satchelAnchor pivots to the torso satchelAnchor. Source: reference-sheets/dippa/satchel-angles.png."
+  "fitPreview": "fit_preview_v2.png",
+  "notes": "Right shoulder to anatomical left hip. Facing screen left, broad flap toward camera under the near wing. Align both satchelAnchor pivots to the torso satchelAnchor. v2: added true-profile head_blank_side_v2 (296x298, neck [133,280]) and beak_side_v2 (120x80, billAnchor [77,39]); confirmed profile eye/lid/brow registration (rig eye_open_near_* at eyeCenter [56,166] scaleX=0.78, brow at [68,101] scaleX=0.85), near wing_right.png at shoulderR [175,165], and walking-past legs (leg_left/leg_right + foot_flat_side.png at hipL [145,420] / hipR [175,420]). satchelState (check, open, bulge) is 34L-only (world-kit/characters/dippa/satchel_states/); this alternate view preserves the approved #80 closed satchel layers."
 }

@@ -1,0 +1,21 @@
+{
+  "id": "P2-P-SATCHEL",
+  "track": "p2",
+  "title": "Satchel interaction (open, tuck in, check)",
+  "who": "Dippa",
+  "priority": "P2",
+  "status": "built",
+  "scenes": [
+    4,
+    6,
+    7,
+    8,
+    12
+  ],
+  "where": "astra/dippa-seated · rive-projects/duck/scene.rml · rive-projects/duck/seated.py · docs/native/dippa-seated/satchel-states.mp4 · docs/native/dippa-seated/satchel-set-down.mp4 · docs/native/dippa-seated/contact-sheet.jpg",
+  "next": "Todd reviews the corrected ground satchel clip; Claude binds the approved satchelState and satchel_ground controls.",
+  "notes": "Dec 18 (astra/dippa-seated): Native candidate built: satchelState 0:84 closed/check/open/bulge and satchel_ground 0:85 ground toggle, using CP0 approved v3 front and v2 back flap (satchel approved PR #75); head turn/blink/gaze/bill and wing reach exercised. Both rigs verify 0/0. Evidence: docs/native/dippa-seated/satchel-states.mp4, satchel-set-down.mp4, contact-sheet.jpg. Status built (native candidate); Todd review and Claude bind pending. ART-DIPPA-KIT followup noted: ground satchel has a different button/buckle/strap silhouette versus approved worn v3, and the standing near-wing art pinches into a sharp fold in extreme seated reach; Gemini art followup, no repaint. Dec 18 (Todd review): PASS — standing satchel states approved. Set-down withheld approval due to white strap interiors; alpha cutout applied, revised clip awaits Todd.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 640
+}

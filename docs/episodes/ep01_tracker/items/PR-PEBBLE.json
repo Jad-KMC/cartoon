@@ -1,0 +1,20 @@
+{
+  "id": "PR-PEBBLE",
+  "track": "props",
+  "title": "Thin flat blue pebble + brown stones",
+  "who": "—",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    5,
+    7,
+    12
+  ],
+  "where": "gemini/ep01-world-kit-p1-concepts · world-kit/props/ep01/blue_pebble.png",
+  "next": "Todd approves prop style lock before Phase 3 full prop library.",
+  "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 sample prop delivered (1x 42x26, @2x 84x52, edge & wet states, clean straight-alpha cut-out, passes check_kit.py).",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 900
+}

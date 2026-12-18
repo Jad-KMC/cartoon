@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-16",
+  "who": "Astra · astra/grips (section 4)",
+  "did": "PR 37 supplied the PNGs. PR 36 implemented the section 4 native controls on both production rigs: reach (6 inputs), gripR/gripL (-1 legacy, integer 0..8), hideNativeProps and socketPass; per-actor neutrals from scene.rml; socket angles in radians. All four hands had nine distinct native PNG hashes each; legacy triangle and feather hide and restore exactly. Wrote docs/native/grips/controls.json and CLAUDE_HANDOFF.md (front masks for the compositor, calibration revision). Updated P1-GRIP, P1-ATTACH, ENG-IK and ENG-PROBE-XFER to built pending Todd review, preserved history, left PIPE-PROPS partial and checked walking reach and release.",
+  "next": "Todd reviews native grips and sockets. Claude wires socket-probe.cjs into capture.cjs, binds the controls, composites held props with front masks and calibration revision, and refreshes the dashboard from tracker.json (no dashboard access from this run)."
+}

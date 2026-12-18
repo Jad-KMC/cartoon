@@ -1,0 +1,24 @@
+{
+  "id": "P1-HEAD",
+  "track": "p1",
+  "title": "Head turn and tilt (incl. nod and look over shoulder)",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    3,
+    4,
+    6,
+    8,
+    9,
+    11,
+    12
+  ],
+  "where": "production/pip @ bacda74 · rive-projects/duck/scene.rml · docs/production-qa/dippa.md · astra/dozlo-attention de09c6f on production/milo · docs/native/dozlo-attention/head.mp4, head.jpg · astra/dozlo-drawn-turn · rive-projects/koala/scene.rml · docs/native/dozlo-drawn-turn/ (turn.mp4, comparison.mp4, views.jpg) · astra/dozlo-production · rive-projects/koala/build_koala.py · docs/native/dozlo-production/ · remotion-studio/src/episodes/moves/P1-HEAD.json · docs/native/probe-round/moves/P1-HEAD.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Claude clamps Dozlo yaw to 0–1 and schedules full closure across 0.5 in both directions. Keep Dippa frontal pucker review separate.",
+  "notes": "Needed for 'looks over one shoulder', Dozlo's nod, 'heads track the boat'. Dippa half. Independent continuous headYaw (-1 left default, 0 front, +1 right) and headTilt (-1 up, 0 level default, +1 down). The frontal pucker has a doubled contour and open bills retain some left bias. No rear art or Dozlo work in this pass. Evidence via ENG-PROBE-ATTN (HeadAim zero-offset child at the head origin; a planar tilt alone does not prove a turn). Preview proposal (Todd approved Dec 15): headTurn moves features by depth (far eye 5, near eye 8, bill 11 head units at 1.0) and foreshortens each eye about its pupil; gaze stays independent. Dec 16 (astra/dozlo-attention de09c6f on production/milo): Dozlo half adds native headYaw (default +1) and headTilt (default 0), independently -1..1. Default matches all 127 accepted PNGs; 343 cold-replay frames identical. Todd reviews the head sweep; not yet promoted to main. Dec 16: Todd approved blink.mp4, talk.mp4 and original head.jpg. Original head.mp4 rejected for shoulder separation and chin distortion. Replacement head.mp4 and head-comparison.jpg based on astra/dozlo-attention 6989796 in docs/native/dozlo-attention/ pending Todd review. No jaw pass requested; no new approval implied. Dozlo half remains partial and not promoted to main. Dec 16 (astra/dozlo-drawn-turn): Todd rejected both large warp sweeps. Prior approvals for blink.mp4, talk.mp4 and the original still sheet (head.jpg) stand. New candidate on astra/dozlo-drawn-turn (rig rive-projects/koala/scene.rml) uses the original front and screen-right 3/4 drawings with small local mesh motion and a swap during closed lids, with two spoken lines. Evidence: docs/native/dozlo-drawn-turn/turn.mp4, comparison.mp4, views.jpg. Todd review pending; no control verified or promoted. Dozlo half remains partial and not promoted to main. Section 3 supersedes the pending drawn turn review. Todd approved the two drawings from #28, merged via #30. Production gaze, painted lids and brows run on both views. Native defaults 324/324 and cold frames 808/808 match. Section 3 review and adapter work remain. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P1-HEAD.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd; no Todd reference video required. Remains partial for broader requirements beyond the approved clip.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "lead": "Astra",
+  "order": 230
+}

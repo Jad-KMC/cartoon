@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "who": "Claude · thread \"List every move Episode 1 needs\"",
+  "did": "Paused full-scene tests (Todd). Wrote the Episode 1 move list (105 moves, Claude Doc https://claude.ai/artifact/4WoqKAsJKc5b125ecncHA9), Astra section 6 (stillness, seated arm, review reel of no-clip moves) and Gemini brief 2 (character art for the move list, incl. Dozlo views). Added ART-DOZLO-VIEWS.",
+  "next": "Todd merges the briefs PR, then pastes the Astra and Gemini prompts. Todd films reference clips for the rest."
+}

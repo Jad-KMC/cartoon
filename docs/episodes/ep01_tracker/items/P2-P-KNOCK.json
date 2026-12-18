@@ -1,0 +1,18 @@
+{
+  "id": "P2-P-KNOCK",
+  "track": "p2",
+  "title": "Knock",
+  "who": "Dippa",
+  "priority": "P2",
+  "status": "todo",
+  "scenes": [
+    1,
+    2
+  ],
+  "where": "",
+  "next": "Build as a reusable action once P1 is in.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 600
+}

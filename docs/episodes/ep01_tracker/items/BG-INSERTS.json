@@ -1,0 +1,23 @@
+{
+  "id": "BG-INSERTS",
+  "track": "bg",
+  "title": "Insert shots: mail-slot close-up, overhead tool fan, drawing board close-ups, puddle reflection, sky track",
+  "who": "—",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    1,
+    3,
+    6,
+    9,
+    11,
+    12
+  ],
+  "where": "",
+  "next": "Paint/generate the master plate, then split into layers.",
+  "notes": "Brief: docs/handoffs/gemini/README.md.",
+  "owner": "",
+  "updated": "2026-12-17",
+  "lead": "Gemini",
+  "order": 860
+}

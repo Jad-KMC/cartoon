@@ -1,0 +1,33 @@
+{
+  "id": "ENG-TIMING",
+  "track": "eng",
+  "title": "Lead-and-follow timing: eyes, then head, then body, then settle",
+  "who": "Both",
+  "priority": "P1",
+  "status": "partial",
+  "scenes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "where": "performance-engine/src/mixer.ts",
+  "next": "Native check of one look per character once P1-HEAD (both) and gaze are in the production rigs.",
+  "notes": "Final plan PR C: completed after the native probes. Dec 16: eyes lead, head follows (lag + own duration, optional overshoot), body last; intensity gates head and body (low intensity = eye-only glance); release back to rest; tracking or snapshot targets through world anchors (persona.ts ANCHORS, proposed, measured from native clips).",
+  "owner": "",
+  "updated": "2026-12-16",
+  "lead": "Claude",
+  "depends": [
+    "ENG-PROBE-ATTN"
+  ],
+  "order": 420
+}

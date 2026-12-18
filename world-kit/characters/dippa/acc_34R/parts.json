@@ -72,5 +72,5 @@
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "Right shoulder to anatomical left hip. Use on mirrored torso without flipping the accessory. Narrow gusset forward at screen right. Align both satchelAnchor pivots at [176,255] relative to the mirrored torso top left. Source: reference-sheets/dippa/satchel-angles.png."
+  "notes": "Right shoulder to anatomical left hip. Use on mirrored torso without flipping the accessory. Narrow gusset forward at screen right. Align both satchelAnchor pivots at [176,255] relative to the mirrored torso top left. Source: reference-sheets/dippa/satchel-angles.png. satchelState (check, open, bulge) is 34L-only (world-kit/characters/dippa/satchel_states/); this alternate view preserves the approved #80 closed satchel layers."
 }

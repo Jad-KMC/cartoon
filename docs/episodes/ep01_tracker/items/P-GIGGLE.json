@@ -1,0 +1,18 @@
+{
+  "id": "P-GIGGLE",
+  "track": "existing",
+  "title": "Giggle",
+  "who": "Dippa",
+  "priority": "have",
+  "status": "blocked",
+  "scenes": [
+    9,
+    12
+  ],
+  "where": "production/pip c214db2 · rive-projects/duck/scene.rml · remotion-studio/src/episodes/moves/P-GIGGLE.json · docs/native/probe-round/moves/P-GIGGLE.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Todd films two separate reference videos (one belly laughing; one covering mouth while laughing with slightly squinted eyes), then Astra/Claude correct and rerender.",
+  "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P-GIGGLE.mp4; Todd review pending. Dec 18 (Todd review): FAIL — two separate versions: belly laughing; covering mouth while laughing with slightly squinted eyes. Todd reference video required. Both giggle variants need separate videos.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 170
+}

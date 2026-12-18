@@ -1,0 +1,19 @@
+{
+  "id": "P1-THINK",
+  "track": "p1",
+  "title": "Thinking expression",
+  "who": "Both",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    5,
+    6,
+    11
+  ],
+  "where": "",
+  "next": "Build as a preset of ENG-FACE sliders (fall back to a fixed pose only if the artwork cannot support sliders).",
+  "notes": "'Hmm. Let me think.'",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 300
+}

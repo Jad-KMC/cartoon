@@ -1,0 +1,17 @@
+{
+  "id": "FX-BUTTERFLY",
+  "track": "fx",
+  "title": "Butterfly flight",
+  "who": "—",
+  "priority": "P4",
+  "status": "built",
+  "scenes": [
+    9
+  ],
+  "where": "gemini/remotion-fx · remotion-studio/src/lib/world/fx/butterfly.ts · src/components/world/fx/ButterflyFx.tsx · docs/world-kit-previews/fx-preview.mp4",
+  "next": "Looks can track it: target {kind:\"fx\", id} with mixer.gazeLock (H15, probe-only). Astra probe in GazeBreathProbe; Todd review.",
+  "notes": "Brief 3 Part B: deterministic waypoint flight, ~6 Hz wing open/close cycle, landing holds, and circular orbits.",
+  "owner": "Gemini",
+  "updated": "2026-12-17",
+  "order": 980
+}

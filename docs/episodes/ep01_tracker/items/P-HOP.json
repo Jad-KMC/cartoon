@@ -1,0 +1,19 @@
+{
+  "id": "P-HOP",
+  "track": "existing",
+  "title": "Bouncy hop",
+  "who": "Dippa",
+  "priority": "have",
+  "status": "done",
+  "scenes": [
+    2,
+    4,
+    9
+  ],
+  "where": "production/pip c214db2 · rive-projects/duck/scene.rml · remotion-studio/src/episodes/moves/P-HOP.json · docs/native/probe-round/moves/P-HOP.mp4 · docs/native/moves/REVIEW.md",
+  "next": "Check it in an Ep 1 scene render once the scene is blocked.",
+  "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/P-HOP.mp4; Todd review pending. Dec 18 (Todd review): PASS — approved by Todd (creative approval); no Todd reference video required.",
+  "owner": "",
+  "updated": "2026-12-18",
+  "order": 130
+}

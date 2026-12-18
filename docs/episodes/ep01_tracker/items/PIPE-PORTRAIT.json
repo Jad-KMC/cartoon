@@ -1,0 +1,22 @@
+{
+  "id": "PIPE-PORTRAIT",
+  "track": "pipe",
+  "title": "9:16 portrait framing and social clip exports (S1-S7)",
+  "who": "—",
+  "priority": "P1",
+  "status": "todo",
+  "scenes": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    9
+  ],
+  "where": "remotion-studio/",
+  "next": "Add a portrait camera to the composition.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1100
+}

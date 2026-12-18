@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "who": "Claude (thread: Add Character Performance Engine to tracker)",
+  "did": "Added the 'Performance engine' track (9 ENG items) from the ChatGPT Character Performance Engine proposal. Todd chose ENG-TEST (40 s quality test) as a gate before full Ep 1 scene animation. P1 expressions now planned as ENG-FACE presets. Visual editor, AI director/shot planner and Blender for special shots are noted for after Ep 1, not tracked here.",
+  "next": "Order: P1 rig inputs (Astra, Mac) in parallel with ENG-SCHEMA/LAYERS/TIMING (cloud TypeScript); then ENG-TEST for Todd review; scene animation only after it passes."
+}

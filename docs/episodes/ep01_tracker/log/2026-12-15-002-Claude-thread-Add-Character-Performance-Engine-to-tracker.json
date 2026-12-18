@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "who": "Claude (thread: Add Character Performance Engine to tracker)",
+  "did": "Applied Todd's approval of the final Performance Engine plan: added optional lead/depends fields; added ENG-QA, ENG-MANIFEST, ENG-PROBE-ATTN, ENG-PROBE-XFER and ART-EYES; Claude owns compiler, adapters, manifest and eye kit, Astra owns RML, generators and native evidence; ENG-LAYERS and ENG-PERSONA blocked on the two native probes; ENG-IK partial with Astra's key-172 evidence; ENG-TEST prerequisites cross-linked. Claimed ENG-SCHEMA, ENG-QA, ENG-MANIFEST, ART-EYES. Dippa eye kit prototype is PR 10.",
+  "next": "Claude: PR A (inventory, schema, fixtures, transform tests, QA candidate mode) and the frame manifest prototype. Astra: Dippa head offsets and dynamic reach now, then wire the eye kit (ENG-PROBE-ATTN) and the shared transfer (ENG-PROBE-XFER). Todd: pick the viewer gaze."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "FX-DRAW",
+  "track": "fx",
+  "title": "Drawing progression (pencil lines appear)",
+  "who": "—",
+  "priority": "P4",
+  "status": "todo",
+  "scenes": [
+    3,
+    12
+  ],
+  "where": "remotion-studio/src/components/",
+  "next": "Build in Remotion / compositing layer.",
+  "notes": "",
+  "owner": "",
+  "updated": "2026-12-15",
+  "order": 1030
+}
