@@ -1,0 +1,140 @@
+{
+  "set": "rear_34",
+  "view": "rear34",
+  "scaleReference": "head_blank_34.png 414x284, torso_stand.png 360x419, sleeve_left.png 148x242",
+  "reuses": [],
+  "parts": [
+    {
+      "name": "head_rear_34",
+      "file": "parts/head_rear_34.png",
+      "size": [
+        414,
+        284
+      ],
+      "z": 1,
+      "pivots": {
+        "neck": [
+          207,
+          250
+        ]
+      }
+    },
+    {
+      "name": "torso_rear_34",
+      "file": "parts/torso_rear_34_v2.png",
+      "size": [
+        360,
+        424
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          155,
+          56
+        ],
+        "shoulderL": [
+          70,
+          128
+        ],
+        "shoulderR": [
+          316,
+          128
+        ],
+        "hipL": [
+          99,
+          358
+        ],
+        "hipR": [
+          248,
+          358
+        ]
+      }
+    },
+    {
+      "name": "sleeve_rear_34_near",
+      "file": "parts/sleeve_rear_34_near.png",
+      "size": [
+        118,
+        319
+      ],
+      "z": 2,
+      "pivots": {
+        "shoulderL": [
+          69,
+          54
+        ],
+        "elbowL": [
+          45,
+          161
+        ],
+        "wristL": [
+          43,
+          257
+        ]
+      }
+    },
+    {
+      "name": "sleeve_rear_34_far",
+      "file": "parts/sleeve_rear_34_far.png",
+      "size": [
+        104,
+        293
+      ],
+      "z": -1,
+      "pivots": {
+        "shoulderR": [
+          39,
+          54
+        ],
+        "elbowR": [
+          65,
+          149
+        ],
+        "wristR": [
+          65,
+          238
+        ]
+      }
+    },
+    {
+      "name": "leg_rear_34_near",
+      "file": "parts/leg_foot_rear_34_near_v2.png",
+      "size": [
+        163,
+        255
+      ],
+      "z": -2,
+      "pivots": {
+        "hipL": [
+          74,
+          35
+        ],
+        "ankleL": [
+          93,
+          205
+        ]
+      }
+    },
+    {
+      "name": "leg_rear_34_far",
+      "file": "parts/leg_foot_rear_34_far_v2.png",
+      "size": [
+        183,
+        255
+      ],
+      "z": -3,
+      "pivots": {
+        "hipR": [
+          96,
+          35
+        ],
+        "ankleR": [
+          99,
+          205
+        ]
+      }
+    }
+  ],
+  "fitPreview": "fit_preview_v2.png",
+  "notes": "Screen-left rear three-quarter walk. Near is anatomical left. Each sleeve includes its paw. Each leg includes its foot and overlaps the feathered rump. Align matching pivots with torso origin at (150,232)."
+}

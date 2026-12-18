@@ -11,9 +11,9 @@
     11,
     13
   ],
-  "where": "gemini/ep01-world-kit-cp7-dozlo-side · world-kit/characters/dozlo/{mirror_check.png,front/,side/} · world-kit/review/{CP6,CP7}/",
-  "next": "Todd reviews CP7 (Dozlo side) via world-kit/review/CP7/review.png; next is CP8 (Dozlo rear_34).",
-  "notes": "CP6 merged (60 cr): mirror_check.png + Dozlo front set. CP7 built (60 cr, 5x2K, 0 retries): Dozlo side profile facing screen right (head_side blank no eye/nose, torso_side, sleeve_side_near/far, leg_side_near/far with alpha-faded bottoms, foot_side_near/far flat-bottomed 3-toe no thumbs, parts.json, fit_preview.png, review/CP7/). CP8 (rear_34) pending.",
+  "where": "gemini/ep01-world-kit-cp8-dozlo-rear34 · world-kit/characters/dozlo/{mirror_check.png,front/,rear_34/} · world-kit/review/{CP6,CP8}/ (CP7 in PR #88)",
+  "next": "Todd reviews CP8 (Dozlo rear_34) via world-kit/review/CP8/review.png; next is CP9 (mail-slot eye).",
+  "notes": "CP6 merged (60 cr). CP7 passed in PR #88 (60 cr + 0-cr v2 continuous-outline leg/foot fix). CP8 built (60 cr, 5x2K, 0 retries): Dozlo rear_34 walking away toward screen left (head_rear_34 ear backs + zero face, torso_rear_34 continuous fair-isle back + tail tuft, sleeve_rear_34_near/far, leg_rear_34_near/far alpha-faded, foot_rear_34_near/far trimmed heel-facing with matched 57px ankle width, parts.json, fit_preview.png, review/CP8/).",
   "owner": "Gemini",
   "updated": "2026-12-18",
   "lead": "Gemini",
