@@ -163,7 +163,8 @@ for i in range(2):
 
 # A zero-length joint composes lean with the existing animated spine.
 for name, pid, base, target, key, gain, values in [
-    ('bodyLean', 70, 65010, 65000, 15, 0.12, (-1, 0, 1)),
+    ('bodyLean', 70, 65010, 65000, 15, 0.12, (-1, 0, 1, 4)),
+    ('headPitch', 180, 100010, 100000, 15, 0.32, (-1, 0, 1)),
     ('breath', 71, 65020, 65002, 14, -3, (0, 1)),
 ]:
     root, _ = layer(name, base)
@@ -174,7 +175,8 @@ for name, pid, base, target, key, gain, values in [
         aid = f'0:{base+i+1}'
         clip = ET.Element('LinearAnimation', name=f'{name}_{i}', duration='1', id=aid)
         clips.append(clip)
-        track(clip, target, {key: gain*v})
+        offset = 1.5707963 if name == "headPitch" else 0
+        track(clip, target, {key: offset + gain*v})
         sub(blend, 'BlendAnimation1D', value=str(v), animationId=aid)
 
 
@@ -517,9 +519,9 @@ parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(la
                              for p, name in enumerate(props, 50)] + [ET.Element('ViewModelPropertyNumber', name=n, id=f'0:{p}')
                              for p, n in [(70, 'bodyLean'), (71, 'breath'), (72, 'posture'),
                                           (80, 'calmIdle'), (90, 'earR'), (91, 'earL'),
-                                          (92, 'mouthStretchX'), (93, 'mouthStretchY'), (94, 'pinShoulderL')]], 2),
+                                          (92, 'mouthStretchX'), (93, 'mouthStretchY'), (94, 'pinShoulderL'), (180, 'headPitch')]], 2),
              defaults=xml([ET.Element('ViewModelInstanceNumber', propertyValue='0',
-                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80, 90, 91, 92, 93, 94]], 3))
+                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80, 90, 91, 92, 93, 94, 180]], 3))
 for key, content in parts.items():
     scene = scene.replace('@'+key+'@', content)
 import sys

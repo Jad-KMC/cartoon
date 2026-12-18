@@ -1,0 +1,58 @@
+[
+  {
+    "rig": "koala",
+    "name": "bodyLean",
+    "propertyId": "0:70",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      4
+    ],
+    "units": "0.12 rad per unit",
+    "sign": "Positive forward",
+    "notes": "Existing -1..1 unchanged. Map full forward bend to 4."
+  },
+  {
+    "rig": "koala",
+    "name": "headPitch",
+    "propertyId": "0:180",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      -1,
+      1
+    ],
+    "units": "0.32 rad per unit",
+    "sign": "Positive clockwise, chin down",
+    "notes": "In-plane rotation about the head registration point. Counter lean with -bodyLean/4."
+  },
+  {
+    "rig": "koala",
+    "name": "locomotionState",
+    "propertyId": "0:42",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      8
+    ],
+    "units": "selector",
+    "sign": "Discrete",
+    "notes": "Changed selection only. 1 plays walk_calm 0:801, 96 ticks at 60 Hz. Other states unchanged."
+  },
+  {
+    "rig": "koala",
+    "name": "mouthPhoneme",
+    "propertyId": "0:44",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      6
+    ],
+    "units": "selector",
+    "sign": "Discrete",
+    "notes": "6 plays yawn 0:921 for 264 ticks at 60 Hz. Supply lids and stretch alongside it."
+  }
+]

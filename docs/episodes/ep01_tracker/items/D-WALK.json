@@ -4,7 +4,7 @@
   "title": "Calm walk",
   "who": "Dozlo",
   "priority": "have",
-  "status": "blocked",
+  "status": "built",
   "scenes": [
     2,
     3,
@@ -12,9 +12,9 @@
     10,
     11
   ],
-  "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml · remotion-studio/src/episodes/moves/D-WALK.json · docs/native/probe-round/moves/D-WALK.mp4 · docs/native/moves/REVIEW.md",
-  "next": "Todd films a reference video, then Astra/Claude correct and rerender.",
-  "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/D-WALK.mp4; Todd review pending. Dec 18 (Todd review): FAIL — rejected; no specific defect supplied. Todd reference video required.",
+  "where": "production/milo 0795ce1 · rive-projects/koala/scene.rml · remotion-studio/src/episodes/moves/D-WALK.json · docs/native/probe-round/moves/D-WALK.mp4 · docs/native/moves/REVIEW.md · docs/native/dozlo-reference-moves/D-WALK-Trail.mp4",
+  "next": "Todd reviews section 14 clips",
+  "notes": "Accepted on its branch with QA captures. Not merged to main yet. Dec 17 (astra/probe-round): native move capture validated; 3–5 s MP4 at docs/native/probe-round/moves/D-WALK.mp4; Todd review pending. Dec 18 (Todd review): FAIL — rejected; no specific defect supplied. Todd reference video required. Dec 18 (Astra §14): Dozlo only. Plain and trail reviews built from reference timing. Existing probes unchanged. Awaiting Todd.",
   "owner": "",
   "updated": "2026-12-18",
   "order": 20
