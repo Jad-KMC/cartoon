@@ -1,0 +1,112 @@
+{
+  "set": "side",
+  "view": "side",
+  "scaleReference": "torso_naked_34.png width 332 (bare fluff, replacing retired overalls torso_side.png)",
+  "reuses": [
+    "head_blank_34.png",
+    "wing_right.png"
+  ],
+  "parts": [
+    {
+      "name": "bandana_side_back",
+      "file": "parts/bandana_side_back.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": -2,
+      "pivots": {
+        "bandanaAnchor": [
+          165,
+          95
+        ]
+      }
+    },
+    {
+      "name": "satchel_side_back",
+      "file": "parts/satchel_side_back.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": -1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "torso_side_bare",
+      "file": "parts/torso_side_bare.png",
+      "size": [
+        332,
+        469
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          145,
+          36
+        ],
+        "shoulderR": [
+          175,
+          165
+        ],
+        "hipL": [
+          145,
+          420
+        ],
+        "hipR": [
+          175,
+          420
+        ],
+        "tailRoot": [
+          298,
+          365
+        ],
+        "bandanaAnchor": [
+          145,
+          90
+        ],
+        "satchelAnchor": [
+          175,
+          200
+        ]
+      }
+    },
+    {
+      "name": "satchel_side_front",
+      "file": "parts/satchel_side_front.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "bandana_side_front",
+      "file": "parts/bandana_side_front.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": 2,
+      "pivots": {
+        "bandanaAnchor": [
+          165,
+          95
+        ]
+      }
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "Bare yellow fluff side profile (facing screen left) replacing retired overalls torso_side.png (scenes 5, 11)."
+}

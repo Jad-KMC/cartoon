@@ -1,0 +1,155 @@
+{
+  "set": "rear_34",
+  "view": "rear34",
+  "scaleReference": "head_blank_34.png width 296, torso_naked_34.png width 332",
+  "reuses": [
+    "wing_left.png",
+    "wing_right.png",
+    "foot_flat_front.png"
+  ],
+  "parts": [
+    {
+      "name": "bandana_rear_34_back",
+      "file": "parts/bandana_rear_34_back.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": -2,
+      "pivots": {
+        "bandanaAnchor": [
+          165,
+          95
+        ]
+      }
+    },
+    {
+      "name": "satchel_rear_34_back",
+      "file": "parts/satchel_rear_34_back.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": -1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "torso_rear_34",
+      "file": "parts/torso_rear_34.png",
+      "size": [
+        332,
+        469
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          166,
+          36
+        ],
+        "shoulderL": [
+          95,
+          165
+        ],
+        "shoulderR": [
+          238,
+          165
+        ],
+        "hipL": [
+          120,
+          415
+        ],
+        "hipR": [
+          212,
+          415
+        ],
+        "tailRoot": [
+          210,
+          385
+        ],
+        "bandanaAnchor": [
+          166,
+          90
+        ],
+        "satchelAnchor": [
+          175,
+          210
+        ]
+      }
+    },
+    {
+      "name": "tail_rear_34",
+      "file": "parts/tail_rear_34.png",
+      "size": [
+        140,
+        140
+      ],
+      "z": 1,
+      "pivots": {
+        "tailRoot": [
+          52,
+          90
+        ]
+      },
+      "attachTo": {
+        "part": "torso_rear_34",
+        "pivot": "tailRoot"
+      }
+    },
+    {
+      "name": "satchel_rear_34_front",
+      "file": "parts/satchel_rear_34_front.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 2,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "bandana_rear_34_front",
+      "file": "parts/bandana_rear_34_front.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": 3,
+      "pivots": {
+        "bandanaAnchor": [
+          165,
+          95
+        ]
+      }
+    },
+    {
+      "name": "head_rear_34",
+      "file": "parts/head_rear_34.png",
+      "size": [
+        296,
+        298
+      ],
+      "z": 4,
+      "pivots": {
+        "neck": [
+          148,
+          268
+        ]
+      },
+      "attachTo": {
+        "part": "torso_rear_34",
+        "pivot": "neck"
+      }
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "Rear three-quarter walking-away view (scenes 4, 11). Bandana knot visible at back of neck."
+}

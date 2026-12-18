@@ -40,6 +40,26 @@
       "set": "seated_34",
       "title": "Seated, three-quarter left",
       "path": "characters/dippa/seated_34/parts.json"
+    },
+    {
+      "set": "acc_34R",
+      "title": "Three-quarter right accessories",
+      "path": "characters/dippa/acc_34R/parts.json"
+    },
+    {
+      "set": "rear_34",
+      "title": "Rear three-quarter",
+      "path": "characters/dippa/rear_34/parts.json"
+    },
+    {
+      "set": "front",
+      "title": "Front, straight on",
+      "path": "characters/dippa/front/parts.json"
+    },
+    {
+      "set": "side",
+      "title": "Side profile, bare",
+      "path": "characters/dippa/side/parts.json"
     }
   ]
 }

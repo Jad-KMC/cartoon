@@ -1,0 +1,76 @@
+{
+  "set": "acc_34R",
+  "view": "34R",
+  "scaleReference": "bandana_front.png 351x281, satchel_front.png 316x371 (already mirrored-correct for 34R)",
+  "reuses": [
+    "head_blank_34.png",
+    "torso_naked_34.png",
+    "wing_left.png",
+    "wing_right.png",
+    "duck_tail.png"
+  ],
+  "parts": [
+    {
+      "name": "bandana_34R_back",
+      "file": "parts/bandana_34R_back.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": -2,
+      "pivots": {
+        "bandanaAnchor": [
+          180,
+          95
+        ]
+      }
+    },
+    {
+      "name": "satchel_34R_back",
+      "file": "parts/satchel_34R_back.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": -1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "satchel_34R_front",
+      "file": "parts/satchel_34R_front.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "bandana_34R_front",
+      "file": "parts/bandana_34R_front.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": 2,
+      "pivots": {
+        "bandanaAnchor": [
+          180,
+          95
+        ]
+      }
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "Already mirrored-correct 3/4 right-facing bandana & satchel so knot and bag stay on Dippa's same anatomical side when the rig mirrors her body to face right."
+}

@@ -1,0 +1,214 @@
+{
+  "set": "front",
+  "view": "front",
+  "scaleReference": "head_blank_34.png width 296, torso_naked_34.png width 332",
+  "reuses": [
+    "foot_flat_front.png"
+  ],
+  "parts": [
+    {
+      "name": "bandana_front_view_back",
+      "file": "parts/bandana_front_view_back.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": -3,
+      "pivots": {
+        "bandanaAnchor": [
+          175,
+          95
+        ]
+      }
+    },
+    {
+      "name": "satchel_front_view_back",
+      "file": "parts/satchel_front_view_back.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": -2,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "leg_front_left",
+      "file": "parts/leg_front_left.png",
+      "size": [
+        110,
+        130
+      ],
+      "z": -1,
+      "pivots": {
+        "hip": [
+          55,
+          18
+        ],
+        "ankle": [
+          55,
+          114
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "hipL"
+      }
+    },
+    {
+      "name": "leg_front_right",
+      "file": "parts/leg_front_right.png",
+      "size": [
+        110,
+        130
+      ],
+      "z": -1,
+      "pivots": {
+        "hip": [
+          55,
+          18
+        ],
+        "ankle": [
+          55,
+          114
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "hipR"
+      }
+    },
+    {
+      "name": "torso_front",
+      "file": "parts/torso_front.png",
+      "size": [
+        332,
+        469
+      ],
+      "z": 0,
+      "pivots": {
+        "neck": [
+          166,
+          36
+        ],
+        "shoulderL": [
+          82,
+          160
+        ],
+        "shoulderR": [
+          250,
+          160
+        ],
+        "hipL": [
+          118,
+          420
+        ],
+        "hipR": [
+          214,
+          420
+        ],
+        "bandanaAnchor": [
+          166,
+          90
+        ],
+        "satchelAnchor": [
+          166,
+          200
+        ]
+      }
+    },
+    {
+      "name": "wing_front_left",
+      "file": "parts/wing_front_left.png",
+      "size": [
+        130,
+        224
+      ],
+      "z": 1,
+      "pivots": {
+        "shoulder": [
+          88,
+          32
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "shoulderL"
+      }
+    },
+    {
+      "name": "wing_front_right",
+      "file": "parts/wing_front_right.png",
+      "size": [
+        130,
+        224
+      ],
+      "z": 1,
+      "pivots": {
+        "shoulder": [
+          42,
+          32
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "shoulderR"
+      }
+    },
+    {
+      "name": "satchel_front_view_front",
+      "file": "parts/satchel_front_view_front.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 2,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ]
+      }
+    },
+    {
+      "name": "bandana_front_view_front",
+      "file": "parts/bandana_front_view_front.png",
+      "size": [
+        351,
+        281
+      ],
+      "z": 3,
+      "pivots": {
+        "bandanaAnchor": [
+          175,
+          95
+        ]
+      }
+    },
+    {
+      "name": "head_front",
+      "file": "parts/head_front.png",
+      "size": [
+        296,
+        298
+      ],
+      "z": 4,
+      "pivots": {
+        "neck": [
+          148,
+          268
+        ]
+      },
+      "attachTo": {
+        "part": "torso_front",
+        "pivot": "neck"
+      }
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "Straight-on front view (goodbye to camera scene 13, viewer questions). Uses foot_flat_front.png for feet and approved art/bill/dippa/front/rest.png in fit_preview.png."
+}
