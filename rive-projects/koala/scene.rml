@@ -179,6 +179,8 @@
         <ViewModelPropertyNumber name="breath" id="0:71" />
         <ViewModelPropertyNumber name="posture" id="0:72" />
         <ViewModelPropertyNumber name="calmIdle" id="0:80" />
+        <ViewModelPropertyNumber name="earR" id="0:90" />
+        <ViewModelPropertyNumber name="earL" id="0:91" />
         <ViewModelPropertyNumber name="headYaw" id="0:47" />
         <ViewModelPropertyNumber name="headTilt" id="0:48" />
         <ViewModelPropertyNumber name="locomotionState" id="0:42"/>
@@ -212,6 +214,8 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:71" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:72" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:80" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:90" />
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:91" />
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:42"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:44"/>
@@ -897,64 +901,148 @@
                                 <MeshVertex id="0:89024" x="222" y="143" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88601" name="dozlo_front_earR">
-                            <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earR_mesh">
-                                <MeshVertex id="0:89025" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89026" x="-88" y="-143" u="0.30180180" v="0.00000000"/>
-                                <MeshVertex id="0:89027" x="0" y="-143" u="0.50000000" v="0.00000000"/>
-                                <MeshVertex id="0:89028" x="88" y="-143" u="0.69819820" v="0.00000000"/>
-                                <MeshVertex id="0:89029" x="222" y="-143" u="1.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89030" x="-222" y="-70" u="0.00000000" v="0.25524476"/>
-                                <MeshVertex id="0:89031" x="-88" y="-70" u="0.30180180" v="0.25524476"/>
-                                <MeshVertex id="0:89032" x="0" y="-70" u="0.50000000" v="0.25524476"/>
-                                <MeshVertex id="0:89033" x="88" y="-70" u="0.69819820" v="0.25524476"/>
-                                <MeshVertex id="0:89034" x="222" y="-70" u="1.00000000" v="0.25524476"/>
-                                <MeshVertex id="0:89035" x="-222" y="0" u="0.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89036" x="-88" y="0" u="0.30180180" v="0.50000000"/>
-                                <MeshVertex id="0:89037" x="0" y="0" u="0.50000000" v="0.50000000"/>
-                                <MeshVertex id="0:89038" x="88" y="0" u="0.69819820" v="0.50000000"/>
-                                <MeshVertex id="0:89039" x="222" y="0" u="1.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89040" x="-222" y="84" u="0.00000000" v="0.79370629"/>
-                                <MeshVertex id="0:89041" x="-88" y="84" u="0.30180180" v="0.79370629"/>
-                                <MeshVertex id="0:89042" x="0" y="84" u="0.50000000" v="0.79370629"/>
-                                <MeshVertex id="0:89043" x="88" y="84" u="0.69819820" v="0.79370629"/>
-                                <MeshVertex id="0:89044" x="222" y="84" u="1.00000000" v="0.79370629"/>
-                                <MeshVertex id="0:89045" x="-222" y="143" u="0.00000000" v="1.00000000"/>
-                                <MeshVertex id="0:89046" x="-88" y="143" u="0.30180180" v="1.00000000"/>
-                                <MeshVertex id="0:89047" x="0" y="143" u="0.50000000" v="1.00000000"/>
-                                <MeshVertex id="0:89048" x="88" y="143" u="0.69819820" v="1.00000000"/>
-                                <MeshVertex id="0:89049" x="222" y="143" u="1.00000000" v="1.00000000"/>
-                            </Mesh>
-                        </Image>
-                        <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88602" name="dozlo_front_earL">
-                            <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earL_mesh">
-                                <MeshVertex id="0:89050" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89051" x="-88" y="-143" u="0.30180180" v="0.00000000"/>
-                                <MeshVertex id="0:89052" x="0" y="-143" u="0.50000000" v="0.00000000"/>
-                                <MeshVertex id="0:89053" x="88" y="-143" u="0.69819820" v="0.00000000"/>
-                                <MeshVertex id="0:89054" x="222" y="-143" u="1.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89055" x="-222" y="-70" u="0.00000000" v="0.25524476"/>
-                                <MeshVertex id="0:89056" x="-88" y="-70" u="0.30180180" v="0.25524476"/>
-                                <MeshVertex id="0:89057" x="0" y="-70" u="0.50000000" v="0.25524476"/>
-                                <MeshVertex id="0:89058" x="88" y="-70" u="0.69819820" v="0.25524476"/>
-                                <MeshVertex id="0:89059" x="222" y="-70" u="1.00000000" v="0.25524476"/>
-                                <MeshVertex id="0:89060" x="-222" y="0" u="0.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89061" x="-88" y="0" u="0.30180180" v="0.50000000"/>
-                                <MeshVertex id="0:89062" x="0" y="0" u="0.50000000" v="0.50000000"/>
-                                <MeshVertex id="0:89063" x="88" y="0" u="0.69819820" v="0.50000000"/>
-                                <MeshVertex id="0:89064" x="222" y="0" u="1.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89065" x="-222" y="84" u="0.00000000" v="0.79370629"/>
-                                <MeshVertex id="0:89066" x="-88" y="84" u="0.30180180" v="0.79370629"/>
-                                <MeshVertex id="0:89067" x="0" y="84" u="0.50000000" v="0.79370629"/>
-                                <MeshVertex id="0:89068" x="88" y="84" u="0.69819820" v="0.79370629"/>
-                                <MeshVertex id="0:89069" x="222" y="84" u="1.00000000" v="0.79370629"/>
-                                <MeshVertex id="0:89070" x="-222" y="143" u="0.00000000" v="1.00000000"/>
-                                <MeshVertex id="0:89071" x="-88" y="143" u="0.30180180" v="1.00000000"/>
-                                <MeshVertex id="0:89072" x="0" y="143" u="0.50000000" v="1.00000000"/>
-                                <MeshVertex id="0:89073" x="88" y="143" u="0.69819820" v="1.00000000"/>
-                                <MeshVertex id="0:89074" x="222" y="143" u="1.00000000" v="1.00000000"/>
-                            </Mesh>
-                        </Image>
+                        <Node x="-104" y="-128" id="0:75000" name="front_earRHinge">
+                        <Solo id="0:75500" name="dozlo_front_earR_mesh_choice" activeComponentId="0:75501">
+                            <Image x="104" y="46" scaleX="0.84" scaleY="0.84" assetId="0:88601" name="dozlo_front_earR" id="0:75501">
+                                <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earR_mesh">
+                                    <MeshVertex id="0:89025" x="-222" y="-143" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89026" x="-88" y="-143" u="0.30180180" v="0.00000000" />
+                                    <MeshVertex id="0:89027" x="0" y="-143" u="0.50000000" v="0.00000000" />
+                                    <MeshVertex id="0:89028" x="88" y="-143" u="0.69819820" v="0.00000000" />
+                                    <MeshVertex id="0:89029" x="222" y="-143" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89030" x="-222" y="-70" u="0.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:89031" x="-88" y="-70" u="0.30180180" v="0.25524476" />
+                                    <MeshVertex id="0:89032" x="0" y="-70" u="0.50000000" v="0.25524476" />
+                                    <MeshVertex id="0:89033" x="88" y="-70" u="0.69819820" v="0.25524476" />
+                                    <MeshVertex id="0:89034" x="222" y="-70" u="1.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:89035" x="-222" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89036" x="-88" y="0" u="0.30180180" v="0.50000000" />
+                                    <MeshVertex id="0:89037" x="0" y="0" u="0.50000000" v="0.50000000" />
+                                    <MeshVertex id="0:89038" x="88" y="0" u="0.69819820" v="0.50000000" />
+                                    <MeshVertex id="0:89039" x="222" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89040" x="-222" y="84" u="0.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:89041" x="-88" y="84" u="0.30180180" v="0.79370629" />
+                                    <MeshVertex id="0:89042" x="0" y="84" u="0.50000000" v="0.79370629" />
+                                    <MeshVertex id="0:89043" x="88" y="84" u="0.69819820" v="0.79370629" />
+                                    <MeshVertex id="0:89044" x="222" y="84" u="1.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:89045" x="-222" y="143" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:89046" x="-88" y="143" u="0.30180180" v="1.00000000" />
+                                    <MeshVertex id="0:89047" x="0" y="143" u="0.50000000" v="1.00000000" />
+                                    <MeshVertex id="0:89048" x="88" y="143" u="0.69819820" v="1.00000000" />
+                                    <MeshVertex id="0:89049" x="222" y="143" u="1.00000000" v="1.00000000" />
+                                </Mesh>
+                            </Image>
+                            <Image x="104" y="46" scaleX="0.84" scaleY="0.84" assetId="0:88601" name="dozlo_front_earR_lift" id="0:75502">
+                                <Mesh triangleIndexBytes="ABkaGQEGGQYaABobABsFGgYbAQIHAQcGAgMIAggHAwQJAwkIBRscGwYLGwscBRwdBR0KHAsdBgcMBgwLBwgNBw0MCAkOCA4NCh0eHQsQHRAeCh4fCh8PHhAfCwwRCxEQDA0SDBIRDQ4TDRMSDx8gHxAVHxUgDyAhDyEUIBUhEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earR_lift_mesh">
+                                    <MeshVertex id="0:75100" x="-222" y="-143" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75101" x="-88" y="-143" u="0.30180180" v="0.00000000" />
+                                    <MeshVertex id="0:75102" x="0" y="-143" u="0.50000000" v="0.00000000" />
+                                    <MeshVertex id="0:75103" x="88" y="-143" u="0.69819820" v="0.00000000" />
+                                    <MeshVertex id="0:75104" x="222" y="-143" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75105" x="-222" y="-70" u="0.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:75106" x="-88" y="-70" u="0.30180180" v="0.25524476" />
+                                    <MeshVertex id="0:75107" x="0" y="-70" u="0.50000000" v="0.25524476" />
+                                    <MeshVertex id="0:75108" x="88" y="-70" u="0.69819820" v="0.25524476" />
+                                    <MeshVertex id="0:75109" x="222" y="-70" u="1.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:75110" x="-222" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75111" x="-88" y="0" u="0.30180180" v="0.50000000" />
+                                    <MeshVertex id="0:75112" x="0" y="0" u="0.50000000" v="0.50000000" />
+                                    <MeshVertex id="0:75113" x="88" y="0" u="0.69819820" v="0.50000000" />
+                                    <MeshVertex id="0:75114" x="222" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75115" x="-222" y="84" u="0.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:75116" x="-88" y="84" u="0.30180180" v="0.79370629" />
+                                    <MeshVertex id="0:75117" x="0" y="84" u="0.50000000" v="0.79370629" />
+                                    <MeshVertex id="0:75118" x="88" y="84" u="0.69819820" v="0.79370629" />
+                                    <MeshVertex id="0:75119" x="222" y="84" u="1.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:75120" x="-222" y="143" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75121" x="-88" y="143" u="0.30180180" v="1.00000000" />
+                                    <MeshVertex id="0:75122" x="0" y="143" u="0.50000000" v="1.00000000" />
+                                    <MeshVertex id="0:75123" x="88" y="143" u="0.69819820" v="1.00000000" />
+                                    <MeshVertex id="0:75124" x="222" y="143" u="1.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75125" x="-105.000000000" y="-143.000000000" u="0.263513512" v="0.000000000" />
+                                    <MeshVertex id="0:75126" x="-122.772151899" y="-88.943037975" u="0.223486143" v="0.189010360" />
+                                    <MeshVertex id="0:75127" x="-129.000000000" y="-70.000000000" u="0.209459458" v="0.255244760" />
+                                    <MeshVertex id="0:75128" x="-143.622641509" y="-29.056603774" u="0.176525581" v="0.398403485" />
+                                    <MeshVertex id="0:75129" x="-154.000000000" y="0.000000000" u="0.153153152" v="0.500000000" />
+                                    <MeshVertex id="0:75130" x="-154.000000000" y="42.626865672" u="0.153153152" v="0.649044983" />
+                                    <MeshVertex id="0:75131" x="-154.000000000" y="84.000000000" u="0.153153152" v="0.793706290" />
+                                    <MeshVertex id="0:75132" x="-154.000000000" y="113.940298507" u="0.153153152" v="0.898392650" />
+                                    <MeshVertex id="0:75133" x="-154.000000000" y="143.000000000" u="0.153153152" v="1.000000000" />
+                                </Mesh>
+                            </Image>
+                        </Solo>
+                        </Node>
+                        <Node x="104" y="-126" id="0:75001" name="front_earLHinge">
+                        <Solo id="0:75503" name="dozlo_front_earL_mesh_choice" activeComponentId="0:75504">
+                            <Image x="-104" y="44" scaleX="0.84" scaleY="0.84" assetId="0:88602" name="dozlo_front_earL" id="0:75504">
+                                <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_earL_mesh">
+                                    <MeshVertex id="0:89050" x="-222" y="-143" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89051" x="-88" y="-143" u="0.30180180" v="0.00000000" />
+                                    <MeshVertex id="0:89052" x="0" y="-143" u="0.50000000" v="0.00000000" />
+                                    <MeshVertex id="0:89053" x="88" y="-143" u="0.69819820" v="0.00000000" />
+                                    <MeshVertex id="0:89054" x="222" y="-143" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89055" x="-222" y="-70" u="0.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:89056" x="-88" y="-70" u="0.30180180" v="0.25524476" />
+                                    <MeshVertex id="0:89057" x="0" y="-70" u="0.50000000" v="0.25524476" />
+                                    <MeshVertex id="0:89058" x="88" y="-70" u="0.69819820" v="0.25524476" />
+                                    <MeshVertex id="0:89059" x="222" y="-70" u="1.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:89060" x="-222" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89061" x="-88" y="0" u="0.30180180" v="0.50000000" />
+                                    <MeshVertex id="0:89062" x="0" y="0" u="0.50000000" v="0.50000000" />
+                                    <MeshVertex id="0:89063" x="88" y="0" u="0.69819820" v="0.50000000" />
+                                    <MeshVertex id="0:89064" x="222" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89065" x="-222" y="84" u="0.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:89066" x="-88" y="84" u="0.30180180" v="0.79370629" />
+                                    <MeshVertex id="0:89067" x="0" y="84" u="0.50000000" v="0.79370629" />
+                                    <MeshVertex id="0:89068" x="88" y="84" u="0.69819820" v="0.79370629" />
+                                    <MeshVertex id="0:89069" x="222" y="84" u="1.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:89070" x="-222" y="143" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:89071" x="-88" y="143" u="0.30180180" v="1.00000000" />
+                                    <MeshVertex id="0:89072" x="0" y="143" u="0.50000000" v="1.00000000" />
+                                    <MeshVertex id="0:89073" x="88" y="143" u="0.69819820" v="1.00000000" />
+                                    <MeshVertex id="0:89074" x="222" y="143" u="1.00000000" v="1.00000000" />
+                                </Mesh>
+                            </Image>
+                            <Image x="-104" y="44" scaleX="0.84" scaleY="0.84" assetId="0:88602" name="dozlo_front_earL_lift" id="0:75505">
+                                <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHGQQJGQkaAxkaGgkbAxobAxsIBQYLBQsKBgcMBgwLBwgNBw0MGwkOGw4cCBscHA4dCBwdCB0NCgsQChAPCwwRCxEQDA0SDBIRHQ4THRMeDR0eHhMfDR4fDR8SDxAVDxUUEBEWEBYVERIXERcWHxMYHxggEh8gIBghEiAhEiEX" name="dozlo_front_earL_lift_mesh">
+                                    <MeshVertex id="0:75164" x="-222" y="-143" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75165" x="-88" y="-143" u="0.30180180" v="0.00000000" />
+                                    <MeshVertex id="0:75166" x="0" y="-143" u="0.50000000" v="0.00000000" />
+                                    <MeshVertex id="0:75167" x="88" y="-143" u="0.69819820" v="0.00000000" />
+                                    <MeshVertex id="0:75168" x="222" y="-143" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75169" x="-222" y="-70" u="0.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:75170" x="-88" y="-70" u="0.30180180" v="0.25524476" />
+                                    <MeshVertex id="0:75171" x="0" y="-70" u="0.50000000" v="0.25524476" />
+                                    <MeshVertex id="0:75172" x="88" y="-70" u="0.69819820" v="0.25524476" />
+                                    <MeshVertex id="0:75173" x="222" y="-70" u="1.00000000" v="0.25524476" />
+                                    <MeshVertex id="0:75174" x="-222" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75175" x="-88" y="0" u="0.30180180" v="0.50000000" />
+                                    <MeshVertex id="0:75176" x="0" y="0" u="0.50000000" v="0.50000000" />
+                                    <MeshVertex id="0:75177" x="88" y="0" u="0.69819820" v="0.50000000" />
+                                    <MeshVertex id="0:75178" x="222" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75179" x="-222" y="84" u="0.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:75180" x="-88" y="84" u="0.30180180" v="0.79370629" />
+                                    <MeshVertex id="0:75181" x="0" y="84" u="0.50000000" v="0.79370629" />
+                                    <MeshVertex id="0:75182" x="88" y="84" u="0.69819820" v="0.79370629" />
+                                    <MeshVertex id="0:75183" x="222" y="84" u="1.00000000" v="0.79370629" />
+                                    <MeshVertex id="0:75184" x="-222" y="143" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75185" x="-88" y="143" u="0.30180180" v="1.00000000" />
+                                    <MeshVertex id="0:75186" x="0" y="143" u="0.50000000" v="1.00000000" />
+                                    <MeshVertex id="0:75187" x="88" y="143" u="0.69819820" v="1.00000000" />
+                                    <MeshVertex id="0:75188" x="222" y="143" u="1.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75189" x="105.000000000" y="-143.000000000" u="0.736486488" v="0.000000000" />
+                                    <MeshVertex id="0:75190" x="108.709090909" y="-131.718181818" u="0.744840296" v="0.039446917" />
+                                    <MeshVertex id="0:75191" x="129.000000000" y="-70.000000000" u="0.790540542" v="0.255244760" />
+                                    <MeshVertex id="0:75192" x="138.403669725" y="-43.669724771" u="0.811719978" v="0.347308658" />
+                                    <MeshVertex id="0:75193" x="154.000000000" y="0.000000000" u="0.846846848" v="0.500000000" />
+                                    <MeshVertex id="0:75194" x="154.000000000" y="41.373134328" u="0.846846848" v="0.644661307" />
+                                    <MeshVertex id="0:75195" x="154.000000000" y="84.000000000" u="0.846846848" v="0.793706290" />
+                                    <MeshVertex id="0:75196" x="154.000000000" y="113.059701493" u="0.846846848" v="0.895313640" />
+                                    <MeshVertex id="0:75197" x="154.000000000" y="143.000000000" u="0.846846848" v="1.000000000" />
+                                </Mesh>
+                            </Image>
+                        </Solo>
+                        </Node>
                         <Image x="0" y="-82" scaleX="0.84" scaleY="0.84" assetId="0:88603" name="dozlo_front_base">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_front_base_mesh">
                                 <MeshVertex id="0:89075" x="-222" y="-143" u="0.00000000" v="0.00000000"/>
@@ -1016,64 +1104,148 @@
                                 <MeshVertex id="0:89124" x="207" y="142" u="1.00000000" v="1.00000000"/>
                             </Mesh>
                         </Image>
-                        <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88605" name="dozlo_34_earR">
-                            <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earR_mesh">
-                                <MeshVertex id="0:89125" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89126" x="-58" y="-142" u="0.35990338" v="0.00000000"/>
-                                <MeshVertex id="0:89127" x="52" y="-142" u="0.62560386" v="0.00000000"/>
-                                <MeshVertex id="0:89128" x="103" y="-142" u="0.74879227" v="0.00000000"/>
-                                <MeshVertex id="0:89129" x="207" y="-142" u="1.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89130" x="-207" y="-70" u="0.00000000" v="0.25352113"/>
-                                <MeshVertex id="0:89131" x="-58" y="-70" u="0.35990338" v="0.25352113"/>
-                                <MeshVertex id="0:89132" x="52" y="-70" u="0.62560386" v="0.25352113"/>
-                                <MeshVertex id="0:89133" x="103" y="-70" u="0.74879227" v="0.25352113"/>
-                                <MeshVertex id="0:89134" x="207" y="-70" u="1.00000000" v="0.25352113"/>
-                                <MeshVertex id="0:89135" x="-207" y="0" u="0.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89136" x="-58" y="0" u="0.35990338" v="0.50000000"/>
-                                <MeshVertex id="0:89137" x="52" y="0" u="0.62560386" v="0.50000000"/>
-                                <MeshVertex id="0:89138" x="103" y="0" u="0.74879227" v="0.50000000"/>
-                                <MeshVertex id="0:89139" x="207" y="0" u="1.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89140" x="-207" y="84" u="0.00000000" v="0.79577465"/>
-                                <MeshVertex id="0:89141" x="-58" y="84" u="0.35990338" v="0.79577465"/>
-                                <MeshVertex id="0:89142" x="52" y="84" u="0.62560386" v="0.79577465"/>
-                                <MeshVertex id="0:89143" x="103" y="84" u="0.74879227" v="0.79577465"/>
-                                <MeshVertex id="0:89144" x="207" y="84" u="1.00000000" v="0.79577465"/>
-                                <MeshVertex id="0:89145" x="-207" y="142" u="0.00000000" v="1.00000000"/>
-                                <MeshVertex id="0:89146" x="-58" y="142" u="0.35990338" v="1.00000000"/>
-                                <MeshVertex id="0:89147" x="52" y="142" u="0.62560386" v="1.00000000"/>
-                                <MeshVertex id="0:89148" x="103" y="142" u="0.74879227" v="1.00000000"/>
-                                <MeshVertex id="0:89149" x="207" y="142" u="1.00000000" v="1.00000000"/>
-                            </Mesh>
-                        </Image>
-                        <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88606" name="dozlo_34_earL">
-                            <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earL_mesh">
-                                <MeshVertex id="0:89150" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89151" x="-58" y="-142" u="0.35990338" v="0.00000000"/>
-                                <MeshVertex id="0:89152" x="52" y="-142" u="0.62560386" v="0.00000000"/>
-                                <MeshVertex id="0:89153" x="103" y="-142" u="0.74879227" v="0.00000000"/>
-                                <MeshVertex id="0:89154" x="207" y="-142" u="1.00000000" v="0.00000000"/>
-                                <MeshVertex id="0:89155" x="-207" y="-70" u="0.00000000" v="0.25352113"/>
-                                <MeshVertex id="0:89156" x="-58" y="-70" u="0.35990338" v="0.25352113"/>
-                                <MeshVertex id="0:89157" x="52" y="-70" u="0.62560386" v="0.25352113"/>
-                                <MeshVertex id="0:89158" x="103" y="-70" u="0.74879227" v="0.25352113"/>
-                                <MeshVertex id="0:89159" x="207" y="-70" u="1.00000000" v="0.25352113"/>
-                                <MeshVertex id="0:89160" x="-207" y="0" u="0.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89161" x="-58" y="0" u="0.35990338" v="0.50000000"/>
-                                <MeshVertex id="0:89162" x="52" y="0" u="0.62560386" v="0.50000000"/>
-                                <MeshVertex id="0:89163" x="103" y="0" u="0.74879227" v="0.50000000"/>
-                                <MeshVertex id="0:89164" x="207" y="0" u="1.00000000" v="0.50000000"/>
-                                <MeshVertex id="0:89165" x="-207" y="84" u="0.00000000" v="0.79577465"/>
-                                <MeshVertex id="0:89166" x="-58" y="84" u="0.35990338" v="0.79577465"/>
-                                <MeshVertex id="0:89167" x="52" y="84" u="0.62560386" v="0.79577465"/>
-                                <MeshVertex id="0:89168" x="103" y="84" u="0.74879227" v="0.79577465"/>
-                                <MeshVertex id="0:89169" x="207" y="84" u="1.00000000" v="0.79577465"/>
-                                <MeshVertex id="0:89170" x="-207" y="142" u="0.00000000" v="1.00000000"/>
-                                <MeshVertex id="0:89171" x="-58" y="142" u="0.35990338" v="1.00000000"/>
-                                <MeshVertex id="0:89172" x="52" y="142" u="0.62560386" v="1.00000000"/>
-                                <MeshVertex id="0:89173" x="103" y="142" u="0.74879227" v="1.00000000"/>
-                                <MeshVertex id="0:89174" x="207" y="142" u="1.00000000" v="1.00000000"/>
-                            </Mesh>
-                        </Image>
+                        <Node x="-93" y="-126" id="0:75002" name="34_earRHinge">
+                        <Solo id="0:75506" name="dozlo_34_earR_mesh_choice" activeComponentId="0:75507">
+                            <Image x="95" y="44" scaleX="0.86" scaleY="0.86" assetId="0:88605" name="dozlo_34_earR" id="0:75507">
+                                <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earR_mesh">
+                                    <MeshVertex id="0:89125" x="-207" y="-142" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89126" x="-58" y="-142" u="0.35990338" v="0.00000000" />
+                                    <MeshVertex id="0:89127" x="52" y="-142" u="0.62560386" v="0.00000000" />
+                                    <MeshVertex id="0:89128" x="103" y="-142" u="0.74879227" v="0.00000000" />
+                                    <MeshVertex id="0:89129" x="207" y="-142" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89130" x="-207" y="-70" u="0.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:89131" x="-58" y="-70" u="0.35990338" v="0.25352113" />
+                                    <MeshVertex id="0:89132" x="52" y="-70" u="0.62560386" v="0.25352113" />
+                                    <MeshVertex id="0:89133" x="103" y="-70" u="0.74879227" v="0.25352113" />
+                                    <MeshVertex id="0:89134" x="207" y="-70" u="1.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:89135" x="-207" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89136" x="-58" y="0" u="0.35990338" v="0.50000000" />
+                                    <MeshVertex id="0:89137" x="52" y="0" u="0.62560386" v="0.50000000" />
+                                    <MeshVertex id="0:89138" x="103" y="0" u="0.74879227" v="0.50000000" />
+                                    <MeshVertex id="0:89139" x="207" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89140" x="-207" y="84" u="0.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:89141" x="-58" y="84" u="0.35990338" v="0.79577465" />
+                                    <MeshVertex id="0:89142" x="52" y="84" u="0.62560386" v="0.79577465" />
+                                    <MeshVertex id="0:89143" x="103" y="84" u="0.74879227" v="0.79577465" />
+                                    <MeshVertex id="0:89144" x="207" y="84" u="1.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:89145" x="-207" y="142" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:89146" x="-58" y="142" u="0.35990338" v="1.00000000" />
+                                    <MeshVertex id="0:89147" x="52" y="142" u="0.62560386" v="1.00000000" />
+                                    <MeshVertex id="0:89148" x="103" y="142" u="0.74879227" v="1.00000000" />
+                                    <MeshVertex id="0:89149" x="207" y="142" u="1.00000000" v="1.00000000" />
+                                </Mesh>
+                            </Image>
+                            <Image x="95" y="44" scaleX="0.86" scaleY="0.86" assetId="0:88605" name="dozlo_34_earR_lift" id="0:75508">
+                                <Mesh triangleIndexBytes="ABkaGQEGGQYaABobABsFGgYbAQIHAQcGAgMIAggHAwQJAwkIBRscGwYLGwscBRwdBR0KHAsdBgcMBgwLBwgNBw0MCAkOCA4NCh0eHQsQHRAeCh4fCh8PHhAfCwwRCxEQDA0SDBIRDQ4TDRMSDx8gHxAVHxUgDyAhDyEUIBUhEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earR_lift_mesh">
+                                    <MeshVertex id="0:75228" x="-207" y="-142" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75229" x="-58" y="-142" u="0.35990338" v="0.00000000" />
+                                    <MeshVertex id="0:75230" x="52" y="-142" u="0.62560386" v="0.00000000" />
+                                    <MeshVertex id="0:75231" x="103" y="-142" u="0.74879227" v="0.00000000" />
+                                    <MeshVertex id="0:75232" x="207" y="-142" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75233" x="-207" y="-70" u="0.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:75234" x="-58" y="-70" u="0.35990338" v="0.25352113" />
+                                    <MeshVertex id="0:75235" x="52" y="-70" u="0.62560386" v="0.25352113" />
+                                    <MeshVertex id="0:75236" x="103" y="-70" u="0.74879227" v="0.25352113" />
+                                    <MeshVertex id="0:75237" x="207" y="-70" u="1.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:75238" x="-207" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75239" x="-58" y="0" u="0.35990338" v="0.50000000" />
+                                    <MeshVertex id="0:75240" x="52" y="0" u="0.62560386" v="0.50000000" />
+                                    <MeshVertex id="0:75241" x="103" y="0" u="0.74879227" v="0.50000000" />
+                                    <MeshVertex id="0:75242" x="207" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75243" x="-207" y="84" u="0.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:75244" x="-58" y="84" u="0.35990338" v="0.79577465" />
+                                    <MeshVertex id="0:75245" x="52" y="84" u="0.62560386" v="0.79577465" />
+                                    <MeshVertex id="0:75246" x="103" y="84" u="0.74879227" v="0.79577465" />
+                                    <MeshVertex id="0:75247" x="207" y="84" u="1.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:75248" x="-207" y="142" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75249" x="-58" y="142" u="0.35990338" v="1.00000000" />
+                                    <MeshVertex id="0:75250" x="52" y="142" u="0.62560386" v="1.00000000" />
+                                    <MeshVertex id="0:75251" x="103" y="142" u="0.74879227" v="1.00000000" />
+                                    <MeshVertex id="0:75252" x="207" y="142" u="1.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75253" x="-70.000000000" y="-142.000000000" u="0.330917873" v="0.000000000" />
+                                    <MeshVertex id="0:75254" x="-92.960893855" y="-86.893854749" u="0.275456777" v="0.194035725" />
+                                    <MeshVertex id="0:75255" x="-100.000000000" y="-70.000000000" u="0.258454105" v="0.253521130" />
+                                    <MeshVertex id="0:75256" x="-115.897142857" y="-27.200000000" u="0.220055209" v="0.404225353" />
+                                    <MeshVertex id="0:75257" x="-126.000000000" y="0.000000000" u="0.195652173" v="0.500000000" />
+                                    <MeshVertex id="0:75258" x="-126.000000000" y="45.664429530" u="0.195652173" v="0.660790246" />
+                                    <MeshVertex id="0:75259" x="-126.000000000" y="84.000000000" u="0.195652173" v="0.795774650" />
+                                    <MeshVertex id="0:75260" x="-126.000000000" y="115.530201342" u="0.195652173" v="0.906796485" />
+                                    <MeshVertex id="0:75261" x="-126.000000000" y="142.000000000" u="0.195652173" v="1.000000000" />
+                                </Mesh>
+                            </Image>
+                        </Solo>
+                        </Node>
+                        <Node x="96" y="-122" id="0:75003" name="34_earLHinge">
+                        <Solo id="0:75509" name="dozlo_34_earL_mesh_choice" activeComponentId="0:75510">
+                            <Image x="-94" y="40" scaleX="0.86" scaleY="0.86" assetId="0:88606" name="dozlo_34_earL" id="0:75510">
+                                <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_earL_mesh">
+                                    <MeshVertex id="0:89150" x="-207" y="-142" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89151" x="-58" y="-142" u="0.35990338" v="0.00000000" />
+                                    <MeshVertex id="0:89152" x="52" y="-142" u="0.62560386" v="0.00000000" />
+                                    <MeshVertex id="0:89153" x="103" y="-142" u="0.74879227" v="0.00000000" />
+                                    <MeshVertex id="0:89154" x="207" y="-142" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:89155" x="-207" y="-70" u="0.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:89156" x="-58" y="-70" u="0.35990338" v="0.25352113" />
+                                    <MeshVertex id="0:89157" x="52" y="-70" u="0.62560386" v="0.25352113" />
+                                    <MeshVertex id="0:89158" x="103" y="-70" u="0.74879227" v="0.25352113" />
+                                    <MeshVertex id="0:89159" x="207" y="-70" u="1.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:89160" x="-207" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89161" x="-58" y="0" u="0.35990338" v="0.50000000" />
+                                    <MeshVertex id="0:89162" x="52" y="0" u="0.62560386" v="0.50000000" />
+                                    <MeshVertex id="0:89163" x="103" y="0" u="0.74879227" v="0.50000000" />
+                                    <MeshVertex id="0:89164" x="207" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:89165" x="-207" y="84" u="0.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:89166" x="-58" y="84" u="0.35990338" v="0.79577465" />
+                                    <MeshVertex id="0:89167" x="52" y="84" u="0.62560386" v="0.79577465" />
+                                    <MeshVertex id="0:89168" x="103" y="84" u="0.74879227" v="0.79577465" />
+                                    <MeshVertex id="0:89169" x="207" y="84" u="1.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:89170" x="-207" y="142" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:89171" x="-58" y="142" u="0.35990338" v="1.00000000" />
+                                    <MeshVertex id="0:89172" x="52" y="142" u="0.62560386" v="1.00000000" />
+                                    <MeshVertex id="0:89173" x="103" y="142" u="0.74879227" v="1.00000000" />
+                                    <MeshVertex id="0:89174" x="207" y="142" u="1.00000000" v="1.00000000" />
+                                </Mesh>
+                            </Image>
+                            <Image x="-94" y="40" scaleX="0.86" scaleY="0.86" assetId="0:88606" name="dozlo_34_earL_lift" id="0:75511">
+                                <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHGQQJGQkaAxkaGgkbAxobAxsIBQYLBQsKBgcMBgwLBwgNBw0MGwkOGw4cCBscHA4dCBwdCB0NCgsQChAPCwwRCxEQDA0SDBIRHQ4THRMeDR0eHhMfDR4fDR8SDxAVDxUUEBEWEBYVERIXERcWHxMYHxggEh8gIBghEiAhEiEX" name="dozlo_34_earL_lift_mesh">
+                                    <MeshVertex id="0:75292" x="-207" y="-142" u="0.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75293" x="-58" y="-142" u="0.35990338" v="0.00000000" />
+                                    <MeshVertex id="0:75294" x="52" y="-142" u="0.62560386" v="0.00000000" />
+                                    <MeshVertex id="0:75295" x="103" y="-142" u="0.74879227" v="0.00000000" />
+                                    <MeshVertex id="0:75296" x="207" y="-142" u="1.00000000" v="0.00000000" />
+                                    <MeshVertex id="0:75297" x="-207" y="-70" u="0.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:75298" x="-58" y="-70" u="0.35990338" v="0.25352113" />
+                                    <MeshVertex id="0:75299" x="52" y="-70" u="0.62560386" v="0.25352113" />
+                                    <MeshVertex id="0:75300" x="103" y="-70" u="0.74879227" v="0.25352113" />
+                                    <MeshVertex id="0:75301" x="207" y="-70" u="1.00000000" v="0.25352113" />
+                                    <MeshVertex id="0:75302" x="-207" y="0" u="0.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75303" x="-58" y="0" u="0.35990338" v="0.50000000" />
+                                    <MeshVertex id="0:75304" x="52" y="0" u="0.62560386" v="0.50000000" />
+                                    <MeshVertex id="0:75305" x="103" y="0" u="0.74879227" v="0.50000000" />
+                                    <MeshVertex id="0:75306" x="207" y="0" u="1.00000000" v="0.50000000" />
+                                    <MeshVertex id="0:75307" x="-207" y="84" u="0.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:75308" x="-58" y="84" u="0.35990338" v="0.79577465" />
+                                    <MeshVertex id="0:75309" x="52" y="84" u="0.62560386" v="0.79577465" />
+                                    <MeshVertex id="0:75310" x="103" y="84" u="0.74879227" v="0.79577465" />
+                                    <MeshVertex id="0:75311" x="207" y="84" u="1.00000000" v="0.79577465" />
+                                    <MeshVertex id="0:75312" x="-207" y="142" u="0.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75313" x="-58" y="142" u="0.35990338" v="1.00000000" />
+                                    <MeshVertex id="0:75314" x="52" y="142" u="0.62560386" v="1.00000000" />
+                                    <MeshVertex id="0:75315" x="103" y="142" u="0.74879227" v="1.00000000" />
+                                    <MeshVertex id="0:75316" x="207" y="142" u="1.00000000" v="1.00000000" />
+                                    <MeshVertex id="0:75317" x="110.000000000" y="-142.000000000" u="0.765700483" v="0.000000000" />
+                                    <MeshVertex id="0:75318" x="111.367816092" y="-136.206896552" u="0.769004386" v="0.020398252" />
+                                    <MeshVertex id="0:75319" x="127.000000000" y="-70.000000000" u="0.806763285" v="0.253521130" />
+                                    <MeshVertex id="0:75320" x="137.666666667" y="-46.666666667" u="0.832528180" v="0.335680753" />
+                                    <MeshVertex id="0:75321" x="159.000000000" y="0.000000000" u="0.884057971" v="0.500000000" />
+                                    <MeshVertex id="0:75322" x="159.000000000" y="45.230769231" u="0.884057971" v="0.659263273" />
+                                    <MeshVertex id="0:75323" x="159.000000000" y="84.000000000" u="0.884057971" v="0.795774650" />
+                                    <MeshVertex id="0:75324" x="159.000000000" y="115.230769231" u="0.884057971" v="0.905742146" />
+                                    <MeshVertex id="0:75325" x="159.000000000" y="142.000000000" u="0.884057971" v="1.000000000" />
+                                </Mesh>
+                            </Image>
+                        </Solo>
+                        </Node>
                         <Image x="2" y="-82" scaleX="0.86" scaleY="0.86" assetId="0:88607" name="dozlo_34_base">
                             <Mesh triangleIndexBytes="AAEGAAYFAQIHAQcGAgMIAggHAwQJAwkIBQYLBQsKBgcMBgwLBwgNBw0MCAkOCA4NCgsQChAPCwwRCxEQDA0SDBIRDQ4TDRMSDxAVDxUUEBEWEBYVERIXERcWEhMYEhgX" name="dozlo_34_base_mesh">
                                 <MeshVertex id="0:89175" x="-207" y="-142" u="0.00000000" v="0.00000000"/>
@@ -1699,6 +1871,306 @@
         <!-- 3. MULTI-LAYER STATE MACHINE: MainRig (DRIVEN BY KoalaRigVM!)          -->
         <!-- ====================================================================== -->
         <LinearAnimation duration="1" name="drawnYaw0" id="0:88000">
+            <KeyedObject objectId="0:75106">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75107">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75108">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75111">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75112">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75113">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75116">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75117">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75118">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75126">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-122.7721518987342" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75127">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-129.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75128">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-143.62264150943398" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75129">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75130">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75131">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75170">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75171">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75172">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75175">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75176">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75177">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75180">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75181">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75182">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75191">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="129.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75192">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="138.40366972477065" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75193">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75194">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75195">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75196">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75234">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75235">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75236">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75239">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75240">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75241">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75244">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75245">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75246">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75254">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-92.9608938547486" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75255">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-100.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75256">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-115.89714285714285" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75257">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75258">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75259">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75298">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75299">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75300">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75303">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75304">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75305">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75308">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75309">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75310">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75319">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="127.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75320">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="137.66666666666669" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75321">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75322">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75323">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75324">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:370"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-1"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:88510"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-7"/></KeyedProperty></KeyedObject>
@@ -1784,6 +2256,306 @@
             <KeyedObject objectId="0:88534"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="5"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="drawnYaw1" id="0:88001">
+            <KeyedObject objectId="0:75106">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-82.8592" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75107">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="7.56" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75108">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="93.1408" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75111">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-75.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75112">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="18.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75113">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="100.24" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75116">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-76.2496" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75117">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="17.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75118">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="99.7504" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75126">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-118.96535696202533" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75127">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-125.43213134328357" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75128">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-136.4633962264151" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75129">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-147.7886567164179" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75130">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-148.0371104477612" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75131">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-148.0371104477612" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75170">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-82.8592" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75171">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="7.56" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75172">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="93.1408" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75175">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-75.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75176">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="18.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75177">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="100.24" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75180">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-76.2496" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75181">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="17.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75182">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="99.7504" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75191">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="132.56786865671643" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75192">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="141.6107743119266" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75193">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="160.21134328358207" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75194">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="160.21134328358207" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75195">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.9628895522388" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75196">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.9628895522388" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75234">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75235">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75236">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75239">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75240">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75241">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75244">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75245">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75246">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75254">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-92.9608938547486" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75255">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-100.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75256">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-115.89714285714285" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75257">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75258">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75259">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75298">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75299">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75300">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75303">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75304">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75305">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75308">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75309">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75310">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75319">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="127.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75320">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="137.66666666666669" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75321">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75322">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75323">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75324">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="13"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:370"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="14"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:88510"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="-7"/></KeyedProperty></KeyedObject>
@@ -1869,6 +2641,306 @@
             <KeyedObject objectId="0:88534"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="5"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="drawnYaw2" id="0:88002">
+            <KeyedObject objectId="0:75106">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75107">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75108">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75111">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75112">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75113">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75116">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75117">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75118">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75126">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-122.7721518987342" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75127">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-129.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75128">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-143.62264150943398" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75129">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75130">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75131">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75170">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75171">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75172">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75175">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75176">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75177">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75180">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75181">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75182">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75191">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="129.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75192">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="138.40366972477065" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75193">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75194">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75195">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75196">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75234">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-61.402" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75235">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="44.44" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75236">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="95.44" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75239">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-66.1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75240">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="34.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75241">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="85.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75244">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-65.776" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75245">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="34.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75246">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="85.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75254">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-95.5646592178771" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75255">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-102.44304697986578" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75256">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-120.84971428571427" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75257">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-130.403355704698" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75258">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-130.22722147651007" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75259">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-130.22722147651007" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75298">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-61.402" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75299">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="44.44" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75300">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="95.44" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75303">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-66.1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75304">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="34.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75305">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="85.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75308">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-65.776" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75309">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="34.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75310">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="85.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75319">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="121.18461538461538" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75320">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="132.62666666666667" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75321">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="150.69230769230768" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75322">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="150.69230769230768" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75323">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="151.02461538461537" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75324">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="151.02461538461537" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="29"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:370"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="28"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:88510"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
@@ -1954,6 +3026,306 @@
             <KeyedObject objectId="0:88534"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="drawnYaw3" id="0:88003">
+            <KeyedObject objectId="0:75106">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75107">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75108">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75111">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75112">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75113">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75116">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75117">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75118">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75126">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-122.7721518987342" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75127">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-129.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75128">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-143.62264150943398" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75129">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75130">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75131">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75170">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75171">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75172">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75175">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75176">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75177">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75180">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75181">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75182">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="88.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75191">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="129.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75192">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="138.40366972477065" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75193">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75194">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75195">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75196">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="154.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75234">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75235">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75236">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75239">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75240">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75241">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75244">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75245">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75246">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75254">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-92.9608938547486" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75255">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-100.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75256">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-115.89714285714285" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75257">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75258">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75259">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-126.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75298">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75299">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75300">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75303">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75304">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75305">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75308">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="-58.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75309">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="52.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75310">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="103.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75319">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="127.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75320">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="137.66666666666669" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75321">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75322">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75323">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75324">
+                <KeyedProperty propertyKey="24">
+                    <KeyFrameDouble frame="0" value="159.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="42"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:370"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="43"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:88510"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
@@ -2039,6 +3411,306 @@
             <KeyedObject objectId="0:88534"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="hold" value="0"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="drawnTilt0" id="0:88010">
+            <KeyedObject objectId="0:75106">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.9992" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75107">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-72.94" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75108">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.9992" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75111">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75112">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75113">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75116">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="79.4304" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75117">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="77.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75118">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="79.4304" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75126">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-90.4234582278481" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75127">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.38750447761194" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75128">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-31.840754716981134" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75129">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-2.4155223880597014" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75130">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="40.30796417910448" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75131">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="81.68109850746268" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75170">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.9992" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75171">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-72.94" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75172">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.9992" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75175">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75176">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75177">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75180">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="79.4304" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75181">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="77.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75182">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="79.4304" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75191">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.38750447761194" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75192">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-44.91693211009175" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75193">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-2.4155223880597014" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75194">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="38.957611940298506" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75195">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="81.68109850746268" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75196">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="110.74080000000001" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75234">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.323" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75235">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-72.94" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75236">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-72.94" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75239">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-3.15" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75240">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75241">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75244">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="80.976" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75245">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="77.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75246">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="77.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75254">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-87.90643016759776" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75255">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.95007382550335" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75256">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-29.125999999999998" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75257">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-1.7124161073825503" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75258">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="44.020510067114095" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75259">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="82.35608053691276" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75298">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-71.323" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75299">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-72.94" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75300">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-72.94" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75303">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-3.15" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75304">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75305">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75308">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="80.976" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75309">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="77.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75310">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="77.28" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75319">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-72.26153846153846" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75320">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-48.62666666666667" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75321">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-3.230769230769231" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75322">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="41.99999999999999" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75323">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="80.89846153846153" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75324">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="112.12923076923076" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-67"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:370"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-3"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:89006"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-71.9992"/></KeyedProperty></KeyedObject>
@@ -2115,6 +3787,306 @@
             <KeyedObject objectId="0:89193"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="77.28"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="drawnTilt1" id="0:88011">
+            <KeyedObject objectId="0:75106">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75107">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75108">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75111">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75112">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75113">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75116">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75117">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75118">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75126">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-88.94303797468355" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75127">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75128">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-29.056603773584907" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75129">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75130">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="42.626865671641795" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75131">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75170">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75171">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75172">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75175">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75176">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75177">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75180">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75181">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75182">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75191">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75192">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-43.669724770642205" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75193">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75194">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="41.373134328358205" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75195">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75196">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="113.05970149253731" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75234">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75235">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75236">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75239">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75240">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75241">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75244">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75245">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75246">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75254">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-86.89385474860336" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75255">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75256">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-27.2" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75257">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75258">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="45.66442953020134" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75259">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75298">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75299">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75300">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75303">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75304">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75305">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75308">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75309">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75310">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75319">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75320">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-46.66666666666667" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75321">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75322">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="45.230769230769226" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75323">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75324">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="115.23076923076923" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-62"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:370"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="2"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:89006"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-70"/></KeyedProperty></KeyedObject>
@@ -2191,6 +4163,306 @@
             <KeyedObject objectId="0:89193"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="84"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="drawnTilt2" id="0:88012">
+            <KeyedObject objectId="0:75106">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.0008" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75107">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-67.06" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75108">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.0008" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75111">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75112">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75113">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75116">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="88.5696" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75117">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="90.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75118">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="88.5696" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75126">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-87.462617721519" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75127">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.61249552238806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75128">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-26.27245283018868" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75129">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="2.4155223880597014" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75130">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="44.9457671641791" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75131">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="86.31890149253731" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75170">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.0008" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75171">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-67.06" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75172">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.0008" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75175">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75176">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75177">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="4.76" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75180">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="88.5696" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75181">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="90.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75182">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="88.5696" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75191">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.61249552238806" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75192">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-42.42251743119266" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75193">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="2.4155223880597014" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75194">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="43.788656716417904" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75195">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="86.31890149253731" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75196">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="115.37860298507462" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75234">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.677" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75235">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-67.06" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75236">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-67.06" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75239">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="3.15" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75240">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75241">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75244">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="87.024" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75245">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="90.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75246">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="90.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75254">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-85.88127932960894" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75255">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-69.04992617449665" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75256">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-25.274" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75257">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="1.7124161073825503" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75258">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="47.30834899328859" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75259">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="85.64391946308726" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75298">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-68.677" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75299">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-67.06" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75300">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-67.06" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75303">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="3.15" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75304">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75305">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="7.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75308">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="87.024" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75309">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="90.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75310">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="90.72" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75319">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-67.73846153846154" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75320">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-44.70666666666667" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75321">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="3.230769230769231" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75322">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="48.46153846153846" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75323">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="87.10153846153847" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75324">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="118.3323076923077" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:360"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="-57"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:370"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="hold" value="7"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="0:89006"><KeyedProperty propertyKey="25"><KeyFrameDouble frame="0" interpolationType="hold" value="-68.0008"/></KeyedProperty></KeyedObject>
@@ -3753,6 +6025,275 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
+        <LinearAnimation name="earR_0" duration="1" id="0:75011">
+            <KeyedObject objectId="0:75100">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-143.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75105">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75110">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75115">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75120">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="143.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75228">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-142.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75233">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75238">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75243">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75248">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="142.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earR_1" duration="1" id="0:75012">
+            <KeyedObject objectId="0:75100">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-157.95238095238096" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75105">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-84.95238095238095" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75110">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-11.961904761904762" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75115">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75120">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="143.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75228">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-156.81395348837208" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75233">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-84.81395348837209" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75238">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-11.851162790697675" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75243">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75248">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="142.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earRMesh_0" duration="1" id="0:75016">
+            <KeyedObject objectId="0:75500">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75501" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75506">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75507" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earRMesh_1" duration="1" id="0:75017">
+            <KeyedObject objectId="0:75500">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75502" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75506">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75508" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earL_0" duration="1" id="0:75021">
+            <KeyedObject objectId="0:75168">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-143.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75173">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75178">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75183">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75188">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="143.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75296">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-142.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75301">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-70.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75306">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="0.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75311">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75316">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="142.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earL_1" duration="1" id="0:75022">
+            <KeyedObject objectId="0:75168">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-157.95238095238096" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75173">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-84.95238095238095" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75178">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-11.961904761904762" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75183">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75188">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="143.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75296">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-155.81395348837208" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75301">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-83.81395348837209" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75306">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="-11.051162790697674" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75311">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="84.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75316">
+                <KeyedProperty propertyKey="25">
+                    <KeyFrameDouble frame="0" value="142.0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earLMesh_0" duration="1" id="0:75026">
+            <KeyedObject objectId="0:75503">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75504" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75509">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75510" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earLMesh_1" duration="1" id="0:75027">
+            <KeyedObject objectId="0:75503">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75505" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:75509">
+                <KeyedProperty propertyKey="296">
+                    <KeyFrameId frame="0" value="0:75511" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="earSurface_0" duration="1" id="0:75032" />
+        <LinearAnimation name="earSurface_1" duration="1" id="0:75033">
+            <KeyedObject objectId="0:351">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:88500">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="hold" />
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
         <LinearAnimation loopValue="loop" duration="330" name="calm_stand" id="0:70002" fps="60">
             <KeyedObject objectId="0:230">
                 <KeyedProperty propertyKey="90">
@@ -5307,6 +7848,142 @@
                     <BlendAnimation1D value="0" animationId="0:65021" />
                     <BlendAnimation1D value="1" animationId="0:65022" />
                 </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="earR">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75010" />
+                </EntryState>
+                <BlendState1DViewModel id="0:75010" x="160">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="0" animationId="0:75011" />
+                    <BlendAnimation1D value="1" animationId="0:75012" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="earRMesh">
+                <AnyState y="-140">
+                    <StateTransition stateToId="0:75014">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:75015">
+                        <TransitionViewModelCondition opValue="greaterThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75014" />
+                </EntryState>
+                <AnimationState id="0:75014" animationId="0:75016" x="0" y="100" />
+                <AnimationState id="0:75015" animationId="0:75017" x="160" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="earL">
+                <AnyState y="-140" />
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75020" />
+                </EntryState>
+                <BlendState1DViewModel id="0:75020" x="160">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                    </BindablePropertyNumber>
+                    <BlendAnimation1D value="0" animationId="0:75021" />
+                    <BlendAnimation1D value="1" animationId="0:75022" />
+                </BlendState1DViewModel>
+            </StateMachineLayer>
+            <StateMachineLayer name="earLMesh">
+                <AnyState y="-140">
+                    <StateTransition stateToId="0:75024">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:75025">
+                        <TransitionViewModelCondition opValue="greaterThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75024" />
+                </EntryState>
+                <AnimationState id="0:75024" animationId="0:75026" x="0" y="100" />
+                <AnimationState id="0:75025" animationId="0:75027" x="160" y="100" />
+            </StateMachineLayer>
+            <StateMachineLayer name="EarSurface">
+                <AnyState y="-140">
+                    <StateTransition stateToId="0:75030">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:75031">
+                        <TransitionViewModelCondition opValue="greaterThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:90" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:75031">
+                        <TransitionViewModelCondition opValue="greaterThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:40-0:91" propertyKey="636" />
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0" />
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-140" />
+                <EntryState>
+                    <StateTransition stateToId="0:75030" />
+                </EntryState>
+                <AnimationState id="0:75030" animationId="0:75032" x="0" y="100" />
+                <AnimationState id="0:75031" animationId="0:75033" x="160" y="100" />
             </StateMachineLayer>
             <StateMachineLayer name="Posture">
                 <AnyState y="-140">

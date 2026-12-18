@@ -1,0 +1,30 @@
+[
+  {
+    "rig": "koala",
+    "name": "earR",
+    "propertyId": "0:90",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "Positive lifts anatomical right (screen left in front view)",
+    "notes": "The base stays pinned while more of the upper ear flexes at full lift in both drawn head views. The outer edge travels 5 additional native artboard pixels versus the initial pinned candidate. Pulse independently back toward 0 for the wiggle. See ../e9-ear-bases/E9.mp4."
+  },
+  {
+    "rig": "koala",
+    "name": "earL",
+    "propertyId": "0:91",
+    "type": "number",
+    "neutral": 0,
+    "range": [
+      0,
+      1
+    ],
+    "units": "normalized lift",
+    "sign": "Positive lifts anatomical left (screen right in front view)",
+    "notes": "The base stays pinned while more of the upper ear flexes at full lift in both drawn head views. The outer edge travels 5 additional native artboard pixels versus the initial pinned candidate. Pulse independently back toward 0 for the wiggle. See ../e9-ear-bases/E9.mp4."
+  }
+]
