@@ -2,7 +2,7 @@
 
 **Fresh chat? Read [README.md](README.md) first (2 minutes), then only this file.**
 
-- **Start:** now for part 1; part 2 after Gemini's brief 7 (`gemini/move-clips`) merges.
+- **Start:** now for part 1; part 2 after Gemini's brief 7 (PR #70, 32 move probes) merges.
 - **Branch:** `astra/probe-round` from the latest `main`. **Output folder:** `docs/native/probe-round/`.
 - **Reserved ids:** none. This section renders; it adds no rig controls.
 
@@ -21,7 +21,7 @@ per Ep 1 move. Todd passes moves one clip at a time, so render them all, in one 
      handoff and each pencil stroke (the moments PR #67 changed). Do not render the full 40 s for review.
    - Measure, from your capture results: the largest frame-to-frame prop move at each pickup and handoff (target ≤ 6 px),
      and whether any foot slides while Dippa follows the path (report px).
-2. **Part 2 (after brief 7 merges):** run `npm run plan:moves`, then every capture command it prints, then render the
+2. **Part 2 (after PR #70 merges):** run `npm run plan:moves`, then every capture command it prints, then render the
    `MoveReel` composition. One clip per move under `docs/native/probe-round/moves/<ITEM-ID>.mp4` and the reel.
    Fill the "clip" column of `docs/native/moves/REVIEW.md`; leave Todd's pass/fail column empty.
 3. Any move that fails to plan or capture: list it with the diagnostic, don't fix the engine.
