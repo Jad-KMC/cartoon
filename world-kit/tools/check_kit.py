@@ -509,7 +509,13 @@ def main() -> int:
         if info:
             dippa_info.append(info)
 
-    cs_path = build_contact_sheet(plates_info, props_info, dippa_info)
+    dozlo_info = []
+    for zentry in kit.get("dozloSets", []):
+        info = validate_dippa_set(KIT_ROOT / zentry["path"], problems)
+        if info:
+            dozlo_info.append(info)
+
+    cs_path = build_contact_sheet(plates_info, props_info, dippa_info + dozlo_info)
 
     print("Yellow-pixel share by plate crop (section 5.3):")
     for pid, cname, pct, strict in yellow_report:
@@ -524,7 +530,7 @@ def main() -> int:
         print(f"\ncheck_kit.py: {len(problems)} problem(s) found.")
         return 1
 
-    print(f"OK: {len(plates_info)} plates, {len(props_info)} props, {len(dippa_info)} Dippa set(s) passed all checks.")
+    print(f"OK: {len(plates_info)} plates, {len(props_info)} props, {len(dippa_info)} Dippa set(s), {len(dozlo_info)} Dozlo set(s) passed all checks.")
     return 0
 
 
