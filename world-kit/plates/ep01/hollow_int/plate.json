@@ -199,8 +199,8 @@
     "Window view must clearly show red leaves, blue sky and yellow flowers (README 5.3)"
   ],
   "concept": "concept_v2.png",
-  "approvedBy": "",
-  "notes": "Phase 1b concept_v2 (cushion clearly beside table with open sightline) + concept_golden_v1 (late-afternoon variant) ready for Todd's review.",
+  "approvedBy": "Todd",
+  "notes": "Phase 2 final 2880x1620 layered plate (sky, window_view, empty stage with punched window panes, set_pantry, set_peg, set_cushion, set_table, light), golden late-afternoon variant, and 1920x1080 insert_board_table.",
   "separatePieces": [
     {
       "id": "table",
