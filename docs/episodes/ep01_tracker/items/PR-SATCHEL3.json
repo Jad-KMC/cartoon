@@ -9,11 +9,11 @@
     6,
     7
   ],
-  "where": "remotion-studio/public/assets/props/",
-  "next": "Make the sprite and register it with the compositor.",
-  "notes": "pastel_cup.png exists; net and spoon do not. Brief: docs/handoffs/gemini/README.md.",
+  "where": "world-kit/props/ep01/{cup,spoon_v2}.png (+ @2x, props.json); review: world-kit/review/CP10/review_v2.png",
+  "next": "Paint net + net_pebble + net_dripping in follow-up batch with CP11 (after Todd go).",
+  "notes": "CP10 approved by Todd (cup 50x44, spoon_v2 doubled to 520x284 at 0 cr). net/net_pebble/net_dripping still Phase 0 placeholders (folded into follow-up batch).",
   "owner": "",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 920
 }
