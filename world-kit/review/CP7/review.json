@@ -25,26 +25,26 @@
   },
   {
     "n": 5,
-    "id": "leg_side_near",
-    "file": "world-kit/characters/dozlo/side/parts/leg_side_near.png",
-    "check": "Near side leg: check watercolor fur texture and soft alpha-faded bottom overlap."
+    "id": "leg_side_near_v2",
+    "file": "world-kit/characters/dozlo/side/parts/leg_side_near_v2.png",
+    "check": "v2 (0 cr): squashed horizontally (0.86x) to flow into foot as one continuous outline."
   },
   {
     "n": 6,
-    "id": "leg_side_far",
-    "file": "world-kit/characters/dozlo/side/parts/leg_side_far.png",
-    "check": "Far side leg: derived from near leg with subtle 11% depth shade for cohesive grain."
+    "id": "leg_side_far_v2",
+    "file": "world-kit/characters/dozlo/side/parts/leg_side_far_v2.png",
+    "check": "v2 (0 cr): matched far leg with subtle 11% depth shade."
   },
   {
     "n": 7,
-    "id": "foot_side_near",
-    "file": "world-kit/characters/dozlo/side/parts/foot_side_near.png",
-    "check": "Near side foot: flat-bottomed 3-toe koala foot, no thumb, matches foot_left.png."
+    "id": "foot_side_near_v2",
+    "file": "world-kit/characters/dozlo/side/parts/foot_side_near_v2.png",
+    "check": "v2 (0 cr): flared ankle spike trimmed with 4x AA mask; ankle width matched to leg (63px)."
   },
   {
     "n": 8,
-    "id": "foot_side_far",
-    "file": "world-kit/characters/dozlo/side/parts/foot_side_far.png",
-    "check": "Far side foot: matching 3-toe profile with subtle depth shading."
+    "id": "foot_side_far_v2",
+    "file": "world-kit/characters/dozlo/side/parts/foot_side_far_v2.png",
+    "check": "v2 (0 cr): matching trimmed 3-toe profile with subtle 11% depth shade."
   }
 ]

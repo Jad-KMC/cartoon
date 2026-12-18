@@ -92,7 +92,7 @@
     },
     {
       "name": "leg_side_near",
-      "file": "parts/leg_side_near.png",
+      "file": "parts/leg_side_near_v2.png",
       "size": [
         136,
         228
@@ -100,18 +100,18 @@
       "z": -2,
       "pivots": {
         "hipL": [
-          68,
+          71,
           42
         ],
         "kneeL": [
-          68,
-          178
+          71,
+          176
         ]
       }
     },
     {
       "name": "leg_side_far",
-      "file": "parts/leg_side_far.png",
+      "file": "parts/leg_side_far_v2.png",
       "size": [
         136,
         228
@@ -119,18 +119,18 @@
       "z": -4,
       "pivots": {
         "hipR": [
-          68,
+          71,
           42
         ],
         "kneeR": [
-          68,
-          178
+          71,
+          176
         ]
       }
     },
     {
       "name": "foot_side_near",
-      "file": "parts/foot_side_near.png",
+      "file": "parts/foot_side_near_v2.png",
       "size": [
         118,
         132
@@ -138,14 +138,14 @@
       "z": -3,
       "pivots": {
         "ankleL": [
-          59,
-          34
+          50,
+          80
         ]
       }
     },
     {
       "name": "foot_side_far",
-      "file": "parts/foot_side_far.png",
+      "file": "parts/foot_side_far_v2.png",
       "size": [
         118,
         132
@@ -153,12 +153,12 @@
       "z": -5,
       "pivots": {
         "ankleR": [
-          59,
-          34
+          50,
+          80
         ]
       }
     }
   ],
-  "fitPreview": "fit_preview.png",
-  "notes": "CP7 Dozlo pure side-profile set facing screen right (scenes 5 & 11: changing sides at creek, walk home). Blank head omits eye and nose (rig layers them separately); cardigan fair-isle band wraps cleanly around torso and sleeves; legs alpha-faded at bottom over flat-bottomed 3-toe feet."
+  "fitPreview": "fit_preview_v2.png",
+  "notes": "CP7 Dozlo pure side-profile set facing screen right (scenes 5 & 11). v2 surgical 0-credit redo on legs/feet: legs squashed horizontally (0.86x), flared foot ankle spikes trimmed with 4x AA mask, exact ankle widths matched (63px) so leg and foot form one continuous warm-charcoal outline."
 }
