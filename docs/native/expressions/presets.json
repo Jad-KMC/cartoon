@@ -104,12 +104,13 @@
       "headYaw": 0,
       "reachLX": 365,
       "reachLY": 380,
-      "reachLWeight": 1
+      "reachLWeight": 1,
+      "pinShoulderL": 1
     },
     "onsetMs": 1100,
     "holdMs": 1000,
     "releaseMs": 700,
-    "notes": "Reference with hand: front view, eyes up-right, lids nearly open, closed mouth and near hand gently resting under chin. Gaze leads pitch and reach."
+    "notes": "Reference with hand: front view, eyes up-right, lids nearly open, closed mouth and near hand gently resting under chin. Gaze leads pitch and reach. The cardigan shoulder is pinned to the torso throughout the reach so the painted armhole stays covered."
   },
   {
     "character": "koala",
@@ -218,26 +219,26 @@
     "face": "think",
     "candidate": "curious",
     "controls": {
-      "browR": 0.25,
-      "browL": 0.25,
-      "lidR": 1,
-      "lidL": 1,
-      "nearPupilX": -11,
-      "nearPupilY": -14,
-      "farPupilX": -14,
-      "farPupilY": -15,
-      "headTilt": -1,
+      "browR": 0.85,
+      "browL": 0.65,
+      "lidR": 0,
+      "lidL": 0,
+      "nearPupilX": -8,
+      "nearPupilY": -12,
+      "farPupilX": -10,
+      "farPupilY": -11,
+      "headTilt": -0.65,
       "emotionState": 0,
       "calmIdle": 1,
       "breath": 0,
-      "beakPhoneme": 5,
+      "beakPhoneme": 7,
       "browDrop": 16,
       "headYaw": -1
     },
     "onsetMs": 1000,
     "holdMs": 1100,
     "releaseMs": 700,
-    "notes": "Reference without hand: native left-facing view, head pitched up, both pupils high toward screen-left, mostly open lids, closed worried bill closest to the reference neutral lips."
+    "notes": "Reference without hand: native left-facing view, attentive fully open eyes, lifted brows and up-left pupils within the eye openings. Relaxed registered closed bill replaces the downturned bored-looking mouth."
   },
   {
     "character": "duck",
@@ -261,12 +262,13 @@
       "headYaw": 0.15,
       "reachRX": 335,
       "reachRY": 333,
-      "reachRWeight": 1
+      "reachRWeight": 1,
+      "wingFrontR": 1
     },
     "onsetMs": 1100,
     "holdMs": 1000,
     "releaseMs": 700,
-    "notes": "Reference with hand: near-front head facing slightly screen-right, eyes up-right, closed worried bill, right wing under chin. Gaze leads pitch and wing reach."
+    "notes": "Reference with hand: near-front head facing slightly screen-right, eyes up-right, closed worried bill, right wing under chin. Gaze leads pitch and wing reach. The legacy closed worried bill is now registered toward the middle at near-frontal yaw; the near wing renders above the bandana throughout the reach."
   },
   {
     "character": "duck",

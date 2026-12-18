@@ -55,6 +55,7 @@ for (const p of presets) {
     ? {reachLX:274, reachLY:512, reachRX:422, reachRY:516}
     : {reachLX:266, reachLY:514, reachRX:450, reachRY:514};
   for (const [k,v] of Object.entries(reach)) if (k in p.controls) seed[k]=v;
+  for (const k of ['pinShoulderL','wingFrontR']) if (k in p.controls) seed[k]=p.controls[k];
   if (p.character==='duck') Object.assign(seed,{browDrop:16,beakPhoneme:7});
   const lines = ['advance 0ms'];
   if (p.character==='duck') for (let i=0;i<6;i++) lines.push('screenshot warmup.png');

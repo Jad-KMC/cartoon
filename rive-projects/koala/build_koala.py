@@ -288,6 +288,77 @@ def pin_ear_meshes(scene, ears):
 
 
 scene = (project / 'production.rml.in').read_text()
+# Keep the cardigan shoulder attached to the torso during a close-to-chin
+# reach. The original sleeve has no torso influence and rotates off the
+# painted armhole. Preserve the accepted legacy mesh at pinShoulderL=0.
+shoulder_weights = (1, 1, .65, .15, 0, 0, 0)
+for image_id, base in ((380, 93400), (391, 93410)):
+    pattern = rf'<Image [^>]*id="0:{image_id}">[\s\S]*?</Image>'
+    match = re.search(pattern, scene)
+    assert match is not None
+    original = match.group()
+    pinned = ET.fromstring(original)
+    pinned.set('id', f'0:{base+2}')
+    pinned.set('name', pinned.get('name')+'_Pinned')
+    mesh = pinned.find('Mesh')
+    if mesh.get('id'):
+        mesh.set('id', f'0:{base+3}')
+    skin = mesh.find('Skin')
+    sub(skin, 'Tendon', boneId='0:231', name='TorsoShoulderPin',
+        xx='0', xy='-1', yx='1', yy='0', tx='360', ty='438')
+    for vertex in mesh:
+        weight = vertex.find('Weight')
+        if weight is None:
+            continue
+        row = round(float(vertex.get('v'))*6)
+        pin = round(255*shoulder_weights[row])
+        if not pin:
+            continue
+        packed, indices = int(weight.get('values')), int(weight.get('indices'))
+        upper = sum((packed >> (8*i)) & 255 for i in range(4)
+                    if (indices >> (8*i)) & 255 == 1)
+        upper = round(upper*(255-pin)/255)
+        fore = 255-pin-upper
+        weight.set('values', str(upper + (fore << 8) + (pin << 16)))
+        weight.set('indices', str(1 + (2 << 8) + (3 << 16)))
+    legacy = original.replace(f'id="0:{image_id}"', f'id="0:{base+1}"', 1)
+    wrapper = (f'<Solo name="CardiganShoulderPin{image_id}" id="0:{image_id}" '
+               f'activeComponentId="0:{base+1}">\n{legacy}\n'
+               + xml([pinned], 4) + '\n            </Solo>')
+    scene = scene[:match.start()] + wrapper + scene[match.end():]
+
+# The cardigan texture itself contains a painted grey armhole. During the
+# pinned reach a small portion can still show below the moving sleeve.
+# Clip adjacent knit from the same image over the oval, in torso coordinates.
+# The original drawing stays in place and the patch is off at the default.
+cardigan = re.search(r'<Image [^>]*id="0:345"\s*/>', scene)
+assert cardigan is not None
+legacy = cardigan.group().replace('id="0:345"', 'id="0:93502"')
+cover = """<Node name="CardiganBody" id="0:345">
+                    <Node name="CoveredArmhole" id="0:93500" opacity="0">
+                        <Shape x="-60.9" y="-36.11" rotation="0.26" id="0:93501">
+                            <Ellipse width="41" height="66"/>
+                        </Shape>
+                        <Node name="ExistingKnitPatch">
+                            <ClippingShape sourceId="0:93501"/>
+                            <Image x="-52.2" y="10" scaleX="0.58" scaleY="0.58" assetId="0:100"/>
+                        </Node>
+                    </Node>
+                    """ + legacy + """
+                </Node>"""
+scene = scene[:cardigan.start()] + cover + scene[cardigan.end():]
+
+root, any_state = layer('pinShoulderL', 93420)
+for active in (0, 1):
+    state, aid = 93420+active, 93422+active
+    condition(sub(any_state, 'StateTransition', stateToId=f'0:{state}'), 94, active)
+    sub(root, 'AnimationState', id=f'0:{state}', animationId=f'0:{aid}', x=str(160*(active+1)), y='100')
+    clip = ET.Element('LinearAnimation', name=f'pinShoulderL_{active}', duration='1', id=f'0:{aid}')
+    clips.append(clip)
+    for image_id, base in ((380, 93400), (391, 93410)):
+        track(clip, image_id, {296: base+1+active})
+    track(clip, 93500, {18: active})
+
 scene, ear_motion, ear_selections = pin_ear_meshes(scene, [
     # Each profile runs from the crown to the bottom of the cutout. The
     # crown can flex farther inward while the lower join keeps its overlap.
@@ -446,9 +517,9 @@ parts.update(clips=xml(clips, 2), assets=xml(reversed(assets), 1), layers=xml(la
                              for p, name in enumerate(props, 50)] + [ET.Element('ViewModelPropertyNumber', name=n, id=f'0:{p}')
                              for p, n in [(70, 'bodyLean'), (71, 'breath'), (72, 'posture'),
                                           (80, 'calmIdle'), (90, 'earR'), (91, 'earL'),
-                                          (92, 'mouthStretchX'), (93, 'mouthStretchY')]], 2),
+                                          (92, 'mouthStretchX'), (93, 'mouthStretchY'), (94, 'pinShoulderL')]], 2),
              defaults=xml([ET.Element('ViewModelInstanceNumber', propertyValue='0',
-                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80, 90, 91, 92, 93]], 3))
+                                      viewModelPropertyId=f'0:{p}') for p in [*range(50, 58), 70, 71, 72, 80, 90, 91, 92, 93, 94]], 3))
 for key, content in parts.items():
     scene = scene.replace('@'+key+'@', content)
 import sys
