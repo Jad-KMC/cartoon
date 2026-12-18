@@ -313,7 +313,8 @@
 
   async function init() {
     try {
-      const res = await fetch(`${KIT_BASE}/kit.json`);
+      let res = await fetch(`${KIT_BASE}/kit.index.json`);
+      if (!res.ok) res = await fetch(`${KIT_BASE}/kit.json`); // run tools/check_kit.py to build kit.index.json
       state.kit = await res.json();
       document.getElementById("status-badge").textContent = state.kit.phase || "loaded";
 
@@ -326,8 +327,12 @@
       });
 
       if (state.kit.props) {
-        const pres = await fetch(`${KIT_BASE}/${state.kit.props}`);
-        state.propsDoc = await pres.json();
+        if (state.kit.propsDoc) {
+          state.propsDoc = state.kit.propsDoc; // props.json + props.d/, merged by check_kit.py
+        } else {
+          const pres = await fetch(`${KIT_BASE}/${state.kit.props}`);
+          state.propsDoc = await pres.json();
+        }
         populateProps();
       }
 
