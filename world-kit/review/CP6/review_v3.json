@@ -1,0 +1,56 @@
+[
+  {
+    "n": 1,
+    "id": "torso_front",
+    "file": "world-kit/characters/dozlo/front/parts/torso_front.png",
+    "check": "Symmetrical teal fair-isle cardigan with 4 buttons down center, open collar, soft lower belly."
+  },
+  {
+    "n": 2,
+    "id": "sleeve_front_left",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_left.png",
+    "check": "Left front sleeve with matching cream zigzag fair-isle band and ribbed cuff."
+  },
+  {
+    "n": 3,
+    "id": "sleeve_front_right",
+    "file": "world-kit/characters/dozlo/front/parts/sleeve_front_right.png",
+    "check": "Right front sleeve symmetrical with left sleeve; fair-isle band lines up with torso."
+  },
+  {
+    "n": 4,
+    "id": "leg_front_left_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_left_v2.png",
+    "check": "Minimal teardrop grey thigh with true transparent alpha-faded bottom (z=-2)."
+  },
+  {
+    "n": 5,
+    "id": "leg_front_right_v2",
+    "file": "world-kit/characters/dozlo/front/parts/leg_front_right_v2.png",
+    "check": "Minimal teardrop grey thigh with true transparent alpha-faded bottom (z=-2)."
+  },
+  {
+    "n": 6,
+    "id": "foot_front_left_v3",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_left_v3.png",
+    "check": "Clean flat-bottomed 3-toe front koala foot width-matched flush to leg_front_left_v2 (z=-3)."
+  },
+  {
+    "n": 7,
+    "id": "foot_front_right_v3",
+    "file": "world-kit/characters/dozlo/front/parts/foot_front_right_v3.png",
+    "check": "Clean flat-bottomed 3-toe front koala foot width-matched flush to leg_front_right_v2 (z=-3)."
+  },
+  {
+    "n": 8,
+    "id": "fit_preview_v3",
+    "file": "world-kit/characters/dozlo/front/fit_preview_v3.png",
+    "check": "Hands in front of body & behind sleeves; flush continuous ankle outlines."
+  },
+  {
+    "n": 9,
+    "id": "mirror_check_v3",
+    "file": "world-kit/characters/dozlo/mirror_check_v3.png",
+    "check": "Flush continuous dark ankle outlines on both legs; hands in front of body & behind cuffs."
+  }
+]
