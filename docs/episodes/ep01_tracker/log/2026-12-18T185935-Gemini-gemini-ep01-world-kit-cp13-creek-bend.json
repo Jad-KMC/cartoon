@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-18",
+  "who": "Gemini · gemini/ep01-world-kit-cp13-creek-bend",
+  "did": "Built CP13 creek_bend final 2880x1620 layered plate + 1920x1080 insert_tools_overhead (84.00 cr: 2x4K + 4x2K nano-banana-2, 0 retries): sky (opaque), far, mid, stage, set_waterline, front, light, masks/water.png, preview.png, insert_tools_overhead/{base,water}.png, updated plate.json, and review/CP13/.",
+  "next": "Todd reviews CP13 via world-kit/review/CP13/review.png; on pass, proceed to CP14 (hollow_ext final + insert_slot)."
+}

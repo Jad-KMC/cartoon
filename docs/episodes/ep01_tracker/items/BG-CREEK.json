@@ -4,17 +4,17 @@
   "title": "Creek bend: bank, shallows, stones, reflecting water (plate P04 creek_bend)",
   "who": "—",
   "priority": "P1",
-  "status": "partial",
+  "status": "built",
   "scenes": [
     5,
     6,
     7
   ],
-  "where": "gemini/ep01-world-kit-p1-concepts · world-kit/plates/ep01/creek_bend/concept_v1.png",
-  "next": "Todd reviews Phase 1 concept_v1 (brown/grey stones, sky reflection only) before final layers.",
-  "notes": "Brief: docs/handoffs/gemini/README.md. Phase 1 concept_v1 + concept_v1_marks delivered; passes check_kit.py.",
+  "where": "gemini/ep01-world-kit-cp13-creek-bend · world-kit/plates/ep01/creek_bend/ · world-kit/review/CP13/",
+  "next": "Todd reviews CP13 (creek_bend final + insert_tools_overhead) via world-kit/review/CP13/review.png; next is CP14 (hollow_ext final + insert_slot).",
+  "notes": "CP13 built (84 cr: 2x4K sky/master + 4x2K far/mid/front/insert_tools_overhead, 0 retries): full 2880x1620 RGBA layers (sky opaque, far, mid, stage, set_waterline, front, light), masks/water.png, preview.png, and 1920x1080 insert_tools_overhead base + water mask. Zero yellow, zero characters, sky reflection only, clear sandy gap for blue pebble.",
   "owner": "Gemini",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 820
 }
