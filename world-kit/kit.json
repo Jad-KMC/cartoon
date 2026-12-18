@@ -42,6 +42,11 @@
       "path": "characters/dippa/seated_34/parts.json"
     },
     {
+      "set": "satchel_states",
+      "title": "Satchel open, bulge, check, and inner flap",
+      "path": "characters/dippa/satchel_states/parts.json"
+    },
+    {
       "set": "acc_34R",
       "title": "Three-quarter right accessories",
       "path": "characters/dippa/acc_34R/parts.json"
