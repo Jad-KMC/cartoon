@@ -4,16 +4,16 @@
   "title": "Small yellow feather",
   "who": "—",
   "priority": "P1",
-  "status": "todo",
+  "status": "built",
   "scenes": [
     11,
     12
   ],
-  "where": "remotion-studio/public/assets/props/",
-  "next": "Make the sprite and register it with the compositor.",
-  "notes": "Existing blue_feather.png is the wrong colour. Brief: docs/handoffs/gemini/README.md.",
+  "where": "world-kit/props/ep01/yellow_feather.png (+ @2x, props.json); review: world-kit/review/CP11/review.png",
+  "next": "Todd checkpoint review on CP11 PR; then Claude registers in compositor (passed prop, no holdAngle).",
+  "notes": "CP11 built tiny fluffy curled down feather in Dippa colour #f7db86 (48x28 at 1x, passed=true).",
   "owner": "",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 940
 }

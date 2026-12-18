@@ -4,16 +4,16 @@
   "title": "Prickly branch, wattle branch",
   "who": "—",
   "priority": "P1",
-  "status": "todo",
+  "status": "built",
   "scenes": [
     4,
     8
   ],
-  "where": "remotion-studio/public/assets/props/",
-  "next": "Make the sprite and register it with the compositor.",
-  "notes": "Brief: docs/handoffs/gemini/README.md.",
+  "where": "world-kit/props/ep01/{prickly_branch,wattle_branch,wattle_branch_bee,canopy_leaf,canopy_leaf_back}.png (+ @2x, props.json); review: world-kit/review/CP11/review.png",
+  "next": "Todd checkpoint review on CP11 PR; then Claude registers in compositor.",
+  "notes": "CP11 built (soft prickly-moses branch, golden wattle master + bee state, green canopy_leaf front + paler back).",
   "owner": "",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "lead": "Gemini",
   "order": 930
 }

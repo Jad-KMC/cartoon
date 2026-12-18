@@ -4,14 +4,14 @@
   "title": "Bee in a wattle bloom",
   "who": "—",
   "priority": "P4",
-  "status": "todo",
+  "status": "built",
   "scenes": [
     8
   ],
-  "where": "remotion-studio/src/components/",
-  "next": "Build in Remotion / compositing layer.",
-  "notes": "",
+  "where": "world-kit/props/ep01/{bee_wings_a,bee_wings_b,wattle_branch_bee}.png (+ @2x); review: world-kit/review/CP11/bee.gif",
+  "next": "Todd checkpoint review on CP11 PR (art + buzz GIF); Remotion wiring follows.",
+  "notes": "CP11 built fluffy round bee (36x36, 2 frames aligned on union bbox) + wattle_branch_bee state.",
   "owner": "",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "order": 990
 }
