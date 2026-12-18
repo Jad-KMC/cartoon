@@ -1,0 +1,520 @@
+{
+  "timing": "legacy",
+  "base": "e3b44c2",
+  "pathCopy": {
+    "scene": "path_copy_trail",
+    "plannedDelayMs": 600,
+    "intendedDippaDisplacementPx": 270,
+    "renderedDippaPlacementDisplacementPx": 0,
+    "renderedPlacement": "Compositor samples original duck character keys (one opening key at x=290), although native samples enter walk at 1100 ms.",
+    "footSlideMeasurement": {
+      "method": "Segment opaque orange pixels in native 720px frames below y=600. Track largest left and right connected foot components, use mean x of lowest six pixel rows during contiguous grounded runs (native y>=659/664), and multiply by 0.8 scene scale. Dippa is flipped in the render.",
+      "maxObservedPlantedFootDriftScenePx": 32.8,
+      "leftFootMaxMeasuredScenePx": 29.82,
+      "rightFootMaxMeasuredScenePx": 32.8,
+      "rightFootExample": {
+        "startMs": 1433,
+        "endMs": 1800,
+        "toeCentroidStartNativePx": 364.7705,
+        "toeCentroidEndNativePx": 405.7705,
+        "sceneScale": 0.8,
+        "scenePxDrift": 32.8,
+        "intendedPathResidualPx": 0.23
+      },
+      "note": "The intended 90 px/s translation cancels the measured drift on stable middle stances to within about 0.3 scene px. Actual clip omits that translation."
+    }
+  },
+  "propMotion": {
+    "scene": "eng_test",
+    "fps": 30,
+    "totalFrames": 1200,
+    "capture": {
+      "manifest": "remotion-studio/public/captures/eng_test/manifest.json",
+      "passes": [
+        "koala#0",
+        "duck#0",
+        "koala#1"
+      ],
+      "validated": true
+    },
+    "feather": {
+      "spriteSize": [
+        136,
+        174
+      ],
+      "keyScale": 0.95,
+      "poseSourceCounts": {
+        "held": 600,
+        "world": 600
+      },
+      "handoff": {
+        "from": "duck",
+        "to": "koala",
+        "contactMs": 24600,
+        "transferMs": 25400,
+        "supportPickupMs": 20000,
+        "supportBlendDurationMs": 800
+      },
+      "windows": {
+        "pickupSupport": {
+          "name": "feather pickup support window (pickup + support blend duration, padded 1 frame each side)",
+          "window": {
+            "startMs": 20000,
+            "endMs": 20800,
+            "startSec": 20,
+            "endSec": 20.8,
+            "firstInsideFrame": 600,
+            "lastInsideFrame": 624,
+            "startFrame": 599,
+            "endFrame": 625,
+            "startFrameSec": 19.9667,
+            "endFrameSec": 20.8333,
+            "paddedFramesEachSide": 1
+          },
+          "centerMaxFrameToFrameMovement": {
+            "px": 59.8024,
+            "frame": 618,
+            "frameSec": 20.6,
+            "fromFrame": 617,
+            "fromFrameSec": 20.5667,
+            "fromX": 684.7965,
+            "fromY": 511.6179,
+            "toX": 663.7113,
+            "toY": 455.656
+          },
+          "fourCornerMaxFrameToFrameMovement": {
+            "px": 78.2741,
+            "corner": "bottomLeft",
+            "frame": 618,
+            "frameSec": 20.6,
+            "fromFrame": 617,
+            "fromFrameSec": 20.5667,
+            "fromX": 597.8941,
+            "fromY": 570.373,
+            "toX": 567.7894,
+            "toY": 498.1197
+          },
+          "perCornerMaxFrameToFrameMovement": {
+            "topLeft": {
+              "maxPx": 60.8584,
+              "corner": "topLeft",
+              "frame": 618,
+              "frameSec": 20.6,
+              "fromFrame": 617,
+              "fromFrameSec": 20.5667
+            },
+            "topRight": {
+              "maxPx": 41.4649,
+              "corner": "topRight",
+              "frame": 618,
+              "frameSec": 20.6,
+              "fromFrame": 617,
+              "fromFrameSec": 20.5667
+            },
+            "bottomRight": {
+              "maxPx": 64.3616,
+              "corner": "bottomRight",
+              "frame": 618,
+              "frameSec": 20.6,
+              "fromFrame": 617,
+              "fromFrameSec": 20.5667
+            },
+            "bottomLeft": {
+              "maxPx": 78.2741,
+              "corner": "bottomLeft",
+              "frame": 618,
+              "frameSec": 20.6,
+              "fromFrame": 617,
+              "fromFrameSec": 20.5667
+            }
+          }
+        },
+        "handoffContactTransfer": {
+          "name": "feather handoff contact+transfer window (padded 1 frame each side)",
+          "window": {
+            "startMs": 24600,
+            "endMs": 25400,
+            "startSec": 24.6,
+            "endSec": 25.4,
+            "firstInsideFrame": 738,
+            "lastInsideFrame": 762,
+            "startFrame": 737,
+            "endFrame": 763,
+            "startFrameSec": 24.5667,
+            "endFrameSec": 25.4333,
+            "paddedFramesEachSide": 1
+          },
+          "centerMaxFrameToFrameMovement": {
+            "px": 0.6859,
+            "frame": 748,
+            "frameSec": 24.9333,
+            "fromFrame": 747,
+            "fromFrameSec": 24.9,
+            "fromX": 654.1745,
+            "fromY": 439.9803,
+            "toX": 654.8031,
+            "toY": 439.7058
+          },
+          "fourCornerMaxFrameToFrameMovement": {
+            "px": 1.447,
+            "corner": "bottomRight",
+            "frame": 747,
+            "frameSec": 24.9,
+            "fromFrame": 746,
+            "fromFrameSec": 24.8667,
+            "fromX": 638.09,
+            "fromY": 543.6917,
+            "toX": 639.528,
+            "toY": 543.8536
+          },
+          "perCornerMaxFrameToFrameMovement": {
+            "topLeft": {
+              "maxPx": 1.0641,
+              "corner": "topLeft",
+              "frame": 751,
+              "frameSec": 25.0333,
+              "fromFrame": 750,
+              "fromFrameSec": 25
+            },
+            "topRight": {
+              "maxPx": 1.0447,
+              "corner": "topRight",
+              "frame": 748,
+              "frameSec": 24.9333,
+              "fromFrame": 747,
+              "fromFrameSec": 24.9
+            },
+            "bottomRight": {
+              "maxPx": 1.447,
+              "corner": "bottomRight",
+              "frame": 747,
+              "frameSec": 24.9,
+              "fromFrame": 746,
+              "fromFrameSec": 24.8667
+            },
+            "bottomLeft": {
+              "maxPx": 1.3183,
+              "corner": "bottomLeft",
+              "frame": 739,
+              "frameSec": 24.6333,
+              "fromFrame": 738,
+              "fromFrameSec": 24.6
+            }
+          }
+        }
+      }
+    },
+    "pencil": {
+      "spriteSize": [
+        150,
+        44
+      ],
+      "keyScale": 0.55,
+      "poseSourceCounts": {
+        "held": 1200,
+        "world": 0
+      },
+      "stroke": {
+        "startMs": 800,
+        "endMs": 13600,
+        "startSec": 0.8,
+        "endSec": 13.6,
+        "windowCount": 3,
+        "windows": [
+          {
+            "name": "pencil stroke window 1 (3-5 s partition)",
+            "window": {
+              "startMs": 800,
+              "endMs": 5066.667,
+              "startSec": 0.8,
+              "endSec": 5.066667,
+              "firstInsideFrame": 24,
+              "lastInsideFrame": 152,
+              "startFrame": 24,
+              "endFrame": 152,
+              "startFrameSec": 0.8,
+              "endFrameSec": 5.0667,
+              "paddedFramesEachSide": 0
+            },
+            "centerMaxFrameToFrameMovement": {
+              "px": 12.5254,
+              "frame": 30,
+              "frameSec": 1,
+              "fromFrame": 29,
+              "fromFrameSec": 0.9667,
+              "fromX": 575.7043,
+              "fromY": 551.497,
+              "toX": 574.5988,
+              "toY": 539.0205
+            },
+            "fourCornerMaxFrameToFrameMovement": {
+              "px": 16.7007,
+              "corner": "topLeft",
+              "frame": 30,
+              "frameSec": 1,
+              "fromFrame": 29,
+              "fromFrameSec": 0.9667,
+              "fromX": 601.8763,
+              "fromY": 517.3942,
+              "toX": 596.0244,
+              "toY": 501.7523
+            },
+            "perCornerMaxFrameToFrameMovement": {
+              "topLeft": {
+                "maxPx": 16.7007,
+                "corner": "topLeft",
+                "frame": 30,
+                "frameSec": 1,
+                "fromFrame": 29,
+                "fromFrameSec": 0.9667
+              },
+              "topRight": {
+                "maxPx": 13.2034,
+                "corner": "topRight",
+                "frame": 30,
+                "frameSec": 1,
+                "fromFrame": 29,
+                "fromFrameSec": 0.9667
+              },
+              "bottomRight": {
+                "maxPx": 10.1725,
+                "corner": "bottomRight",
+                "frame": 31,
+                "frameSec": 1.0333,
+                "fromFrame": 30,
+                "fromFrameSec": 1
+              },
+              "bottomLeft": {
+                "maxPx": 14.3016,
+                "corner": "bottomLeft",
+                "frame": 30,
+                "frameSec": 1,
+                "fromFrame": 29,
+                "fromFrameSec": 0.9667
+              }
+            }
+          },
+          {
+            "name": "pencil stroke window 2 (3-5 s partition)",
+            "window": {
+              "startMs": 5066.667,
+              "endMs": 9333.333,
+              "startSec": 5.066667,
+              "endSec": 9.333333,
+              "firstInsideFrame": 152,
+              "lastInsideFrame": 280,
+              "startFrame": 152,
+              "endFrame": 280,
+              "startFrameSec": 5.0667,
+              "endFrameSec": 9.3333,
+              "paddedFramesEachSide": 0
+            },
+            "centerMaxFrameToFrameMovement": {
+              "px": 9.6825,
+              "frame": 211,
+              "frameSec": 7.0333,
+              "fromFrame": 210,
+              "fromFrameSec": 7,
+              "fromX": 688.7935,
+              "fromY": 515.5716,
+              "toX": 680.1826,
+              "toY": 511.1441
+            },
+            "fourCornerMaxFrameToFrameMovement": {
+              "px": 11.7445,
+              "corner": "topLeft",
+              "frame": 211,
+              "frameSec": 7.0333,
+              "fromFrame": 210,
+              "fromFrameSec": 7,
+              "fromX": 709.1641,
+              "fromY": 477.7165,
+              "toX": 698.7145,
+              "toY": 472.3557
+            },
+            "perCornerMaxFrameToFrameMovement": {
+              "topLeft": {
+                "maxPx": 11.7445,
+                "corner": "topLeft",
+                "frame": 211,
+                "frameSec": 7.0333,
+                "fromFrame": 210,
+                "fromFrameSec": 7
+              },
+              "topRight": {
+                "maxPx": 8.032,
+                "corner": "topRight",
+                "frame": 211,
+                "frameSec": 7.0333,
+                "fromFrame": 210,
+                "fromFrameSec": 7
+              },
+              "bottomRight": {
+                "maxPx": 7.6205,
+                "corner": "bottomRight",
+                "frame": 211,
+                "frameSec": 7.0333,
+                "fromFrame": 210,
+                "fromFrameSec": 7
+              },
+              "bottomLeft": {
+                "maxPx": 11.4671,
+                "corner": "bottomLeft",
+                "frame": 211,
+                "frameSec": 7.0333,
+                "fromFrame": 210,
+                "fromFrameSec": 7
+              }
+            }
+          },
+          {
+            "name": "pencil stroke window 3 (3-5 s partition)",
+            "window": {
+              "startMs": 9333.333,
+              "endMs": 13600,
+              "startSec": 9.333333,
+              "endSec": 13.6,
+              "firstInsideFrame": 280,
+              "lastInsideFrame": 408,
+              "startFrame": 280,
+              "endFrame": 408,
+              "startFrameSec": 9.3333,
+              "endFrameSec": 13.6,
+              "paddedFramesEachSide": 0
+            },
+            "centerMaxFrameToFrameMovement": {
+              "px": 3.2519,
+              "frame": 319,
+              "frameSec": 10.6333,
+              "fromFrame": 318,
+              "fromFrameSec": 10.6,
+              "fromX": 634.1165,
+              "fromY": 515.6648,
+              "toX": 632.7791,
+              "toY": 518.6289
+            },
+            "fourCornerMaxFrameToFrameMovement": {
+              "px": 3.8829,
+              "corner": "topRight",
+              "frame": 319,
+              "frameSec": 10.6333,
+              "fromFrame": 318,
+              "fromFrameSec": 10.6,
+              "fromX": 653.7699,
+              "fromY": 553.8972,
+              "toX": 651.742,
+              "toY": 557.2085
+            },
+            "perCornerMaxFrameToFrameMovement": {
+              "topLeft": {
+                "maxPx": 3.0977,
+                "corner": "topLeft",
+                "frame": 319,
+                "frameSec": 10.6333,
+                "fromFrame": 318,
+                "fromFrameSec": 10.6
+              },
+              "topRight": {
+                "maxPx": 3.8829,
+                "corner": "topRight",
+                "frame": 319,
+                "frameSec": 10.6333,
+                "fromFrame": 318,
+                "fromFrameSec": 10.6
+              },
+              "bottomRight": {
+                "maxPx": 3.5705,
+                "corner": "bottomRight",
+                "frame": 319,
+                "frameSec": 10.6333,
+                "fromFrame": 318,
+                "fromFrameSec": 10.6
+              },
+              "bottomLeft": {
+                "maxPx": 2.6958,
+                "corner": "bottomLeft",
+                "frame": 319,
+                "frameSec": 10.6333,
+                "fromFrame": 318,
+                "fromFrameSec": 10.6
+              }
+            }
+          }
+        ],
+        "fullStroke": {
+          "name": "pencil stroke span",
+          "window": {
+            "startMs": 800,
+            "endMs": 13600,
+            "startSec": 0.8,
+            "endSec": 13.6,
+            "firstInsideFrame": 24,
+            "lastInsideFrame": 408,
+            "startFrame": 24,
+            "endFrame": 408,
+            "startFrameSec": 0.8,
+            "endFrameSec": 13.6,
+            "paddedFramesEachSide": 0
+          },
+          "centerMaxFrameToFrameMovement": {
+            "px": 12.5254,
+            "frame": 30,
+            "frameSec": 1,
+            "fromFrame": 29,
+            "fromFrameSec": 0.9667,
+            "fromX": 575.7043,
+            "fromY": 551.497,
+            "toX": 574.5988,
+            "toY": 539.0205
+          },
+          "fourCornerMaxFrameToFrameMovement": {
+            "px": 16.7007,
+            "corner": "topLeft",
+            "frame": 30,
+            "frameSec": 1,
+            "fromFrame": 29,
+            "fromFrameSec": 0.9667,
+            "fromX": 601.8763,
+            "fromY": 517.3942,
+            "toX": 596.0244,
+            "toY": 501.7523
+          },
+          "perCornerMaxFrameToFrameMovement": {
+            "topLeft": {
+              "maxPx": 16.7007,
+              "corner": "topLeft",
+              "frame": 30,
+              "frameSec": 1,
+              "fromFrame": 29,
+              "fromFrameSec": 0.9667
+            },
+            "topRight": {
+              "maxPx": 13.2034,
+              "corner": "topRight",
+              "frame": 30,
+              "frameSec": 1,
+              "fromFrame": 29,
+              "fromFrameSec": 0.9667
+            },
+            "bottomRight": {
+              "maxPx": 10.1725,
+              "corner": "bottomRight",
+              "frame": 31,
+              "frameSec": 1.0333,
+              "fromFrame": 30,
+              "fromFrameSec": 1
+            },
+            "bottomLeft": {
+              "maxPx": 14.3016,
+              "corner": "bottomLeft",
+              "frame": 30,
+              "frameSec": 1,
+              "fromFrame": 29,
+              "fromFrameSec": 0.9667
+            }
+          }
+        }
+      }
+    }
+  }
+}

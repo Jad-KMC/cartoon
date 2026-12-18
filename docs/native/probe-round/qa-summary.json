@@ -1,0 +1,373 @@
+{
+  "coldPathCopy": {
+    "filesCompared": 273,
+    "identical": 273,
+    "differences": []
+  },
+  "defaultAcceptance": {
+    "pinnedHelperCommit": "fb18c1a",
+    "actors": {
+      "duck": {
+        "pinnedFirst": {
+          "expected": 197,
+          "generated": 197,
+          "matched": 173,
+          "missing": 0,
+          "unexpected": 0,
+          "mismatches": 24,
+          "mismatchedPngs": [
+            "o0_l1_003.png",
+            "o0_l1_006.png",
+            "o0_l1_012.png",
+            "o0_l1_018.png",
+            "o0_l1_024.png",
+            "cut0_1_050.png",
+            "cut0_1_100.png",
+            "cut0_1_200.png",
+            "o1_l1_003.png",
+            "o1_l1_006.png",
+            "o1_l1_012.png",
+            "o1_l1_018.png",
+            "o1_l1_024.png",
+            "cut1_1_050.png",
+            "cut1_1_100.png",
+            "cut1_1_200.png",
+            "o2_l1_003.png",
+            "o2_l1_006.png",
+            "o2_l1_012.png",
+            "o2_l1_018.png",
+            "o2_l1_024.png",
+            "cut2_1_050.png",
+            "cut2_1_100.png",
+            "cut2_1_200.png"
+          ]
+        },
+        "pinnedCold": {
+          "expected": 197,
+          "generated": 197,
+          "matched": 173,
+          "missing": 0,
+          "unexpected": 0,
+          "mismatches": 24,
+          "mismatchedPngs": [
+            "o0_l1_003.png",
+            "o0_l1_006.png",
+            "o0_l1_012.png",
+            "o0_l1_018.png",
+            "o0_l1_024.png",
+            "cut0_1_050.png",
+            "cut0_1_100.png",
+            "cut0_1_200.png",
+            "o1_l1_003.png",
+            "o1_l1_006.png",
+            "o1_l1_012.png",
+            "o1_l1_018.png",
+            "o1_l1_024.png",
+            "cut1_1_050.png",
+            "cut1_1_100.png",
+            "cut1_1_200.png",
+            "o2_l1_003.png",
+            "o2_l1_006.png",
+            "o2_l1_012.png",
+            "o2_l1_018.png",
+            "o2_l1_024.png",
+            "cut2_1_050.png",
+            "cut2_1_100.png",
+            "cut2_1_200.png"
+          ]
+        },
+        "coldComparison": {
+          "filesCompared": 197,
+          "identical": 197,
+          "differences": []
+        },
+        "currentMainHelper": {
+          "expected": 197,
+          "generated": 197,
+          "matched": 167,
+          "missing": 0,
+          "unexpected": 0,
+          "mismatches": 30,
+          "mismatchedPngs": [
+            "o0_l1_003.png",
+            "o0_l1_006.png",
+            "o0_l1_012.png",
+            "o0_l1_018.png",
+            "o0_l1_024.png",
+            "o0_l2_006.png",
+            "cut0_1_000.png",
+            "cut0_1_050.png",
+            "cut0_1_100.png",
+            "cut0_1_200.png",
+            "o1_l1_003.png",
+            "o1_l1_006.png",
+            "o1_l1_012.png",
+            "o1_l1_018.png",
+            "o1_l1_024.png",
+            "o1_l2_006.png",
+            "cut1_1_000.png",
+            "cut1_1_050.png",
+            "cut1_1_100.png",
+            "cut1_1_200.png",
+            "o2_l1_003.png",
+            "o2_l1_006.png",
+            "o2_l1_012.png",
+            "o2_l1_018.png",
+            "o2_l1_024.png",
+            "o2_l2_006.png",
+            "cut2_1_000.png",
+            "cut2_1_050.png",
+            "cut2_1_100.png",
+            "cut2_1_200.png"
+          ]
+        }
+      },
+      "koala": {
+        "pinnedFirst": {
+          "expected": 127,
+          "generated": 127,
+          "matched": 127,
+          "missing": 0,
+          "unexpected": 0,
+          "mismatches": 0,
+          "mismatchedPngs": []
+        },
+        "pinnedCold": {
+          "expected": 127,
+          "generated": 127,
+          "matched": 127,
+          "missing": 0,
+          "unexpected": 0,
+          "mismatches": 0,
+          "mismatchedPngs": []
+        },
+        "coldComparison": {
+          "filesCompared": 127,
+          "identical": 127,
+          "differences": []
+        },
+        "currentMainHelper": {
+          "expected": 127,
+          "generated": 127,
+          "matched": 127,
+          "missing": 0,
+          "unexpected": 0,
+          "mismatches": 0,
+          "mismatchedPngs": []
+        }
+      }
+    }
+  },
+  "riveVerification": {
+    "koala": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "duck": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "videoVerification": {
+    "reel": {
+      "frames": 4065,
+      "durationSec": 135.5,
+      "width": 1920,
+      "height": 1080
+    },
+    "individualClips": [
+      {
+        "id": "D-IDLE",
+        "startFrame": 0,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-WALK",
+        "startFrame": 120,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-WAVE",
+        "startFrame": 240,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-POINT",
+        "startFrame": 360,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-CROUCH",
+        "startFrame": 480,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-HUG",
+        "startFrame": 600,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-BLINK",
+        "startFrame": 720,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-YAWN",
+        "startFrame": 840,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "D-REACH",
+        "startFrame": 960,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "D-FACE",
+        "startFrame": 1095,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P-IDLE",
+        "startFrame": 1230,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-HOP",
+        "startFrame": 1350,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-FLAP",
+        "startFrame": 1470,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-WAVE",
+        "startFrame": 1590,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-POINT",
+        "startFrame": 1710,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-GIGGLE",
+        "startFrame": 1830,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-BLINK",
+        "startFrame": 1950,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-DABBLE",
+        "startFrame": 2070,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P-GRAB",
+        "startFrame": 2190,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P-FACE",
+        "startFrame": 2325,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P1-GAZE",
+        "startFrame": 2460,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P1-HEAD",
+        "startFrame": 2595,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P1-VIEWER",
+        "startFrame": 2730,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P1-SIT",
+        "startFrame": 2850,
+        "frames": 150,
+        "durationSec": 5.0
+      },
+      {
+        "id": "P1-SEATED",
+        "startFrame": 3000,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P1-LEAN",
+        "startFrame": 3135,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P1-GRIP",
+        "startFrame": 3270,
+        "frames": 150,
+        "durationSec": 5.0
+      },
+      {
+        "id": "P1-ATTACH",
+        "startFrame": 3420,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "ENG-IK",
+        "startFrame": 3555,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P2-D-DRAW",
+        "startFrame": 3690,
+        "frames": 135,
+        "durationSec": 4.5
+      },
+      {
+        "id": "P2-D-EARLIFT",
+        "startFrame": 3825,
+        "frames": 120,
+        "durationSec": 4.0
+      },
+      {
+        "id": "P2-P-TILT",
+        "startFrame": 3945,
+        "frames": 120,
+        "durationSec": 4.0
+      }
+    ]
+  }
+}
