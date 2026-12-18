@@ -86,6 +86,203 @@
         7
       ],
       "notes": "Phase 0 placeholder to test single-holder holdAngle in viewer."
+    },
+    {
+      "id": "gum_leaf_a",
+      "title": "Breakfast gum leaf A",
+      "file": "gum_leaf_a.png",
+      "spritePath": "props/ep01/gum_leaf_a.png",
+      "size": [
+        90,
+        54
+      ],
+      "grips": {
+        "koala": [
+          12,
+          18
+        ]
+      },
+      "holdAngle": 0.25,
+      "restPoint": [
+        45,
+        50
+      ],
+      "handleAxis": [
+        [
+          6,
+          15
+        ],
+        [
+          84,
+          18
+        ]
+      ],
+      "scale1x": 1,
+      "scenes": [
+        3
+      ],
+      "notes": "Sickle-shaped blue-green Australian eucalyptus gum leaf with stem; matched pair with gum_leaf_b."
+    },
+    {
+      "id": "gum_leaf_b",
+      "title": "Breakfast gum leaf B",
+      "file": "gum_leaf_b.png",
+      "spritePath": "props/ep01/gum_leaf_b.png",
+      "size": [
+        90,
+        54
+      ],
+      "grips": {
+        "koala": [
+          12,
+          18
+        ]
+      },
+      "holdAngle": 0.25,
+      "restPoint": [
+        45,
+        50
+      ],
+      "handleAxis": [
+        [
+          6,
+          15
+        ],
+        [
+          84,
+          18
+        ]
+      ],
+      "states": {
+        "bitten": "gum_leaf_b_bitten.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        3
+      ],
+      "notes": "Matched breakfast pair with gum_leaf_a; bitten state shares exact 90x54 canvas and stem grip."
+    },
+    {
+      "id": "red_leaf",
+      "title": "The red gum leaf",
+      "file": "red_leaf.png",
+      "spritePath": "props/ep01/red_leaf.png",
+      "size": [
+        70,
+        48
+      ],
+      "grips": {
+        "duck": [
+          10,
+          22
+        ]
+      },
+      "holdAngle": 0.15,
+      "restPoint": [
+        35,
+        42
+      ],
+      "handleAxis": [
+        [
+          5,
+          20
+        ],
+        [
+          64,
+          16
+        ]
+      ],
+      "states": {
+        "flat": "red_leaf_flat.png",
+        "edge": "red_leaf_edge.png",
+        "draped": "red_leaf_draped.png"
+      },
+      "scale1x": 1,
+      "scenes": [
+        4,
+        12
+      ],
+      "notes": "The only red gum leaf in Ep 1. draped state (move E12) drapes lengthwise along Dippa's 3/4-left bill ridge (stem up-right toward forehead, tip drooping down-left); beakAnchor=[34, 24] in 1x px."
+    },
+    {
+      "id": "drawing_board",
+      "title": "Dozlo's picture on a stiff board",
+      "file": "drawing_board.png",
+      "spritePath": "props/ep01/drawing_board.png",
+      "size": [
+        380,
+        290
+      ],
+      "grips": {
+        "duck": [
+          190,
+          282
+        ],
+        "koala": [
+          24,
+          40
+        ]
+      },
+      "passed": true,
+      "restPoint": [
+        190,
+        288
+      ],
+      "layers": {
+        "board_base": "drawing_board_base.png",
+        "lines_base": "drawing_board_lines_base.png",
+        "lines_dippa": "drawing_board_lines_dippa.png"
+      },
+      "states": {
+        "back": "drawing_board_back.png"
+      },
+      "closeup": {
+        "size": [
+          1600,
+          1221
+        ],
+        "layers": {
+          "board_base": "closeup/board_base.png",
+          "lines_base": "closeup/lines_base.png",
+          "lines_dippa": "closeup/lines_dippa.png"
+        }
+      },
+      "attach": {
+        "slot_leaf": {
+          "prop": "red_leaf",
+          "at": [
+            92,
+            92
+          ],
+          "rotation": -0.22,
+          "scale": 0.85
+        },
+        "slot_pebble": {
+          "prop": "blue_pebble",
+          "at": [
+            172,
+            232
+          ],
+          "rotation": 0.08,
+          "scale": 0.9
+        },
+        "slot_feather": {
+          "prop": "yellow_feather",
+          "at": [
+            328,
+            212
+          ],
+          "rotation": 0.45,
+          "scale": 0.95
+        }
+      },
+      "scale1x": 1,
+      "scenes": [
+        3,
+        8,
+        12
+      ],
+      "notes": "file is flattened stage-1 board (board_base + lines_base). 380x270 board + 20 px top string loop; 1600x1221 close-up master in closeup/. Dippa's tummy in lines_dippa is left open for slot_feather."
     }
   ]
 }
