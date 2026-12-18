@@ -76,8 +76,8 @@
           90
         ],
         "satchelAnchor": [
-          175,
-          210
+          168,
+          247
         ]
       }
     },
@@ -151,5 +151,5 @@
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "True rear three-quarter view: narrow back neckerchief collar + knot/tails (no chest triangle), and back canvas panel of satchel (no front button)."
+  "notes": "Right shoulder to anatomical left hip. Back view, narrow gusset at screen left. Align both satchelAnchor pivots to the torso satchelAnchor. Source: reference-sheets/dippa/satchel-angles.png."
 }

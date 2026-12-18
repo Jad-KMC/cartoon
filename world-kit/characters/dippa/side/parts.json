@@ -72,7 +72,7 @@
         ],
         "satchelAnchor": [
           135,
-          220
+          255
         ]
       }
     },
@@ -108,5 +108,5 @@
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "Bare yellow fluff side profile (facing screen left) with true side-profile satchel positioned forward on hip and clean continuous bandana collar."
+  "notes": "Right shoulder to anatomical left hip. Facing screen left, broad flap toward camera under the near wing. Align both satchelAnchor pivots to the torso satchelAnchor. Source: reference-sheets/dippa/satchel-angles.png."
 }
