@@ -1,0 +1,123 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P1-ATTACH: Character and prop attachment points (tracked sockets on both rigs)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P1-ATTACH",
+      "title": "Character and prop attachment points (tracked sockets on both rigs)",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 308,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "pencil",
+          "spritePath": "props/eng_test/pencil.png",
+          "size": [
+            150,
+            44
+          ],
+          "grips": {
+            "koala": [
+              60,
+              22
+            ]
+          },
+          "holdAngle": 0.82,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 560,
+              "y": 530,
+              "scale": 0.5
+            }
+          ]
+        },
+        {
+          "id": "feather",
+          "spritePath": "props/learning_nature/blue_feather.png",
+          "size": [
+            136,
+            174
+          ],
+          "grips": {
+            "duck": [
+              84,
+              56
+            ]
+          },
+          "holdAngle": -0.4,
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 775,
+              "y": 540,
+              "scale": 0.8
+            }
+          ]
+        }
+      ],
+      "propOwners": {
+        "pencil": "koala",
+        "feather": "duck"
+      },
+      "performances": [
+        {
+          "id": "k.reach",
+          "actor": "koala",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 3000,
+          "action": "reach",
+          "side": "R",
+          "target": {
+            "kind": "point",
+            "x": 610,
+            "y": 495
+          }
+        },
+        {
+          "id": "d.reach",
+          "actor": "duck",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 3000,
+          "action": "reach",
+          "side": "R",
+          "target": {
+            "kind": "point",
+            "x": 785,
+            "y": 475
+          }
+        }
+      ]
+    }
+  ]
+}

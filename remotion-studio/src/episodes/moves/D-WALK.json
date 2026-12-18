@@ -1,0 +1,71 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe D-WALK: Dozlo calm walk",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "D-WALK",
+      "title": "Dozlo calm walk",
+      "durationSec": 4,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 102,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          },
+          {
+            "sec": 0.5,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "walk_calm"
+          },
+          {
+            "sec": 3,
+            "x": 646,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "walk_calm"
+          },
+          {
+            "sec": 3.2,
+            "x": 646,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.walk",
+          "actor": "koala",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 2500,
+          "action": "walk"
+        }
+      ]
+    }
+  ]
+}

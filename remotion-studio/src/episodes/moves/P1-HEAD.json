@@ -1,0 +1,118 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P1-HEAD: Head turn and tilt (Dozlo drawn turn + Dippa yaw/tilt)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P1-HEAD",
+      "title": "Head turn and tilt (Dozlo drawn turn + Dippa yaw/tilt)",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": {
+        "gazeLock": true
+      },
+      "performanceVersion": 1,
+      "seed": 302,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "viewAngle": "three_quarter"
+          },
+          {
+            "sec": 1.4,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "viewAngle": "front"
+          },
+          {
+            "sec": 3.1,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "viewAngle": "three_quarter"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.viewer",
+          "actor": "koala",
+          "start": {
+            "atMs": 300
+          },
+          "durationMs": 2800,
+          "action": "hold_focus",
+          "target": {
+            "kind": "viewer"
+          },
+          "intensity": 0.7
+        },
+        {
+          "id": "k.partner",
+          "actor": "koala",
+          "start": {
+            "atMs": 3200
+          },
+          "durationMs": 1100,
+          "action": "hold_focus",
+          "target": {
+            "kind": "actor",
+            "id": "duck",
+            "anchor": "eyes"
+          },
+          "intensity": 0.7
+        },
+        {
+          "id": "d.up",
+          "actor": "duck",
+          "start": {
+            "atMs": 400
+          },
+          "durationMs": 1600,
+          "action": "look_at",
+          "target": {
+            "kind": "point",
+            "x": 620,
+            "y": 380
+          },
+          "intensity": 0.8
+        },
+        {
+          "id": "d.down",
+          "actor": "duck",
+          "start": {
+            "atMs": 2200
+          },
+          "durationMs": 1800,
+          "action": "look_at",
+          "target": {
+            "kind": "point",
+            "x": 580,
+            "y": 560
+          },
+          "intensity": 0.8
+        }
+      ]
+    }
+  ]
+}
