@@ -196,8 +196,8 @@
     "No bright blue except the sky reflection; stones brown and grey (README 5.3)"
   ],
   "concept": "concept_v1.png",
-  "approvedBy": "",
-  "notes": "Phase 1 concept_v1 ready for Todd's review. Final 2880x1620 layers pending approval.",
+  "approvedBy": "Todd",
+  "notes": "CP13 final 2880x1620 layered creek_bend plate + 1920x1080 insert_tools_overhead (sky & stage 4K masters, far/mid/front 2K RGBA cutouts, water mask, set_waterline, light). Zero yellow flowers, zero characters, sky reflection only, clear sandy gap for blue pebble.",
   "separatePieces": [
     {
       "id": "waterline",
