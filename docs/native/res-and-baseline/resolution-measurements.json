@@ -1,0 +1,588 @@
+{
+  "source_commit": "a0745c46c5e9ac4d9f1c44eb161f214688112c39",
+  "native_cli": "Rive 1.14.1",
+  "viewport_fit": "contain",
+  "fps": 24,
+  "seconds": 3,
+  "timing_note": "Wall time includes compilation, six warm-up screenshots and PNG encoding, divided by 72 output frames. Steady time uses Rive screenshot completion timestamps, excluding warmup and first frame. Captures were sequential.",
+  "native_cold_replay": {
+    "total": 648,
+    "identical": 648
+  },
+  "shots": {
+    "dozlo": {
+      "rig": "koala",
+      "seed": {
+        "calmIdle": 1,
+        "headYaw": 0,
+        "emotionState": 0,
+        "mouthPhoneme": 0
+      },
+      "control": "mouthPhoneme",
+      "phonemes": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        1,
+        0,
+        3
+      ],
+      "crop": [
+        40,
+        100,
+        680,
+        460
+      ],
+      "details": {
+        "Eye": [
+          302,
+          289
+        ],
+        "Fur edge": [
+          194,
+          196
+        ]
+      }
+    },
+    "dippa": {
+      "rig": "duck",
+      "seed": {
+        "calmIdle": 1,
+        "headYaw": 0,
+        "emotionState": 0,
+        "beakPhoneme": 7
+      },
+      "control": "beakPhoneme",
+      "phonemes": [
+        7,
+        19,
+        31,
+        43,
+        24,
+        12,
+        7,
+        36
+      ],
+      "crop": [
+        108,
+        74,
+        588,
+        344
+      ],
+      "details": {
+        "Eye": [
+          282,
+          241
+        ],
+        "Bill edge": [
+          386,
+          287
+        ]
+      }
+    },
+    "paw": {
+      "rig": "koala",
+      "seed": {
+        "calmIdle": 1,
+        "posture": 2,
+        "gripR": 5,
+        "hideNativeProps": 1,
+        "reachRX": 450,
+        "reachRY": 460,
+        "reachRWeight": 1
+      },
+      "crop": [
+        332,
+        384,
+        588,
+        528
+      ],
+      "details": {
+        "Paw edge": [
+          470,
+          430
+        ],
+        "Pencil": [
+          494,
+          475
+        ]
+      }
+    }
+  },
+  "socket": {
+    "x": 461.85863453815256,
+    "y": 449.5895582329317,
+    "rotation": -0.10848136658181673,
+    "marker_capture_size": 2160
+  },
+  "pencil_composition": "The existing 150\u00d744 Episode 1 probe pencil sprite is placed on the measured native gripR socket (scale 0.55, holdAngle 0.82, anchor 60,22), then the existing front grip key is applied according to held-props.ts calibration. Rive directly renders the body/paw at each viewport.",
+  "measurements": [
+    {
+      "shot": "dozlo",
+      "native_size": 720,
+      "frames": 72,
+      "seconds_first": 3.678,
+      "seconds_cold": 3.665,
+      "ms_per_frame": 51.1,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 41.7,
+      "cold_steady_ms_per_frame": 41.9
+    },
+    {
+      "shot": "dozlo",
+      "native_size": 1440,
+      "frames": 72,
+      "seconds_first": 14.501,
+      "seconds_cold": 14.502,
+      "ms_per_frame": 201.4,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 179.7,
+      "cold_steady_ms_per_frame": 180.8
+    },
+    {
+      "shot": "dozlo",
+      "native_size": 2160,
+      "frames": 72,
+      "seconds_first": 33.857,
+      "seconds_cold": 34.389,
+      "ms_per_frame": 470.2,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 428.6,
+      "cold_steady_ms_per_frame": 436.3
+    },
+    {
+      "shot": "dippa",
+      "native_size": 720,
+      "frames": 72,
+      "seconds_first": 3.691,
+      "seconds_cold": 3.734,
+      "ms_per_frame": 51.3,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 38.2,
+      "cold_steady_ms_per_frame": 39.7
+    },
+    {
+      "shot": "dippa",
+      "native_size": 1440,
+      "frames": 72,
+      "seconds_first": 14.224,
+      "seconds_cold": 14.016,
+      "ms_per_frame": 197.6,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 172.2,
+      "cold_steady_ms_per_frame": 171.2
+    },
+    {
+      "shot": "dippa",
+      "native_size": 2160,
+      "frames": 72,
+      "seconds_first": 32.282,
+      "seconds_cold": 33.118,
+      "ms_per_frame": 448.4,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 404.6,
+      "cold_steady_ms_per_frame": 416.8
+    },
+    {
+      "shot": "paw",
+      "native_size": 720,
+      "frames": 72,
+      "seconds_first": 3.787,
+      "seconds_cold": 3.667,
+      "ms_per_frame": 52.6,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 42.4,
+      "cold_steady_ms_per_frame": 41.6
+    },
+    {
+      "shot": "paw",
+      "native_size": 1440,
+      "frames": 72,
+      "seconds_first": 14.55,
+      "seconds_cold": 14.71,
+      "ms_per_frame": 202.1,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 181.4,
+      "cold_steady_ms_per_frame": 182.9
+    },
+    {
+      "shot": "paw",
+      "native_size": 2160,
+      "frames": 72,
+      "seconds_first": 34.006,
+      "seconds_cold": 33.87,
+      "ms_per_frame": 472.3,
+      "cold_identical": true,
+      "first_steady_ms_per_frame": 430.2,
+      "cold_steady_ms_per_frame": 428.8
+    }
+  ],
+  "source_textures": [
+    {
+      "path": "rive-projects/koala/assets/dozlo_front_base.png",
+      "dimensions": [
+        444,
+        286
+      ],
+      "alpha_bounds": [
+        79,
+        12,
+        364,
+        280
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/dozlo_front_earR.png",
+      "dimensions": [
+        444,
+        286
+      ],
+      "alpha_bounds": [
+        5,
+        5,
+        143,
+        175
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/dozlo_front_earL.png",
+      "dimensions": [
+        444,
+        286
+      ],
+      "alpha_bounds": [
+        300,
+        9,
+        438,
+        175
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/dozlo_front_nose.png",
+      "dimensions": [
+        444,
+        286
+      ],
+      "alpha_bounds": [
+        189,
+        147,
+        252,
+        230
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/open_near_rim.png",
+      "dimensions": [
+        164,
+        114
+      ],
+      "alpha_bounds": [
+        3,
+        40,
+        58,
+        104
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/open_near_white.png",
+      "dimensions": [
+        164,
+        114
+      ],
+      "alpha_bounds": [
+        10,
+        50,
+        58,
+        100
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/open_near_pupil.png",
+      "dimensions": [
+        164,
+        114
+      ],
+      "alpha_bounds": [
+        22,
+        60,
+        55,
+        96
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/open_far_rim.png",
+      "dimensions": [
+        164,
+        114
+      ],
+      "alpha_bounds": [
+        111,
+        40,
+        160,
+        104
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/open_far_white.png",
+      "dimensions": [
+        164,
+        114
+      ],
+      "alpha_bounds": [
+        113,
+        50,
+        154,
+        100
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/open_far_pupil.png",
+      "dimensions": [
+        164,
+        114
+      ],
+      "alpha_bounds": [
+        116,
+        60,
+        144,
+        96
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/mouth_ah.png",
+      "dimensions": [
+        91,
+        61
+      ],
+      "alpha_bounds": [
+        6,
+        6,
+        85,
+        55
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/mouth_ee.png",
+      "dimensions": [
+        94,
+        60
+      ],
+      "alpha_bounds": [
+        6,
+        6,
+        88,
+        54
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/mouth_oh.png",
+      "dimensions": [
+        40,
+        58
+      ],
+      "alpha_bounds": [
+        6,
+        6,
+        34,
+        52
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/mouth_smile.png",
+      "dimensions": [
+        90,
+        46
+      ],
+      "alpha_bounds": [
+        6,
+        6,
+        84,
+        40
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/grip_keys/koala_body5.png",
+      "dimensions": [
+        150,
+        150
+      ],
+      "alpha_bounds": [
+        5,
+        1,
+        143,
+        144
+      ]
+    },
+    {
+      "path": "rive-projects/koala/assets/grip_keys/koala_front5.png",
+      "dimensions": [
+        150,
+        150
+      ],
+      "alpha_bounds": [
+        85,
+        60,
+        136,
+        111
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/head_blank_34.png",
+      "dimensions": [
+        296,
+        298
+      ],
+      "alpha_bounds": [
+        5,
+        6,
+        290,
+        292
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/eye_open_near_rim.png",
+      "dimensions": [
+        211,
+        139
+      ],
+      "alpha_bounds": [
+        134,
+        53,
+        206,
+        129
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/eye_open_near_white.png",
+      "dimensions": [
+        211,
+        139
+      ],
+      "alpha_bounds": [
+        138,
+        63,
+        201,
+        124
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/eye_open_near_pupil.png",
+      "dimensions": [
+        211,
+        139
+      ],
+      "alpha_bounds": [
+        142,
+        76,
+        184,
+        122
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/eye_open_far_rim.png",
+      "dimensions": [
+        211,
+        139
+      ],
+      "alpha_bounds": [
+        3,
+        53,
+        59,
+        129
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/eye_open_far_white.png",
+      "dimensions": [
+        211,
+        139
+      ],
+      "alpha_bounds": [
+        7,
+        61,
+        58,
+        125
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/eye_open_far_pupil.png",
+      "dimensions": [
+        211,
+        139
+      ],
+      "alpha_bounds": [
+        20,
+        76,
+        55,
+        122
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/front_jaw00_r000.png",
+      "dimensions": [
+        142,
+        141
+      ],
+      "alpha_bounds": [
+        4,
+        5,
+        138,
+        73
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/front_jaw12_r000.png",
+      "dimensions": [
+        142,
+        141
+      ],
+      "alpha_bounds": [
+        4,
+        5,
+        138,
+        85
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/front_jaw24_r000.png",
+      "dimensions": [
+        142,
+        141
+      ],
+      "alpha_bounds": [
+        4,
+        5,
+        138,
+        97
+      ]
+    },
+    {
+      "path": "rive-projects/duck/assets/front_jaw36_r000.png",
+      "dimensions": [
+        142,
+        141
+      ],
+      "alpha_bounds": [
+        4,
+        5,
+        138,
+        109
+      ]
+    },
+    {
+      "path": "remotion-studio/public/assets/props/eng_test/pencil.png",
+      "dimensions": [
+        150,
+        44
+      ],
+      "alpha_bounds": [
+        3,
+        5,
+        147,
+        39
+      ]
+    }
+  ]
+}

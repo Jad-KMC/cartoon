@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-18",
+  "who": "Astra · astra/res-and-baseline",
+  "did": "Section 12: rendered nine native 3 s close-up comparisons at 720/1440/2160, with all 648 source frames cold-identical. Replayed all 324 defaults twice on main a0745c4 with the pinned helper; bisected the 24 walk mismatches to PR #53 and measured the PR #76 bandana reorder. Added dated baseline and native review evidence.",
+  "next": "Todd reviews resolution and baseline. Claude updates README closing step 2 and harness after approval, refreshes tracker dashboard, continues tailWag/packet follow-up and keeps ENG-TEST gated."
+}
