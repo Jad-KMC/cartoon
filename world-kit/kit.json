@@ -40,6 +40,11 @@
       "set": "seated_34",
       "title": "Seated, three-quarter left",
       "path": "characters/dippa/seated_34/parts.json"
+    },
+    {
+      "set": "satchel_states",
+      "title": "Satchel open, bulge, check, and inner flap",
+      "path": "characters/dippa/satchel_states/parts.json"
     }
   ]
 }

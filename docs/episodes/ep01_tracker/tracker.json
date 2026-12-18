@@ -1654,9 +1654,9 @@
         12,
         13
       ],
-      "where": "gemini/ep01-world-kit-dippa-seated-34 · world-kit/characters/dippa/seated_34/",
-      "next": "Todd reviews final Dippa seated_34 parts + 3/4 & frontal-bill fit previews; next character art is satchel_states (Step 3) after hollow_int (Step 2).",
-      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill).",
+      "where": "gemini/ep01-world-kit-dippa-satchel-states · world-kit/characters/dippa/satchel_states/ · seated_34/",
+      "next": "Todd reviews Dippa satchel_states (open, bulge, check, flap_open_back); next is Brief 2 Step 4 (acc_34R, rear_34, front, side).",
+      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png.",
       "owner": "Gemini",
       "updated": "2026-12-17",
       "lead": "Gemini"
@@ -2824,6 +2824,12 @@
       "who": "Gemini · brief 7 (move probe clips & MoveReel)",
       "did": "Added 32 individual 3-5 s move probe JSONs in remotion-studio/src/episodes/moves/<ITEM-ID>.json (performance route, probe mode, koala x486 / duck x810 @ 0.8, 30 fps), plan-all.cjs (npm run plan:moves, 32/32 pass with 0 errors), MoveReel Remotion composition with burned-in item ID badge, and docs/native/moves/REVIEW.md checklist.",
       "next": "Todd reviews PR and merges; Astra captures each move natively via the commands printed by npm run plan:moves and renders MoveReel for Todd pass/fail sign-off."
+    },
+    {
+      "date": "2026-12-17",
+      "who": "Gemini · brief 2 Step 3 (Dippa satchel_states)",
+      "did": "Delivered Dippa satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) matched to rig satchel_front.png (316x371 canvas & anchor) with parts.json, 5-panel fit_preview.png, registered in kit.json, passed check_kit.py and refreshed contact_sheet.png (spent 12 credits / ~$0.06 via kie.ai nano-banana-2).",
+      "next": "Todd reviews satchel_states PR; proceed to Brief 2 Step 4 (Dippa acc_34R, rear_34, front, side)."
     }
   ]
 }

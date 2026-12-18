@@ -1,0 +1,95 @@
+{
+  "set": "satchel_states",
+  "view": "34L",
+  "scaleReference": "satchel_front.png canvas 316x371 (exact same canvas and anchor)",
+  "reuses": [
+    "torso_naked_34.png",
+    "satchel_front.png",
+    "satchel_back.png",
+    "bandana_front.png"
+  ],
+  "parts": [
+    {
+      "name": "satchel_flap_open_back",
+      "file": "parts/satchel_flap_open_back.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": -1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ],
+        "flapHinge": [
+          195,
+          210
+        ]
+      },
+      "note": "Inside/underside of the raised open leather flap for layering a hand or wing reaching into the open satchel"
+    },
+    {
+      "name": "satchel_open_front",
+      "file": "parts/satchel_open_front.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ],
+        "bagOpening": [
+          210,
+          215
+        ]
+      },
+      "note": "Flap fully raised with dark pouch opening; same 316x371 canvas and anchor as rig satchel_front.png"
+    },
+    {
+      "name": "satchel_bulge_front",
+      "file": "parts/satchel_bulge_front.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ],
+        "bagOpening": [
+          210,
+          220
+        ]
+      },
+      "note": "Canvas stretched round and bulging as the giant wooden spoon rises (move P21, scene 6)"
+    },
+    {
+      "name": "satchel_check",
+      "file": "parts/satchel_check.png",
+      "size": [
+        316,
+        371
+      ],
+      "z": 1,
+      "pivots": {
+        "satchelAnchor": [
+          158,
+          185
+        ],
+        "bagOpening": [
+          210,
+          225
+        ]
+      },
+      "note": "Flap lifted halfway open for peeking/checking treasures (scenes 4, 8, 12)"
+    }
+  ],
+  "fitPreview": "fit_preview.png",
+  "notes": "Brief 2 Step 3 (move P21, scenes 4/6/7/8/12). All four states share the exact 316x371 canvas and strap/pouch anchor of rive-projects/duck/assets/satchel_front.png so swapping states never jumps."
+}
