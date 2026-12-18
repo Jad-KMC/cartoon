@@ -116,8 +116,8 @@
           90
         ],
         "satchelAnchor": [
-          166,
-          200
+          202,
+          255
         ]
       }
     },
@@ -210,5 +210,5 @@
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "Straight-on front view. Left satchel strap crosses chest in front; right strap split to satchel_front_view_back behind torso."
+  "notes": "Right shoulder to anatomical left hip. Angled flap on screen right. Align both satchelAnchor pivots to the torso satchelAnchor. Source: reference-sheets/dippa/satchel-angles.png."
 }

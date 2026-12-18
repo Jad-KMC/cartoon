@@ -72,5 +72,5 @@
     }
   ],
   "fitPreview": "fit_preview.png",
-  "notes": "Already mirrored-correct 3/4 right-facing bandana & satchel. Single front strap on satchel_34R_front; rear strap split to satchel_34R_back."
+  "notes": "Right shoulder to anatomical left hip. Use on mirrored torso without flipping the accessory. Narrow gusset forward at screen right. Align both satchelAnchor pivots at [176,255] relative to the mirrored torso top left. Source: reference-sheets/dippa/satchel-angles.png."
 }
