@@ -1848,16 +1848,16 @@
       "title": "Drawing board in stages: pencil only → leaf → pebble → Dippa drawn → feather",
       "who": "—",
       "priority": "P1",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         3,
         12
       ],
-      "where": "remotion-studio/public/assets/props/",
-      "next": "Make the sprite and register it with the compositor.",
-      "notes": "Brief: docs/handoffs/gemini/README.md.",
-      "owner": "",
-      "updated": "2026-12-17",
+      "where": "gemini/ep01-world-kit-cp1-props · world-kit/props/ep01/drawing_board*.png + closeup/ · world-kit/review/CP1/",
+      "next": "Todd reviews CP1 (world-kit/review/CP1/review.png) and returns pass/redo list.",
+      "notes": "CP1 built: drawing_board (380x290 1x + 760x580 @2x + 1600x1221 closeup master) with board_base, back, lines_base, lines_dippa (one wing raised, open tummy), and attach points for slot_leaf, slot_pebble, slot_feather.",
+      "owner": "Gemini",
+      "updated": "2026-12-18",
       "lead": "Gemini"
     },
     {
@@ -1884,17 +1884,17 @@
       "title": "Gum leaves (2 near-identical), red gum leaf, green canopy leaf",
       "who": "—",
       "priority": "P1",
-      "status": "todo",
+      "status": "built",
       "scenes": [
         3,
         4,
         8
       ],
-      "where": "remotion-studio/public/assets/props/",
-      "next": "Make the sprite and register it with the compositor.",
-      "notes": "Brief: docs/handoffs/gemini/README.md.",
-      "owner": "",
-      "updated": "2026-12-17",
+      "where": "gemini/ep01-world-kit-cp1-props · world-kit/props/ep01/{gum_leaf_a,gum_leaf_b,gum_leaf_b_bitten,red_leaf,red_leaf_flat,red_leaf_edge,red_leaf_draped}.png · world-kit/review/CP1/",
+      "next": "Todd reviews CP1 (world-kit/review/CP1/review.png) and returns pass/redo list.",
+      "notes": "CP1 built (1x + @2x): gum_leaf_a, gum_leaf_b (+ bitten state, shared 90x54 canvas & stem grip), red_leaf (+ flat, edge, draped lengthwise over Dippa 3/4-left bill w/ beakAnchor=[34,24]).",
+      "owner": "Gemini",
+      "updated": "2026-12-18",
       "lead": "Gemini"
     },
     {
@@ -2848,6 +2848,12 @@
       "who": "Astra · astra/probe-round Todd review",
       "did": "Recorded Todd’s move review verdicts for the 32 reviewed moves: 20 PASS / 12 FAIL. Marked 13 approved existing D-/P- moves done, kept 7 broader items partial/built with approval and technical follow-ups retained, and blocked the 12 failed moves.",
       "next": "Todd films reference videos for the 12 failed items (13 demonstrations including two separate giggle videos). Astra/Claude: technical follow-ups. Dashboard refresh needed."
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Gemini",
+      "did": "Built CP1 props for scenes 3 & 12 (gum_leaf_a/b + bitten, red_leaf + flat/edge/draped, drawing_board + back + lines_base + lines_dippa + 1600px close-up master, 100 cr total) and CP1 review sheet.",
+      "next": "Todd reviews CP1 PR and returns pass/redo list before CP2 starts."
     }
   ]
 }

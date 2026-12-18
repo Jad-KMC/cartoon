@@ -1,0 +1,80 @@
+[
+  {
+    "n": 1,
+    "id": "gum_leaf_a",
+    "file": "world-kit/props/ep01/gum_leaf_a.png",
+    "check": "Sickle-shaped blue-green breakfast gum leaf w/ grippable stem; check pair match with tile 2."
+  },
+  {
+    "n": 2,
+    "id": "gum_leaf_b",
+    "file": "world-kit/props/ep01/gum_leaf_b.png",
+    "check": "Near-identical breakfast pair with gum_leaf_a; subtle natural curve variation."
+  },
+  {
+    "n": 3,
+    "id": "gum_leaf_b_bitten",
+    "file": "world-kit/props/ep01/gum_leaf_b_bitten.png",
+    "check": "Same 90x54 canvas & stem grip as gum_leaf_b; one soft crescent bite from right tip."
+  },
+  {
+    "n": 4,
+    "id": "red_leaf",
+    "file": "world-kit/props/ep01/red_leaf.png",
+    "check": "Unmistakably warm crimson-red gum leaf; reads clearly against green foliage and yellow feathers."
+  },
+  {
+    "n": 5,
+    "id": "red_leaf_flat",
+    "file": "world-kit/props/ep01/red_leaf_flat.png",
+    "check": "Same red leaf lying flat for Dippa's head or pressing onto the drawing board."
+  },
+  {
+    "n": 6,
+    "id": "red_leaf_edge",
+    "file": "world-kit/props/ep01/red_leaf_edge.png",
+    "check": "Same red leaf seen thin edge-on drifting through the air."
+  },
+  {
+    "n": 7,
+    "id": "red_leaf_draped",
+    "file": "world-kit/props/ep01/red_leaf_draped.png",
+    "check": "Draped lengthwise along Dippa's 3/4-left bill ridge (stem up-right, tip drooping down-left; beakAnchor=[34,24])."
+  },
+  {
+    "n": 8,
+    "id": "drawing_board_base",
+    "file": "world-kit/props/ep01/drawing_board_base.png",
+    "check": "Pale warm card, softly worn edges, natural twine hanging loop on 380x290 canvas."
+  },
+  {
+    "n": 9,
+    "id": "drawing_board_back",
+    "file": "world-kit/props/ep01/drawing_board_back.png",
+    "check": "Plain kraft-cardboard back with matching string loop on 380x290 canvas."
+  },
+  {
+    "n": 10,
+    "id": "drawing_board_lines_base",
+    "file": "world-kit/props/ep01/drawing_board_lines_base.png",
+    "check": "Careful grown-up pencil drawing: hollow door, empty tree crown, creek bend, Dozlo, empty space w/ curl."
+  },
+  {
+    "n": 11,
+    "id": "drawing_board_lines_dippa",
+    "file": "world-kit/props/ep01/drawing_board_lines_dippa.png",
+    "check": "Dippa drawn in empty right space with one wing raised and tummy open; check attach dots (red/blue/yellow)."
+  },
+  {
+    "n": 12,
+    "id": "closeup_master",
+    "file": "world-kit/props/ep01/closeup/board_base.png",
+    "check": "1600x1221 close-up master of board_base + lines_base + lines_dippa (same composition as 1x)."
+  },
+  {
+    "n": 13,
+    "id": "closeup_detail",
+    "file": "world-kit/props/ep01/closeup/lines_dippa.png",
+    "check": "1:1 crop of Dozlo & Dippa at 1600px master resolution; verify crisp affectionate pencil lines."
+  }
+]
