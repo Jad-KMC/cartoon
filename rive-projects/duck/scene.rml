@@ -386,6 +386,7 @@
         <ViewModelPropertyNumber name="calmIdle" id="0:80"/>
         <ViewModelPropertyNumber name="breath" id="0:81"/>
         <ViewModelPropertyNumber name="tailWag" id="0:82"/>
+        <ViewModelPropertyNumber name="wingFrontR" id="0:92"/>
         <ViewModelPropertyNumber name="reachRX" id="0:60"/>
         <ViewModelPropertyNumber name="reachRY" id="0:61"/>
         <ViewModelPropertyNumber name="reachRWeight" id="0:62"/>
@@ -419,6 +420,7 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:80"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:81"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:82"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:92"/>
             <ViewModelInstanceNumber propertyValue="422.0" viewModelPropertyId="0:60"/>
             <ViewModelInstanceNumber propertyValue="516.0" viewModelPropertyId="0:61"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:62"/>
@@ -505,6 +507,10 @@
         <!-- [LAYER 2] NEAR / RIGHT SOFT-MESH WING (IN FRONT OF SATCHEL STRAP) -->
         <Solo id="0:60012" activeComponentId="0:309"><Solo activeComponentId="0:310" name="WingNearModeSolo" id="0:309">
             <Image x="422" y="458" assetId="0:103" name="WingNearSoft" id="0:310">
+                <DrawRules drawTargetId="0:95002" name="WingNearDepth" id="0:95000">
+                    <DrawTarget drawableId="0:410" placementValue="before" name="AboveBandana" id="0:95001"/>
+                    <DrawTarget drawableId="0:410" placementValue="after" name="BelowBandana" id="0:95002"/>
+                </DrawRules>
                 <Mesh triangleIndexBytes="AAEQABAPAQIDAQMQDxARDxEOEAMEEAQRDhESDhINEQQFEQUSDRITDRMMEgUGEgYTDBMUDBQLEwYHEwcUCxQJCwkKFAcIFAgJ" name="WingRMesh" id="0:311">
     <ContourMeshVertex x="-47.88" y="-85.88" u="0" v="0"><Weight values="255" indices="1"/></ContourMeshVertex>
     <ContourMeshVertex x="0.00" y="-85.88" u="0.5" v="0"><Weight values="255" indices="1"/></ContourMeshVertex>
@@ -9265,6 +9271,11 @@
                 </KeyedProperty>
                 <KeyedProperty propertyKey="25">
                     <KeyFrameDouble frame="0" interpolationType="hold" value="44.0"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:346">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble frame="0" interpolationType="hold" value="-48"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:1700">
@@ -18059,6 +18070,11 @@
                     <KeyFrameDouble frame="0" interpolationType="hold" value="43.0"/>
                 </KeyedProperty>
             </KeyedObject>
+            <KeyedObject objectId="0:346">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble frame="0" interpolationType="hold" value="-62"/>
+                </KeyedProperty>
+            </KeyedObject>
             <KeyedObject objectId="0:1700">
                 <KeyedProperty propertyKey="24">
                     <KeyFrameDouble frame="0" interpolationType="hold" value="-59.0"/>
@@ -26849,6 +26865,11 @@
                 </KeyedProperty>
                 <KeyedProperty propertyKey="25">
                     <KeyFrameDouble frame="0" interpolationType="hold" value="43.0"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:346">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble frame="0" interpolationType="hold" value="-48"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:1700">
@@ -46650,6 +46671,16 @@
                 </KeyedProperty>
             </KeyedObject>
 </LinearAnimation>
+<LinearAnimation duration="1" name="wingFrontR_0" id="0:95003">            <KeyedObject objectId="0:95000">
+                <KeyedProperty propertyKey="121">
+                    <KeyFrameId frame="0" value="0:95002"/>
+                </KeyedProperty>
+            </KeyedObject></LinearAnimation>
+<LinearAnimation duration="1" name="wingFrontR_1" id="0:95004">            <KeyedObject objectId="0:95000">
+                <KeyedProperty propertyKey="121">
+                    <KeyFrameId frame="0" value="0:95001"/>
+                </KeyedProperty>
+            </KeyedObject></LinearAnimation>
 
         <!-- ==================== STATE MACHINE (MainRig) ==================== -->
         <LinearAnimation duration="1" name="GripModeR0" id="0:60026"><KeyedObject objectId="0:60012"><KeyedProperty propertyKey="296"><KeyFrameId frame="0" value="0:309"/></KeyedProperty></KeyedObject></LinearAnimation>
@@ -47769,6 +47800,16 @@
             <BlendAnimation1D value="0" animationId="0:70011"/><BlendAnimation1D value="1" animationId="0:70012"/>
         </BlendState1DViewModel>
     </StateMachineLayer>
+            <StateMachineLayer name="wingFrontR">
+                <AnyState x="160" y="-140">
+                    <StateTransition stateToId="0:95005"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:92" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition></StateTransition>
+                    <StateTransition stateToId="0:95006"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:40-0:92" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition></StateTransition>
+                </AnyState>
+                <ExitState x="540" y="-140"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:95005"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:95003" id="0:95005"/>
+                <AnimationState x="320" y="0" animationId="0:95004" id="0:95006"/>
+            </StateMachineLayer>
         <StateMachineLayer name="GripModeR" id="0:60025">
                 <AnyState>
                     <StateTransition stateToId="0:60027">

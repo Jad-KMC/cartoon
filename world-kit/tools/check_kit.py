@@ -324,7 +324,18 @@ def validate_props(props_path: Path, problems: list):
 
     pdir = props_path.parent
     loaded_props = []
-    for p in doc["props"]:
+    # One file per new prop (props.d/<id>.json) so parallel branches don't
+    # collide on the end of props.json.
+    extra = []
+    for one in sorted((pdir / "props.d").glob("*.json")):
+        item = load_json(one, problems, str(one.relative_to(REPO_ROOT)))
+        if item is not None:
+            extra.append(item)
+    seen_ids = {p.get("id") for p in doc["props"]}
+    for item in extra:
+        if item.get("id") in seen_ids:
+            problems.append(f"{rel}: prop {item.get('id')} is in both props.json and props.d/")
+    for p in doc["props"] + extra:
         for pk in ("id", "file", "spritePath", "size", "scale1x", "scenes"):
             if pk not in p:
                 problems.append(f"{rel}: prop {p.get('id', '?')} missing '{pk}'")
@@ -503,6 +514,24 @@ def main() -> int:
     if kit.get("props"):
         props_info = validate_props(KIT_ROOT / kit["props"], problems)
 
+    # Character sets: kit.json entries plus any characters/<who>/<set>/parts.json
+    # on disk (title from parts.json "title"). New sets need no kit.json edit.
+    for who, key in (("dippa", "dippaSets"), ("dozlo", "dozloSets")):
+        listed = {e["path"] for e in kit.get(key, [])}
+        for pj in sorted((KIT_ROOT / "characters" / who).glob("*/parts.json")):
+            relp = pj.relative_to(KIT_ROOT).as_posix()
+            if relp not in listed:
+                doc = json.loads(pj.read_text(encoding="utf-8"))
+                kit.setdefault(key, []).append({"set": pj.parent.name,
+                                                "title": doc.get("title", pj.parent.name),
+                                                "path": relp})
+    listed = {e["path"] for e in kit.get("plates", [])}
+    for pj in sorted((KIT_ROOT / "plates").glob("*/*/plate.json")):
+        relp = pj.relative_to(KIT_ROOT).as_posix()
+        if relp not in listed:
+            doc = json.loads(pj.read_text(encoding="utf-8"))
+            kit["plates"].append({"id": pj.parent.name, "title": doc.get("title", pj.parent.name), "path": relp})
+
     dippa_info = []
     for dentry in kit.get("dippaSets", []):
         info = validate_dippa_set(KIT_ROOT / dentry["path"], problems)
@@ -515,6 +544,15 @@ def main() -> int:
         if info:
             dozlo_info.append(info)
 
+    if kit.get("props"):
+        ppath = KIT_ROOT / kit["props"]
+        pdoc = json.loads(ppath.read_text(encoding="utf-8"))
+        pdoc["props"] = pdoc["props"] + [json.loads(f.read_text(encoding="utf-8"))
+                                         for f in sorted((ppath.parent / "props.d").glob("*.json"))]
+        kit["propsDoc"] = pdoc
+    index_path = KIT_ROOT / "kit.index.json"
+    index_path.write_text(json.dumps(kit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     cs_path = build_contact_sheet(plates_info, props_info, dippa_info + dozlo_info)
 
     print("Yellow-pixel share by plate crop (section 5.3):")
@@ -522,7 +560,7 @@ def main() -> int:
         tag = " [STRICT <0.2%]" if strict else ""
         print(f"  {pid}.{cname}: {pct:.3f}%{tag}")
 
-    print(f"Wrote contact sheet: {cs_path.relative_to(REPO_ROOT)}")
+    print(f"Wrote contact sheet: {cs_path.relative_to(REPO_ROOT)} and {index_path.relative_to(REPO_ROOT)} (both git-ignored)")
 
     if problems:
         for p in problems:
