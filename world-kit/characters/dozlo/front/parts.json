@@ -51,7 +51,7 @@
     },
     {
       "name": "foot_front_left",
-      "file": "parts/foot_front_left_v3.png",
+      "file": "parts/foot_front_left_v4.png",
       "size": [
         118,
         132
@@ -66,7 +66,7 @@
     },
     {
       "name": "foot_front_right",
-      "file": "parts/foot_front_right_v3.png",
+      "file": "parts/foot_front_right_v4.png",
       "size": [
         118,
         132
@@ -179,6 +179,6 @@
       }
     }
   ],
-  "fitPreview": "fit_preview_v4.png",
+  "fitPreview": "fit_preview_v5.png",
   "notes": "CP6 Dozlo straight-on front body set (scenes 13 goodbye wave, direct looks). Reuses existing front head, ears, nose, and hands from rive-projects/koala/assets/. Cardigan fair-isle band aligns across torso and both sleeves."
 }
