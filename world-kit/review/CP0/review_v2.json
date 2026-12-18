@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "id": "satchel_open_front_v2",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_open_front_v2.png",
+    "check": "Clean rig strap wraps snug at shoulder; square cutout left of button tab and extraneous strap behind right flap/rim completely removed."
+  },
+  {
+    "n": 2,
+    "id": "satchel_bulge_front_v2",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_bulge_front_v2.png",
+    "check": "Clean rig strap wraps snug at shoulder (hook removed); top-right flap remnant cut cleanly; cool-grey crease warmed to match pouch interior."
+  },
+  {
+    "n": 3,
+    "id": "satchel_check_v2",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_check_v2.png",
+    "check": "Clean rig strap wraps snug at shoulder (hook removed); brown stitched remnant above half-open flap cut cleanly along flap outline."
+  },
+  {
+    "n": 4,
+    "id": "satchel_flap_open_back_v2",
+    "file": "world-kit/characters/dippa/satchel_states/parts/satchel_flap_open_back_v2.png",
+    "check": "Clean inner flap underside on exact 316\u00d7371 canvas aligned with satchel_open_front_v2 (z = -1) at exact Rive rig transform."
+  },
+  {
+    "n": 5,
+    "id": "fit_preview_v2",
+    "file": "world-kit/characters/dippa/satchel_states/fit_preview_v2.png",
+    "check": "Exact Rive rig transform side-by-side (closed rig vs all 4 v2 states); verify snug shoulder wrap and zero strap jump."
+  }
+]
