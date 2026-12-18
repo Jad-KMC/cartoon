@@ -1,0 +1,89 @@
+{
+  "episodeNumber": 0,
+  "title": "Probe A14: Dippa copies Dozlo's walk with a 600 ms delay",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "path_copy_trail",
+      "title": "A14: Dippa copies Dozlo's walk along the trail 600 ms behind",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 14,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 420,
+            "y": 644,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          },
+          {
+            "sec": 0.5,
+            "x": 420,
+            "y": 644,
+            "scale": 0.8,
+            "locomotion": "walk_calm"
+          },
+          {
+            "sec": 2,
+            "x": 555,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "walk_calm"
+          },
+          {
+            "sec": 3.5,
+            "x": 690,
+            "y": 644,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 290,
+            "y": 656,
+            "scale": 0.8,
+            "flipX": true,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": [
+        {
+          "id": "k.walk",
+          "actor": "koala",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 3000,
+          "action": "walk"
+        },
+        {
+          "id": "d.follow",
+          "actor": "duck",
+          "start": {
+            "atMs": 1100
+          },
+          "durationMs": 3000,
+          "action": "walk",
+          "path": {
+            "copyOf": "k.walk",
+            "delayMs": 600,
+            "offset": {
+              "x": -130,
+              "y": 12
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

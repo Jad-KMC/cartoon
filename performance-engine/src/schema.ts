@@ -8,12 +8,13 @@
 
 import {CONTRACT, Contract, Mode, capability, meets} from './contract';
 import {Diagnostic} from './diagnostics';
+import {checkPathOverlaps, resolvePathCopies} from './path-copy';
 import {ACTORS, ActorId, PerformanceScene} from './types';
 
 export const PERFORMANCE_VERSION = 1;
 
-export type Action = 'look_at' | 'hold_focus' | 'blink' | 'react' | 'gesture' | 'reach' | 'give' | 'draw_stroke';
-export const ACTIONS: readonly Action[] = ['look_at', 'hold_focus', 'blink', 'react', 'gesture', 'reach', 'give', 'draw_stroke'];
+export type Action = 'look_at' | 'hold_focus' | 'blink' | 'react' | 'gesture' | 'reach' | 'give' | 'draw_stroke' | 'walk';
+export const ACTIONS: readonly Action[] = ['look_at', 'hold_focus', 'blink', 'react', 'gesture', 'reach', 'give', 'draw_stroke', 'walk'];
 
 export type TargetMode = 'snapshot' | 'track';
 export type Target =
@@ -41,6 +42,13 @@ export interface Support {
 /** A give from the world: `pickup` is where the prop lies when the giver lifts it; `setDown` (optional) is where the recipient puts it back. Without it the recipient keeps the prop. */
 export interface SupportedTransfer {pickup: Support; setDown?: Support}
 
+/** A14: a walk performance may copy another walk's placement curve, delayed by delayMs plus an optional world-px offset. */
+export interface PathCopy {
+  copyOf: string;
+  delayMs: number;
+  offset?: {x?: number; y?: number};
+}
+
 export interface Performance {
   support?: SupportedTransfer;
   id: string;
@@ -56,6 +64,8 @@ export interface Performance {
   to?: ActorId;
   /** give only: absolute ms where the recipient starts approaching the donor's grip (default: the give's start). */
   approachStartMs?: number;
+  /** walk only (A14): copy another walk's placement curve delayed by delayMs plus optional offset. */
+  path?: PathCopy;
   overrides?: Override[];
 }
 
@@ -98,6 +108,7 @@ const IMPLIED: Record<Action, (p: Performance) => string[]> = {
   reach: p => p.side ? ['reach' + p.side + 'X', 'reach' + p.side + 'Y', 'reach' + p.side + 'Weight'] : [],
   give: p => p.side ? ['reach' + p.side + 'X', 'reach' + p.side + 'Y', 'reach' + p.side + 'Weight'] : [],
   draw_stroke: () => ['reachRX', 'reachRY', 'reachRWeight', 'gazeX', 'gazeY'],
+  walk: () => [],
 };
 const NEEDS_TARGET: Action[] = ['look_at', 'hold_focus', 'reach'];
 const MAX_MS = 60 * 60 * 1000;
@@ -105,7 +116,7 @@ const MAX_MS = 60 * 60 * 1000;
 const FIELDS = {
   scene: ['performanceVersion', 'seed', 'markers', 'propOwners', 'performances'],
   marker: ['id', 'atMs'],
-  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'support', 'overrides'],
+  performance: ['id', 'actor', 'start', 'durationMs', 'action', 'target', 'emotion', 'intensity', 'side', 'prop', 'to', 'approachStartMs', 'support', 'path', 'overrides'],
   override: ['channel', 'value', 'easeInMs', 'easeOutMs'],
   target: {point: ['kind', 'x', 'y', 'mode'], actor: ['kind', 'id', 'anchor', 'mode'], prop: ['kind', 'id', 'socket', 'mode'], viewer: ['kind'], path: ['kind', 'keys'], fx: ['kind', 'id']},
 };
@@ -168,6 +179,7 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
       err({code: 'E_OUT_OF_SHOT', event: m.id, timeMs: m.atMs, field: 'atMs', message: `Marker is after the scene ends (${durationMs} ms).`});
   }
   for (const p of perfs) claim(p.id, 'event');
+  const perfById = new Map(perfs.map(p => [p.id, p]));
 
   const actorsInScene = ACTORS.filter(a => scene.characters?.[a]?.length);
   const props = new Set((scene.props ?? []).map(p => p.id));
@@ -264,6 +276,43 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
     } else if (p.support !== undefined || p.prop !== undefined || p.to !== undefined || p.approachStartMs !== undefined)
       err({...at, code: 'E_UNKNOWN_FIELD', field: p.prop !== undefined ? 'prop' : p.to !== undefined ? 'to' : 'approachStartMs', message: 'prop, to and approachStartMs belong to give only.'});
 
+    // Path copy (A14): walk only.
+    if (p.path !== undefined) {
+      if (p.action !== 'walk') {
+        err({...at, code: 'E_PATH_COPY', field: 'path', message: `path copy is only allowed on walk performances (got "${p.action}").`, fix: 'Set action to "walk" or remove path.'});
+      } else if (typeof p.path !== 'object' || p.path === null || Array.isArray(p.path)) {
+        err({...at, code: 'E_PATH_COPY', field: 'path', message: 'path must be an object {copyOf, delayMs, offset?}.', fix: 'Provide {copyOf: "<walk id>", delayMs: <ms>}.'});
+      } else {
+        extra(p.path, ['copyOf', 'delayMs', 'offset'], at);
+        if (typeof p.path.copyOf !== 'string' || !p.path.copyOf) {
+          err({...at, code: 'E_PATH_COPY', field: 'path.copyOf', message: 'path.copyOf must name a walk performance id.', fix: 'Set path.copyOf to the id of a walk performance in this scene.'});
+        } else if (p.path.copyOf === p.id) {
+          err({...at, code: 'E_PATH_COPY', field: 'path.copyOf', message: 'A walk performance cannot copy its own path.', fix: 'Point path.copyOf at another walk performance id.'});
+        } else {
+          const leader = perfById.get(p.path.copyOf);
+          if (!leader) {
+            err({...at, code: 'E_PATH_COPY', field: 'path.copyOf', message: `path.copyOf names "${p.path.copyOf}", which is not a performance in this scene.`, fix: 'Use the id of a walk performance in scene.performances.'});
+          } else if (leader.action !== 'walk') {
+            err({...at, code: 'E_PATH_COPY', field: 'path.copyOf', message: `path.copyOf names "${p.path.copyOf}", which is a "${leader.action}" performance, not a walk.`, fix: 'Copy a performance whose action is "walk".'});
+          }
+        }
+        if (typeof p.path.delayMs !== 'number' || !Number.isFinite(p.path.delayMs) || !Number.isInteger(p.path.delayMs) || p.path.delayMs < 0 || p.path.delayMs > MAX_MS) {
+          err({...at, code: 'E_PATH_COPY', field: 'path.delayMs', message: 'path.delayMs must be an integer number of milliseconds >= 0.', fix: 'Set path.delayMs to a non-negative integer (for example 600).'});
+        }
+        if (p.path.offset !== undefined) {
+          if (typeof p.path.offset !== 'object' || p.path.offset === null || Array.isArray(p.path.offset)) {
+            err({...at, code: 'E_PATH_COPY', field: 'path.offset', message: 'path.offset must be an object {x?, y?}.', fix: 'Provide finite pixel offsets, e.g. {x: -130, y: 0}.'});
+          } else {
+            extra(p.path.offset, ['x', 'y'], at);
+            if (p.path.offset.x !== undefined && (typeof p.path.offset.x !== 'number' || !Number.isFinite(p.path.offset.x)))
+              err({...at, code: 'E_PATH_COPY', field: 'path.offset.x', message: 'path.offset.x must be a finite number (world pixels).', fix: 'Use a finite number for path.offset.x.'});
+            if (p.path.offset.y !== undefined && (typeof p.path.offset.y !== 'number' || !Number.isFinite(p.path.offset.y)))
+              err({...at, code: 'E_PATH_COPY', field: 'path.offset.y', message: 'path.offset.y must be a finite number (world pixels).', fix: 'Use a finite number for path.offset.y.'});
+          }
+        }
+      }
+    }
+
     // Emotion presets.
     if (p.emotion !== undefined && actorsInScene.includes(p.actor)) {
       const preset = contract.emotionPresets[p.actor]?.[p.emotion];
@@ -297,6 +346,25 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
         if (cap && !meets(cap.status, mode))
           err({...at, code: 'E_UNSUPPORTED', field: ch, message: `${ch} is ${cap.status} on ${p.actor}; ${mode} mode needs ${mode === 'production' ? 'verified' : 'wired'}.`, fix: cap.evidence ?? cap.calibration ?? 'Needs native evidence on the rig.'});
       }
+    }
+  }
+  // Reject cycles in path.copyOf chains.
+  for (const p of perfs) {
+    if (p.action !== 'walk' || !p.path?.copyOf) continue;
+    const seen = new Set<string>([p.id]);
+    const chain = [p.id];
+    let cur: string | undefined = p.path.copyOf;
+    while (cur) {
+      if (seen.has(cur)) {
+        err({event: p.id, actor: p.actor, code: 'E_PATH_COPY', field: 'path.copyOf',
+          message: `path.copyOf references form a cycle: ${[...chain, cur].join(' -> ')}.`,
+          fix: 'Have the follower copy an independent walk performance.'});
+        break;
+      }
+      seen.add(cur);
+      chain.push(cur);
+      const next = perfById.get(cur);
+      cur = next?.action === 'walk' ? next.path?.copyOf : undefined;
     }
   }
   if (out.some(d => d.code.startsWith('E_'))) return {diagnostics: out};
@@ -387,6 +455,25 @@ export function validate(scene: PerformanceScene, opts: ValidateOptions = {}): {
     }
     owners.set(g.prop!, g.support ? null : g.to!);
     handoffs.push({...(g.support ? {support:g.support} : {}), prop: g.prop!, from: g.actor, to: g.to!, approachStartMs: g.approachStartMs ?? g.startMs, contactMs: g.startMs, transferMs: g.endMs, event: g.id});
+  }
+
+  // Path copy: reject overlapping copied walks on the same actor, and warn if a follower overlaps its leader.
+  const copyWalks = events.filter(e => e.action === 'walk' && e.path);
+  if (copyWalks.length) {
+    for (const actor of actorsInScene) {
+      const list = copyWalks.filter(e => e.actor === actor).sort((a, b) => a.startMs - b.startMs || a.id.localeCompare(b.id));
+      for (let i = 1; i < list.length; i++) {
+        const a = list[i - 1], b = list[i];
+        if (b.startMs < a.endMs)
+          err({event: b.id, actor, timeMs: b.startMs, code: 'E_PATH_COPY', field: 'path',
+            message: `"${a.id}" and "${b.id}" both copy a walk path for ${actor} between ${b.startMs} and ${Math.min(a.endMs, b.endMs)} ms.`,
+            fix: 'Separate the two copied walks in time so only one is active at once.'});
+      }
+    }
+    if (!out.some(d => d.code.startsWith('E_'))) {
+      const resolvedKeys = resolvePathCopies(scene, events);
+      out.push(...checkPathOverlaps(scene, events, resolvedKeys));
+    }
   }
 
   if (out.some(d => d.code.startsWith('E_'))) return {diagnostics: dedupe(out)};

@@ -10,5 +10,6 @@ export * from './mock';
 export * from './random';
 export * from './persona';
 export * from './mixer';
+export {PATH_OVERLAP_PX_AT_SCALE_1, checkPathOverlaps, resolvePathCopies} from './path-copy';
 export * from './props';
 export * from './reach';
