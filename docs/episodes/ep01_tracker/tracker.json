@@ -1654,11 +1654,11 @@
         12,
         13
       ],
-      "where": "gemini/ep01-world-kit-dippa-views · world-kit/characters/dippa/{seated_34,satchel_states,acc_34R,rear_34,front,side}/",
-      "next": "Todd reviews Dippa acc_34R, rear_34, front, and side views; satchel_states review still pending; next is Brief 2 Step 5 (ART-DOZLO-VIEWS).",
-      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png. Brief 2 Step 4 delivered: acc_34R, rear_34, front, and side sets with parts, parts.json, and fit previews.",
+      "where": "gemini/ep01-world-kit-cp0-satchel-review · world-kit/characters/dippa/{seated_34,satchel_states,acc_34R,rear_34,front,side}/ · world-kit/review/CP0/",
+      "next": "Todd reviews CP0 (satchel_states) via world-kit/review/CP0/review.png and gives pass/redo list before CP1 starts.",
+      "notes": "Art only; Astra rigs it afterwards. Feeds P1-SIT (Dippa seat), P3-OPP34, P3-REAR34, P3-FRONT, P3-SIDE, P2-P-SATCHEL. Phase 1 seated_34 sketch_v1 delivered (bare yellow fluff, rust-red knit bandana, tan satchel beside her). Phase 1b sketch_v2 delivered at exact 3/4 left-facing angle matching head_blank_34.png and torso_naked_34.png; fit_preview.png restored to assembly placeholder (not a copy of sketch). Brief 2 Step 1 delivered: final seated_34 cut-out parts (torso_seated_34, leg_seated_far/near, foot_seated_far/near, satchel_ground), updated parts.json pivots, fit_preview.png (3/4), and fit_preview_front_bill.png (approved frontal bill). Brief 2 Step 3 delivered: satchel_states (satchel_open_front, satchel_bulge_front, satchel_check, satchel_flap_open_back) on exact 316x371 rig satchel_front.png canvas + 5-panel fit_preview.png. Brief 2 Step 4 delivered: acc_34R, rear_34, front, and side sets with parts, parts.json, and fit previews. CP0 review sheet (world-kit/review/CP0/review.png + review.json) added for satchel_states sign-off.",
       "owner": "Gemini",
-      "updated": "2026-12-17",
+      "updated": "2026-12-18",
       "lead": "Gemini"
     },
     {
@@ -2848,6 +2848,12 @@
       "who": "Astra · astra/probe-round Todd review",
       "did": "Recorded Todd’s move review verdicts for the 32 reviewed moves: 20 PASS / 12 FAIL. Marked 13 approved existing D-/P- moves done, kept 7 broader items partial/built with approval and technical follow-ups retained, and blocked the 12 failed moves.",
       "next": "Todd films reference videos for the 12 failed items (13 demonstrations including two separate giggle videos). Astra/Claude: technical follow-ups. Dashboard refresh needed."
+    },
+    {
+      "date": "2026-12-18",
+      "who": "Gemini",
+      "did": "Added 0-credit CP0 review sheet (world-kit/review/CP0/review.png + review.json) for Dippa satchel_states.",
+      "next": "Todd reviews CP0 (satchel_states) and returns pass/redo list before CP1 starts."
     }
   ]
 }
