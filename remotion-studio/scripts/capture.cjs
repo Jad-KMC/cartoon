@@ -71,11 +71,11 @@ function validateFrame(file) {
 // goal (REACH_TOLERANCE_PX), or a round stops improving (the goal is out of reach: stage closer).
 // What it learns is saved in performance-engine/contract/reach-calibration.json for every later plan.
 const MAX_REACH_ROUNDS = 4;
-function solveScene(script, scene, mode, hz, grip, solve, captureFn = captureScene) {
+function solveScene(script, scene, mode, hz, grip, solve, captureFn = captureScene, timing = 'legacy') {
   let cal = reachSolve.readCal();
   let prev;
   for (let round = 1; ; round++) {
-    const m = planScene(scene, script.fps, hz, mode, cal);
+    const m = planScene(scene, script.fps, hz, mode, cal, timing);
     const e = checkManifest(m); if (e.length) throw Error(m.scene+': '+e.join('; '));
     const records = captureFn(scene, m, grip);
     if (!solve || !m.reachGoals) return;
@@ -100,7 +100,12 @@ function solveScene(script, scene, mode, hz, grip, solve, captureFn = captureSce
   }
 }
 
-function render(script, {mode='production',nativeGrip=false,solve=true} = {}) {
+// timing 'packet' (Astra section 7): one capturePacket write per sample keeps the native clock on
+// scene time (legacy writes cost a tick each, so timed rig motion ran fast). Opt-in until Astra's
+// native QA passes; it needs scripts/packet/attach.cjs from the section 7 prototype.
+function render(script, {mode='production',nativeGrip=false,solve=true,timing='legacy'} = {}) {
+  if (!['legacy','packet'].includes(timing)) throw Error('--timing must be legacy or packet');
+  if (timing === 'packet' && nativeGrip) throw Error('--native-grip uses its own legacy streams; capture it without --timing=packet');
   const hz = script.steppedCharacterFps ?? 12;
   if (!(hz>0 && hz<=script.fps)) throw Error('Invalid capture rate');
   if (!Number.isInteger(script.fps) || !script.scenes.length ||
@@ -114,8 +119,8 @@ function render(script, {mode='production',nativeGrip=false,solve=true} = {}) {
     return;
   }
   // Plan every scene first so a plan error stops before any capture.
-  script.scenes.forEach(scene=>planScene(scene,script.fps,hz,mode,reachSolve.readCal()));
-  script.scenes.forEach(scene=>solveScene(script,scene,mode,hz,null,solve));
+  script.scenes.forEach(scene=>planScene(scene,script.fps,hz,mode,reachSolve.readCal(),timing));
+  script.scenes.forEach(scene=>solveScene(script,scene,mode,hz,null,solve,captureScene,timing));
 }
 
 function captureScene(scene, m, grip=null) {
@@ -133,7 +138,8 @@ function captureScene(scene, m, grip=null) {
       const work = path.join(cwd,'.pass-'+pass.id.replace('#','.'));
       fs.mkdirSync(actorDir,{recursive:true});
       fs.mkdirSync(work);
-      capture(project,work,m.actors[id].commands[pass.id],owner ? id : undefined);
+      capture(project,work,m.actors[id].commands[pass.id],owner ? id : undefined,
+        m.timing?.mode === 'packet' ? {seed:m.actors[id].packetSeed} : undefined);
       const own = m.actors[id].samples.filter(s=>s.pass===pass.id);
       for (const s of own) validateFrame(path.join(work,s.file));
       let held;
@@ -177,6 +183,7 @@ function captureScene(scene, m, grip=null) {
 if (require.main === module) {
   const mode = (process.argv.find(a=>a.startsWith('--mode='))??'--mode=production').slice(7);
   if (!['probe','production'].includes(mode)) throw Error('--mode must be probe or production');
-  render(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),{mode,nativeGrip:process.argv.includes('--native-grip'),solve:!process.argv.includes('--no-reach-solve')});
+  const timing = (process.argv.find(a=>a.startsWith('--timing='))??'--timing=legacy').slice(9);
+  render(JSON.parse(fs.readFileSync(process.argv[2],'utf8')),{mode,timing,nativeGrip:process.argv.includes('--native-grip'),solve:!process.argv.includes('--no-reach-solve')});
 }
 module.exports = {render,captureScene,solveScene,preflight,commands,validateFrame};

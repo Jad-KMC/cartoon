@@ -1,8 +1,8 @@
 {
  "inventoryVersion": 1,
  "rig": "koala",
- "revision": "1d243f46c0ae27eaab70a098c934aa49a407fb1a",
- "source": "1d243f46c0ae27eaab70a098c934aa49a407fb1a:rive-projects/koala/scene.rml",
+ "revision": "f888e5aece867dd99c0faa8cd0a68da54f47bc3d",
+ "source": "f888e5aece867dd99c0faa8cd0a68da54f47bc3d:rive-projects/koala/scene.rml",
  "artboard": {
   "name": "KoalaRig",
   "width": 720,
@@ -59,6 +59,30 @@
    },
    "transitionMs": [
     120
+   ]
+  },
+  "earL": {
+   "property": "0:91",
+   "type": "number",
+   "default": 0.0,
+   "layer": "EarSurface",
+   "values": {
+    "0": "earSurface_1"
+   },
+   "transitionMs": [
+    0
+   ]
+  },
+  "earR": {
+   "property": "0:90",
+   "type": "number",
+   "default": 0.0,
+   "layer": "EarSurface",
+   "values": {
+    "0": "earSurface_1"
+   },
+   "transitionMs": [
+    0
    ]
   },
   "emotionState": {
@@ -527,6 +551,18 @@
    "propertyKey": 636,
    "meaning": "viewModelNumber",
    "on": "breath"
+  },
+  {
+   "property": "earR",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "earR"
+  },
+  {
+   "property": "earL",
+   "propertyKey": 636,
+   "meaning": "viewModelNumber",
+   "on": "earL"
   }
  ],
  "animations": [
@@ -1596,6 +1632,83 @@
     ],
     "worriednear": [
      "x"
+    ]
+   }
+  },
+  {
+   "name": "earL_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "34_earLHinge": [
+     "rotation"
+    ],
+    "front_earLHinge": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "earL_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "34_earLHinge": [
+     "rotation"
+    ],
+    "front_earLHinge": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "earR_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "34_earRHinge": [
+     "rotation"
+    ],
+    "front_earRHinge": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "earR_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "34_earRHinge": [
+     "rotation"
+    ],
+    "front_earRHinge": [
+     "rotation"
+    ]
+   }
+  },
+  {
+   "name": "earSurface_0",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {}
+  },
+  {
+   "name": "earSurface_1",
+   "fps": 60,
+   "frames": 1,
+   "loop": "oneShot",
+   "keys": {
+    "DrawnSurfaces": [
+     "opacity"
+    ],
+    "KoalaHeadBlank": [
+     "opacity"
     ]
    }
   },
@@ -3952,6 +4065,7 @@
    "keyedBy": [
     "attentionMode0",
     "attentionMode1",
+    "earSurface_1",
     "frontPlate",
     "rightPlate"
    ]

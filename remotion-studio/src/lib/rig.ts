@@ -51,9 +51,11 @@ export const adapters: Adapters = {bind, phonemeAt: (d, id, sec) => getPhonemeAt
     : lowerDozlo(data, {flipX, view:'three_quarter', swapLid:0})};
 
 const plans = new WeakMap<object, Map<string, FrameManifest>>();
-export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='production', reach?:ReachCalibration): FrameManifest {
+// timing 'packet' (Astra section 7): one capturePacket write per sample, native clock = scene time.
+// Needs the capture fixture (scripts/packet-fixture.cjs); legacy stays the default until Astra's native QA.
+export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='production', reach?:ReachCalibration, timing:'legacy'|'packet'='legacy'): FrameManifest {
   // A calibration passed in (capture's reach solve) is not cached: it changes between iterations.
-  const key = reach ? undefined : [fps, hz, mode].join('|');
+  const key = reach ? undefined : [fps, hz, mode, ...(timing === 'packet' ? [timing] : [])].join('|');
   const byOpts = plans.get(scene) ?? new Map<string, FrameManifest>();
   plans.set(scene, byOpts);
   const hit = key && byOpts.get(key);
@@ -102,7 +104,7 @@ export function planScene(scene:EpisodeScene, fps:number, hz:number, mode:Mode='
       return {...data, calmIdle: data.locomotionState === 0 ? 1 : 0};
     }};
   }
-  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:mixerOptions(scene, reach)});
+  const {manifest, diagnostics} = plan(scene as PerformanceScene, {fps, hz, adapters:sceneAdapters, mode, mixer:mixerOptions(scene, reach), timing});
   if (!manifest) throw Error(diagnostics.filter(isError).map(format).join('\n') || 'Scene ' + scene.id + ' did not plan');
   if (dozlo.usesFront && manifest.route !== 'performance')
     throw Error('Dozlo front view needs the performance route (add performanceVersion and performances) in ' + scene.id);

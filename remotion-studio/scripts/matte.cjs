@@ -5,18 +5,25 @@ const {PNG} = require('pngjs');
 
 // Match the approved speech renderer's untimed Metal warmup. Keep scratch
 // draws private to the capture process, including replays for later passes.
-function nativeBatch(batch) {
-  if (!/^data beakPhoneme=(?:[7-9]|[1-9]\d+)$/m.test(batch)) return batch;
+// Packet streams (Astra section 7) seed the opening beakPhoneme or carry it in a packet instead.
+function nativeBatch(batch, seed) {
+  const packed = [...batch.matchAll(/^data capturePacket=(.*)$/gm)].some(m =>
+    JSON.parse(m[1]).some(([k, v]) => k === 'beakPhoneme' && v >= 7));
+  if (!/^data beakPhoneme=(?:[7-9]|[1-9]\d+)$/m.test(batch) && !(seed?.beakPhoneme >= 7) && !packed) return batch;
   return batch.replace(/^advance 0ms\n/m, line => line + 'screenshot warmup.png\n'.repeat(6));
 }
 
 // Rive 1.14.1 clears the Metal target to opaque #1d1d1d. Render identical
 // commands over two known backgrounds to recover straight RGBA, including shadows.
-function capture(project, dest, batch, owner) {
+// packet = {seed} for the engine's packet timing: replay a capture copy patched by packet-fixture.cjs.
+function capture(project, dest, batch, owner, packet) {
+  const fixture = require('./packet-fixture.cjs');
+  if (fixture.isPacket(batch, packet?.seed) && !packet?.seed) throw Error('Packet commands need the track\'s packetSeed');
   const names = [...batch.matchAll(/^screenshot (.+)$/gm)].map(m=>m[1]);
   if (!names.length || names.some(n=>!/^[-\w]+\.png$/.test(n))) throw Error('Expected local PNG names');
   let source = fs.readFileSync(path.join(project,'scene.rml'),'utf8');
-  if (source.includes('name="waddle_walk"') && /^data locomotionState=1$/m.test(batch)) {
+  // walk-clock worked around the same per-write tick for the walk; packet timing makes it unnecessary.
+  if (!packet && source.includes('name="waddle_walk"') && /^data locomotionState=1$/m.test(batch)) {
     const copy = spawnSync('python3', ['-I', path.join(__dirname, 'walk-clock.py')],
       {input:source, encoding:'utf8', maxBuffer:32*1024*1024});
     if (copy.status !== 0) throw copy.error ?? Error(copy.stderr);
@@ -29,13 +36,18 @@ function capture(project, dest, batch, owner) {
   try {
     fs.cpSync(path.join(project,'assets'),path.join(tmp,'assets'),{recursive:true});
     fs.copyFileSync(path.join(project,'rive.yaml'),path.join(tmp,'rive.yaml'));
-    fs.writeFileSync(path.join(tmp,'frames.txt'),nativeBatch(batch));
+    if (packet) {
+      source = fixture.patchSource(source, packet.seed, batch);
+      fixture.prepareDir(tmp);
+    }
+    fs.writeFileSync(path.join(tmp,'frames.txt'),nativeBatch(batch, packet?.seed));
     function replay(color) {
       const plate = '<Shape x="360" y="360" name="Matte"><Rectangle width="724" height="724"/><Fill><SolidColor colorValue="FF'+color+'"/></Fill></Shape>';
       fs.writeFileSync(path.join(tmp,'scene.rml'),source.replace(shadow,'$&'+plate));
       const run = spawnSync('rive',['.','--commands=frames.txt'],{cwd:tmp,encoding:'utf8',maxBuffer:32*1024*1024});
       if (run.error || run.status !== 0 || /^err /m.test(run.stdout))
         throw run.error ?? Error(run.stderr+'\n'+run.stdout);
+      if (packet) fixture.checkRun(run.stdout, run.stderr);
     }
     for (const color of ['000000','FFFFFF']) {
       replay(color);

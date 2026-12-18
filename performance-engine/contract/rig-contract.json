@@ -11,7 +11,7 @@
   "koala": {
    "rig": "koala",
    "displayName": "Dozlo",
-   "revision": "1d243f46c0ae27eaab70a098c934aa49a407fb1a",
+   "revision": "f888e5aece867dd99c0faa8cd0a68da54f47bc3d",
    "artboard": {
     "width": 720,
     "height": 720
@@ -405,48 +405,50 @@
     {
      "channel": "earL",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "earL",
      "type": "number",
      "neutral": 0,
      "range": [
-      -1,
+      0,
       1
      ],
-     "units": "normalized",
-     "sign": "positive = lift",
+     "units": "normalized lift",
+     "sign": "positive = lift (screen right in the front view)",
      "space": "anatomical left",
      "affects": [],
      "incompatibleActions": [],
      "views": [
-      "three_quarter"
+      "three_quarter",
+      "front"
      ],
      "calibration": null,
-     "evidence": null,
-     "notes": ""
+     "evidence": "Astra section 7 (PR #61, f888e5a): native earL 0:91, independent hinge on the existing ear cutouts, full lift -0.052 rad front, -0.046 rad right three-quarter. E9 clip docs/native/capture-timing/E9.mp4 awaits Todd.",
+     "notes": "E9. Independent 0-1 envelope per ear; ease back to 0 to settle. Wired 1:1 by Claude (overrides); not verified until Todd passes E9."
     },
     {
      "channel": "earR",
      "kind": "continuous",
-     "status": "proposed",
-     "nativeProperty": null,
+     "status": "wired",
+     "nativeProperty": "earR",
      "type": "number",
      "neutral": 0,
      "range": [
-      -1,
+      0,
       1
      ],
-     "units": "normalized",
-     "sign": "positive = lift",
+     "units": "normalized lift",
+     "sign": "positive = lift (screen left in the front view)",
      "space": "anatomical right",
      "affects": [],
      "incompatibleActions": [],
      "views": [
-      "three_quarter"
+      "three_quarter",
+      "front"
      ],
      "calibration": null,
-     "evidence": null,
-     "notes": ""
+     "evidence": "Astra section 7 (PR #61, f888e5a): native earR 0:90, independent hinge on the existing ear cutouts, full lift 0.052 rad front, 0.050 rad right three-quarter. E9 clip docs/native/capture-timing/E9.mp4 awaits Todd.",
+     "notes": "E9. Independent 0-1 envelope per ear; ease back to 0 to settle. Wired 1:1 by Claude (overrides); not verified until Todd passes E9."
     },
     {
      "channel": "reachLX",
