@@ -1,0 +1,78 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P-FACE: Dippa faces: open, giggle, worried, sleepy (satchel)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P-FACE",
+      "title": "Dippa faces: open, giggle, worried, sleepy (satchel)",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 210,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "outfit": "satchel",
+            "emotion": "happy"
+          },
+          {
+            "sec": 1,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "outfit": "satchel",
+            "emotion": "giggle"
+          },
+          {
+            "sec": 2,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "outfit": "satchel",
+            "emotion": "worried"
+          },
+          {
+            "sec": 3,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "outfit": "satchel",
+            "emotion": "sleepy"
+          },
+          {
+            "sec": 4,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "outfit": "satchel",
+            "emotion": "happy"
+          }
+        ]
+      },
+      "performances": []
+    }
+  ]
+}

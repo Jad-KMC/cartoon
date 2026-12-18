@@ -1,0 +1,150 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P1-GRIP: General grip and release (Dippa presents feather, Dozlo takes it)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P1-GRIP",
+      "title": "General grip and release (Dippa presents feather, Dozlo takes it)",
+      "durationSec": 5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 307,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "walk_calm"
+          },
+          {
+            "sec": 1,
+            "x": 720,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "feather",
+          "spritePath": "props/learning_nature/blue_feather.png",
+          "size": [
+            136,
+            174
+          ],
+          "grips": {
+            "koala": [
+              19,
+              146
+            ],
+            "duck": [
+              84,
+              56
+            ]
+          },
+          "keyframes": [
+            {
+              "sec": 0,
+              "x": 650,
+              "y": 465,
+              "scale": 0.85
+            }
+          ]
+        }
+      ],
+      "propOwners": {
+        "feather": "duck"
+      },
+      "performances": [
+        {
+          "id": "d.offer",
+          "actor": "duck",
+          "start": {
+            "atMs": 1100
+          },
+          "durationMs": 2100,
+          "action": "reach",
+          "side": "R",
+          "target": {
+            "kind": "point",
+            "x": 640,
+            "y": 465
+          }
+        },
+        {
+          "id": "d.give",
+          "actor": "duck",
+          "start": {
+            "atMs": 2500
+          },
+          "durationMs": 600,
+          "action": "give",
+          "side": "R",
+          "prop": "feather",
+          "to": "koala",
+          "approachStartMs": 1700
+        },
+        {
+          "id": "k.take",
+          "actor": "koala",
+          "start": {
+            "atMs": 1700
+          },
+          "durationMs": 2600,
+          "action": "reach",
+          "side": "R",
+          "target": {
+            "kind": "prop",
+            "id": "feather",
+            "mode": "track"
+          }
+        },
+        {
+          "id": "k.look",
+          "actor": "koala",
+          "start": {
+            "atMs": 900
+          },
+          "durationMs": 3600,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 640,
+            "y": 465
+          }
+        },
+        {
+          "id": "d.look",
+          "actor": "duck",
+          "start": {
+            "atMs": 500
+          },
+          "durationMs": 3000,
+          "action": "hold_focus",
+          "target": {
+            "kind": "point",
+            "x": 640,
+            "y": 465
+          }
+        }
+      ]
+    }
+  ]
+}

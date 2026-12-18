@@ -1,0 +1,68 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe P1-SIT: Sit down and stand up (Dozlo; Dippa seated rig pending)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "P1-SIT",
+      "title": "Sit down and stand up (Dozlo; Dippa seated rig pending)",
+      "durationSec": 5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 304,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          },
+          {
+            "sec": 0.7,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "sit_down"
+          },
+          {
+            "sec": 1.5,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "seated"
+          },
+          {
+            "sec": 3.4,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "stand_up"
+          },
+          {
+            "sec": 4.2,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": []
+    }
+  ]
+}

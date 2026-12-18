@@ -1,0 +1,73 @@
+{
+  "episodeNumber": 0,
+  "title": "Move probe D-FACE: Dozlo faces: open, laugh, worried, sleepy",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "steppedCharacterFps": 30,
+  "scenes": [
+    {
+      "id": "D-FACE",
+      "title": "Dozlo faces: open, laugh, worried, sleepy",
+      "durationSec": 4.5,
+      "backgroundPath": "backgrounds/bg_woodland_trail_log.jpg",
+      "mixer": true,
+      "performanceVersion": 1,
+      "seed": 110,
+      "characters": {
+        "koala": [
+          {
+            "sec": 0,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "emotion": "happy"
+          },
+          {
+            "sec": 1,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "emotion": "giggle"
+          },
+          {
+            "sec": 2,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "emotion": "worried"
+          },
+          {
+            "sec": 3,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "emotion": "sleepy"
+          },
+          {
+            "sec": 4,
+            "x": 486,
+            "y": 640,
+            "scale": 0.8,
+            "locomotion": "idle_stand",
+            "emotion": "happy"
+          }
+        ],
+        "duck": [
+          {
+            "sec": 0,
+            "x": 810,
+            "y": 650,
+            "scale": 0.8,
+            "locomotion": "idle_stand"
+          }
+        ]
+      },
+      "performances": []
+    }
+  ]
+}

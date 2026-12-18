@@ -11,6 +11,8 @@
     "render:eng-test": "remotion render src/index.ts EngTest out/eng_test.mp4 --codec=h264 --crf=18",
     "capture:eng-test": "npm run build:rig && node scripts/capture.cjs src/episodes/eng_test.json --mode=probe",
     "plan:eng-test": "npm run build:rig && node scripts/eng-test/plan-check.cjs",
+    "plan:moves": "npm run build:rig && node scripts/moves/plan-all.cjs",
+    "render:moves": "remotion render src/index.ts MoveReel out/move_reel.mp4 --codec=h264 --crf=18",
     "render:ep01": "remotion render src/index.ts Episode01Woods out/ep01_woods_colors.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit",
     "lipsync": "bash scripts/generate_lipsync.sh",
