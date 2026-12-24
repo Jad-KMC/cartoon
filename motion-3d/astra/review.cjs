@@ -1,0 +1,67 @@
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright')
+const dir=path.resolve(__dirname,'..'),out=path.join(__dirname,'local')
+fs.mkdirSync(out,{recursive:true})
+async function main(){
+ const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--ignore-gpu-blocklist','--use-angle=metal','--enable-unsafe-swiftshader']})
+ const page=await browser.newPage()
+ page.on('console',m=>{if(m.text().startsWith('QA'))console.log(m.text())})
+ page.on('pageerror',e=>console.error(e))
+ const sources=['models/dozlo.js','models/dozlo-moves.js','models/dippa-art.js','models/dippa.js','props.js','stage.js',...fs.readdirSync(dir+'/moves/astra').filter(f=>f.endsWith('.js')).sort().map(f=>'moves/astra/'+f)]
+ await page.route('**/*',r=>{
+  const name=new URL(r.request().url()).pathname.slice(1)
+  if(!name)return r.fulfill({contentType:'text/html',body:'<canvas id=c></canvas>'+sources.map(x=>'<script src="/'+x+'"></script>').join('')})
+  if(!sources.includes(name)&&name!=='models/three.module.min.js')return r.abort()
+  return r.fulfill({contentType:'text/javascript',path:dir+'/'+name})
+ })
+ await page.goto('http://localhost/')
+ await page.evaluate(async()=>{window.st=await makeStage(await import('/models/three.module.min.js'),c,{capture:true,ratio:1});st.size(512,288)})
+ if(process.argv[2]==='probe')console.log(await page.evaluate(()=>{
+ const k=st.kit,r=k.duck.userData.rig,v=o=>o.getWorldPosition(k.V()).toArray(),s=k.duck.userData.satchel
+ st.draw({pose:()=>({p:{},d:{}})},0)
+ return {S:k.S,hip:v(r.hip),wing:v(r.wing[-1]),rest:r.wingRest[-1].clone().multiplyScalar(k.S).toArray(),tip:k.dippaTip(-1).toArray(),hold:v(k.dippaHold(-1)),bill:k.dippaBill().toArray(),head:k.dippaHead().toArray(),grip:k.dozloGrip(1).toArray(),skull:k.dozloHead().toArray(),bag:v(s.inside),held:s.held.position.toArray()}
+ }))
+ const {execFileSync}=require('child_process')
+ const ff=(...a)=>execFileSync(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y',...a],{maxBuffer:64000000})
+ const ids=await page.evaluate(()=>MOVES.map(m=>m.id))
+ for(const id of process.argv.slice(2).flatMap(s=>s==='all'?ids:s.split(','))){
+  if(id==='probe')continue
+  if(!ids.includes(id))throw Error(id)
+  const base=path.join(out,id),fps=24
+  const dur=await page.evaluate(id=>{window.move=MOVES.find(m=>m.id===id);return move.dur},id)
+  const frames=Math.round(fps*dur)
+  const render=async (count,view)=>Buffer.from((await page.evaluate(async([count,view,dur])=>{
+    const data=[]
+    for(let i=0;i<count;i++){
+     let t=view?(i+.5)*dur/count:i/24
+     st.draw(move,t,view)
+     if(!view&&move.id.match(/^P[34][dp]/)&&[45,46,47,59,60,61].includes(i)){
+      const k=st.kit,p=Astra.hand(k,move.who),o=k.root.children[0].position
+      console.log('QA',i,o.distanceTo(k.V(...p)).toFixed(4),o.toArray().map(x=>x.toFixed(3)).join(','))
+     }
+     data.push(c.toDataURL('image/jpeg',.94).split(',')[1])
+    }
+    return data
+   },[count,view,dur])).map(x=>Buffer.from(x,"base64")).reduce((a,b)=>Buffer.concat([a,b])))
+  const sheets=[]
+  for(const view of [{yaw:0},{yaw:70,pitch:5,zoom:1.3}]){
+   sheets.push(await render(6,view))
+  }
+  const pipe=(data,...a)=>execFileSync(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','mjpeg','-r','24','-i','pipe:0',...a],{input:data})
+  pipe(Buffer.concat(sheets),'-vf','scale=160:90,tile=6x2','-frames:v','1','-q:v','2',base+'-views.jpg')
+  const film=await render(frames,null)
+  pipe(film,'-c:v','libx264','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',base+'.mp4')
+  // Decode the complete movie in order. Collect a timing strip and flag discontinuities.
+  const w=160,h=90,n=w*h,raw=ff('-i',base+'.mp4','-vf','scale=160:90','-pix_fmt','gray','-f','rawvideo','-')
+  if(raw.length!==frames*n)throw Error('short playback')
+  let peak=0,at=0
+  for(let i=n;i<raw.length;i+=n){
+   let d=0
+   for(let j=i;j<i+n;j++)d+=Math.abs(raw[j]-raw[j-n])
+   if(d>peak){peak=d;at=i/n/fps}
+  }
+  ff('-i',base+'.mp4','-vf','fps='+12/dur+',scale=160:90,tile=6x2','-frames:v','1','-q:v','2',base+'-film.jpg')
+  console.log(id,frames,'peak',Math.round(peak/n*100)/100,'at',at.toFixed(2))
+ }
+ await browser.close()
+}
+main().catch(e=>{console.error(e);process.exit(1)})
