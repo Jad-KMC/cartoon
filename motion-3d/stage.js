@@ -24,7 +24,7 @@ const duck=await buildDippa(T,opt.art??ART,{jointed:true}),koala=await buildDozl
 const r=duck.userData.rig,S=1.1856/duck.userData.height,SZ=1.552/6.464,za=koala.userData.rig.arms,GROUND=koala.userData.rig.GROUND
 duck.scale.setScalar(S);koala.scale.setScalar(SZ);scene.add(duck,koala);for(const g of [duck,koala])g.traverse(o=>{o.frustumCulled=false})
 for(const g of [r.hip,r.head,r.tail,r.scarf,r.bag,r.crown,r.jaw,r.wing[1],r.wing[-1],r.legs[1].foot,r.legs[-1].foot])g.rotation.order='YXZ'
-const headY=r.head.position.y,HELD={p:duck.userData.satchel.held.position.clone(),q:duck.userData.satchel.held.quaternion.clone()},bagHome=duck.userData.satchel.group.parent
+const headY=r.head.position.y,WING0={1:r.wing[1].position.clone(),[-1]:r.wing[-1].position.clone()},HELD={p:duck.userData.satchel.held.position.clone(),q:duck.userData.satchel.held.quaternion.clone()},bagHome=duck.userData.satchel.group.parent
 const blob=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,6,64,64,63);g.addColorStop(0,'rgba(70,50,14,.5)');g.addColorStop(.55,'rgba(70,50,14,.24)');g.addColorStop(1,'rgba(70,50,14,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new T.CanvasTexture(c)
  return ()=>{const o=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));o.rotation.order='YXZ';o.rotation.x=-PI/2;o.renderOrder=6;scene.add(o);return o}})()
 const shP=[blob(),blob(),blob()],shD=[blob(),blob(),blob()]
@@ -96,6 +96,8 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
  for(const [s,h,w] of [[1,p.handL,p.wL],[-1,p.handR,p.wR]]){const g=w.grip,m=g&&mountOf('p',g.m),c=g?(g.close??g.k??1):0;Object.assign(duck.userData.hands[s],{open:0,close:0,point:0},g?{open:m.open*c,close:m.close*c,point:(m.point??0)*c}:null,h)}
  // wings: ab = out to the side, fwd = forward, tw = twist (radians). reach = a world point for the wing tip, k = how much
  for(const [s,w] of [[1,p.wL],[-1,p.wR]]){const W=r.wing[s];W.quaternion.setFromEuler(E.set(-(w.fwd??0),(w.tw??0)*s,s*((w.ab??.05)+.02*br*.5+cl(-v*.06,-.05,.55)),'YXZ'));W.scale.setScalar(1)
+  // sh=[out,up,forward] (world units): the shoulder slides with a raised wing, so its root stays inside the body and it needn't stretch
+  W.position.copy(WING0[s]);if(w.sh){const q=w.grip?.k??1;W.position.add(V(w.sh[0]*s,w.sh[1],w.sh[2]).multiplyScalar(q/S))}
   // what reaches is the point between the thumb feather and the wing tips (or the very tip, with tip:true). The wing then turns about its own length
   // so its broad side faces `face` (body space), never its thin edge.
   if(w.reach&&(w.k??1)>0){const k=w.k??1,Q=W.quaternion.clone(),rest=r.wingRest[s];let pt;if(w.tip)pt=rest.clone().multiplyScalar(.95);else{duck.userData.setFace(camW,{});duck.updateMatrixWorld(true);pt=W.worldToLocal(duck.userData.hands[s].hold.getWorldPosition(V()))}

@@ -65,24 +65,24 @@ const $=i=>document.getElementById(i),D=window.PAGE,mem={get(k){try{return JSON.
 const notes=mem.get('ep1moves')||{};let db=null,cur=null,ST=null,byId={},t=0,playing=true,speed=1,view={yaw:0,pitch:0,zoom:1},dirty=true,last=0,hold=0
 const GROUP={A:'Walking, stepping and hopping',B:'Bodies, and the two together',H:'Looks',E:'Faces',P:'Hands, wings and props'},base=id=>id.split('-')[0]
 const items=D.moves
-// A move made again after a note gets a fresh verdict of its own; the first note stays as it was and is shown beside it.
-const R2=new Set(items.filter(m=>m.round===2).map(m=>m.id)),key=id=>R2.has(id)?id+'~2':id,path=k=>k.endsWith('~2')?'round2/'+k.slice(0,-2):'critique/'+k,N=id=>notes[key(id)]||{},verdict=m=>m.later?'later':N(m.id).r||''
+// Each time a move is made again it gets a fresh verdict in a collection of its own (critique, round2, round3...); earlier notes stay as they were and the last one is shown beside it.
+const RN=Object.fromEntries(items.map(m=>[m.id,m.round||1])),LAST=Math.max(...items.map(m=>m.round||1)),isNew=m=>LAST>1&&m.round===LAST,R2=new Set(items.filter(isNew).map(m=>m.id)),keyOf=(id,r)=>r>1?id+'~'+r:id,key=id=>keyOf(id,RN[id]),path=k=>{const [id,r]=k.split('~');return (r?'round'+r:'critique')+'/'+id},N=id=>notes[key(id)]||{},verdict=m=>m.later?'later':N(m.id).r||''
 for(let i=1;i<=13;i++)$('fScene').add(new Option('Scene '+i,i))
 // ---------- list ----------
 const list=$('list'),rows={};let g=''
 for(const m of items){const k=m.id[0];if(k!==g){g=k;const h=document.createElement('h3');h.textContent=GROUP[k];h.dataset.g=k;list.append(h)}
  const b=document.createElement('button');b.className='m';b.id='m-'+m.id;const i=document.createElement('i'),s=document.createElement('span'),sm=document.createElement('small'),e=document.createElement('em');i.style.backgroundPosition=-(m.n%12)*96+'px '+-Math.floor(m.n/12)*54+'px';s.textContent=m.title;sm.textContent=m.id+(m.scenes.length?', scene'+(m.scenes.length>1?'s ':' ')+m.scenes.join(', '):'');s.append(sm);b.append(i,s,e);b.onclick=()=>open(m.id,true);list.append(b);rows[m.id]=b}
-const show=m=>{const f=$('fShow').value,s=+$('fScene').value,q=$('find').value.trim().toLowerCase(),n=verdict(m);return(!f||(f==='todo'?!n:f==='again'?m.round===2:f==='fix'||f==='good'||f==='later'?n===f:f==='claude'||f==='astra'?m.list===f:m.who.includes(f)))&&(!s||m.scenes.includes(s))&&(!q||(m.id+' '+m.title).toLowerCase().includes(q))}
-const paint=()=>{let any={};for(const m of items){const v=show(m),n=N(m.id),r=verdict(m),e=rows[m.id].lastChild;rows[m.id].hidden=!v;rows[m.id].style.display=v?'':'none';if(v)any[m.id[0]]=1;e.textContent=r==='good'?'Good':r==='fix'?'Fix':r==='later'?'Later':m.round===2?'New':n.note?'Note':'';e.className=r||(m.round===2?'new':'');rows[m.id].setAttribute('aria-current',m.id===cur)}
+const show=m=>{const f=$('fShow').value,s=+$('fScene').value,q=$('find').value.trim().toLowerCase(),n=verdict(m);return(!f||(f==='todo'?!n:f==='again'?isNew(m):f==='fix'||f==='good'||f==='later'?n===f:f==='claude'||f==='astra'?m.list===f:m.who.includes(f)))&&(!s||m.scenes.includes(s))&&(!q||(m.id+' '+m.title).toLowerCase().includes(q))}
+const paint=()=>{let any={};for(const m of items){const v=show(m),n=N(m.id),r=verdict(m),e=rows[m.id].lastChild;rows[m.id].hidden=!v;rows[m.id].style.display=v?'':'none';if(v)any[m.id[0]]=1;e.textContent=r==='good'?'Good':r==='fix'?'Fix':r==='later'?'Later':isNew(m)?'New':n.note?'Note':'';e.className=r||(isNew(m)?'new':'');rows[m.id].setAttribute('aria-current',m.id===cur)}
  for(const h of list.querySelectorAll('h3'))h.style.display=any[h.dataset.g]?'':'none'
  const c=r=>items.filter(m=>verdict(m)===r).length,good=c('good'),fix=c('fix'),later=c('later');$('count').textContent=good+fix?`${good} good, ${fix} to fix, ${items.length-good-fix-later} to look at, ${later} saved for later`:`${items.length} films covering all ${D.total} moves the episode needs`}
 for(const i of ['fShow','fScene'])$(i).onchange=paint;$('find').oninput=paint
 // ---------- one move ----------
 const open=(id,user)=>{const m=items.find(x=>x.id===id)||items[0];cur=m.id;t=0;hold=0;mem.set('ep1cur',cur);$('title').textContent=m.title;const a=$('about');a.textContent='';const add=(b,x)=>{if(!x)return;const s=document.createElement('b');s.textContent=b;a.append(s,x)}
- add(m.round===2?'What changed: ':m.later?'Saved for later, as you asked. ':'',m.note?m.note+' ':m.later?' ':'');add('In the episode: ',m.used||'');$('gem').hidden=!m.check;$('gem').textContent=m.check?m.check:'';const n=N(cur);old();$('note').value=n.note||'';press(n.r);$('scrub').max=m.dur;setView(0,0);view.zoom=1;playing=true;btn();paint();$('saved').textContent='';dirty=true
+ add(m.round>1?'What changed: ':m.later?'Saved for later, as you asked. ':'',m.note?m.note+' ':m.later?' ':'');add('In the episode: ',m.used||'');$('gem').hidden=!m.check;$('gem').textContent=m.check?m.check:'';const n=N(cur);old();$('note').value=n.note||'';press(n.r);$('scrub').max=m.dur;setView(0,0);view.zoom=1;playing=true;btn();paint();$('saved').textContent='';dirty=true
  if(user){if(innerWidth<=900)scrollTo({top:$('view').offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else rows[cur].scrollIntoView({block:'nearest'})}try{history.replaceState(null,'','#'+cur)}catch{}}
 const press=r=>{for(const b of document.querySelectorAll('#verdict [data-r]'))b.setAttribute('aria-pressed',b.dataset.r===r)}
-const old=()=>{const m=items.find(x=>x.id===cur),n=notes[cur]?.note,on=!!(m?.round===2&&n);$('was').hidden=!on;$('wasnote').textContent=on?n:''}
+const old=()=>{const m=items.find(x=>x.id===cur),n=m?.round>1&&notes[keyOf(cur,m.round-1)]?.note,on=!!n;$('was').hidden=!on;$('wasnote').textContent=on?n:''}
 // ---------- saving: one document per move, one write at a time ----------
 const busy={},again={},timers={},pend=mem.get('ep1pend')||{}
 const push=async id=>{const here=()=>id===key(cur);if(!db){if(here())$('saved').textContent='Saved on this device only';return}if(busy[id]){again[id]=1;return}busy[id]=1;try{const n=notes[id];await db.doc(path(id)).set({id:id.split('~')[0],r:n.r||'',note:n.note||'',at:n.at});if(!again[id]){delete pend[id];mem.set('ep1pend',pend)}if(here())$('saved').textContent='Saved'}catch(e){if(here())$('saved').textContent='Not saved online yet. It is kept on this device; type again to retry.'}busy[id]=0;if(again[id]){again[id]=0;push(id)}}
@@ -93,7 +93,7 @@ $('next').onclick=()=>{const v=items.filter(m=>m.id===cur||show(m)),i=v.findInde
 $('stamp').onclick=()=>{const n=$('note');n.value=(n.value?n.value.replace(/\s*$/,'\n'):'')+'At '+t.toFixed(1)+' s: ';save({note:n.value},700);n.focus();playing=false;btn()}
 window.claude?.use('db').then(d=>{db=d;if(!d){$('saved').textContent='Notes stay on this device until you sign in';return}
  for(const id in pend)if(notes[id])push(id)
- for(const c of ['critique','round2'])d.collection(c).onSnapshot(s=>{for(const x of s.docs){const v=x.data(),id=x.id+(c==='round2'?'~2':'');if(pend[id])continue;notes[id]={r:v.r,note:v.note,at:v.at};if(id===key(cur)&&document.activeElement!==$('note')){$('note').value=v.note||'';press(v.r)}}mem.set('ep1moves',notes);old();paint()},()=>{})}).catch(()=>{})
+ for(let q=1;q<=LAST;q++){const c=q>1?'round'+q:'critique';d.collection(c).onSnapshot(s=>{for(const x of s.docs){const v=x.data(),id=keyOf(x.id,q);if(pend[id])continue;notes[id]={r:v.r,note:v.note,at:v.at};if(id===key(cur)&&document.activeElement!==$('note')){$('note').value=v.note||'';press(v.r)}}mem.set('ep1moves',notes);old();paint()},()=>{})}}).catch(()=>{})
 // ---------- player ----------
 const btn=()=>{$('play').textContent=playing?'Pause':'Play';for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',+b.dataset.s===speed)}
 const setView=(y,p)=>{view.yaw=y;view.pitch=p;dirty=true;for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===y+','+p)}
