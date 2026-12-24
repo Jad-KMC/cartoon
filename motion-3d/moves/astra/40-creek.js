@@ -79,7 +79,7 @@
  },(beat,t,k,b)=>{
   const {center,a}=sail(beat)
   at(b.hull,mix(hand(k,'d'),center,beat.S(2.01,2.17)),[0,a,0])
-  at(b.twig,hand(k,'d',1))
+  at(b.twig,hand(k,'d',1),[-.32*(1-beat.S(2.43,3.49)),.54,.48*(1-beat.S(2.4,3.5))])
   b.ring(t<3.6?t-1.86:t-3.73,t<3.6?-.27:-.13,.491)
  },{e:[-1.15,2.14,3.67],t:[0,.666,.243]})
  move('P25d','Trace the gap between the stones',[6],5.16,k=>{

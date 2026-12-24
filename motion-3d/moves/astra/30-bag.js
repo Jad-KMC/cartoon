@@ -23,7 +23,7 @@
   },({B,S,K,blink})=>{
    const target=K([.61,[-.368,.56,.081]],[1.74,ready],[2.37,cup?ready:add(bagAt,[0,.13,0])],[2.84,ready],[3.37,[-.418,.51,.072]])
    return {p:{bag:bag(),wR:{reach:target,k:1-S(3.27,4.17),face:[-.3,.3,1],max:1.07},handR:{close:.78*(1-S(2.16,2.4)),open:B(2.16,2.42,2.98,3.71)},
-    look:mix(mix([-.36,.56,.22],bagAt,S(.21,.67)),[0,.86,1.6],S(3.56,4.17)),lid:blink(.51,3.75),roll:.047*B(.61,1.47,2.78,3.63)}}
+    look:mix(mix([-.36,.56,.22],bagAt,S(.21,.67)),[0,.86,1.6],S(3.56,4.17)),lid:blink(.51),roll:.047*B(.61,1.47,2.78,3.63)}}
   },({S},t,k,b)=>{
    const a=S(2.37,cup?2.77:2.97)
    at(b.o,mix(hand(k),finish,a*a),[0,0,cup?0:Math.PI*(1-S(.45,1.42))+Math.PI])
@@ -52,13 +52,15 @@
   }
  },{e:[1.26,2.08,2.18],t:[0,.547,.15]})
  const floor=[0,.1,.309]
- move('P21p-down','Take it off and set it down',[10],7.6,null,
+ // Begin with the bag already in both wings. The locked strap has its own
+ // over-head stretch during removal, outside the set-down action.
+ move('P21p-down','Set the satchel down',[10],5.1,null,
  ({B,S,blink},t)=>{
-  const place=S(3.57,4.99),u=B(3.46,4.78,5.78,6.89),out=B(5.16,5.87,6.03,6.95)
+  const place=S(.86,2.25),u=B(.79,2.12,3.07,4.24),out=B(2.45,3.16,3.32,4.26)
   const arm={ab:.05+.93*out,fwd:.35*out}
-  return {p:{bag:{off:S(.55,3.54),k:place,at:floor,ground:S(4.11,5.09),hands:t<5.87,swing:.45*.35*u+.02*S(3.53,4.51)*(1-S(5.7,6.7))},
-   wL:arm,wR:arm,crouch:u,lean:.35*u,look:mix([0,.87,1.3],floor,B(2.9,3.61,6.12,6.88)),head:[0,0,.06*B(.5,1.65,2.1,3.01)],lid:blink(.46,2.18,4.34,6.6)}}
- },null,{e:[-1.48,1.13,3.42],t:[0,.649,.09]})
+  return {p:{bag:{off:1,k:place,at:floor,ground:S(1.41,2.36),hands:t<3.16,swing:.1575*u+.02*B(.79,1.77,3,3.99)},
+   wL:arm,wR:arm,crouch:u,lean:.35*u,look:mix([0,.87,1.3],floor,B(.26,.92,3.41,4.22)),head:[0,0,.06*B(.21,.57,1.03,1.46)],lid:blink(.54,1.87,3.82)}}
+ },null,{e:[-1.52,1.11,2.93],t:[0,.561,.09]})
  const footBag=[-.204,.1,.225]
  move('P21p-foot','One foot on the stubborn spoon',[6],5.9,(k,p)=>({spoon:p.spoon()}),
  ({B,S,K,blink},t,k)=>{
@@ -85,7 +87,7 @@
   at(b.stone,mix(mix(onNet.toArray(),[-.096,.582,.416],exit),[-.096,.281,.416],fall*fall))
  },{e:[-.437,1.72,4.32],t:[-.437,.708,.123]})
  // A folding net opens once clear. The three tools land in separate lanes.
- const lanes=[[-.646,.121,.11],[-.672,.049,.428],[-.71,.024,-.148]]
+ const lanes=[[-.646,.121,.11],[-.672,.049,.428],[-.891,.024,.392]]
  function pull(t,k){
   const i=k.cl(Math.floor((t-.28)/3.32),0,2),q=t-.28-3.32*i
   const x=k.keys(q,[[.36,[-.369,.546,.084]],[.94,[-.318,.384,.124]],[1.25,[-.318,.384,.124]],[1.94,[-.35,.613,.113]],[2.42,[-.392,.501,.004]],[3.22,[-.369,.546,.084]]])
@@ -98,7 +100,7 @@
  },({S,B,blink},t,k)=>{
   const {q,x}=pull(t,k)
   return {p:{bag:bag(),wR:{reach:x,max:1.08,k:B(.21,.68,9.91,10.68),face:[-.23,.34,1]},handR:{close:.73*k.bump(q,.94,1.19,2.21,2.43)},
-   look:mix([0,.87,1.4],mix(bagAt,[-.6,.61,.29],k.bump(q,1.28,1.92,2.45,3.29)),B(.09,.47,10.1,10.77)),crouch:.48*k.bump(q,.43,.95,1.1,1.9),lid:blink(.37,3.47,6.74,10.35),jaw:.34*k.bump(q,1.63,1.91,2.28,2.44)}}
+   look:mix([0,.87,1.4],mix(bagAt,[-.6,.61,.29],k.bump(q,1.28,1.92,2.45,3.29)),B(.09,.47,10.1,10.77)),crouch:.48*k.bump(q,.43,.95,1.1,1.9),lid:blink(.37,3.47,10.35),jaw:.34*k.bump(q,1.63,1.91,2.28,2.44)}}
  },(_,t,k,b)=>{
   b.tools.forEach((o,i)=>{
    const q=t-.28-3.32*i,S=(a,z)=>k.ss(q,a,z),drop=k.lin(q,2.42,3.11),open=S(1.38,2.21)
@@ -114,6 +116,6 @@
  },(t,k)=>{
   // As the net lands, ease closer for the two smaller tools.
   const u=k.ss(t,3.41,5.01)
-  return {e:mix([-.61,1.63,3.42],[-.925,1.49,2.973],u),t:mix([-.659,.52,.08],[-.33,.549,.122],u)}
+  return {e:mix([-.61,1.63,3.42],[-1.03,1.62,3.145],u),t:mix([-.659,.52,.08],[-.421,.539,.122],u)}
  })
 })()

@@ -21,6 +21,8 @@
   const u=S(.79,2.99),a=.89+1.84*u,r=.332+.026*Math.sin(Math.PI*u)-.031*u
   const target=[-r*Math.sin(a),.457-.049*Math.sin(Math.PI*u),r*Math.cos(a)]
   wing(k,target,1,-1,-.48)
+  const w=k.duck.userData.rig.wing[-1]
+  w.scale.setScalar(1);w.updateMatrixWorld(true)
   at(b.board,hand(k),[0,-a,0])
  },(t,k)=>({e:mix([-.87,.94,3.04],[1.27,.94,2.88],k.ss(t,.58,3.54)),t:[-.06,.568,0]}))
  function hang(d){
