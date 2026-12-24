@@ -95,5 +95,12 @@ Astra.props=k=>{
   }
   return g
  }
- return {pencil,branch,leaf,pebble,net,bark,twig,group,oval,box,line,rod,board,ink,green,blue,wood,gold}
+ function peg(){
+  const g=group()
+  box(g,0xb78055,[0,-.395,-.112],.086,.85,.071)
+  rod(g,wood,[0,0,-.083],[0,0,0],.015)
+  oval(g,0x8b4b35,[0,0,.002],.022)
+  return g
+ }
+ return {pencil,peg,branch,leaf,pebble,net,bark,twig,group,oval,box,line,rod,board,ink,green,blue,wood,gold}
 }
