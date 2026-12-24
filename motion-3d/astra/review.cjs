@@ -34,6 +34,7 @@ async function main(){
     for(let i=0;i<count;i++){
      let t=view?(i+.5)*dur/count:i/24
      st.draw(move,t,view)
+     if(!view&&/^P27/.test(move.id)&&[51,59].includes(i))console.log("QA",i,Astra.hand(st.kit,move.who).map(x=>x.toFixed(4)).join(","))
      if(!view&&/^P20/.test(move.id)&&i<=90&&i%12===0)console.log("QA",i,st.kit.V(...Astra.hand(st.kit,"d",1)).add(st.kit.V(.45,0,0)).distanceTo(st.kit.V(...Astra.hand(st.kit))).toFixed(4))
      if(!view&&move.id==="P19p"&&i%24===0)console.log("QA",i,...[-1,1].map(s=>Astra.hand(st.kit,"p",s).map(x=>x.toFixed(3)).join(",")))
      if(!view&&move.id==="P5p"&&[68,70,72,74,76,78,81].includes(i))console.log("QA",i,...[Astra.hand(st.kit),Astra.hand(st.kit,"d",1),st.kit.root.children[0].position.toArray()].map(v=>v.map(x=>x.toFixed(4)).join(",")))

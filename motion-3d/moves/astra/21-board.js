@@ -42,4 +42,45 @@
  }
  hang(true)
  hang(false)
+ function press(kind){
+  const d=kind==='feather',stone=kind==='stone',x=d?-.509:-.352,y=d?.58:.456,z=d?.338:.087
+  const contact=[x,y,z],start=d?[-.252,.593,.39]:[-.268,.392,.169],rot=1.18
+  move(d?'P27d':stone?'P27p-stone':'P27p','Press the '+kind+' into place',[12],4.65,(k,p)=>{
+   const board=p.board(),item=stone?p.pebble():p.leaf(kind)
+   if(!stone)item.scale.setScalar(.77)
+   const offset=k.V(.108,stone?-.051:-.07,stone?.046:.023).applyAxisAngle(k.V(0,1,0),rot)
+   const q=k.V(...contact).sub(offset)
+   at(board,q.toArray(),[0,rot,0])
+   k.box(q.x,0,q.z,.105,q.y-.16,.27)
+   return {item}
+  },({S,B,blink})=>{
+   const u=S(.63,1.89),a=1-S(2.86,3.76),p=mix(start,contact,u)
+   p[1]+=.048*Math.sin(Math.PI*u)
+   const look=mix(mix(start,contact,S(.22,.78)),[0,d?1:.81,1.2],S(3.42,4.04)),c=1-S(2.49,2.82)
+   if(d)return {d:{...paw(p,a,.67*c),look,lid:blink(.37,3.16),head:[0,0,.07*B(.99,1.8,2.84,3.52)]}}
+   return {p:{wR:grasp(p,a),handR:{close:.84*c,open:B(2.49,2.8,3.21,3.68)},look,lid:blink(.33,3.29),head:[0,0,.087*B(.74,1.74,2.69,3.41)]}}
+  },({S},t,k,b)=>{
+   at(b.item,mix(hand(k,d?'d':'p'),contact,S(2.27,2.47)),[0,rot*S(.42,1.85),.16])
+  },{e:[d?1.26:.92,d?1.15:.91,d?3.87:2.94],t:[-.21,d?.755:.582,.118]})
+ }
+ press('feather')
+ press('red')
+ press('stone')
+ move('P28d','Nibble the second gum leaf',[3],5.2,(k,p)=>({leaf:p.leaf('gum')}),
+ ({B,S,blink})=>{
+  const u=B(.65,2.04,2.83,3.96),bite=B(1.45,1.99,2.19,2.51)
+  return {d:{...paw(mix([-.397,.503,.318],[-.144,.751,.375],u)),head:[.14*u,-.08*u,.048*u],
+   gx:-.43*B(.23,.69,2.23,2.99),gy:.62*B(.11,.62,2.12,2.81),open:.74*bite+.21*B(2.72,2.98,3,3.21)+.14*B(3.36,3.54,3.56,3.82),wide:.45*S(2.38,3.1),lid:blink(.58,2.47,3.82)}}
+ },({B,S},t,k,b)=>{
+  const u=B(.65,2.04,2.83,3.96)
+  at(b.leaf,hand(k,'d'),[-.48*u,0,.19-.67*u])
+  const bite=S(2.23,2.55)
+  for(const o of b.leaf.children){
+   const geo=o.geometry
+   if(geo.type==='TubeGeometry'){
+    if(geo.parameters.radius>.002)geo.setDrawRange(0,48*Math.round(geo.parameters.tubularSegments*(1-.25*bite)))
+    else o.visible=geo.parameters.path.points[0].y<.247*(1-.25*bite)
+   }else geo.setDrawRange(0,6*Math.round(12-3*bite))
+  }
+ },{e:[-.93,1.21,3.61],t:[-.03,.8,.04]})
 })()
