@@ -51,4 +51,65 @@
    o.quaternion.copy(inside.getWorldQuaternion(new k.T.Quaternion()))
   }
  },{e:[1.26,2.08,2.18],t:[0,.547,.15]})
+ const floor=[0,.1,.309]
+ move('P21p-down','Take it off and set it down',[10],7.6,null,
+ ({B,S,blink},t)=>{
+  const place=S(3.57,4.99),u=B(3.46,4.78,5.78,6.89),out=B(5.16,5.87,6.03,6.95)
+  const arm={ab:.05+.93*out,fwd:.35*out}
+  return {p:{bag:{off:S(.55,3.54),k:place,at:floor,ground:S(4.11,5.09),hands:t<5.87,swing:.45*.35*u+.02*S(3.53,4.51)*(1-S(5.7,6.7))},
+   wL:arm,wR:arm,crouch:u,lean:.35*u,look:mix([0,.87,1.3],floor,B(2.9,3.61,6.12,6.88)),head:[0,0,.06*B(.5,1.65,2.1,3.01)],lid:blink(.46,2.18,4.34,6.6)}}
+ },null,{e:[-1.48,1.13,3.42],t:[0,.649,.09]})
+ const footBag=[-.204,.1,.225]
+ move('P21p-foot','One foot on the stubborn spoon',[6],5.9,(k,p)=>({spoon:p.spoon()}),
+ ({B,S,K,blink},t,k)=>{
+  const feet=k.stand('p',0,0,0),f=feet[-1],u=B(1,1.86,3.7,4.69)
+  const y=K([.72,0],[1.54,.386],[2.04,.311],[2.51,.302],[3.24,.207],[3.51,.207],[3.93,.339],[4.87,0])
+  f.x+=(-.199-f.x)*u;f.z=.149*u;f.y=y;f.yaw*=1-u
+  const hold=B(.54,1.17,4.49,5.21)
+  return {p:{feet,bag:{...bag(1,footBag),yaw:1.571},sway:.51*hold,roll:-.114*hold,crouch:.35*B(2.14,3.24,3.44,4.18),wL:{ab:.05+.93*hold},wR:{ab:.05+.64*hold},
+   look:mix([0,.85,1.3],footBag,B(.11,.65,4.54,5.18)),lid:blink(.69,3.2,4.81),jaw:.23*B(2.33,2.96,3.31,3.69)}}
+ },({K},t,k,b)=>at(b.spoon,[-.204,K([2.04,.194],[2.51,.185],[3.24,.09],[3.55,.09],[3.93,.113],[4.16,.099]),.225],[0,1.571,0]),{e:[1.31,.86,2.84],t:[-.04,.557,.108]})
+ move('P21d','Tip the pebble into the satchel',[7],5.4,(k,p)=>{
+  k.box(-.096,0,.416,.33,.202,.33,0x799987)
+  const stone=p.pebble();stone.scale.setScalar(.72)
+  return {net:p.net(),stone}
+ },({B,S,blink})=>{
+  const u=B(.48,1.87,3.44,4.67)
+  return {p:{x:.288,bag:bag(1,[-.096,.302,.416]),look:mix([-.37,.59,.52],[-.096,.31,.35],S(2.51,3.21)),lid:blink(.49,3.31),jaw:.32*B(2.61,3.04,3.39,3.88)},
+   d:{x:-1.163,...paw(mix([-.92,.53,.311],[-.816,.733,.412],u),1,.7,1),look:mix([-.19,.55,.39],[-.091,.33,.31],S(2.35,3.07)),lid:blink(.68,3.69),head:[0,0,.084*u]}}
+ },({B,S},t,k,b)=>{
+  const a=1.99*B(1.82,2.94,3.34,4.42)
+  at(b.net,hand(k,'d',1),[a,0,0])
+  const onNet=b.net.localToWorld(k.V(.72,-.094+.109*S(2.27,2.91),.139*S(2.18,2.95)))
+  const exit=S(2.28,2.95),fall=S(2.95,3.41)
+  at(b.stone,mix(mix(onNet.toArray(),[-.096,.582,.416],exit),[-.096,.281,.416],fall*fall))
+ },{e:[-.437,1.72,4.32],t:[-.437,.708,.123]})
+ // A folding net opens once clear. The three tools land in separate lanes.
+ const lanes=[[-.646,.121,.11],[-.672,.049,.428],[-.71,.024,-.148]]
+ function pull(t,k){
+  const i=k.cl(Math.floor((t-.28)/3.32),0,2),q=t-.28-3.32*i
+  const x=k.keys(q,[[.36,[-.369,.546,.084]],[.94,[-.318,.384,.124]],[1.25,[-.318,.384,.124]],[1.94,[-.35,.613,.113]],[2.42,[-.414,.501,.004]],[3.22,[-.369,.546,.084]]])
+  return {i,q,x}
+ }
+ move('P21p-tools','Net, cup, enormous spoon',[6],11.4,(k,p)=>{
+  bench(k)
+  const net=p.group();net.add(at(p.net(),[.29,0,0]))
+  return {tools:[net,p.cup(),p.spoon()]}
+ },({S,B,blink},t,k)=>{
+  const {q,x}=pull(t,k)
+  return {p:{bag:bag(),wR:{reach:x,max:1.08,k:B(.21,.68,9.91,10.68),face:[-.23,.34,1]},handR:{close:.73*k.bump(q,.94,1.19,2.21,2.43)},
+   look:mix([0,.87,1.4],mix(bagAt,[-.6,.61,.29],k.bump(q,1.28,1.92,2.45,3.29)),B(.09,.47,10.1,10.77)),crouch:.48*k.bump(q,.43,.95,1.1,1.9),lid:blink(.37,3.47,6.74,10.35),jaw:.34*k.bump(q,1.63,1.91,2.28,2.44)}}
+ },(_,t,k,b)=>{
+  b.tools.forEach((o,i)=>{
+   const q=t-.28-3.32*i,S=(a,z)=>k.ss(q,a,z),drop=S(2.42,3.13),open=S(1.38,2.21)
+   const h=mix(hand(k),[-.414,.501,.004],S(2.39,2.44)),to=lanes[i]
+   const home=[-.318,.332+.052*S(.54,.94),.124]
+   const v=mix(mix(home,h,S(.91,1.17)),to,drop)
+   v[1]=k.lerp(k.lerp(home[1],h[1],S(.91,1.17)),to[1],drop**2)+.078*Math.sin(Math.PI*drop)
+   o.visible=q>.31
+   if(i===2)o.scale.setScalar(.39+.61*open)
+   if(!i)o.scale.set(.086+.914*open,.18+.82*open,.17+.83*open)
+   at(o,v,[0,i===0?Math.PI:0,i===0?-1.57*(1-S(1.41,1.85)):i===2?Math.PI/2*drop:0])
+  })
+ },{e:[-.61,1.63,3.42],t:[-.659,.52,.08]})
 })()
