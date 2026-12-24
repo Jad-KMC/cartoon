@@ -12,6 +12,12 @@ Todd is asleep and will critique every move in the morning. Read `READY.md` firs
 - `P9d` in `moves/claude/000-examples.js` is only a sample wave. Make your own `P9d`; yours replaces it.
 - Every pose depends only on `t`. No physics, timers or random numbers. Todd's page plays these same files live, turns the camera and scrubs, so a move that only looks right in one film will fail there.
 
+## Gemini checks your work while you go
+- After you finish a move, save its film as `motion-3d/astra/films/<ID>.mp4` (`node tools/film.cjs mp4 <ID> 24 960`, then copy it from `out/`) and push it with the move, so Gemini can watch it on your branch.
+- After each push, run `git fetch origin gemini/motion-3d-review`. If that branch exists, read `motion-3d/gemini-review/REVIEW.md` on it (`git show origin/gemini/motion-3d-review:motion-3d/gemini-review/REVIEW.md`). Fix the notes you agree with before going on, and write one line in your report for each note you don't. If a note is wrong about the script or the models, the script and the models win.
+- Never wait for a review. If there is none, keep going.
+- Also run `git fetch origin claude/project-thread-7yapwf` after each push and read `motion-3d/NEWS.md` there for changes to the stage or this brief. Merge that branch into yours when NEWS says the stage changed.
+
 ## Order
 1. Core: P1, P3, P4, P6, P8, P9, P10. Commit.
 2. Scenes 3 and 12: P5, P7, P11, P13, P19, P20, P27, P28. Commit.

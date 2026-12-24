@@ -2,6 +2,7 @@
 
 Dozlo and Dippa in 3D on a plain stage, one move at a time, so Todd can judge every move of Episode 1 before any scene is built.
 
+- `NEWS.md`: changes made during the night. Check it after each push.
 - `LISTS.md`: every move, split into Astra's list and Claude's list.
 - `models/`: the characters. **Never edit these.** Dozlo is locked by Todd (Dec 23, 10:20 PM ET). Dippa is version 10 and may be replaced overnight by a file with the same name and the same controls, so keep nothing about a move inside the model.
 - `stage.js`: puts poses on the models, plans planted footsteps, solves eyes, heads and hands. `props.js`: plain stand-in props and set pieces.
