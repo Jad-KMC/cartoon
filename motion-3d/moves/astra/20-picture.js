@@ -1,6 +1,6 @@
 ;(()=>{
  const {move,at,wing,mix,hand,paw,bend,add}=Astra
- const offer=[.076,.547,.108],receive=[-.04817,.61538,.12]
+ const offer=[.076,.547,.108],receive=[-.01849,.59573,.122]
  move('P5p','A feather for Dozlo',[12],5.6,(k,p)=>({feather:p.leaf('feather')}),
  ({S,B,blink})=>{
   const give=S(.64,1.83),take=S(1.57,2.61),letGo=S(2.91,3.34),back=S(3.44,4.62)
@@ -8,7 +8,7 @@
    d:{x:-.564,yaw:.34,...bend(.34*B(1.13,2.4,3.54,4.77)),...paw(mix(receive,[-.29,.667,.36],back),take,.03+.62*S(2.59,2.95),1),look:mix([.47,.9,.34],mix(offer,[-.29,.667,.36],back),B(.57,1.37,4.57,5.01)),lid:blink(1.05,4.85),wide:.44*S(3.23,4.29)}}
  },({S},t,k,b)=>{
   const a=1.17*S(.64,1.83),u=S(2.91,3.07),r=1.17-.92*S(3.44,4.62)
-  const off=k.V(.0145,.141,.012).applyAxisAngle(k.V(0,0,1),r)
+  const off=k.V(.008,.106,.014).applyAxisAngle(k.V(0,0,1),r)
   const fromPaw=k.V(...hand(k,'d',1)).sub(off).toArray()
   at(b.feather,mix(hand(k),fromPaw,u),[0,0,a+(r-a)*u])
  },{e:[.1,1.05,4.03],t:[-.075,.745,.07]})

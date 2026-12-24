@@ -18,8 +18,8 @@
  ({B,S,blink})=>({p:{look:mix([-.62,.57,.52],[.76,1.18,1],S(.21,.71)),handR:{close:.78},
   brow:.68*B(.32,.6,1.41,2.08),roll:-.095*B(.68,1.36,2.53,3.25),jaw:.24*B(.48,.6,1.21,1.51),lid:blink(.93,3.49),head:[0,0,.103*S(2.59,3.42)]}}),
  ({S,B},t,k,b)=>{
-  const u=S(.79,2.99),a=.89+1.84*u,r=.332+.047*Math.sin(Math.PI*u)-.031*u
-  const target=[-r*Math.sin(a),.457-.078*Math.sin(Math.PI*u),r*Math.cos(a)]
+  const u=S(.79,2.99),a=.89+1.84*u,r=.332+.026*Math.sin(Math.PI*u)-.031*u
+  const target=[-r*Math.sin(a),.457-.049*Math.sin(Math.PI*u),r*Math.cos(a)]
   wing(k,target,1,-1,-.48)
   at(b.board,hand(k),[0,-a,0])
  },(t,k)=>({e:mix([-.87,.94,3.04],[1.27,.94,2.88],k.ss(t,.58,3.54)),t:[-.06,.568,0]}))
@@ -43,7 +43,7 @@
  hang(true)
  hang(false)
  function press(kind){
-  const d=kind==='feather',stone=kind==='stone',x=d?-.509:-.352,y=d?.58:.456,z=d?.338:.087
+  const d=kind==='feather',stone=kind==='stone',x=d?-.509:-.342,y=d?.58:.456,z=d?.338:.087
   const contact=[x,y,z],start=d?[-.252,.593,.39]:[-.268,.392,.169],rot=1.18
   move(d?'P27d':stone?'P27p-stone':'P27p','Press the '+kind+' into place',[12],4.65,(k,p)=>{
    const board=p.board(),item=stone?p.pebble():p.leaf(kind)
@@ -58,7 +58,7 @@
    p[1]+=.048*Math.sin(Math.PI*u)
    const look=mix(mix(start,contact,S(.22,.78)),[0,d?1:.81,1.2],S(3.42,4.04)),c=1-S(2.49,2.82)
    if(d)return {d:{...paw(p,a,.67*c),look,lid:blink(.37,3.16),head:[0,0,.07*B(.99,1.8,2.84,3.52)]}}
-   return {p:{wR:grasp(p,a),handR:{close:.84*c,open:B(2.49,2.8,3.21,3.68)},look,lid:blink(.33,3.29),head:[0,0,.087*B(.74,1.74,2.69,3.41)]}}
+   return {p:{wR:{...grasp(p,a),max:1.04,roll:.75,spin:-1.76*B(2.57,3.08,3.59,3.89)},handR:{close:.84*c,open:.23*B(2.49,2.8,2.93,3.14)},look,lid:blink(.33,3.94),head:[0,0,.087*B(.74,1.74,2.69,3.41)]}}
   },({S},t,k,b)=>{
    at(b.item,mix(hand(k,d?'d':'p'),contact,S(2.27,2.47)),[0,rot*S(.42,1.85),.16])
   },{e:[d?1.26:.92,d?1.15:.91,d?3.87:2.94],t:[-.21,d?.755:.582,.118]})
