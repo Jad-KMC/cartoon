@@ -86,12 +86,15 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
 
 // ---------- posing Dozlo ----------
 // hands L and R are in his chest's space, in his own units (origin = middle of the skull, +x = his left). reachL / reachR = a world point for where thumb and finger meet.
-const D0={x:0,z:0,y:0,yaw:0,hip:[0,0,0],hipR:[0,0,0],chest:[0,0,0],head:[0,0,0],headAdd:[0,0,0],look:null,headK:.75,tuft:0,tail:0,L:[1.62,-3.22,-.24],R:[-1.62,-3.22,-.24],LP:[.40,-.2,-1],RP:[-.40,-.2,-1],LT:[0,.85,0],RT:[0,-.85,0],curlL:.12,curlR:.12,spread:0,KL:[.12,0,1],KR:[-.12,0,1],gx:0,gy:0,lid:0,happy:0,brow:0,tilt:0,open:0,wide:0,reachL:null,reachR:null,kL:1,kR:1}
+const D0={x:0,z:0,y:0,yaw:0,hip:[0,0,0],hipR:[0,0,0],chest:[0,0,0],head:[0,0,0],headAdd:[0,0,0],look:null,headK:.75,tuft:0,tail:0,L:[1.62,-3.22,-.24],R:[-1.62,-3.22,-.24],LP:[.40,-.2,-1],RP:[-.40,-.2,-1],LT:[0,.85,0],RT:[0,-.85,0],curlL:.12,curlR:.12,spread:0,KL:[.12,0,1],KR:[-.12,0,1],gx:0,gy:0,lid:0,happy:0,brow:0,tilt:0,open:0,wide:0,reachL:null,reachR:null,kL:1,kR:1,earL:0,earR:0}
+// ears: earL / earR 1 = lifted, -1 = drooped
+const ears=[];koala.traverse(o=>{if(o.type==='Group'&&o.children.length>2&&abs(abs(o.rotation.y)-32*rad)<1e-6&&abs(o.position.x)>1)ears.push({o,s:Math.sign(o.position.x),y:o.position.y,x:o.position.x})});if(ears.length!==2)console.error('ears not found',ears.length)
 const gripOf=s=>{const p=za[s].H.children[0].geometry.attributes.position,g=i=>V(p.getX(i),p.getY(i),p.getZ(i));return za[s].H.localToWorld(g(874).lerp(g(2569),.5))}
 const poseDozlo=(p,a,b,t,camW)=>{koala.position.set(p.x,p.y,p.z);koala.rotation.y=p.yaw;koala.updateMatrixWorld(true)
  const o={...p,breath:sin(t*1.57),head:p.head.map((x,i)=>x+p.headAdd[i]),L:[...p.L],R:[...p.R]},F=p.feet??stand('d',p.x,p.z,p.yaw,p.y)
  for(const [s,n] of [[1,'FL'],[-1,'FR']]){const q=F[s],l=koala.worldToLocal(V(q.x,q.y,q.z));o[n]=[l.x,l.y,l.z,q.pitch];koala.userData.rig.legs[s].yaw=wrap(q.yaw-p.yaw)}
  if(p.look){dozloApply(koala,o);koala.updateMatrixWorld(true);const G=koala.userData.rig.head,hp=G.getWorldPosition(V()).add(V(0,.05,0)),inv=G.parent.getWorldQuaternion(q1).clone().invert(),e=aim(hp,vec(p.look),inv),h=aim(hp,vec(a.look??p.look),inv),hy=cl(o.head[1]+h[0]*p.headK,-1.1,1.1),hx=cl(o.head[0]+h[1]*.65*p.headK/.75,-.5,.6);o.head=[hx,hy,o.head[2]];o.gx=cl(p.gx+wrap(e[0]-hy)/.42,-1,1);o.gy=-cl((e[1]-hx)/.5,-1,1)+p.gy}
+ for(const e of ears){const k=e.s>0?p.earL:p.earR;e.o.position.y=e.y+.20*k;e.o.position.x=e.x-e.s*.06*max(0,k);e.o.rotation.z=e.s*.20*k}
  dozloApply(koala,o);koala.updateMatrixWorld(true)
  for(const [s,n,w,k] of [[1,'L',p.reachL,p.kL],[-1,'R',p.reachR,p.kR]])if(w&&k>0){const cj=za[s].H.parent,goal=cj.worldToLocal(vec(w)),g=goal.clone().add(V(0,.3,-.4)),rest=[...o[n]];for(let i=0;i<8;i++){o[n]=g.toArray();dozloApply(koala,o);koala.updateMatrixWorld(true);g.add(goal.clone().sub(cj.worldToLocal(gripOf(s))).multiplyScalar(.65))}
   o[n]=rest.map((x,i)=>lerp(x,g.getComponent(i),k));dozloApply(koala,o);koala.updateMatrixWorld(true)}
@@ -102,9 +105,9 @@ const kit={reach:{},T,V,rad,scene,cam,duck,koala,S,SZ,lerp,cl,lin,ss,bump,wrap,s
  mesh(geo,color,parent,x=0,y=0,z=0){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:1}));m.position.set(x,y,z);parent?.add(m);m.frustumCulled=false;return m},
  // world positions, valid once that character is posed (in after(), or in a pose given as a function)
  dippaTip:s=>r.wing[s].localToWorld(r.wingRest[s].clone().multiplyScalar(.95)), // s: 1 = her left wing, -1 = her right
- dippaBill:(f=0)=>r.head.localToWorld(V(0,-.12+f*.1,1.62)),dippaHead:()=>r.head.getWorldPosition(V()).add(V(0,.17,0)),
+ dippaBill:(f=0)=>r.head.localToWorld(V(0,.67,2.61+f)),dippaHead:()=>r.head.getWorldPosition(V()).add(V(0,.17,0)),
  dozloGrip:gripOf,dozloHead:()=>koala.userData.rig.head.getWorldPosition(V()),
- dozloCrown:()=>koala.userData.rig.head.localToWorld(V(0,1.30,0)),dippaHold:s=>duck.userData.hands[s].hold}
+ dozloCrown:()=>koala.userData.rig.head.localToWorld(V(0,2.40,.25)),dippaCrown:()=>r.head.localToWorld(V(0,2.90,.1)),dippaHold:s=>duck.userData.hands[s].hold}
 Object.assign(kit,window.stageProps?.(kit)??{})
 let now=null,bits=null,root=null
 const full=(base,p)=>p?{...base,...p}:null
