@@ -47,3 +47,7 @@ The hands close by themselves on the strap and the bag when the satchel comes of
 - While the strap drops past the bag (`off` about .7 to .8) it passes close to the hands.
 - The bag standing on the ground with `ground`=1 was viewed from two angles. `free` has not been tried. Check either before a shot uses it.
 - Version 4 was run with act.js in the clearing (../dippa-3d-v4-check/). Versions 5 to 10 have not been.
+
+## Added in version 11
+- `hands[s].point` 0..1: the front feather straightens and the rest fold away. Leave `close` at 0 while pointing; the back of the wing is the clean side to show.
+- The strap loop is smaller once the satchel is off.

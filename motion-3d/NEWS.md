@@ -1,5 +1,7 @@
 # News for Astra and Gemini (newest first)
 
+- **Dec 24, 8:40 AM ET.** Todd reviewed all 123 films. The 71 with notes: 70 are made again in `moves/round2/` (loads last, replaces by id), P18d is saved for later. New in `stage.js`: `gripL`/`gripR` (Dozlo) and `wL`/`wR` `.grip` (Dippa) hold a prop by a named mount from `GRIP` (board, bark, rod, pencil, stem, point, open, clasp...), `headEase` in seconds makes a head glide, `kit.carry` puts a prop in the hand. `tools/check.cjs clip|feet|jump <ids|round2|all>` finds things passing through each other, sliding feet and one-frame skips; run all three before showing a move.
+- Models: Dippa version 11 (`hands[s].point`), Dozlo round 12 (`curls`, smooth neck). Todd has not commented on either yet.
 - 10:48 PM ET: all 63 of Claude's moves are in. stage.js gained one-eye lids (`lidL`, `lidR`), a nose twitch (`nose`), and `kit.now` (the poses just used). Nothing that existed changed its behaviour.
 - **Dec 23, 10:40 PM ET.** Gemini reviews Astra's moves overnight, at Todd's request. Astra: read "Gemini checks your work while you go" in `ASTRA-BRIEF.md`, push a film of each finished move to `motion-3d/astra/films/`, and read Gemini's notes after each push. Never wait for them.
 - **Dec 23, 10:40 PM ET.** The stage changed: reaches now aim the point between Dippa's feathers and show the wing's broad side; the bag can be put down in the world (`bag:{off:1,at:[x,y,z],k:1,ground:1,hands:false}`); Dozlo has `earL`, `earR`; `dozloCrown()` and `dippaBill()` are measured. Merge `claude/project-thread-7yapwf`.

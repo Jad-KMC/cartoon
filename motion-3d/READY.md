@@ -47,3 +47,4 @@ Left and right are the character's own. The satchel hangs on her left. Todd's ru
 - Planted feet never slide (the ground has marks every half unit). Held things touch the hand in every frame and never jump at pick-up or put-down. Nothing passes through a body, bag or prop.
 - Eyes lead, then the head, then the body. No constant bobbing: idle is breathing and blinks.
 - Check every move as a sheet from the front, then from the side (`view=70,5,1.3`), then as a film.
+- Then `node tools/check.cjs clip <ids>`, `feet` and `jump`: nothing deeper than about .02, no slides, no skips.
