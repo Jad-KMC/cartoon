@@ -24,7 +24,7 @@ const duck=await buildDippa(T,opt.art??ART,{jointed:true}),koala=await buildDozl
 const r=duck.userData.rig,S=1.1856/duck.userData.height,SZ=1.552/6.464,za=koala.userData.rig.arms,GROUND=koala.userData.rig.GROUND
 duck.scale.setScalar(S);koala.scale.setScalar(SZ);scene.add(duck,koala);for(const g of [duck,koala])g.traverse(o=>{o.frustumCulled=false})
 for(const g of [r.hip,r.head,r.tail,r.scarf,r.bag,r.crown,r.jaw,r.wing[1],r.wing[-1],r.legs[1].foot,r.legs[-1].foot])g.rotation.order='YXZ'
-const headY=r.head.position.y,wingHome={1:r.wing[1].position.clone(),[-1]:r.wing[-1].position.clone()}
+const headY=r.head.position.y,HELD={p:duck.userData.satchel.held.position.clone(),q:duck.userData.satchel.held.quaternion.clone()},bagHome=duck.userData.satchel.group.parent
 const blob=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,6,64,64,63);g.addColorStop(0,'rgba(70,50,14,.5)');g.addColorStop(.55,'rgba(70,50,14,.24)');g.addColorStop(1,'rgba(70,50,14,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new T.CanvasTexture(c)
  return ()=>{const o=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));o.rotation.order='YXZ';o.rotation.x=-PI/2;o.renderOrder=6;scene.add(o);return o}})()
 const shP=[blob(),blob(),blob()],shD=[blob(),blob(),blob()]
@@ -70,7 +70,10 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
  r.head.rotation.set(hx-.025*cl(v,-6,6),hy,-p.roll*.75+p.head[2]);r.head.position.y=headY-cl(v*.03,-.09,.09)
  r.crown.rotation.set(cl(-v*.05,-.35,.35)+.02*sin(t*3)+p.crown[0],p.crown[1],cl(dy*.8,-.4,.4)-.4*p.head[2]+p.crown[2])
  r.tail.rotation.set(cl(v*.05,-.4,.4)+p.tailUp,p.tail,-dy*.5);r.scarf.rotation.set(cl(v*.07,-.5,.5),cl(-dy,-.5,.5),.05*sin(t*2.1)+p.sway*.6)
- const sat=duck.userData.satchel;Object.assign(sat,{slide:0,lift:0,grip:0,open:0,off:0,reach:0,held:sat.held,ground:0,hands:true,free:false},{slide:57*p.crouch,lift:.40*p.crouch},p.bag);r.bag.rotation.set(p.lean*-.45+cl(-v*.02,-.1,.1)+(p.bag.swing??0),0,-p.roll*.8+(p.bag.tilt??0));if(p.bag.free!==true)sat.group.visible=p.bag.hide?false:true
+ const sat=duck.userData.satchel;sat.held.position.copy(HELD.p);sat.held.quaternion.copy(HELD.q);if(sat.group.parent!==bagHome)bagHome.add(sat.group);
+ // bag.at = a world point for the middle of the bag once it is off, bag.yaw = which way it faces; bag.k = how far it has gone from her hands to there
+ if(p.bag.at){const k=p.bag.k??1;sat.held.position.lerp(r.hip.worldToLocal(vec(p.bag.at)),k);sat.held.quaternion.slerp(r.hip.getWorldQuaternion(new T.Quaternion()).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(0,p.bag.yaw??p.yaw,0))),k)}
+ Object.assign(sat,{slide:0,lift:0,grip:0,open:0,off:0,reach:0,held:sat.held,ground:0,hands:true,free:false},{slide:57*p.crouch,lift:.40*p.crouch},p.bag);r.bag.rotation.set(p.lean*-.45+cl(-v*.02,-.1,.1)+(p.bag.swing??0),0,-p.roll*.8+(p.bag.tilt??0));if(p.bag.free!==true)sat.group.visible=p.bag.hide?false:true
  Object.assign(duck.userData.hands[1],{open:0,close:0},p.handL);Object.assign(duck.userData.hands[-1],{open:0,close:0},p.handR)
  // wings: ab = out to the side, fwd = forward, tw = twist (radians). reach = a world point for the wing tip, k = how much
  for(const [s,w] of [[1,p.wL],[-1,p.wR]]){const W=r.wing[s];W.quaternion.setFromEuler(E.set(-(w.fwd??0),(w.tw??0)*s,s*((w.ab??.05)+.02*br*.5+cl(-v*.06,-.05,.55)),'YXZ'));W.scale.setScalar(1)
@@ -111,7 +114,7 @@ const kit={reach:{},T,V,rad,scene,cam,duck,koala,S,SZ,lerp,cl,lin,ss,bump,wrap,s
 Object.assign(kit,window.stageProps?.(kit)??{})
 let now=null,bits=null,root=null
 const full=(base,p)=>p?{...base,...p}:null
-const open=m=>{if(root){scene.remove(root);root.traverse(o=>{o.geometry?.dispose();for(const q of [o.material].flat())q?.dispose?.()})}root=new T.Group();scene.add(root);kit.root=root;now=m;bits=m.setup?.(kit)??{}}
+const open=m=>{if(root){scene.remove(root);root.traverse(o=>{o.geometry?.dispose();for(const q of [o.material].flat())q?.dispose?.()})}root=new T.Group();scene.add(root);kit.root=root;kit.renderer=R;now=m;bits=m.setup?.(kit)??{}}
 // view: {yaw,pitch,zoom} turns the camera around the move's own camera target
 const draw=(m,t,view)=>{if(now!==m)open(m);const {T:_,...k}=kit,A=m.pose(t,kit,bits),B=m.pose(t-.09,kit,bits),C=m.pose(t-.16,kit,bits),H=m.pose(t-.12,kit,bits)
  const c=typeof m.cam==='function'?m.cam(t,kit,bits):m.cam??{},at=vec(c.t??[0,.62,0]),e=vec(c.e??[0,1.0,4.6]).sub(at);if(view){e.applyAxisAngle(V(0,1,0),(view.yaw??0)*rad);const ax=V(e.z,0,-e.x).normalize();e.applyAxisAngle(ax,-(view.pitch??0)*rad).divideScalar(view.zoom??1)}

@@ -20,7 +20,7 @@ defineMove({id:'A12d',list:'claude',who:'d',title:'Stop and carefully change sid
  pose(t,k,{w}){const {bump}=k,b=k.amble(w,t,.8),e=w.at(t).env;return {d:{...b,L:[b.L[0]+.35*e,b.L[1]+.35*e,b.L[2]],R:[b.R[0]-.35*e,b.R[1]+.35*e,b.R[2]],spread:.35*e,hipR:[b.hipR[0]+.05,b.hipR[1],b.hipR[2]],look:[.12*sin(t*.9),.08,.42],headK:.8,brow:.45*bump(t,.7,.95,1.6,2.0),head:[0,0,.10*bump(t,.7,1.0,1.3,1.6)],lid:k.blinkAt(t,.35,1.35,5.4)}}},
  after(t,k,{boat}){boat.rotation.y=2.6*k.ss(t,.3,4.8)+.05*sin(t*2);boat.position.y=.09+.008*sin(t*2.3)}})
 // sitting on something of height h: weight goes back over the seat as he lowers. s 0..1
-window.dozloSit=(k,s,h=.25)=>{const m=sin(PI*s);return {hip:[0,(h-.262)/k.SZ*s*1.0-.10*m,-.62*s-.10*m],hipR:[-.03*s+.26*m,0,0],chest:[.10*m,0,0],KL:[.12+.20*s,.35*s,1],KR:[-.12-.20*s,.35*s,1],L:[1.62-.42*s,-3.22+.42*s,-.24+1.05*s+.5*m],R:[-1.62+.42*s,-3.22+.42*s,-.24+1.05*s+.5*m],LT:[0,.85-.55*s,0],RT:[0,-.85+.55*s,0]}}
+window.dozloSit=(k,s,h=.25)=>{const m=sin(PI*s);return {hip:[0,(h-.262)/k.SZ*s*1.0-.10*m,-.62*s-.10*m],hipR:[-.03*s+.26*m,0,0],chest:[.10*m,0,0],KL:[.12+.20*s,.35*s,1],KR:[-.12-.20*s,.35*s,1],L:[1.62-.42*s,-3.22+.16*s,-.24+1.02*s+.5*m],R:[-1.62+.42*s,-3.22+.16*s,-.24+1.02*s+.5*m],LT:[0,.85-.55*s,0],RT:[0,-.85+.55*s,0]}}
 defineMove({id:'A15d',list:'claude',who:'d',title:'Sit down, then stand up',scenes:[3,10,11],dur:6.0,
  setup:k=>({st:k.stool(0,-.17,.17)}),cam:{e:[2.2,1.05,4.1],t:[0,.70,0]},
  pose(t,k){const s=k.ss(t,.6,1.5)*(1-k.ss(t,4.1,4.95)),q=t-1.5,b=q>0&&t<4?exp(-q*6)*sin(q*14):0,S=dozloSit(k,s,.17),F=k.stand('d',0,0,.35);for(const e of [1,-1]){F[e].x+=.09*s*sin(.35);F[e].z+=.09*s*cos(.35);F[e].pitch=-.25*s}
