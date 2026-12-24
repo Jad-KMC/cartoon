@@ -14,7 +14,7 @@ async function main(){
   return r.fulfill({contentType:'text/javascript',path:dir+'/'+name})
  })
  await page.goto('http://localhost/')
- await page.evaluate(async()=>{window.st=await makeStage(await import('/models/three.module.min.js'),c,{capture:true,ratio:1});st.size(512,288)})
+ await page.evaluate(async()=>{window.st=await makeStage(await import('/models/three.module.min.js'),c,{capture:true,ratio:1});st.size(960,540)})
  if(process.argv[2]==='probe')console.log(await page.evaluate(()=>{
  const k=st.kit,r=k.duck.userData.rig,v=o=>o.getWorldPosition(k.V()).toArray(),s=k.duck.userData.satchel
  st.draw({pose:()=>({p:{},d:{}})},0)
@@ -49,6 +49,7 @@ async function main(){
   const pipe=(data,...a)=>execFileSync(process.env.FFMPEG||'ffmpeg',['-loglevel','error','-y','-f','mjpeg','-r','24','-i','pipe:0',...a],{input:data})
   pipe(Buffer.concat(sheets),'-vf','scale=160:90,tile=6x2','-frames:v','1','-q:v','2',base+'-views.jpg')
   const film=await render(frames,null)
+  const published=path.join(__dirname,"films",id+".mp4");fs.mkdirSync(path.dirname(published),{recursive:true})
   pipe(film,'-c:v','libx264','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',base+'.mp4')
   // Decode the complete movie in order. Collect a timing strip and flag discontinuities.
   const w=160,h=90,n=w*h,raw=ff('-i',base+'.mp4','-vf','scale=160:90','-pix_fmt','gray','-f','rawvideo','-')
@@ -60,6 +61,7 @@ async function main(){
    if(d>peak){peak=d;at=i/n/fps}
   }
   ff('-i',base+'.mp4','-vf','fps='+12/dur+',scale=160:90,tile=6x2','-frames:v','1','-q:v','2',base+'-film.jpg')
+  fs.copyFileSync(base+".mp4",published)
   console.log(id,frames,'peak',Math.round(peak/n*100)/100,'at',at.toFixed(2))
  }
  await browser.close()
