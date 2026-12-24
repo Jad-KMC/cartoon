@@ -23,7 +23,7 @@ defineMove({id:'A12d',list:'claude',who:'d',title:'Stop and carefully change sid
 window.dozloSit=(k,s,h=.25)=>{const m=sin(PI*s);return {hip:[0,(h-.262)/k.SZ*s*1.0-.10*m,-.62*s-.10*m],hipR:[-.03*s+.26*m,0,0],chest:[.10*m,0,0],KL:[.12+.20*s,.35*s,1],KR:[-.12-.20*s,.35*s,1],L:[1.62-.42*s,-3.22+.16*s,-.24+1.02*s+.5*m],R:[-1.62+.42*s,-3.22+.16*s,-.24+1.02*s+.5*m],LT:[0,.85-.55*s,0],RT:[0,-.85+.55*s,0]}}
 defineMove({id:'A15d',list:'claude',who:'d',title:'Sit down, then stand up',scenes:[3,10,11],dur:6.0,
  setup:k=>({st:k.stool(0,-.17,.17)}),cam:{e:[2.2,1.05,4.1],t:[0,.70,0]},
- pose(t,k){const s=k.ss(t,.6,1.5)*(1-k.ss(t,4.1,4.95)),q=t-1.5,b=q>0&&t<4?exp(-q*6)*sin(q*14):0,S=dozloSit(k,s,.17),F=k.stand('d',0,0,.35);for(const e of [1,-1]){F[e].x+=.09*s*sin(.35);F[e].z+=.09*s*cos(.35);F[e].pitch=-.25*s}
+ pose(t,k){const s=k.ss(t,.6,1.5)*(1-k.ss(t,4.1,4.95)),q=t-1.5,b=q>0&&t<4?exp(-q*6)*sin(q*14):0,S=dozloSit(k,s,.17),F=k.stand('d',0,0,.35);for(const e of [1,-1]){F[e].x+=.035*sin(.35);F[e].z+=.035*cos(.35);F[e].pitch=-.25*s}
   S.hip[1]-=.05*b;return {d:{yaw:.35,feet:F,...S,look:t<.9?[.9,.2,1.6]:[1.6,1.0,3.4],headK:.6,lid:k.blinkAt(t,.55,1.55,3.2,4.9),gy:0,brow:.2*k.bump(t,4.0,4.3,4.6,5.0),happy:0,head:[-.12*sin(PI*s)*0,0,0]}}}})
 defineMove({id:'A17d',list:'claude',who:'d',title:'Crouch, then rise to full height',scenes:[9],dur:5.6,
  setup:k=>({l:k.log(.80,.05,.9,.30)}),cam:{e:[0,1.05,4.7],t:[.15,.72,0]},

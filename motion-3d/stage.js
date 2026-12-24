@@ -89,9 +89,13 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
 
 // ---------- posing Dozlo ----------
 // hands L and R are in his chest's space, in his own units (origin = middle of the skull, +x = his left). reachL / reachR = a world point for where thumb and finger meet.
-const D0={x:0,z:0,y:0,yaw:0,hip:[0,0,0],hipR:[0,0,0],chest:[0,0,0],head:[0,0,0],headAdd:[0,0,0],look:null,headK:.75,tuft:0,tail:0,L:[1.62,-3.22,-.24],R:[-1.62,-3.22,-.24],LP:[.40,-.2,-1],RP:[-.40,-.2,-1],LT:[0,.85,0],RT:[0,-.85,0],curlL:.12,curlR:.12,spread:0,KL:[.12,0,1],KR:[-.12,0,1],gx:0,gy:0,lid:0,happy:0,brow:0,tilt:0,open:0,wide:0,reachL:null,reachR:null,kL:1,kR:1,earL:0,earR:0}
+const D0={x:0,z:0,y:0,yaw:0,hip:[0,0,0],hipR:[0,0,0],chest:[0,0,0],head:[0,0,0],headAdd:[0,0,0],look:null,headK:.75,tuft:0,tail:0,L:[1.62,-3.22,-.24],R:[-1.62,-3.22,-.24],LP:[.40,-.2,-1],RP:[-.40,-.2,-1],LT:[0,.85,0],RT:[0,-.85,0],curlL:.12,curlR:.12,spread:0,KL:[.12,0,1],KR:[-.12,0,1],gx:0,gy:0,lid:0,happy:0,brow:0,tilt:0,open:0,wide:0,reachL:null,reachR:null,kL:1,kR:1,earL:0,earR:0,nose:0}
 // ears: earL / earR 1 = lifted, -1 = drooped
 const ears=[];koala.traverse(o=>{if(o.type==='Group'&&o.children.length>2&&abs(abs(o.rotation.y)-32*rad)<1e-6&&abs(o.position.x)>1)ears.push({o,s:Math.sign(o.position.x),y:o.position.y,x:o.position.x})});if(ears.length!==2)console.error('ears not found',ears.length)
+// one eye at a time (lidL / lidR override lid), and a nose twitch. The eyes redraw through their own painted textures.
+const eyesOf=root=>{const e=[];root.traverse(o=>{const d=o.material?.map?.userData?.draw;if(d)e.push(d)});return e},eyeD=eyesOf(koala),eyeP=eyesOf(duck);if(eyeD.length!==2||eyeP.length!==2)console.error('eyes not found',eyeD.length,eyeP.length)
+const noseBits=(()=>{koala.updateMatrixWorld(true);const h=new T.Raycaster(V(0,1.05,3),V(0,0,-1)).intersectObject(koala,true)[0]?.object,g=h?.parent.children??[],i=g.indexOf(h),b=[h];for(const j of [i+1,i-1]){const q=g[j]?.geometry;if(!q)continue;q.computeBoundingSphere();h.geometry.computeBoundingSphere();if(q.boundingSphere.center.distanceTo(h.geometry.boundingSphere.center)<.12&&abs(q.boundingSphere.radius-h.geometry.boundingSphere.radius)<.12)b.push(g[j])}return b.filter(Boolean)})();noseBits.forEach(o=>o.geometry.computeBoundingSphere())
+const twitch=k=>noseBits.forEach(o=>{const c=o.geometry.boundingSphere.center;o.scale.set(1+.05*k,1-.07*k,1);o.position.set(-c.x*.05*k,c.y*.07*k+.05*k,0)})
 const gripOf=s=>{const p=za[s].H.children[0].geometry.attributes.position,g=i=>V(p.getX(i),p.getY(i),p.getZ(i));return za[s].H.localToWorld(g(874).lerp(g(2569),.5))}
 const poseDozlo=(p,a,b,t,camW)=>{koala.position.set(p.x,p.y,p.z);koala.rotation.y=p.yaw;koala.updateMatrixWorld(true)
  const o={...p,breath:sin(t*1.57),head:p.head.map((x,i)=>x+p.headAdd[i]),L:[...p.L],R:[...p.R]},F=p.feet??stand('d',p.x,p.z,p.yaw,p.y)
@@ -101,6 +105,7 @@ const poseDozlo=(p,a,b,t,camW)=>{koala.position.set(p.x,p.y,p.z);koala.rotation.
  dozloApply(koala,o);koala.updateMatrixWorld(true)
  for(const [s,n,w,k] of [[1,'L',p.reachL,p.kL],[-1,'R',p.reachR,p.kR]])if(w&&k>0){const cj=za[s].H.parent,goal=cj.worldToLocal(vec(w)),g=goal.clone().add(V(0,.3,-.4)),rest=[...o[n]];for(let i=0;i<8;i++){o[n]=g.toArray();dozloApply(koala,o);koala.updateMatrixWorld(true);g.add(goal.clone().sub(cj.worldToLocal(gripOf(s))).multiplyScalar(.65))}
   o[n]=rest.map((x,i)=>lerp(x,g.getComponent(i),k));dozloApply(koala,o);koala.updateMatrixWorld(true)}
+ twitch(p.nose);if(p.lidL!=null)eyeD[1](o.gx,o.gy,p.lidL,0);if(p.lidR!=null)eyeD[0](o.gx,o.gy,p.lidR,0)
  lay(shD[0],p.x,p.y,p.z,.95,.76,p.yaw,(p.shadow??1)*.95);[-1,1].forEach((s,i)=>{const q=F[s];lay(shD[1+i],q.x,p.y,q.z+.02,.32,.40,q.yaw,(p.shadow??1)*.95*(1-cl((q.y-p.y)/.12)))})}
 
 // ---------- the kit every move gets ----------
@@ -116,12 +121,14 @@ let now=null,bits=null,root=null
 const full=(base,p)=>p?{...base,...p}:null
 const open=m=>{if(root){scene.remove(root);root.traverse(o=>{o.geometry?.dispose();for(const q of [o.material].flat())q?.dispose?.()})}root=new T.Group();scene.add(root);kit.root=root;kit.renderer=R;now=m;bits=m.setup?.(kit)??{}}
 // view: {yaw,pitch,zoom} turns the camera around the move's own camera target
+kit.now={};
 const draw=(m,t,view)=>{if(now!==m)open(m);const {T:_,...k}=kit,A=m.pose(t,kit,bits),B=m.pose(t-.09,kit,bits),C=m.pose(t-.16,kit,bits),H=m.pose(t-.12,kit,bits)
  const c=typeof m.cam==='function'?m.cam(t,kit,bits):m.cam??{},at=vec(c.t??[0,.62,0]),e=vec(c.e??[0,1.0,4.6]).sub(at);if(view){e.applyAxisAngle(V(0,1,0),(view.yaw??0)*rad);const ax=V(e.z,0,-e.x).normalize();e.applyAxisAngle(ax,-(view.pitch??0)*rad).divideScalar(view.zoom??1)}
  cam.position.copy(at).add(e);cam.position.y=max(.06,cam.position.y);cam.fov=(c.fov??26)*(cam.aspect<1.3?min(2,1.3/cam.aspect):1);cam.updateProjectionMatrix();cam.lookAt(at);cam.updateMatrixWorld(true)
  koala.visible=!!A.d;duck.visible=!!A.p;for(const s of shD)s.visible=!!A.d;for(const s of shP)s.visible=!!A.p
  const res=(x,n)=>full(n,typeof x==='function'?x():x),eye=cam.position
- const doD=()=>{if(A.d){const a=res(A.d,D0),h=res(H.d,D0);poseDozlo(a,{...h},a,t,eye)}},doP=()=>{if(A.p){const a=res(A.p,P0),b=res(B.p,P0),q=res(C.p,P0),h=res(H.p,P0);poseDippa(a,{...b,look:h.look},q,t,eye)}}
+ if(kit.dry){kit.now={d:A.d&&res(A.d,D0),p:A.p&&res(A.p,P0)};return}
+ const doD=()=>{if(A.d){const a=res(A.d,D0),h=res(H.d,D0);kit.now.d=a;poseDozlo(a,{...h},a,t,eye)}},doP=()=>{if(A.p){const a=res(A.p,P0),b=res(B.p,P0),q=res(C.p,P0),h=res(H.p,P0);kit.now.p=a;poseDippa(a,{...b,look:h.look},q,t,eye)}}
  if(typeof A.d==='function'){doP();doD()}else{doD();doP()}
  m.after?.(t,kit,bits,A);scene.updateMatrixWorld(true);R.render(scene,cam)}
 return {draw,kit,renderer:R,size(w,h){R.setSize(w,h,false);cam.aspect=w/h}}}

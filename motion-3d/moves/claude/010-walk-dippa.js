@@ -9,10 +9,10 @@ defineMove({id:'A3p',list:'claude',who:'p',title:'Two steps back and stop',scene
  cam:{e:[-.2,.95,4.2],t:[.1,.58,0]},
  pose(t,k,{w}){const {ss,bump}=k,b=k.waddle(w,t,.8),up=ss(t,.5,1.9);return {p:{...b,lean:-.10*up,look:[1.15,.6+1.5*up,.9],headK:.95,brow:.8*up,jaw:.22*bump(t,1.9,2.1,2.7,3.0),wL:{ab:.10+.18*up},wR:{ab:.10+.18*up},lid:k.blinkAt(t,.35,2.35)}}}})
 defineMove({id:'A4p',list:'claude',who:'p',title:'Patter past, stop and double back',scenes:[1],dur:5.0,note:'Dippa passes the round door, notices us, and comes back.',
- setup(k){k.door(-.35,-.75);return {a:k.walk({who:'p',path:[[-1.75,0],[1.05,0]],t0:.15,step:.12,stride:.155,ease:.08,yaw0:1.4,yaw1:1.35}),b:k.walk({who:'p',path:[[1.05,0],[.35,.25]],t0:2.55,step:.17,n:5,yaw0:-.25,yaw1:0,turn:.3,first:-1}),
-  turn:k.walk({who:'p',path:[[1.05,0],[1.051,0]],t0:2.0,step:.14,n:4,yaw0:1.35,yaw1:-.6,turn:.5})}},
+ setup(k){k.door(-.35,-.75);return {a:k.walk({who:'p',path:[[-1.40,0],[.70,0]],t0:.15,step:.12,stride:.155,ease:.08,yaw0:1.4,yaw1:1.35}),b:k.walk({who:'p',path:[[.70,0],[.10,.25]],t0:2.85,step:.17,n:5,yaw0:-.6,yaw1:0,turn:.3,first:-1}),
+  turn:k.walk({who:'p',path:[[.70,0],[.701,0]],t0:2.0,step:.14,n:4,yaw0:1.35,yaw1:-.6,turn:.5})}},
  cam:{e:[0,1.0,5.6],t:[0,.72,0]},
- pose(t,k,{a,b,turn}){const {ss,bump}=k,run=bump(t,.05,.25,a.t1-.12,a.t1+.08),skid=bump(t,a.t1-.12,a.t1,a.t1+.08,a.t1+.35),B=t<2.0?k.waddle(a,t,.75):t<2.56?k.waddle(turn,t,.6):k.waddle(b,t,.9),see=ss(t,1.93,2.02)
+ pose(t,k,{a,b,turn}){const {ss,bump}=k,run=bump(t,.05,.25,a.t1-.12,a.t1+.08),skid=bump(t,a.t1-.12,a.t1,a.t1+.08,a.t1+.35),B=t<2.0?k.waddle(a,t,.75):t<2.70?k.waddle(turn,t,.6):k.waddle(b,t,.9),see=ss(t,1.93,2.02)
   return {p:{...B,lean:B.lean+.15*run-.22*skid,look:t<1.93?[3,.7,.4]:[0,1.0,5.6],headK:t<1.93?.6:.9,wL:{ab:.14+.5*run},wR:{ab:.14+.5*run},brow:.9*bump(t,1.95,2.05,3.4,4),jaw:.30*bump(t,1.98,2.1,2.3,2.6)+.42*bump(t,3.6,3.8,4.2,4.6),cheek:ss(t,3.5,3.9),tail:.4*bump(t,3.5,3.7,4.5,4.9)*sin(t*22),lid:k.blinkAt(t,1.8,3.2)}}}})
 defineMove({id:'A5p',list:'claude',who:'p',title:'Little shuffle, then half a little back',scenes:[3],dur:4.4,
  setup(k){k.cushion(0,0,.13,1.15);return {a:k.walk({who:'p',path:[[-.20,.02],[.20,.02]],t0:.6,step:.21,n:5,face:.12,lift:.03}),b:k.walk({who:'p',path:[[.20,.02],[.10,.02]],t0:2.6,step:.20,n:2,face:.12,lift:.03})}},
@@ -39,7 +39,7 @@ defineMove({id:'A8p',list:'claude',who:'p',title:'Hop, hop, and one extra little
 defineMove({id:'A9p',list:'claude',who:'p',title:'Hop up onto the log',scenes:[9],dur:3.8,
  setup:k=>({l:k.log(.45,0,1.3,.34)}),cam:{e:[0,1.0,4.5],t:[.05,.66,0]},
  pose(t,k){const {ss,lin,bump}=k,a=1.15,d=.44,H=.34,u=lin(t,a,a+d),up=k.lerp(0,H,ss(u,0,.55)),fl=u>=1?H:0,arc=.17*4*u*(1-u)+(u<1?H*ss(u,0,.7):0),q=hop(k,t,a,d,0,1.2),h2=hop(k,t,2.3,.22,.05,.5),x=k.lerp(-.62,.45,u),wob=t>a+d?exp(-(t-a-d)*3)*sin((t-a-d)*13):0,w=q.wing+.5*bump(t,1.55,1.65,1.8,2.2);
-  return {p:{x,yaw:k.lerp(1.25,.45,ss(t,1.7,2.15)),floor:fl,hop:arc*(u<1?1:0)+h2.hop,y:q.y*1.2+h2.y,sq:q.sq+h2.sq,lean:.16*bump(t,.75,1.05,1.15,1.3)-.12*bump(u,.5,.8,.9,1)*(u<1?1:0),roll:.10*wob,wL:{ab:.08+1.1*w+.15*wob},wR:{ab:.08+1.1*w-.15*wob},look:t<1.75?[.6,.30,.1]:[.9,1.0,3.4],jaw:.35*bump(t,1.6,1.7,2.0,2.3)+.3*h2.wing,brow:.6*bump(t,1.0,1.15,1.7,2.4),cheek:ss(t,1.8,2.1),lid:k.blinkAt(t,.4,1.95,3.3),...(u>=1&&t<1.7+.45?{feet:k.stand('p',x,0,k.lerp(1.25,.45,ss(t,1.7,2.15)),H)}:{})}}}})
+  return {p:{x,yaw:k.lerp(1.25,.45,ss(t,2.31,2.50)),floor:fl,hop:arc*(u<1?1:0)+h2.hop,y:q.y*1.2+h2.y,sq:q.sq+h2.sq,lean:.16*bump(t,.75,1.05,1.15,1.3)-.12*bump(u,.5,.8,.9,1)*(u<1?1:0),roll:.10*wob,wL:{ab:.08+1.1*w+.15*wob},wR:{ab:.08+1.1*w-.15*wob},look:t<1.75?[.6,.30,.1]:[.9,1.0,3.4],jaw:.35*bump(t,1.6,1.7,2.0,2.3)+.3*h2.wing,brow:.6*bump(t,1.0,1.15,1.7,2.4),cheek:ss(t,1.8,2.1),lid:k.blinkAt(t,.4,1.95,3.3),...(u>=1&&t<2.3?{feet:k.stand('p',x,0,k.lerp(1.25,.45,ss(t,2.31,2.50)),H)}:{})}}}})
 defineMove({id:'A14p',list:'claude',who:'p',title:'Step exactly where Dozlo stepped',scenes:[4],dur:5.4,note:'The marks are Dozlo\'s footprints.',
  setup(k){const P=[];for(let i=0;i<6;i++){const s=i%2?-1:1,x=-.88+i*.24,z=s*.11,g=new k.T.CircleGeometry(.075,24),m=k.mesh(g,0xb79f6c,k.root,x,.006,z);m.rotation.x=-PI/2;m.scale.set(1.5,1,1);P.push({x,z,s})}return {P}},
  cam:{e:[.0,1.15,4.4],t:[0,.55,0]},
