@@ -1,85 +1,96 @@
 # Gemini Overnight Review — Astra's 3D Motion Work (`astra/motion-3d-hands`)
 
 > **Branch:** `gemini/motion-3d-review` (separate review worktree; no files edited, fixed, merged, or deleted on Astra's or Claude's branches).
-> **Latest Astra commit reviewed:** `c845819` (`Place three treasures on the drawing and animate Dozlo biting the second leaf`)
+> **Latest Astra commit reviewed:** `4a9d813` (`Open an empty wing, catch and miss, and inspect both faces of the leaf`)
 > **Astra `motion-3d/astra/REPORT.md`:** Not present yet.
-> **Total Astra moves reviewed:** 35 (`P1p`, `P1p-wattle`, `P3d`, `P3d-bark`, `P3d-net`, `P3p`, `P3p-green`, `P3p-red`, `P3p-out`, `P4d`, `P4d-bark`, `P4d-twig`, `P4p`, `P4p-release`, `P5p`, `P6d`, `P6d-leaves`, `P7d`, `P7d-wing`, `P8d`, `P8p`, `P8p-feather`, `P9d`, `P10p`, `P11p`, `P13p`, `P19d`, `P19p`, `P19p-hide`, `P20d`, `P20p`, `P27d`, `P27p`, `P27p-stone`, `P28d`).
-> **Viewing method:** I cannot play live `.mp4` video directly in this session, so for every move I rendered fresh 3-row contact sheets (`FRONT`, `SIDE` at yaw 72° / pitch 6° / zoom 1.35×, and `CLOSE` at yaw −18° / pitch 8° / zoom 1.85×) from Astra's exact commit using Playwright/Chromium + Three.js, inspected every sheet visually, and sampled 24 fps hand-to-prop distance, prop frame-to-frame jump, and wing scale metrics. Real-time motion feel between sampled contact-sheet frames is inferred from the 24 fps metrics rather than continuous video playback.
+> **Total Astra moves reviewed:** 55 (50 **pass**, 5 **fix**).
+> **Viewing method:** I cannot play live `.mp4` video directly in this session, so for every move I rendered fresh 3-row contact sheets (`FRONT`, `SIDE` at yaw 72° / pitch 6° / zoom 1.35×, and `CLOSE` at yaw −18° / pitch 8° / zoom 1.85×) from Astra's exact commit using Playwright/Chromium + Three.js, inspected every sheet visually, and sampled 24 fps hand-to-prop distance, prop frame-to-frame jump, and wing scale metrics. For `P10p`, I also rendered a dedicated sheet at the exact tap peaks (`1.50s, 2.50s, 3.50s`).
 
-## Move-by-Move Review (latest state at `c845819`)
+## Recheck of Batch 2 (`c845819`) Issues in `4a9d813`
+- **`P1p-wattle` (was fix → now pass):** `wingScale` dropped to `[0.940, 1.000]`; full plump wing reaches gently into the yellow blossoms.
+- **`P5p` (was fix → now pass):** Dozlo's paw now sits lower and cleanly on the feather shaft beside Dippa's wing (`2.80s–3.36s`), with a smooth pull-back.
+- **`P10p` (was recheck → now pass):** Verified directly at the exact tap peaks (`1.50s, 2.50s, 3.50s` vs retracted `1.34s, 2.34s, 3.34s`) — the wing visibly moves forward and knocks cleanly against the green door each time.
+- **`P27p` & `P27p-stone` (were fix → now pass):** The stray downward yellow feather spike and sleepy half-blink at `3.25s` are completely gone (`wingScale` `[0.899, 1.040]`).
 
-| Move | Commit | Verdict | Change vs `5035922` | Summary |
+## Move-by-Move Review (latest state at `4a9d813`)
+
+| Move | Commit | Verdict | Change vs `c845819` | Summary |
 | --- | --- | --- | --- | --- |
-| `P1p` | `c845819` | **pass** | unchanged | Calm, clear touch on the curl; tiny front-camera occlusion note. |
-| `P1p-wattle` | `c845819` | **fix** | new | Wing bends downward slightly at `1.05s` and `2.10s–2.80s` (`wingScale` hits `1.09`) and reaches behind the flowers. |
-| `P3d` | `c845819` | **pass** | unchanged | Clean pencil pickup, planted feet, solid grip. |
-| `P3d-bark` | `c845819` | **pass** | **fixed** | Bark now gripped cleanly near the center; `3.52s` stern blink removed. |
-| `P3d-net` | `c845819` | **pass** | **fixed** | Grip moved further along the shaft (balanced lift); `3.52s` blink removed. |
-| `P3p` | `c845819` | **pass** | **fixed** | Wing volume much fuller/softer; grumpy `3.52s` blink/brow completely gone. |
-| `P3p-green` | `c845819` | **pass** | **fixed** | Wing volume fuller/softer; grumpy `3.52s` blink/brow gone; clean pickup. |
-| `P3p-red` | `c845819` | **pass** | **fixed** | Wing volume fuller/softer; grumpy `3.52s` blink/brow gone; clean pickup. |
-| `P3p-out` | `c845819` | **pass** | **fixed** | Cushion now cleanly separated from the wooden box; wing fuller; grumpy blink gone. |
-| `P4d` | `c845819` | **pass** | new | Smooth, gentle pencil set-down with zero pop. |
-| `P4d-bark` | `c845819` | **pass** | new | Clean bark placement flat on the brown block. |
-| `P4d-twig` | `c845819` | **pass** | new | Cute twig placement along the bark boat edge; thin dark twig slightly subtle at wide shot. |
-| `P4p` | `c845819` | **pass** | new | Clean reverse of `P3p-out`; board settles cleanly behind the separated cushion. |
-| `P4p-release` | `c845819` | **pass** | new | Charming release and spring-back; minor cheek-proximity note in `SIDE`. |
-| `P5p` | `c845819` | **fix** | new | Sweet feather handover; Dozlo's paw meets the vane slightly high above the quill at `2.24s–3.36s`. |
-| `P6d` | `c845819` | **pass** | new | Warm, calm talking hold while lowering the pencil. |
-| `P6d-leaves` | `c845819` | **pass** | new | Clean hold of two fanned gum leaves. |
-| `P7d` | `c845819` | **pass** | new | Pencil tip traces the yellow curl directly on the board surface. |
-| `P7d-wing` | `c845819` | **pass** | new | Pencil tip traces the wing outline cleanly next to the curl. |
-| `P8d` | `c845819` | **pass** | new | Clear, calm point at the creek; feet planted, full arm shape. |
-| `P8p` | `c845819` | **pass** | new | Clear, readable point at the red leaf on the board. |
-| `P8p-feather` | `c845819` | **pass** | new | Clear, readable point at the feather on the board. |
-| `P9d` | `c845819` | **pass** | new (Astra) | Warm, gentle left-paw wave replacing Claude's example. |
-| `P10p` | `c845819` | **recheck** | new | Posture/wing/face look great; contact sheet sampled between peak taps (`1.5s, 2.5s, 3.5s`) — couldn't verify exact door touch yet. |
-| `P11p` | `c845819` | **pass** | new | Sweet, clear wing-to-beak shh (`1.75s–2.45s`). |
-| `P13p` | `c845819` | **pass** | new | Proud, gentle wing raise with full plump silhouette. |
-| `P19d` | `c845819` | **pass** | new | Rock-solid two-paw board hold. |
-| `P19p` | `c845819` | **pass** | new | Cute, solid two-wing board hold with big warm smile. |
-| `P19p-hide` | `c845819` | **pass** | new | Clear hiding arc behind her back; minor wing stretch (`wingScale` `1.09`) at `1.88s–2.35s`. |
-| `P20d` | `c845819` | **pass** | new | Clean collaborative board lift and hang onto the peg. |
-| `P20p` | `c845819` | **pass** | new | Clean collaborative board lift and hang onto the peg. |
-| `P27d` | `c845819` | **pass** | new | Gentle, accurate press of the feather onto the board. |
-| `P27p` | `c845819` | **fix** | new | Red leaf presses nicely, but a tiny stray yellow feather spike hangs under the right wing at `3.25s` (`wingScale` `[0.935, 1.09]`) with a sleepy half-blink. |
-| `P27p-stone` | `c845819` | **fix** | new | Pebble presses nicely, same tiny downward wing-feather spike at `3.25s` (`wingScale` `[0.935, 1.09]`) and sleepy half-blink. |
-| `P28d` | `c845819` | **pass** | new | Adorable, clear nibble of the second gum leaf (`2.08s–3.12s`). |
+| `P1p` | `4a9d813` | **pass** | unchanged | Calm, clear touch on the curl; tiny front-camera occlusion note. |
+| `P1p-wattle` | `4a9d813` | **pass** | **fixed** | Full plump wing (`[0.940, 1.000]`), clean reach into the blossoms. |
+| `P3d` | `4a9d813` | **pass** | unchanged | Clean pencil pickup, planted feet, solid grip. |
+| `P3d-bark` | `4a9d813` | **pass** | unchanged | Clean center grip on the bark boat. |
+| `P3d-net` | `4a9d813` | **pass** | unchanged | Balanced grip along the net shaft. |
+| `P3p` | `4a9d813` | **pass** | unchanged | Full, soft wing silhouette; gentle expression. |
+| `P3p-green` | `4a9d813` | **pass** | unchanged | Clean pickup, full wing, gentle expression. |
+| `P3p-red` | `4a9d813` | **pass** | unchanged | Clean pickup, full wing, gentle expression. |
+| `P3p-out` | `4a9d813` | **pass** | unchanged | Cushion cleanly separated from the wooden box; full wing. |
+| `P4d` | `4a9d813` | **pass** | unchanged | Smooth, gentle pencil set-down. |
+| `P4d-bark` | `4a9d813` | **pass** | unchanged | Clean bark placement flat on the block. |
+| `P4d-twig` | `4a9d813` | **pass** | unchanged | Cute twig balance along the bark edge; slightly subtle at wide shot. |
+| `P4p` | `4a9d813` | **pass** | unchanged | Clean reverse of `P3p-out`. |
+| `P4p-release` | `4a9d813` | **pass** | unchanged | Charming release and spring-back (`wingScale` `[0.940, 1.051]`). |
+| `P5p` | `4a9d813` | **pass** | **fixed** | Paw sits cleanly on the feather shaft beside Dippa's wing (`2.80s–3.36s`). |
+| `P6d` | `4a9d813` | **pass** | unchanged | Warm talking hold while lowering the pencil. |
+| `P6d-leaves` | `4a9d813` | **pass** | unchanged | Clean hold of two fanned gum leaves. |
+| `P7d` | `4a9d813` | **pass** | unchanged | Pencil tip traces the yellow curl directly on the board. |
+| `P7d-wing` | `4a9d813` | **pass** | unchanged | Pencil tip traces the wing outline cleanly next to the curl. |
+| `P8d` | `4a9d813` | **pass** | unchanged | Clear, calm point at the creek. |
+| `P8p` | `4a9d813` | **pass** | unchanged | Clear point at the red leaf on the board. |
+| `P8p-feather` | `4a9d813` | **pass** | unchanged | Clear point at the feather on the board. |
+| `P9d` | `4a9d813` | **pass** | unchanged | Warm, gentle left-paw wave. |
+| `P10p` | `4a9d813` | **pass** | **verified peaks** | Confirmed visible knocks against the door at `1.50s, 2.50s, 3.50s`. |
+| `P11p` | `4a9d813` | **pass** | unchanged | Sweet wing-to-beak shh. |
+| `P12p` | `4a9d813` | **pass** | new | Wide, plump empty wing opened toward the viewer with a gentle smile. |
+| `P13p` | `4a9d813` | **pass** | unchanged | Proud, gentle wing raise. |
+| `P14p` | `4a9d813` | **pass** | new | Catches the fluttering yellow feather right in her cupped wings (`2.77s–5.09s`). |
+| `P14p-miss` | `4a9d813` | **pass** | new | Red leaf drifts softly past her cupped wings onto the ground (`3.24s–5.09s`). |
+| `P15p` | `4a9d813` | **pass** | new | Clean, gentle pinch of the blue pebble off the stone (`1.90s–2.65s`). |
+| `P16p` | `4a9d813` | **pass** | new | Smooth, readable green-leaf flip over and back (`2.17s–4.78s`). |
+| `P19d` | `4a9d813` | **pass** | unchanged | Rock-solid two-paw board hold. |
+| `P19p` | `4a9d813` | **pass** | unchanged | Cute two-wing board hold. |
+| `P19p-hide` | `4a9d813` | **pass** | unchanged | Clear hiding arc behind her back; minor wing stretch (`1.09`) at `1.88s–2.35s`. |
+| `P20d` | `4a9d813` | **pass** | unchanged | Clean collaborative board lift and hang onto the peg. |
+| `P20p` | `4a9d813` | **pass** | unchanged | Clean collaborative board lift and hang onto the peg. |
+| `P21d` | `4a9d813` | **pass** | new | Dozlo tips the net cleanly so the blue pebble drops right into the satchel (`3.24s`). |
+| `P21p-check` | `4a9d813` | **pass** | new | Holds open satchel showing the red leaf and blue pebble inside (`wingScale` `[1, 1]`). |
+| `P21p-cup` | `4a9d813` | **fix** | new | Cup drops cleanly into the bag, but `CLOSE 3.84s` has a grumpy side-eye blink/brow. |
+| `P21p-down` | `4a9d813` | **fix** | new | **Satchel strap stretches into a giant vertical hoop floating above her head at `1.90s`.** |
+| `P21p-foot` | `4a9d813` | **pass** | new | Hilarious, clear orange foot pushing the giant spoon down into the satchel. |
+| `P21p-open` | `4a9d813` | **pass** | new | Right wing lifts the satchel flap cleanly open (`1.88s–4.13s`). |
+| `P21p-shake` | `4a9d813` | **pass** | new | Gentle two-shake chant, happy open bill, zero wing stretch. |
+| `P21p-tools` | `4a9d813` | **fix** | new | Spoon lands overlapping the net handle at `10.45s`; grumpy blink/brow at `CLOSE 6.84s`. |
+| `P21p-tuck` | `4a9d813` | **fix** | new | Red leaf tucks cleanly into the bag, but `CLOSE 3.84s` has a grumpy side-eye blink/brow. |
+| `P22d` | `4a9d813` | **pass** | new | Extends the net cleanly across the creek to scoop the blue pebble. |
+| `P22d-flat` | `4a9d813` | **pass** | new | Levels the net rim flat and steady on the creek bed. |
+| `P22d-lift` | `4a9d813` | **pass** | new | Collaborative net lift; rim clears cleanly with the pebble inside. |
+| `P22p` | `4a9d813` | **pass** | new | Dippa steadies the net side gently during the shared lift. |
+| `P23d` | `4a9d813` | **fix** | new | Boat slides in cleanly, but the steering twig slightly floats beside the left paw at `0.54s–2.69s`. |
+| `P25d` | `4a9d813` | **pass** | new | Calm, clear trace of the gap between the creek stones. |
+| `P27d` | `4a9d813` | **pass** | unchanged | Gentle, accurate press of the feather onto the board. |
+| `P27p` | `4a9d813` | **pass** | **fixed** | Stray feather spike and sleepy half-blink at `3.25s` are gone. |
+| `P27p-stone` | `4a9d813` | **pass** | **fixed** | Stray feather spike and sleepy half-blink at `3.25s` are gone. |
+| `P28d` | `4a9d813` | **pass** | unchanged | Adorable nibble of the second gum leaf (`2.08s–3.12s`). |
 
-### Recheck of Batch 1 (`5035922`) Fixes in `c845819`
-- **`P3d-bark` (was fix → now pass):** Dozlo now grips near the center of the bark boat instead of the trailing edge, and the `3.52s` stern blink is gone.
-- **`P3d-net` (was fix → now pass):** Grip shifted further along the handle for a balanced lift, and the `3.52s` blink is gone.
-- **`P3p`, `P3p-green`, `P3p-red`, `P3p-out` (were fix → now pass):** Dippa's right wing holds a much fuller, softer silhouette instead of pinching into a sharp hook, and the furrowed/grumpy `3.52s` blink/brow is gone. In `P3p-out`, the cushion is now cleanly separated from the wooden box in `SIDE` view.
+## Detailed Notes on Open Issues (`4a9d813`)
 
-### Detailed Notes on New / Open Issues (`c845819`)
+- **`P21p-down` (`4a9d813`) — FIX (major visual bug)**
+  - `1.90s` (`FRONT` and `SIDE`): As Dippa lifts the satchel off over her head, the leather strap stretches into a **giant vertical hoop floating far above her head**, and at `CLOSE 2.28s` swings sharply out to her right side before settling back down at `3.04s–6.97s`. The set-down pose itself (`3.17s–6.97s`) is very cute.
 
-- **`P1p-wattle` (`c845819`) — FIX (minor)**
-  - `1.05s` and `2.10s–2.80s` (`CLOSE`): Dippa's right wing bends downward slightly with `wingScale` reaching `1.09`.
-  - `1.46s–3.21s` (`FRONT`): Wing tip reaches behind the yellow blossoms rather than visibly touching the front/nearest flower cluster.
+- **`P21p-tools` (`4a9d813`) — FIX (minor)**
+  - `10.45s` (`FRONT`): After unpacking all three tools, the spoon lies sideways on the ground overlapping the end of the long net handle. Separating their final landing X/Z spots will keep all three silhouettes clear.
+  - `6.84s` (`CLOSE`): Brief furrowed/side-eye blink + brow between the cup and spoon reads slightly annoyed.
 
-- **`P5p` (`c845819`) — FIX (minor)**
-  - `2.24s–3.36s` (`CLOSE`): Dozlo's paw meets the feather vane slightly high/above the quill while Dippa's wing holds the base. Pulling the paw down slightly onto the lower shaft will make the handover grip unmistakable.
-  - `4.08s`: `maxPropJump` 0.0225 is smooth pull-back velocity as Dozlo draws the feather back (no pop seen visually).
+- **`P21p-tuck` & `P21p-cup` (`4a9d813`) — FIX (minor face)**
+  - `3.84s` (`CLOSE`): Both moves share the same furrowed/grumpy side-eye blink/brow right after dropping the item inside, mirroring the earlier `P3p*` timing issue. The tuck/drop contact (`1.20s–2.80s`) is very clean and cute.
 
-- **`P10p` (`c845819`) — RECHECK (sampling gap)**
-  - Posture, planted feet, wing fullness (`[0.992, 1.064]`), and face all look great.
-  - In `11-gestures.js`, the three tap peaks occur at `1.50s`, `2.50s`, and `3.50s`. My contact sheet sampled `1.30s, 2.17s, 3.03s, 3.90s` (between taps), showing a gap to the door. I cannot confirm whether the wing visibly touches the door at the three exact peaks until I sample `1.50s / 2.50s / 3.50s` directly on the next pass.
+- **`P23d` (`4a9d813`) — FIX (minor grip)**
+  - `0.54s–2.69s` (`SIDE` and `CLOSE 1.94s–3.23s`): While Dozlo sets the bark boat into the creek with his right paw, the vertical steering twig sits slightly beside/floating near his left paw rather than centered inside `dozloGrip(1)`.
 
-- **`P27p` & `P27p-stone` (`c845819`) — FIX (minor)**
-  - `3.25s` (`CLOSE`): A tiny stray downward yellow feather spike hangs beneath Dippa's right wing as she pulls away from the board (`wingScale` reaches `[0.935, 1.090]`), paired with a sleepy half-blink.
-  - The actual press of the red leaf and blue pebble onto the board (`1.16s–2.71s`) reads clearly.
+## Five Worst Problems (through `4a9d813`)
 
-- **Minor polish notes on passing moves:**
-  - `P4d-twig`: Thin dark twig on the brown bark is slightly subtle in the wide `FRONT` shot.
-  - `P4p-release`: In `SIDE` (`1.63s–3.57s`), the sprung-back wattle branch passes close to Dippa's cheek/bill.
-  - `P19p-hide`: Slight wing stretch (`wingScale` `1.09`) during the swing around her side at `1.88s–2.35s`.
-  - `P20d` / `P20p`: At `0.49s` (`FRONT`), the board sits slightly below the peg with the post visible behind it.
-  - `P28d`: `FRONT 3.90s` catches a normal mid-blink.
-
-## Five Worst Problems (through `c845819`)
-
-1. **Stray downward wing-feather spike & `wingScale` clamp hit in `P27p` and `P27p-stone` (`3.25s`, `CLOSE`).** As Dippa lowers her wing after pressing the treasure onto the board, a thin stray feather hangs down underneath (`[0.935, 1.090]`), paired with a sleepy half-blink.
-2. **Slight downward wing bend & reach-behind in `P1p-wattle` (`1.05s`, `2.10s–2.80s`).** `wingScale` hits `1.09` and the tip reaches behind the blossoms instead of cleanly touching the front cluster.
-3. **Feather handover grip offset in `P5p` (`2.24s–3.36s`, `CLOSE`).** Dozlo's paw meets the vane slightly high above the quill while Dippa holds the base.
-4. **Unverified door contact at tap peaks in `P10p` (`1.50s, 2.50s, 3.50s`).** Needs exact-peak frames checked to confirm the wing taps visibly touch the green door rather than stopping short.
-5. **Minor wing stretch during side swing in `P19p-hide` (`1.88s–2.35s`, `CLOSE`).** `wingScale` hits `1.09` briefly as the board passes around Dippa's side behind her back.
+1. **Giant stretched satchel strap hoop in `P21p-down` (`1.90s`, `FRONT` and `SIDE`).** Lifting the bag off creates an oversized loop floating above Dippa's head and shooting out to her side at `2.28s`.
+2. **Grumpy/furrowed side-eye blink/brow in `P21p-tuck` and `P21p-cup` (`3.84s`, `CLOSE`).** Same brow + blink overlap that affected `P3p*` in Batch 1.
+3. **Unpacked spoon overlaps the net handle in `P21p-tools` (`10.45s`, `FRONT`).** Plus a brief furrowed side-eye blink/brow at `6.84s` (`CLOSE`).
+4. **Steering twig slightly floats beside Dozlo's left paw in `P23d` (`0.54s–2.69s`, `SIDE`/`CLOSE`).** Should sit centered inside his grip before steering starts.
+5. **Minor wing stretch during side swing in `P19p-hide` (`1.88s–2.35s`, `CLOSE`).** `wingScale` briefly hits `1.09` as the board passes around Dippa's side behind her back.
