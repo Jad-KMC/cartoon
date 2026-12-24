@@ -102,5 +102,20 @@ Astra.props=k=>{
   oval(g,0x8b4b35,[0,0,.002],.022)
   return g
  }
- return {pencil,peg,branch,leaf,pebble,net,bark,twig,group,oval,box,line,rod,board,ink,green,blue,wood,gold}
+ function cup(){
+  const g=group()
+  const profile=[[0,-.048],[.019,-.048],[.025,.027],[.022,.031],[.019,.026],[.014,-.04],[0,-.04]]
+  mesh(new T.LatheGeometry(profile.map(v=>new T.Vector2(...v)),28),blue,g)
+  mesh(new T.TorusGeometry(.018,.005,8,24),blue,g,.029,0,0)
+  mesh(new T.TorusGeometry(.023,.003,8,28),0xffdf93,g,0,.028,0).rotation.x=Math.PI/2
+  return g
+ }
+ function spoon(){
+  const g=group()
+  rod(g,wood,[0,0,0],[0,.117,0],.011)
+  oval(g,gold,[0,0,0],.063,.076,.023)
+  oval(g,0xdf8033,[0,0,.014],.051,.063,.012)
+  return g
+ }
+ return {pencil,cup,spoon,peg,branch,leaf,pebble,net,bark,twig,group,oval,box,line,rod,board,ink,green,blue,wood,gold}
 }

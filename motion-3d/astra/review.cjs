@@ -34,6 +34,7 @@ async function main(){
     for(let i=0;i<count;i++){
      let t=view?(i+.5)*dur/count:i/24
      st.draw(move,t,view)
+     if(!view&&move.id==="P21p-open"&&i>=32&&i<=64&&i%4===0){const k=st.kit,o=k.duck.userData.satchel.bag.children.find(o=>o.isGroup&&o.position.x===.005);console.log("QA",i,o?.getWorldPosition(k.V()).distanceTo(k.V(...Astra.hand(k))).toFixed(3))}
      if(!view&&/^P27/.test(move.id)&&[51,59].includes(i))console.log("QA",i,Astra.hand(st.kit,move.who).map(x=>x.toFixed(4)).join(","))
      if(!view&&/^P20/.test(move.id)&&i<=90&&i%12===0)console.log("QA",i,st.kit.V(...Astra.hand(st.kit,"d",1)).add(st.kit.V(.45,0,0)).distanceTo(st.kit.V(...Astra.hand(st.kit))).toFixed(4))
      if(!view&&move.id==="P19p"&&i%24===0)console.log("QA",i,...[-1,1].map(s=>Astra.hand(st.kit,"p",s).map(x=>x.toFixed(3)).join(",")))
