@@ -22,7 +22,7 @@ Todd is asleep and will critique every move in the morning. Read `READY.md` firs
 
 ## Known traps
 - A held prop must be placed from the hand in `after()` every frame (`k.dippaHold`, `k.dozloGrip`), and must already be exactly there on the frame it is picked up. Compare the prop's place just before and just after the hand closes; the jump should be under 0.005 units.
-- Dippa's wing pinches into a thin spike if it reaches too far down. Bring her body to the thing (crouch, lean, step closer) so the reach stays near the wing's own length, about 0.45 units from the shoulder.
+- Dippa's wing pinches into a thin spike if it is seen edge-on or reaches too far; the stage already turns its broad side to the front, and `face` changes that direction. Never make it depend on the camera. Bring her body to the thing (crouch, lean, step closer) so the reach stays near the wing's own length, about 0.45 units from the shoulder.
 - Two hands on one prop: decide where the prop is first, then send both hands to points on it.
 - P5 is the feather handover at 8:09. The red leaf handover is being filmed by another Claude thread; leave it alone.
 

@@ -70,11 +70,16 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
  r.head.rotation.set(hx-.025*cl(v,-6,6),hy,-p.roll*.75+p.head[2]);r.head.position.y=headY-cl(v*.03,-.09,.09)
  r.crown.rotation.set(cl(-v*.05,-.35,.35)+.02*sin(t*3)+p.crown[0],p.crown[1],cl(dy*.8,-.4,.4)-.4*p.head[2]+p.crown[2])
  r.tail.rotation.set(cl(v*.05,-.4,.4)+p.tailUp,p.tail,-dy*.5);r.scarf.rotation.set(cl(v*.07,-.5,.5),cl(-dy,-.5,.5),.05*sin(t*2.1)+p.sway*.6)
- const sat=duck.userData.satchel;Object.assign(sat,{slide:0,lift:0,grip:0,open:0,off:0,reach:0,held:sat.held,ground:0,hands:true,free:false},{slide:45*p.crouch,lift:.40*p.crouch},p.bag);r.bag.rotation.set(p.lean*-.45+cl(-v*.02,-.1,.1)+(p.bag.swing??0),0,-p.roll*.8+(p.bag.tilt??0));if(p.bag.free!==true)sat.group.visible=p.bag.hide?false:true
+ const sat=duck.userData.satchel;Object.assign(sat,{slide:0,lift:0,grip:0,open:0,off:0,reach:0,held:sat.held,ground:0,hands:true,free:false},{slide:57*p.crouch,lift:.40*p.crouch},p.bag);r.bag.rotation.set(p.lean*-.45+cl(-v*.02,-.1,.1)+(p.bag.swing??0),0,-p.roll*.8+(p.bag.tilt??0));if(p.bag.free!==true)sat.group.visible=p.bag.hide?false:true
  Object.assign(duck.userData.hands[1],{open:0,close:0},p.handL);Object.assign(duck.userData.hands[-1],{open:0,close:0},p.handR)
  // wings: ab = out to the side, fwd = forward, tw = twist (radians). reach = a world point for the wing tip, k = how much
  for(const [s,w] of [[1,p.wL],[-1,p.wR]]){const W=r.wing[s];W.quaternion.setFromEuler(E.set(-(w.fwd??0),(w.tw??0)*s,s*((w.ab??.05)+.02*br*.5+cl(-v*.06,-.05,.55)),'YXZ'));W.scale.setScalar(1)
-  if(w.reach&&(w.k??1)>0){const k=w.k??1,u=r.hip.worldToLocal(vec(w.reach)).sub(W.position),n=u.length(),rest=r.wingRest[s];q2.setFromUnitVectors(rest.clone().normalize(),u.normalize());if(w.spin)q2.premultiply(new T.Quaternion().setFromAxisAngle(u,w.spin));W.quaternion.slerp(q2,k);W.scale.setScalar(lerp(1,cl(n/rest.length(),.85,1.35),k))}}
+  // what reaches is the point between the thumb feather and the wing tips (or the very tip, with tip:true). The wing then turns about its own length
+  // so its broad side faces `face` (body space), never its thin edge.
+  if(w.reach&&(w.k??1)>0){const k=w.k??1,Q=W.quaternion.clone(),rest=r.wingRest[s];let pt;if(w.tip)pt=rest.clone().multiplyScalar(.95);else{duck.userData.setFace(camW,{});duck.updateMatrixWorld(true);pt=W.worldToLocal(duck.userData.hands[s].hold.getWorldPosition(V()))}
+   const u=r.hip.worldToLocal(vec(w.reach)).sub(W.position),n=u.length();u.normalize();q2.setFromUnitVectors(pt.clone().normalize(),u)
+   const flat=x=>x.addScaledVector(u,-x.dot(u)).normalize(),nb=flat(V(s,.08,.1).applyQuaternion(q2)),to=flat(vec(w.face??[s*.15,.35,1])),phi=atan2(nb.clone().cross(to).dot(u),nb.dot(to))+(w.spin??0);q2.premultiply(new T.Quaternion().setFromAxisAngle(u,phi*(w.roll??.8)))
+   kit.reach[s]=n/pt.length();W.quaternion.copy(Q).slerp(q2,k);W.scale.setScalar(lerp(1,cl(kit.reach[s],.85,w.max??1.35),k))}}
  r.jaw.rotation.x=.8*p.jaw
  duck.updateMatrixWorld(true);duck.userData.setFace(camW,{gx,gy,lid:p.happy>.5?0:p.lid>.5?(p.lid>.85?1:.6):p.lid>.12?.32:p.lid,happy:p.happy,brow:p.brow,browTilt:p.browTilt,cheek:p.cheek});duck.updateMatrixWorld(true)
  const up=p.hop/.35;lay(shP[0],r.hip.position.x*S+fw.x*.15*sin(p.lean),p.floor,r.hip.position.z*S+fw.z*.15*sin(p.lean),.62,.52,p.yaw,(p.shadow??1)*.95*(1-cl(up)*.55));[-1,1].forEach((s,i)=>{const q=F[s];lay(shP[1+i],q.x+.06*sin(q.yaw),p.floor,q.z+.06*cos(q.yaw),.26,.30,q.yaw,(p.shadow??1)*.9*(1-cl((q.y-p.floor+p.hop)/.12)))})}
@@ -93,7 +98,7 @@ const poseDozlo=(p,a,b,t,camW)=>{koala.position.set(p.x,p.y,p.z);koala.rotation.
  lay(shD[0],p.x,p.y,p.z,.95,.76,p.yaw,(p.shadow??1)*.95);[-1,1].forEach((s,i)=>{const q=F[s];lay(shD[1+i],q.x,p.y,q.z+.02,.32,.40,q.yaw,(p.shadow??1)*.95*(1-cl((q.y-p.y)/.12)))})}
 
 // ---------- the kit every move gets ----------
-const kit={T,V,rad,scene,cam,duck,koala,S,SZ,lerp,cl,lin,ss,bump,wrap,spring,keys,blinkAt,talk,walk,waddle,amble,stand,
+const kit={reach:{},T,V,rad,scene,cam,duck,koala,S,SZ,lerp,cl,lin,ss,bump,wrap,spring,keys,blinkAt,talk,walk,waddle,amble,stand,
  mesh(geo,color,parent,x=0,y=0,z=0){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:1}));m.position.set(x,y,z);parent?.add(m);m.frustumCulled=false;return m},
  // world positions, valid once that character is posed (in after(), or in a pose given as a function)
  dippaTip:s=>r.wing[s].localToWorld(r.wingRest[s].clone().multiplyScalar(.95)), // s: 1 = her left wing, -1 = her right
