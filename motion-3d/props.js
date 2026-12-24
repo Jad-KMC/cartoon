@@ -1,0 +1,17 @@
+// Plain stand-in props and set pieces. They show where things are; they are not final art. Every maker takes a parent (use kit.root).
+window.stageProps=k=>{const {T,V,mesh}=k,P=Math.PI,G=()=>{const g=new T.Group();k.root.add(g);return g}
+const smooth=m=>m
+return {
+ // a hollow log lying along x, its top at height h
+ log(x=0,z=0,len=1.6,h=.42,yaw=0){const g=G(),m=mesh(new T.CylinderGeometry(h/2,h/2*1.08,len,28),0xa9835a,g,0,h/2,0);m.rotation.z=P/2;for(const s of [-1,1]){const e=mesh(new T.CircleGeometry(h/2*.98,28),0xdcc196,g,s*(len/2+.002),h/2,0);e.rotation.y=s*P/2;const i=mesh(new T.RingGeometry(h*.2,h*.23,24),0xb9936a,g,s*(len/2+.004),h/2,0);i.rotation.y=s*P/2}g.position.set(x,0,z);g.rotation.y=yaw;return g},
+ stone(x=0,z=0,s=.16){const m=mesh(new T.SphereGeometry(s,24,16),0xa7a294,G(),x,s*.42,z);m.scale.set(1.25,.75,1);return m},
+ box(x,y,z,w,h,d,color=0xc89f6d){return mesh(new T.BoxGeometry(w,h,d),color,G(),x,y+h/2,z)},
+ table(x=0,z=0,h=.46){const g=G();const t=mesh(new T.CylinderGeometry(.52,.52,.05,40),0xc89f6d,g,0,h-.025,0);for(let i=0;i<3;i++){const a=i*P*2/3;mesh(new T.CylinderGeometry(.035,.045,h-.05,12),0xa9835a,g,.34*Math.sin(a),(h-.05)/2,.34*Math.cos(a))}g.position.set(x,0,z);return g},
+ stool(x=0,z=0,h=.34){const g=G();mesh(new T.CylinderGeometry(.24,.25,.06,32),0xc89f6d,g,0,h-.03,0);mesh(new T.CylinderGeometry(.13,.17,h-.06,20),0xa9835a,g,0,(h-.06)/2,0);g.position.set(x,0,z);return g},
+ cushion(x=0,z=0,h=.12,w=.9){const m=mesh(new T.SphereGeometry(.5,36,20),0xc9685a,G(),x,h/2,z);m.scale.set(w,h*1.15,w*.72);return m},
+ trunk(x=0,z=0,rad=.24,h=4){const g=G();mesh(new T.CylinderGeometry(rad*.86,rad*1.1,h,28),0xcdbb9c,g,0,h/2,0);g.position.set(x,0,z);return g},
+ door(x=0,z=0){const g=G();mesh(new T.CylinderGeometry(1.02,1.02,.10,56),0xa9835a,g,0,1.02,-.06).rotation.x=P/2;mesh(new T.CylinderGeometry(.88,.88,.12,56),0x5c9a5b,g,0,1.02,0).rotation.x=P/2;mesh(new T.BoxGeometry(.46,.17,.02),0x3a2d20,g,0,1.12,.062);mesh(new T.SphereGeometry(.05,20,14),0xe0b050,g,.62,1.0,.10);g.position.set(x,0,z);return g},
+ water(x=0,z=0,w=1.6,d=1.1,y=.012){const m=mesh(new T.CircleGeometry(.5,48),0x8fc3d4,G(),x,y,z);m.material.transparent=true;m.material.opacity=.72;m.material.depthWrite=false;m.rotation.x=-P/2;m.scale.set(w,d,1);m.renderOrder=5;return m},
+ leaf(color=0xd6525c,size=.22){const g=G(),s=new T.Shape();s.moveTo(0,-.1);s.quadraticCurveTo(.34,.3,0,1);s.quadraticCurveTo(-.34,.3,0,-.1);const m=mesh(new T.ShapeGeometry(s,14),color,g);m.material.side=T.DoubleSide;const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,1.2*p.getX(i)**2+.12*p.getY(i)**2);m.geometry.computeVertexNormals();mesh(new T.CylinderGeometry(.014,.018,.3,8),0x8f2c36,g,0,-.2,0);g.scale.setScalar(size);return g},
+ // userData.flap(0..1) opens and shuts the wings
+ butterfly(size=.13,color=0xf7c93a){const g=G(),W=[];for(const s of [1,-1]){const h=new T.Group(),a=new T.Shape();a.moveTo(0,-.1);a.bezierCurveTo(.5,.1,1.25,.35,.95,1.0);a.bezierCurveTo(.7,1.25,.2,.8,0,.2);const b=new T.Shape();b.moveTo(0,-.1);b.bezierCurveTo(.5,0,1,-.3,.7,-.75);b.bezierCurveTo(.4,-1,.1,-.6,0,-.1);for(const q of [a,b]){const m=mesh(new T.ShapeGeometry(q,12),color,h);m.material.side=T.DoubleSide}h.scale.x=s;g.add(h);W.push([h,s])}mesh(new T.CapsuleGeometry(.07,.7,6,12),0x5a3d1c,g);g.scale.setScalar(size);g.userData.flap=u=>W.forEach(([h,s])=>h.rotation.y=-s*(.15+1.25*u));g.userData.flap(.2);return g}}}
