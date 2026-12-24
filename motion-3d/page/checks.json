@@ -24,7 +24,7 @@
  "P9d": "Gemini's check: passed.",
  "P10p": "Gemini's check: passed.",
  "P11p": "Gemini's check: passed.",
- "P12p": "Gemini's check: passed. Claude thinks the wing could open wider so the \"nothing here\" reads faster.",
+ "P12p": "Gemini's check of Astra's version: passed. Claude then opened the wing wider so the empty wing reads sooner.",
  "P13p": "Gemini's check: passed.",
  "P14p": "Gemini's check: passed.",
  "P14p-miss": "Gemini's check: passed.",
@@ -45,7 +45,7 @@
  "P21p-foot": "Gemini's check: passed.",
  "P21p-open": "Gemini's check: passed.",
  "P21p-shake": "Gemini's check: passed.",
- "P21p-tools": "Gemini's check: passed. Choice for you: the net and spoon unfold as they come out of the satchel, as a joke. Claude thinks the \"enormous\" spoon still looks too small.",
+ "P21p-tools": "Gemini's check of Astra's version: passed. Claude then made the spoon much bigger, since the joke is that it's enormous. Choice for you: the net and spoon grow as they come out of the satchel.",
  "P21p-tuck": "Gemini's check: passed.",
  "P22d": "Gemini's check: passed.",
  "P22d-flat": "Gemini's check: passed.",
@@ -58,5 +58,6 @@
  "P27d": "Gemini's check: passed.",
  "P27p": "Gemini's check: passed.",
  "P27p-stone": "Gemini's check: passed.",
- "P28d": "Gemini's check: passed."
+ "P28d": "Gemini's check: passed.",
+ "B15p": "Known problem: when the satchel comes off over Dippa's head, the strap stretches into a big loop. That comes from the satchel itself, so the fix belongs in the model."
 }
