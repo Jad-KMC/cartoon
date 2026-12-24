@@ -10,8 +10,8 @@ defineMove({id:'A3d',list:'claude',who:'d',title:'Walk, stop and settle',scenes:
 const steps=(k,t,F0,F)=>{const f={1:{...F0[1]},[-1]:{...F0[-1]}};let up=0,sd=0;for(const [s,a,d,x,z,h,yaw] of F){const u=k.lin(t,a,a+d);if(t<a)continue;const e=u*u*(3-2*u),g=f[s];f[s]={x:k.lerp(g.x,x,e),z:k.lerp(g.z,z,e),y:u<1?h*Math.pow(sin(PI*u),.8):0,yaw:k.lerp(g.yaw,yaw??g.yaw,e),pitch:u<1?.35*sin(PI*min(1,u*1.6))-.25*sin(PI*max(0,u*2-1)):0};if(u<1){up=sin(PI*u);sd=s}}return {f,up,sd,x:(f[1].x+f[-1].x)/2,z:(f[1].z+f[-1].z)/2}}
 window.stepsOf=steps
 defineMove({id:'A11d',list:'claude',who:'d',title:'High step over a stone',scenes:[4],dur:5.2,
- setup:k=>({s:k.stone(.05,0,.12)}),cam:{e:[0,1.0,4.6],t:[0,.72,0]},
- pose(t,k){const {ss,bump}=k,yaw=1.05,F0=k.stand('d',-.62,0,yaw),B=k.stand('d',-.24,-.02,yaw),C=k.stand('d',.42,0,yaw);
+ setup:k=>({s:k.stone(.04,0,.085)}),cam:{e:[0,1.0,4.6],t:[0,.72,0]},
+ pose(t,k){const {ss,bump}=k,yaw=1.05,F0=k.stand('d',-.50,0,yaw),B=k.stand('d',-.215,-.02,yaw),C=k.stand('d',.265,0,yaw);
   const s=steps(k,t,F0,[[1,.5,.42,B[1].x,B[1].z,.06],[-1,.95,.42,B[-1].x,B[-1].z,.06],[1,1.9,.85,C[1].x,C[1].z,.25],[-1,2.95,.85,C[-1].x,C[-1].z,.25],[1,3.9,.35,C[1].x+.04,C[1].z,.04]]),big=bump(t,1.7,2.0,3.7,3.95);
   const lean=s.up*s.sd,x=k.lerp(s.x,s.f[-s.sd||1].x,.35*s.up);return {d:{x,z:s.z,yaw,feet:s.f,hip:[-lean*.16,.05*s.up*big-.03*big,0],hipR:[-.03*big,0,lean*.09],chest:[.04*big,.10*lean*-1,-lean*.05],head:[0,0,0],look:t<3.75?[.05,.1,.05]:[1.8,1.0,2.4],headK:.62,L:[1.62+.35*big,-3.10+.28*big,-.24-.35*lean],R:[-1.62-.35*big,-3.10+.28*big,-.24+.35*lean],spread:.3*big,brow:.3*big,lid:k.blinkAt(t,.3,3.8)}}}})
 defineMove({id:'A12d',list:'claude',who:'d',title:'Stop and carefully change sides',scenes:[5],dur:6.2,note:'The boat swings round, so Dozlo walks round to the other side of the bank.',
