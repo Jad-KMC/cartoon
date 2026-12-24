@@ -49,10 +49,29 @@ const walk=o=>{const who=o.who,pts=o.path.map(p=>V(p[0],0,p[1])),curve=pts.lengt
  return {t0,t1,n,dt,first,prints:st.map(([s,a,b,w])=>({s,t:b,at:feet(b+.001)[s]})),at(t){const c=C(t),ph=(t-t0)/dt,env=ss(t,t0-.05,t0+.25)*(1-ss(t,t1-.2,t1+.12));return {x:c.x,z:c.z,yaw:Y(t),feet:feet(t),env,ph,w:env*sin(PI*ph)*-first}}}}
 // body motion that belongs to a walk; spread it into a pose and override what the move needs
 const waddle=(w,t,k=1)=>{const a=w.at(t),e=a.env*k;return {x:a.x,z:a.z,yaw:a.yaw+a.w*6*rad*k,feet:a.feet,sway:a.w*.15*k,roll:-a.w*8.5*rad*k,lean:e*6*rad,y:.10*e*abs(sin(PI*a.ph))-.05*e,wL:{ab:.05+e*(.24-.10*a.w),fwd:-e*.2*a.w},wR:{ab:.05+e*(.24+.10*a.w),fwd:e*.2*a.w},tail:a.w*.38*k}}
-const amble=(w,t,k=1)=>{const a=w.at(t),e=a.env*k,c=cos(PI*a.ph),f=-w.first;return {x:a.x,z:a.z,yaw:a.yaw,feet:a.feet,hip:[a.w*.085*k,.045*e*cos(2*PI*a.ph)-.02*e,0],hipR:[.03*e,.07*e*c*f,-.05*a.w*k],chest:[0,-.13*e*c*f,.05*a.w*k],headAdd:[.02*e*cos(2*PI*a.ph),0,.03*a.w*k],L:[lerp(1.62,1.55,e),lerp(-3.22,-3.12,e),-.24+.50*e*c*f],R:[lerp(-1.62,-1.55,e),lerp(-3.22,-3.12,e),-.24-.50*e*c*f],tail:.2*e*sin(2*PI*a.ph),tuft:.035*e*sin(2*PI*a.ph)}}
+// arms swing from the shoulder: the elbow leads and stays soft, the forearm and wrist trail a beat behind
+const swing=(s,a,drag,e)=>{const up=.50*a*e-.04,el=.30+e*(.24+.34*max(0,a)+.16*(drag-a)),q=up+el;return {hand:[s*(.76+.52+.30*cos(el)),-1.83-1.00*cos(up)*.90-.82*cos(q)*.93,-.12+1.00*sin(up)+.82*sin(q)],turn:[-.30*e*(drag-a)+.10*e*drag,s*(.85-.10*e),s*.05*e]}}
+const amble=(w,t,k=1)=>{const a=w.at(t),e=a.env*k,c=cos(PI*a.ph),f=-w.first,g=cos(PI*(a.ph-.24))*f,l=cos(PI*(a.ph-.46))*f,A=swing(1,g,l,e*.8),B=swing(-1,-g,-l,e*.8);return {x:a.x,z:a.z,yaw:a.yaw,feet:a.feet,hip:[a.w*.085*k,.045*e*cos(2*PI*a.ph)-.02*e,0],hipR:[.03*e,.07*e*c*f,-.05*a.w*k],chest:[0,-.13*e*c*f,.05*a.w*k],headAdd:[.02*e*cos(2*PI*a.ph),0,.03*a.w*k],L:A.hand,R:B.hand,LT:A.turn,RT:B.turn,curlL:.22+.10*l*e,curlR:.22-.10*l*e,tail:.2*e*sin(2*PI*a.ph),tuft:.035*e*sin(2*PI*a.ph)}}
 // both feet flat under a character standing at x,z facing yaw
 const stand=(who,x,z,yaw,y=0)=>{const o={};for(const s of [-1,1]){const w=s*HALF[who],b=BACK[who];o[s]={x:x+w*cos(yaw)+b*sin(yaw),z:z-w*sin(yaw)+b*cos(yaw),y,yaw:yaw+s*TOE[who],pitch:0}}return o}
 
+// ---------- grips ----------
+// Found by searching for places where each kind of prop touches fingers and thumb without cutting into either.
+// Written for the right hand (mirrored for the left), in hand or wing space. c = holding point, d = the way the prop runs from there
+// (into the sheet, along the rod, or toward the eraser), n = the sheet's flat side, or the palm for rods.
+const GRIP={d:{board:{c:[.188,-.308,-.119],d:[.535,.079,-.841],n:[.059,.990,.130],curl:.6,spread:.5},bark:{c:[.182,-.342,-.145],d:[.589,-.165,-.791],n:[.002,-.979,.205],curl:.3,spread:1},
+  rod:{c:[-.069,-.152,-.277],d:[.863,-.351,.363],n:[0,0,-1],curl:.6,spread:.5},pencil:{c:[.280,-.406,-.118],d:[.510,.395,.764],n:[0,0,-1],curl:.2,spread:.5},stem:{c:[.217,-.335,-.146],d:[-.504,.143,-.852],n:[0,0,-1],curl:.6,spread:0},
+  open:{c:[.02,-.36,-.08],d:[0,-1,0],n:[0,0,-1],curl:.12,spread:.2},point:{c:[.17,-.68,-.05],d:[0,-1,0],n:[0,0,-1],curls:[0,1.2,1.2,.9,.1],curl:.12,spread:0}},
+ p:{board:{c:[-.357,-1.668,.243],d:[.419,-.827,.376],n:[.897,.440,-.032],close:.3,open:1},clasp:{c:[-.348,-1.365,.429],d:[.800,-.592,-.094],n:[.598,.777,.195],close:.7,open:1},pebble:{c:[-.327,-1.265,.577],d:[.596,.566,-.570],n:[1,0,0],close:.7,open:1},
+  clasp2:{c:[-.410,-1.458,1.083],d:[.784,-.596,.173],n:[.598,.800,.046],close:.6,open:1},
+  stem:{c:[-.520,-1.571,.287],d:[.635,-.722,.275],n:[1,0,0],close:.5,open:.5},open:{c:[-.42,-1.50,.45],d:[0,-1,0],n:[1,0,0],close:0,open:.25},tip:{c:[-.389,-1.583,.888],d:[0,-1,0],n:[1,0,0],close:0,open:0},
+  point:{c:[-.42,-1.72,.70],d:[0,-1,0],n:[1,0,0],point:1,close:0,open:0}}}
+const mir=(v,s)=>s<0?V(...v):V(-v[0],v[1],v[2])
+const frame=(d,n)=>{d=d.clone().normalize();n=n.clone().addScaledVector(d,-n.dot(d)).normalize();return new T.Matrix4().makeBasis(d,n,d.clone().cross(n))}
+// a rod can turn in the hand: n is then only a wish for where the palm looks, weighed against a straight wrist (fore = the forearm's direction)
+const rollQ=(m,s,d,n,fore,w=.7)=>{d=d.clone().normalize();const q=gripQ(m,s,d,n??V(.3,.5,.8)),x=V(0,-1,0).applyQuaternion(q),y=fore.clone(),p=V(0,0,-1).applyQuaternion(q),f=v=>v.addScaledVector(d,-v.dot(d));f(x);f(y);f(p);let A=x.dot(y),B=x.clone().cross(y).dot(d);if(n){const h=f(n.clone().normalize());A+=w*p.dot(h);B+=w*p.clone().cross(h).dot(d)}return q.premultiply(new T.Quaternion().setFromAxisAngle(d,atan2(B,A)))}
+const gripQ=(m,s,d,n)=>new T.Quaternion().setFromRotationMatrix(frame(d,n).multiply(frame(mir(m.d,s),mir(m.n,s)).transpose()))
+const mountOf=(who,m)=>typeof m==='string'?GRIP[who][m]:m
 // ---------- posing Dippa ----------
 const q1=new T.Quaternion(),q2=new T.Quaternion(),E=new T.Euler(),aim=(from,to,inv)=>{const a=to.clone().sub(from).normalize().applyQuaternion(inv);return [atan2(a.x,a.z),-asin(cl(a.y,-1,1))]}
 const P0={x:0,z:0,y:0,floor:0,hop:0,yaw:0,lean:0,roll:0,sway:0,sq:0,crouch:0,head:[0,0,0],look:null,headK:.75,gx:0,gy:0,jaw:0,lid:0,happy:0,brow:0,browTilt:0,cheek:0,tail:0,tailUp:0,wL:{},wR:{},crown:[0,0,0],bag:{},handL:{},handR:{},legsIn:0}
@@ -66,7 +85,7 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
   const A=V(0,.15,.035).applyMatrix4(L.foot.matrix),H=V(s*.50,.02,-.05).applyQuaternion(r.hip.quaternion).add(r.hip.position),D=A.clone().sub(H),n=D.length(),bend=sqrt(max(0,.72*.72-n*n/4)),k=V(sin(q.yaw),0,cos(q.yaw));k.addScaledVector(D,-k.dot(D)/(n*n)).normalize();L.fit(H,H.clone().lerp(A,.52).addScaledVector(k,bend*.9),A)}
  // eyes go straight to p.look; the head follows where the eyes were .12 s ago
  const hw=r.hip.getWorldQuaternion(q1).clone().invert(),hp=r.head.getWorldPosition(V()).add(V(0,.17,0));let hy=p.head[1],hx=p.head[0],gx=p.gx,gy=p.gy
- if(p.look){const e=aim(hp,vec(p.look),hw),h=aim(hp,vec(a.look??p.look),hw);hy=cl(p.head[1]+h[0]*p.headK,-1.2,1.2);hx=cl(p.head[0]+h[1]*.65*p.headK/.75,-.8,.6);gx=cl(p.gx+wrap(e[0]-hy)/.42,-1,1);gy=cl(p.gy+(e[1]-hx)/.5,-1,1)}
+ if(p.look){const e=aim(hp,vec(p.look),hw),h=p.headEase?p.headEase(L=>aim(hp,vec(L),hw)):aim(hp,vec(a.look??p.look),hw);hy=cl(p.head[1]+h[0]*p.headK,-1.2,1.2);hx=cl(p.head[0]+h[1]*.65*p.headK/.75,-.8,.6);gx=cl(p.gx+wrap(e[0]-hy)/.42,-1,1);gy=cl(p.gy+(e[1]-hx)/.5,-1,1)}
  r.head.rotation.set(hx-.025*cl(v,-6,6),hy,-p.roll*.75+p.head[2]);r.head.position.y=headY-cl(v*.03,-.09,.09)
  r.crown.rotation.set(cl(-v*.05,-.35,.35)+.02*sin(t*3)+p.crown[0],p.crown[1],cl(dy*.8,-.4,.4)-.4*p.head[2]+p.crown[2])
  r.tail.rotation.set(cl(v*.05,-.4,.4)+p.tailUp,p.tail,-dy*.5);r.scarf.rotation.set(cl(v*.07,-.5,.5),cl(-dy,-.5,.5),.05*sin(t*2.1)+p.sway*.6)
@@ -74,7 +93,7 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
  // bag.at = a world point for the middle of the bag once it is off, bag.yaw = which way it faces; bag.k = how far it has gone from her hands to there
  if(p.bag.at){const k=p.bag.k??1;sat.held.position.lerp(r.hip.worldToLocal(vec(p.bag.at)),k);sat.held.quaternion.slerp(r.hip.getWorldQuaternion(new T.Quaternion()).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(0,p.bag.yaw??p.yaw,0))),k)}
  Object.assign(sat,{slide:0,lift:0,grip:0,open:0,off:0,reach:0,held:sat.held,ground:0,hands:true,free:false},{slide:57*p.crouch,lift:.40*p.crouch},p.bag);r.bag.rotation.set(p.lean*-.45+cl(-v*.02,-.1,.1)+(p.bag.swing??0),0,-p.roll*.8+(p.bag.tilt??0));if(p.bag.free!==true)sat.group.visible=p.bag.hide?false:true
- Object.assign(duck.userData.hands[1],{open:0,close:0},p.handL);Object.assign(duck.userData.hands[-1],{open:0,close:0},p.handR)
+ for(const [s,h,w] of [[1,p.handL,p.wL],[-1,p.handR,p.wR]]){const g=w.grip,m=g&&mountOf('p',g.m),c=g?(g.close??g.k??1):0;Object.assign(duck.userData.hands[s],{open:0,close:0,point:0},g?{open:m.open*c,close:m.close*c,point:(m.point??0)*c}:null,h)}
  // wings: ab = out to the side, fwd = forward, tw = twist (radians). reach = a world point for the wing tip, k = how much
  for(const [s,w] of [[1,p.wL],[-1,p.wR]]){const W=r.wing[s];W.quaternion.setFromEuler(E.set(-(w.fwd??0),(w.tw??0)*s,s*((w.ab??.05)+.02*br*.5+cl(-v*.06,-.05,.55)),'YXZ'));W.scale.setScalar(1)
   // what reaches is the point between the thumb feather and the wing tips (or the very tip, with tip:true). The wing then turns about its own length
@@ -85,11 +104,15 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
    kit.reach[s]=n/pt.length();W.quaternion.copy(Q).slerp(q2,k);W.scale.setScalar(lerp(1,cl(kit.reach[s],.85,w.max??1.35),k))}}
  r.jaw.rotation.x=.8*p.jaw
  duck.updateMatrixWorld(true);duck.userData.setFace(camW,{gx,gy,lid:p.happy>.5?0:p.lid>.5?(p.lid>.85?1:.6):p.lid>.12?.32:p.lid,happy:p.happy,brow:p.brow,browTilt:p.browTilt,cheek:p.cheek});duck.updateMatrixWorld(true)
+ // w.grip={m:mount,c:world point,inside:[..] way the inside of the wing faces (world),k}: the wing turns about its shoulder until the holding point is there
+ for(const [s,w] of [[1,p.wL],[-1,p.wR]])if(w.grip&&(w.grip.k??1)>0){const g=w.grip,k=g.k??1,m=mountOf('p',g.m),W=r.wing[s],Pq=W.parent.getWorldQuaternion(new T.Quaternion()).invert(),gc=typeof g.c==='function'?g.c():g.c,gb=g.body?x=>V(x[0]/S,x[1]/S-r.HIP,x[2]/S):0,b=(gb?gb(gc):W.parent.worldToLocal(vec(gc))).sub(W.position),a=mir(m.c,s),u=b.clone().normalize(),q=new T.Quaternion().setFromUnitVectors(a.clone().normalize(),u)
+  let A=0,B=0;for(const [l,to] of [[V(-s,0,0),g.inside??(g.n?null:[-s,0,0])],[mir(m.n,s),g.n],[mir(m.d,s),g.d]])if(to){const x=l.applyQuaternion(q),y=vec(to).normalize();if(!g.body)y.applyQuaternion(Pq);x.addScaledVector(u,-x.dot(u));y.addScaledVector(u,-y.dot(u));A+=x.dot(y);B+=x.clone().cross(y).dot(u)}const phi=atan2(B,A);q.premultiply(new T.Quaternion().setFromAxisAngle(u,phi));kit.reach[s]=b.length()/a.length()
+  W.quaternion.slerp(q,k);W.scale.setScalar(lerp(W.scale.x,cl(kit.reach[s],.80,g.max??1.14),k));W.updateMatrixWorld(true)}
  const up=p.hop/.35;lay(shP[0],r.hip.position.x*S+fw.x*.15*sin(p.lean),p.floor,r.hip.position.z*S+fw.z*.15*sin(p.lean),.62,.52,p.yaw,(p.shadow??1)*.95*(1-cl(up)*.55));[-1,1].forEach((s,i)=>{const q=F[s];lay(shP[1+i],q.x+.06*sin(q.yaw),p.floor,q.z+.06*cos(q.yaw),.26,.30,q.yaw,(p.shadow??1)*.9*(1-cl((q.y-p.floor+p.hop)/.12)))})}
 
 // ---------- posing Dozlo ----------
 // hands L and R are in his chest's space, in his own units (origin = middle of the skull, +x = his left). reachL / reachR = a world point for where thumb and finger meet.
-const D0={x:0,z:0,y:0,yaw:0,hip:[0,0,0],hipR:[0,0,0],chest:[0,0,0],head:[0,0,0],headAdd:[0,0,0],look:null,headK:.75,tuft:0,tail:0,L:[1.62,-3.22,-.24],R:[-1.62,-3.22,-.24],LP:[.40,-.2,-1],RP:[-.40,-.2,-1],LT:[0,.85,0],RT:[0,-.85,0],curlL:.12,curlR:.12,spread:0,KL:[.12,0,1],KR:[-.12,0,1],gx:0,gy:0,lid:0,happy:0,brow:0,tilt:0,open:0,wide:0,reachL:null,reachR:null,kL:1,kR:1,earL:0,earR:0,nose:0}
+const D0={x:0,z:0,y:0,yaw:0,hip:[0,0,0],hipR:[0,0,0],chest:[0,0,0],head:[0,0,0],headAdd:[0,0,0],look:null,headK:.75,tuft:0,tail:0,L:[1.62,-3.22,-.24],R:[-1.62,-3.22,-.24],LP:[.40,-.2,-1],RP:[-.40,-.2,-1],LT:[0,.85,0],RT:[0,-.85,0],curlL:.12,curlR:.12,spread:0,KL:[.12,0,1],KR:[-.12,0,1],gx:0,gy:0,lid:0,happy:0,brow:0,tilt:0,open:0,wide:0,reachL:null,reachR:null,gripL:null,gripR:null,curlsL:null,curlsR:null,kL:1,kR:1,earL:0,earR:0,nose:0}
 // ears: earL / earR 1 = lifted, -1 = drooped
 const ears=[];koala.traverse(o=>{if(o.type==='Group'&&o.children.length>2&&abs(abs(o.rotation.y)-32*rad)<1e-6&&abs(o.position.x)>1)ears.push({o,s:Math.sign(o.position.x),y:o.position.y,x:o.position.x})});if(ears.length!==2)console.error('ears not found',ears.length)
 // one eye at a time (lidL / lidR override lid), and a nose twitch. The eyes redraw through their own painted textures.
@@ -97,25 +120,38 @@ const eyesOf=root=>{const e=[];root.traverse(o=>{const d=o.material?.map?.userDa
 const noseBits=(()=>{koala.updateMatrixWorld(true);const h=new T.Raycaster(V(0,1.05,3),V(0,0,-1)).intersectObject(koala,true)[0]?.object,g=h?.parent.children??[],i=g.indexOf(h),b=[h];for(const j of [i+1,i-1]){const q=g[j]?.geometry;if(!q)continue;q.computeBoundingSphere();h.geometry.computeBoundingSphere();if(q.boundingSphere.center.distanceTo(h.geometry.boundingSphere.center)<.12&&abs(q.boundingSphere.radius-h.geometry.boundingSphere.radius)<.12)b.push(g[j])}return b.filter(Boolean)})();noseBits.forEach(o=>o.geometry.computeBoundingSphere())
 const twitch=k=>noseBits.forEach(o=>{const c=o.geometry.boundingSphere.center;o.scale.set(1+.05*k,1-.07*k,1);o.position.set(-c.x*.05*k,c.y*.07*k+.05*k,0)})
 const gripOf=s=>{const p=za[s].H.children[0].geometry.attributes.position,g=i=>V(p.getX(i),p.getY(i),p.getZ(i));return za[s].H.localToWorld(g(874).lerp(g(2569),.5))}
+// from one hand turn to another: the roll about the forearm always goes the same way round, so it can't flip halfway
+const turnTo=(from,to,k,s)=>{const q=from.clone().invert().multiply(to);let f=wrap(2*atan2(q.y,q.w));const Y=V(0,1,0),sw=q.multiply(new T.Quaternion().setFromAxisAngle(Y,-f));if(sw.w<0)sw.set(-sw.x,-sw.y,-sw.z,-sw.w);if(f*s>2.2)f-=2*PI*s;return from.clone().multiply(new T.Quaternion().slerp(sw,k)).multiply(new T.Quaternion().setFromAxisAngle(Y,f*k))}
 const poseDozlo=(p,a,b,t,camW)=>{koala.position.set(p.x,p.y,p.z);koala.rotation.y=p.yaw;koala.updateMatrixWorld(true)
  const o={...p,breath:sin(t*1.57),head:p.head.map((x,i)=>x+p.headAdd[i]),L:[...p.L],R:[...p.R]},F=p.feet??stand('d',p.x,p.z,p.yaw,p.y)
  for(const [s,n] of [[1,'FL'],[-1,'FR']]){const q=F[s],l=koala.worldToLocal(V(q.x,q.y,q.z));o[n]=[l.x,l.y,l.z,q.pitch];koala.userData.rig.legs[s].yaw=wrap(q.yaw-p.yaw)}
- if(p.look){dozloApply(koala,o);koala.updateMatrixWorld(true);const G=koala.userData.rig.head,hp=G.getWorldPosition(V()).add(V(0,.05,0)),inv=G.parent.getWorldQuaternion(q1).clone().invert(),e=aim(hp,vec(p.look),inv),h=aim(hp,vec(a.look??p.look),inv),hy=cl(o.head[1]+h[0]*p.headK,-1.1,1.1),hx=cl(o.head[0]+h[1]*.65*p.headK/.75,-.5,.6);o.head=[hx,hy,o.head[2]];o.gx=cl(p.gx+wrap(e[0]-hy)/.42,-1,1);o.gy=-cl((e[1]-hx)/.5,-1,1)+p.gy}
+ if(p.look){dozloApply(koala,o);koala.updateMatrixWorld(true);const G=koala.userData.rig.head,hp=G.getWorldPosition(V()).add(V(0,.05,0)),inv=G.parent.getWorldQuaternion(q1).clone().invert(),e=aim(hp,vec(p.look),inv),h=p.headEase?p.headEase(L=>aim(hp,vec(L),inv)):aim(hp,vec(a.look??p.look),inv),hy=cl(o.head[1]+h[0]*p.headK,-1.1,1.1),hx=cl(o.head[0]+h[1]*.65*p.headK/.75,-.5,.6);o.head=[hx,hy,o.head[2]];o.gx=cl(p.gx+wrap(e[0]-hy)/.42,-1,1);o.gy=-cl((e[1]-hx)/.5,-1,1)+p.gy}
  for(const e of ears){const k=e.s>0?p.earL:p.earR;e.o.position.y=e.y+.20*k;e.o.position.x=e.x-e.s*.06*max(0,k);e.o.rotation.z=e.s*.20*k}
  dozloApply(koala,o);koala.updateMatrixWorld(true)
  for(const [s,n,w,k] of [[1,'L',p.reachL,p.kL],[-1,'R',p.reachR,p.kR]])if(w&&k>0){const cj=za[s].H.parent,goal=cj.worldToLocal(vec(w)),g=goal.clone().add(V(0,.3,-.4)),rest=[...o[n]];for(let i=0;i<8;i++){o[n]=g.toArray();dozloApply(koala,o);koala.updateMatrixWorld(true);g.add(goal.clone().sub(cj.worldToLocal(gripOf(s))).multiplyScalar(.65))}
   o[n]=rest.map((x,i)=>lerp(x,g.getComponent(i),k));dozloApply(koala,o);koala.updateMatrixWorld(true)}
+ // a wing grip may also use body:true, then c and the directions move with her body, in stage units as if she stood at the origin
+ // gripL / gripR={m:mount,c:world point,d:world way the prop runs,n:world flat side or palm,k,close}: wrist and fingers are both solved, so the prop sits in the hand
+ for(const [s,n,w,tn,pn] of [[1,'L',p.gripL,'LT','LP'],[-1,'R',p.gripR,'RT','RP']]){za[s].curls=p['curls'+n]??null;if(!w||(w.k??1)<=0)continue;const k=w.k??1,c=w.close??k,m=mountOf('d',w.m),H=za[s].H,cj=H.parent,cq=cj.getWorldQuaternion(new T.Quaternion()),ci=cq.clone().invert(),free=w.free??['rod','pencil','stem'].includes(w.m),c0=cj.worldToLocal(vec(w.c));let Q=ci.clone().multiply(gripQ(m,s,vec(w.d),vec(w.n??[0,0,-1])));const rest=V(...o[n]),t0=new T.Quaternion().setFromEuler(E.set(...o[tn],'YXZ')),pole=w.pole??[s*.9,-.58,-.32]
+  o[pn]=o[pn].map((x,i)=>lerp(x,pole[i],k))
+  if(free){const keep=o[n];for(let i=0;i<3;i++){o[n]=c0.clone().sub(mir(m.c,s).applyQuaternion(Q)).toArray();dozloApply(koala,o);Q=ci.clone().multiply(rollQ(m,s,vec(w.d),w.n?vec(w.n):null,za[s].end.t.clone().applyQuaternion(cq),w.w))}o[n]=keep}
+  const goal=c0.clone().sub(mir(m.c,s).applyQuaternion(Q));o[n]=rest.lerp(goal,k).toArray();o['curl'+n]=lerp(o['curl'+n],m.curl,c);o.spread=max(o.spread,lerp(o.spread,m.spread,c));if(m.curls)za[s].curls=m.curls.map((x,i)=>i<4?lerp(o['curl'+n],x,c):x*c)
+  dozloApply(koala,o);const base=H.quaternion.clone().multiply(new T.Quaternion().setFromEuler(E.set(...o[tn],'YXZ')).invert()),e=new T.Euler().setFromQuaternion(turnTo(t0,base.invert().multiply(Q),k,s),'YXZ');o[tn]=[e.x,e.y,e.z];dozloApply(koala,o);koala.updateMatrixWorld(true)
+  const A=za[s];kit.wrist[s]=Math.acos(cl(V(0,-1,0).applyQuaternion(H.quaternion).dot(A.end.t.clone().normalize()),-1,1))/rad;kit.miss[s]=k>.99?H.localToWorld(mir(m.c,s)).distanceTo(vec(w.c)):0}
  twitch(p.nose);if(p.lidL!=null)eyeD[1](o.gx,o.gy,p.lidL,0);if(p.lidR!=null)eyeD[0](o.gx,o.gy,p.lidR,0)
  lay(shD[0],p.x,p.y,p.z,.95,.76,p.yaw,(p.shadow??1)*.95);[-1,1].forEach((s,i)=>{const q=F[s];lay(shD[1+i],q.x,p.y,q.z+.02,.32,.40,q.yaw,(p.shadow??1)*.95*(1-cl((q.y-p.y)/.12)))})}
 
 // ---------- the kit every move gets ----------
-const kit={reach:{},T,V,rad,scene,cam,duck,koala,S,SZ,lerp,cl,lin,ss,bump,wrap,spring,keys,blinkAt,talk,walk,waddle,amble,stand,
+const kit={reach:{},wrist:{},miss:{},GRIP,T,V,rad,scene,cam,duck,koala,S,SZ,lerp,cl,lin,ss,bump,wrap,spring,keys,blinkAt,talk,walk,waddle,amble,stand,
  mesh(geo,color,parent,x=0,y=0,z=0){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:1}));m.position.set(x,y,z);parent?.add(m);m.frustumCulled=false;return m},
  // world positions, valid once that character is posed (in after(), or in a pose given as a function)
  dippaTip:s=>r.wing[s].localToWorld(r.wingRest[s].clone().multiplyScalar(.95)), // s: 1 = her left wing, -1 = her right
  dippaBill:(f=0)=>r.head.localToWorld(V(0,.67,2.61+f)),dippaHead:()=>r.head.getWorldPosition(V()).add(V(0,.17,0)),
  dozloGrip:gripOf,dozloHead:()=>koala.userData.rig.head.getWorldPosition(V()),
- dozloCrown:()=>koala.userData.rig.head.localToWorld(V(0,2.40,.25)),dippaCrown:()=>r.head.localToWorld(V(0,2.90,.1)),dippaHold:s=>duck.userData.hands[s].hold}
+ dozloCrown:()=>koala.userData.rig.head.localToWorld(V(0,2.40,.25)),dippaCrown:()=>r.head.localToWorld(V(0,2.90,.1)),dippaHold:s=>duck.userData.hands[s].hold,
+ mountAt:(who,s,m)=>(who==='p'?r.wing[s]:za[s].H).localToWorld(mir(mountOf(who,m).c,s)),
+ // put a prop in a hand: at = {c,d,n} in the prop's own space, matched to the grip's holding point, run and flat side; turn = radians about the flat side
+ carry(o,who,s,m,at={},turn=0){m=mountOf(who,m);const G=who==='p'?r.wing[s]:za[s].H,q=G.getWorldQuaternion(new T.Quaternion()),d=mir(m.d,s).applyQuaternion(q),n=at.up?vec(at.up):mir(m.n,s).applyQuaternion(q),c=G.localToWorld(mir(m.c,s)),R=frame(d,n);if(turn)R.multiply(new T.Matrix4().makeRotationY(turn));o.quaternion.setFromRotationMatrix(R.multiply(frame(vec(at.d??[0,1,0]),vec(at.n??[0,0,1])).transpose()));o.position.copy(c).sub(vec(at.c??[0,0,0]).multiply(o.scale).applyQuaternion(o.quaternion));o.updateMatrixWorld(true);return o}}
 Object.assign(kit,window.stageProps?.(kit)??{})
 let now=null,bits=null,root=null
 const full=(base,p)=>p?{...base,...p}:null
@@ -128,7 +164,9 @@ const draw=(m,t,view)=>{if(now!==m)open(m);const {T:_,...k}=kit,A=m.pose(t,kit,b
  koala.visible=!!A.d;duck.visible=!!A.p;for(const s of shD)s.visible=!!A.d;for(const s of shP)s.visible=!!A.p
  const res=(x,n)=>full(n,typeof x==='function'?x():x),eye=cam.position
  if(kit.dry){kit.now={d:A.d&&res(A.d,D0),p:A.p&&res(A.p,P0)};return}
- const doD=()=>{if(A.d){const a=res(A.d,D0),h=res(H.d,D0);kit.now.d=a;poseDozlo(a,{...h},a,t,eye)}},doP=()=>{if(A.p){const a=res(A.p,P0),b=res(B.p,P0),q=res(C.p,P0),h=res(H.p,P0);kit.now.p=a;poseDippa(a,{...b,look:h.look},q,t,eye)}}
+ // headEase (seconds): the head glides to a new look instead of jumping there; the eyes still go first
+ const glide=(x,key,n)=>{const T0=x.headEase;if(!T0||typeof T0==='function')return x;const L=[];let W=0;const dT=T0/12,j0=Math.floor((t-.04)/dT);for(let i=0;i<=12;i++){const w=sin(PI*cl((t-.04-(j0-i)*dT)/T0,0,1));if(w<1e-6)continue;const q=res(m.pose((j0-i)*dT,kit,bits)[key],n);L.push([q.look??x.look,w]);W+=w}return {...x,headEase:f=>{let a=0,b=0;for(const [q,w] of L){const h=f(q);a+=h[0]*w;b+=h[1]*w}return [a/W,b/W]}}}
+ const doD=()=>{if(A.d){const a=glide(res(A.d,D0),'d',D0),h=res(H.d,D0);kit.now.d=a;poseDozlo(a,{...h},a,t,eye)}},doP=()=>{if(A.p){const a=glide(res(A.p,P0),'p',P0),b=res(B.p,P0),q=res(C.p,P0),h=res(H.p,P0);kit.now.p=a;poseDippa(a,{...b,look:h.look},q,t,eye)}}
  if(typeof A.d==='function'){doP();doD()}else{doD();doP()}
  m.after?.(t,kit,bits,A);scene.updateMatrixWorld(true);R.render(scene,cam)}
 return {draw,kit,renderer:R,size(w,h){R.setSize(w,h,false);cam.aspect=w/h}}}

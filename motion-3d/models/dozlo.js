@@ -365,7 +365,7 @@ still(chestJ.inner,96,8,inkMat(TEALINK,T.DoubleSide),null,0,(u,v)=>{const i=Math
 // a short neck in his own fur. Its top edge follows the chin (see THE CHIN), so the soft shadow painted there always falls right under it: deepest in front, light at the back
 const neckTex=furTex(1024,256,(x,W,H)=>{for(let i=0;i<W;i+=4){const k=.42+.58*pow(.5+.5*cos((i/W-.5)*2*PI),.8),g=x.createLinearGradient(0,0,0,H);for(const [p,a] of [[0,.95],[.12,.88],[.30,.62],[.55,.34],[1,.26]])g.addColorStop(p,`rgba(84,70,64,${a*k})`);x.fillStyle=g;x.fillRect(i,0,4,H)}})
 const neckP=(a,v)=>{const [x,z]=ringP(a,.75-.04*sin(v*PI),.51-.03*sin(v*PI),.63-.04*sin(v*PI),2);return V(x,lerp(-1.18,-1.86,v),z)}
-const chinV=new Array(97).fill(.4),neck=soft(chestJ.inner,96,14,paint(neckTex,{...SOFT}),HEADINK,.026,(u,v)=>{const c=chinV[Math.round(u*96)];return neckP((u-.5)*2*PI,v<.1?lerp(max(0,c-.14),c,v/.1):min(1,c+(v-.1)/.9*.42))},v=>ss(v,.10,.3))
+const chinV=new Array(97).fill(.4),lift=new Array(97).fill(0),neck=soft(chestJ.inner,96,14,paint(neckTex,{...SOFT}),HEADINK,.026,(u,v)=>{const c=chinV[Math.round(u*96)];const p=neckP((u-.5)*2*PI,v<.1?lerp(max(0,c-.14),c,v/.1):min(1,c+(v-.1)/.9*.42)),k=1-.3*lift[Math.round(u*96)];p.x*=k;p.z*=k;return p},v=>ss(v,.10,.3))
 
 // ---------- HIPS, belly patch and tail ----------
 // hips and legs are one body: every point near a join is moved onto the smooth surface that wraps both, so a thigh swells out of the hip wherever it swings
@@ -450,15 +450,16 @@ function handOn(H,s){const N=HAND.P.length/3,pos=new Float32Array(N*3),out=new F
  for(let i=0;i<HAND.I.length;i+=3)idx.push(HAND.I[i],...(s>0?[HAND.I[i+1],HAND.I[i+2]]:[HAND.I[i+2],HAND.I[i+1]]))
  const g=new T.BufferGeometry(),o=new T.BufferGeometry();for(const [q,a] of [[g,pos],[o,out]]){q.setAttribute('position',new T.BufferAttribute(a,3));q.setIndex(idx)}g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
  const m=new T.Mesh(g,handMat),l=new T.Mesh(o,inkMat(HEADINK));m.castShadow=true;m.frustumCulled=l.frustumCulled=false;H.add(m,l);let was=''
- return(curl,spread)=>{const key=curl.toFixed(3)+spread.toFixed(3);if(key===was)return;was=key;const p=V(0,0,0),X=V(1,0,0),Z=V(0,0,1),TA=V(.35,-.75,.55).normalize()
+ // curls = [finger by the thumb, middle, outer, thumb]; a missing one follows curl. An optional fifth number makes the first finger that much longer, so a point reads from far away
+ return(curl,spread,curls)=>{const C=[0,1,2,3].map(f=>curls?.[f]??curl).concat(curls?.[4]??0),key=C.map(c=>c.toFixed(3)).join()+spread.toFixed(3);if(key===was)return;was=key;const p=V(0,0,0),X=V(1,0,0),Z=V(0,0,1),TA=V(.35,-.75,.55).normalize(),TD=V(0,0,0)
   const o0=V(0,0,0),q0=V(0,0,0),W=HAND.B
   for(let i=0;i<N;i++){o0.set(HAND.P[i*3],HAND.P[i*3+1],HAND.P[i*3+2]);p.copy(o0)
-   for(let f=0;f<3;f++){const a=W[i*7+f*2],b=W[i*7+f*2+1];if(a+b<.002)continue;const q=HB.fingers[f];q0.copy(o0).sub(q[1]).applyAxisAngle(X,b*(.02+1.35*curl)).add(q[1]).sub(q[0]).applyAxisAngle(X,a*1.05*curl).applyAxisAngle(Z,a*[-.16,.03,.24][f]*spread).add(q[0]);p.add(q0).sub(o0)}
-   const a=W[i*7+6];if(a>.002){const q=HB.thumb;q0.copy(o0).sub(q[0]).applyAxisAngle(Z,-a*.62*spread).applyAxisAngle(TA,-a*.55*curl).add(q[0]);p.add(q0).sub(o0)}
+   for(let f=0;f<3;f++){const a=W[i*7+f*2],b=W[i*7+f*2+1];if(a+b<.002)continue;const q=HB.fingers[f];q0.copy(o0);if(!f&&C[4])q0.addScaledVector(TD.copy(q[2]).sub(q[1]).normalize(),C[4]*(.4*a+.6*b));q0.sub(q[1]).applyAxisAngle(X,b*(.02+1.35*C[f])).add(q[1]).sub(q[0]).applyAxisAngle(X,a*1.05*C[f]).applyAxisAngle(Z,a*[-.16,.03,.24][f]*spread).add(q[0]);p.add(q0).sub(o0)}
+   const a=W[i*7+6];if(a>.002){const q=HB.thumb;q0.copy(o0).sub(q[0]).applyAxisAngle(Z,-a*.62*spread).applyAxisAngle(TA,-a*.55*C[3]).add(q[0]);p.add(q0).sub(o0)}
    pos[i*3]=p.x*s;pos[i*3+1]=p.y;pos[i*3+2]=p.z}
   g.attributes.position.needsUpdate=true;g.computeVertexNormals();const n=g.attributes.normal.array;for(let i=0;i<N;i++){const w=.022*HAND.E[i]*pencil(pos[i*3],pos[i*3+1],pos[i*3+2]);for(let c=0;c<3;c++)out[i*3+c]=pos[i*3+c]+n[i*3+c]*w}o.attributes.position.needsUpdate=true}}
 const arms={}
-for(const s of [-1,1]){const A=arms[s]={hand:REST.hand(s),pole:REST.pole(s),turn:new T.Euler(0,s*.85,0,'YXZ'),curl:0,spread:0,last:''}
+for(const s of [-1,1]){const A=arms[s]={hand:REST.hand(s),pole:REST.pole(s),turn:new T.Euler(0,s*.85,0,'YXZ'),curl:0,curls:null,spread:0,last:''}
  const zero=()=>[0,0,0];A.sleeve=soft(chestJ.inner,36,40,wool,TEALINK,.032,(u,v)=>[u,v,0]);A.cuff=soft(chestJ.inner,36,22,cuffMat,TEALINK,.028,(u,v)=>[u,v,0],v=>1-ss(v,.80,.90));A.sleeve.w=A.cuff.w=0
  const H=A.H=new T.Group();chestJ.inner.add(H);A.skin=handOn(H,s)}
 const _m=new T.Matrix4()
@@ -468,7 +469,7 @@ function poseArm(s){const A=arms[s],key=[A.hand.x,A.hand.y,A.hand.z,A.pole.x,A.p
   A.sleeve.redraw(tube(sp,slr));const e=sp(1),cuff=(u,v)=>{const g=sp(1),h=min(1,v/.84),w=max(0,v-.84)/.16,[x,z]=cfr(h).map(q=>lerp(q,.10,w)),a=(u-.5)*2*PI,k=lerp(-.185,.050,.5-.5*cos(h*PI))-.10*sqrt(w);return g.p.addScaledVector(g.t,k).addScaledVector(g.b,x*sin(a)).addScaledVector(g.n,z*cos(a))}
   A.cuff.redraw(cuff);f=A.end=e;A.elbow=mid}
  A.H.position.copy(f.p);A.H.quaternion.setFromRotationMatrix(_m.makeBasis(f.b,f.t.clone().negate(),f.n)).multiply(new T.Quaternion().setFromEuler(new T.Euler(0,s*.42,-s*.26,'YXZ'))).multiply(new T.Quaternion().setFromEuler(A.turn))
- A.skin(A.curl,A.spread)}
+ A.skin(A.curl,A.spread,A.curls)}
 
 // ---------- LEGS AND FEET: feet stay where they are put on the ground ----------
 const legTex=furTex(1024,1024,(x,W,H)=>{for(let i=0;i<16;i++){const a=W/2+(rnd()-.5)*W*.26,b=H*(.17+.09*rnd());x.strokeStyle='rgba(236,235,230,.6)';x.lineWidth=4;x.beginPath();x.moveTo(a,b);x.lineTo(a+rnd()*6-3,b+24+16*rnd());x.stroke()}}),legMat=paint(legTex,{...SOFT,ao:'max(smoothstep(-4.25,-3.60,p.y)*.55,(1.-smoothstep(.02,.62,abs(p.x)))*smoothstep(.25,-.65,N0.x*sign(p.x))*.75)+(1.-smoothstep(-5.06,-4.86,p.y))*.30'}),footMat=paint(furTex(512,512),{...SOFT})
@@ -535,7 +536,26 @@ const inHead=p=>{_c.copy(p).applyMatrix4(_ci);let y=_c.y;if(_c.z>.2&&jaw)for(let
 let chinKey='';const chinDraw=()=>{headJ.pivot.updateMatrix();const k=headJ.pivot.matrix.elements.map(v=>v.toFixed(4)).join()+jaw.toFixed(3);if(k===chinKey)return;chinKey=k;_ci.copy(headJ.pivot.matrix).multiply(new T.Matrix4().makeTranslation(-NECKP.x,-NECKP.y,-NECKP.z)).multiply(new T.Matrix4().compose(skull.position,ID,skull.scale)).invert()
  const V0=chinV.map((_,i)=>{const a=(i/96-.5)*2*PI;let lo=0,hi=1;if(inHead(neckP(a,1)))return 1;for(let q=0;q<11;q++){const m=(lo+hi)/2;inHead(neckP(a,m))?lo=m:hi=m}return lo})
  for(let q=0;q<4;q++){const o=V0.slice();for(let i=0;i<97;i++)V0[i]=(o[(i+95)%96]+2*o[i]+o[(i+1)%96])/4}
- V0.forEach((v,i)=>chinV[i]=v);neck.redraw()}
+ V0.forEach((v,i)=>chinV[i]=v);if(!chinRest)chinRest=V0.slice();const up=ss(-headJ.pivot.rotation.x,.04,.25);V0.forEach((v,i)=>lift[i]=up*ss(chinRest[i]-v,.03,.24));neck.redraw();throatDraw()}
+// ---------- THE THROAT ----------
+// when he looks up, the underside of the head runs on into the collar as one skin, in the head's own paint. With the head level it is not drawn at all.
+let chinRest=null
+const throatMat=paint(headTex,{...SOFT,ao:'q.y'});throatMat.transparent=true
+throatMat.vertexShader='attribute vec2 al;varying vec2 q;'+throatMat.vertexShader.replace('p=position;','p=position;q=al;');throatMat.fragmentShader=throatMat.fragmentShader.replace('varying vec2 u;','varying vec2 u,q;').replace('void main(){','void main(){if(q.x<.01)discard;').replace('*sceneLight(N),1.)','*sceneLight(N),q.x)')
+const TU=96,TW=20,throatA=new Float32Array((TU+1)*(TW+1)*2),throatUV=new Float32Array((TU+1)*(TW+1)*2),throatF=new Float32Array((TU+1)*(TW+1)),throat=soft(chestJ.inner,TU,TW,throatMat,HEADINK,.026,()=>[0,0,0],v=>ss(v,0,.15),()=>throatF)
+throat.skin.geometry.setAttribute('al',new T.BufferAttribute(throatA,2));throat.skin.geometry.setAttribute('uv',new T.BufferAttribute(throatUV,2));throat.skin.renderOrder=1;throat.skin.castShadow=false;throat.skin.visible=throat.line.visible=false
+const _hm=new T.Matrix4()
+// a place on the head as it is drawn, jaw and all, in the chest's space
+const headAt=(az,el)=>{const [x,y,z]=headP(az,el);const p=V(x,y,z+mo.value*sideZ(x,y,z));if(z>=.2&&jaw){const g=exp(-pow(x/.72,2))*ss(-(y-FU),.98,1.30)*jaw;p.y-=.215*g;p.z+=.02*g}return p.applyMatrix4(_hm)}
+function throatDraw(){const on=max(...lift)>.001;throat.skin.visible=throat.line.visible=on;if(!on)return
+ _hm.copy(_ci).invert();const yaw=headJ.pivot.rotation.y,cv=[]
+ for(let i=0;i<=TU;i++){const az=(i/TU-.5)*2*PI,b=az+yaw,j=((b/(2*PI)+.5)%1+1)%1*96,j0=floor(j),g=lerp(lift[j0],lift[(j0+1)%97],j-j0),el=-(63+12*exp(-pow(az/.75,2)))*rad
+  const A=headAt(az,el),t=headAt(az,el-.03).sub(A).normalize(),[x,z]=ringP(b,.765,.525,.645,2),B=V(x,collarY(b)-.10,z),L=A.distanceTo(B)
+  cv.push({A,t:t.multiplyScalar(L*1.1*g),B,d:V(0,-L*.8*g,0),g,el})}
+ throat.redraw((u,v)=>{const i=Math.round(u*TU),j=Math.round(v*TW),k=j*(TU+1)+i,{A,t,B,d,g,el}=cv[i],w=v*v,q=w*v
+  throatA[k*2]=ss(v,0,.30)*ss(g,.0,.5);throatA[k*2+1]=lerp((1-ss(HY*sin(el),-1.42,-.80))*.5,.80,ss(v,.25,1));throatUV[k*2]=u;throatUV[k*2+1]=.5+lerp(el,-86*rad,v)/PI;throatF[k]=g
+  return V(0,0,0).addScaledVector(A,2*q-3*w+1).addScaledVector(t,q-2*w+v).addScaledVector(B,3*w-2*q).addScaledVector(d,q-w)})
+ throat.skin.geometry.attributes.al.needsUpdate=throat.skin.geometry.attributes.uv.needsUpdate=true}
 
 // ---------- pose and expression ----------
 // everything an animator sets. Change values, then call update()
