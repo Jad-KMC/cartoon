@@ -82,5 +82,18 @@ Astra.props=k=>{
   return g
  }
  function twig(){const g=group();rod(g,ink,[0,-.165,0],[0,.14,0],.008,.006);rod(g,ink,[0,.063,0],[.048,.115,0],.006,.003);return g}
- return {pencil,leaf,pebble,net,bark,twig,group,oval,box,line,rod,board,ink,green,blue,wood,gold}
+ function branch(wattle=false){
+  const g=group()
+  line(g,wood,.016,[0,0,0],[.28,.038,.01],[.5,-.015,0],[.69,0,0])
+  for(let i=0;i<8;i++){
+   const s=i%2?1:-1,x=.15+i*.064,y=.03*Math.cos((x-.25)*10)
+   rod(g,ink,[x,y,0],[x+.058,y+s*.096,0],.009,wattle?.005:.0005)
+   if(wattle){
+    oval(g,green,[x+.064,y+s*.093,0],.018,.069,.014).rotation.z=-s*.6
+    for(let j=0;j<4;j++)oval(g,j%2?gold:0xffc635,[x+.042+j*.017,y+s*(.076+.029*(j%2)),.028],.022)
+   }
+  }
+  return g
+ }
+ return {pencil,branch,leaf,pebble,net,bark,twig,group,oval,box,line,rod,board,ink,green,blue,wood,gold}
 }
