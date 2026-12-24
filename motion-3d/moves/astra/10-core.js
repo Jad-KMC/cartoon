@@ -8,7 +8,7 @@
  },({B,blink})=>{
   const u=B(.49,1.36,2.48,3.23)
   return {p:{look:mix([0,.83,2],curl,B(.17,.59,2.74,3.23)),roll:.02*u,brow:.6*u,handR:{open:.5*u},lid:blink(.39,2.85)}}
- },({B},t,k)=>wing(k,curl,B(.52,1.46,2.43,3.22)),{e:[.32,.84,2.97],t:[-.13,.57,.04]})
+ },({B},t,k)=>wing(k,curl,B(.52,1.46,2.43,3.22)),{e:[.78,.84,2.97],t:[-.13,.57,.04]})
  // One path, reversed for setting down. Keep the grip stationary while the fingers close.
  function transfer(id,title,scene,kind,ground,lift,rot,turn,h,down=false,extra){
   const d=id.split('-')[0].endsWith('d'),who=d?'d':'p'
@@ -21,34 +21,41 @@
    return {target,grip,low,a,u,track:S(.1,.55)*(1-S(3.25,3.76)),contact:S(1.78,1.96)}
   }
   move(id,title,[scene],down?5:4.4,(k,p)=>{
-   const item=kind==='picture'?p.group():typeof p[kind]==='function'?p[kind]():p.leaf(kind)
+   const item=['picture','bark','net'].includes(kind)?p.group():typeof p[kind]==='function'?p[kind]():p.leaf(kind)
    if(kind==='picture')item.add(at(p.board(),[-.225,-.025,0]))
+   if(kind==='bark')item.add(at(p.bark(),[-.103,0,0]))
+   if(kind==='net')item.add(at(p.net(),[-.166,0,0]))
    if(h>0)k.box(ground[0]-.116,0,ground[2]+(extra===cushion?-.025:.082),.42,h,extra===cushion?.118:.42,h<.2?0xb59368:0x589793)
    extra?.(k,p)
    return {item}
   },({blink},t,k)=>{
    const {target,grip,low,a,track}=path(t,k)
    const look=mix([0,d?1:.78,2],target,1-(1-track)**3)
-   if(d)return {d:{...paw(target,a,.06+.65*grip),...bend(low*(h>.2?.26:.89)),look,lid:blink(.41,3.57),head:[0,0,.055*low]}}
-   return {p:{look,crouch:low*(h>.16?.42:1),lean:.19*low,roll:.09*low,handR:{open:a*(1-grip),close:.85*grip},lid:blink(.35,3.56),brow:.44*grip}}
+   if(d)return {d:{...paw(target,a,.06+.65*grip),...bend(low*(h>.2?.26:.89)),look,lid:blink(down?3.61:.92),head:[0,0,.055*low]}}
+   return {p:{look,crouch:low*(h>.18?.42:1),lean:.19*low,roll:.09*low,handR:{open:a*(1-grip),close:.85*grip},lid:blink(down?3.57:.84),brow:.09*grip,wR:{reach:target,k:a,max:1.04,face:[-.12,.24,1],roll:.74}}}
   },(_,t,k,b)=>{
    const {target,a,u,contact}=path(t,k)
-   if(!d)wing(k,target,a)
-   at(b.item,mix(ground,hand(k,who),contact),mix(rot,turn,u))
+   if(!d){
+    // Preserve the wing's volume through the lift. Only match length while planted.
+    const W=k.duck.userData.rig.wing[-1]
+    W.scale.setScalar(1+(W.scale.x-1)*k.bump(clock(t),1.16,1.52,1.97,2.31))
+    W.updateMatrixWorld(true)
+   }
+   at(b.item,mix(ground,hand(k,who),contact),mix(rot,turn,kind==='pencil'?k.ss(u,.18,1):u))
   },{e:[-1.28,d?1.43:1.06,d?3.82:2.82],t:[-.15,d?.71:.54,.08]})
  }
  transfer('P3d','Pick up the pencil',12,'pencil',[-.366,.424,.233],[-.31,.69,.398],[0,0,1.57],[.18,0,.45],.41)
- transfer('P3d-bark','Bark from the bank',5,'bark',[-.343,.202,.207],[-.32,.504,.35],[0,Math.PI,0],[0,2.76,-.14],.168)
- transfer('P3d-net','Lift the long handle',6,'net',[-.39,.369,.29],[-.358,.572,.389],[0,3.14,0],[0,3.43,.29],.35,false,k=>k.box(-.96,0,.29,.44,.23,.41,0x589793))
- transfer('P3p','Find the drawing',3,'picture',[-.332,.355,.109],[-.37,.531,.108],[0,0,0],[.04,.38,-.095],.17)
- transfer('P3p-green','Green leaf from a low root',8,'green',[-.233,.203,.075],[ -.34,.502,.134],[1.77,0,.78],[.13,0,.58],.159)
+ transfer('P3d-bark','Bark from the bank',5,'bark',[-.398,.202,.239],[-.32,.504,.35],[0,Math.PI,0],[0,2.73,-.26],.168)
+ transfer('P3d-net','Lift the long handle',6,'net',[-.39,.369,.312],[-.358,.572,.43],[0,3.14,0],[0,3.29,.135],.35,false,k=>k.box(-.94,0,.29,.39,.23,.41,0x589793))
+ transfer('P3p','Find the drawing',3,'picture',[-.332,.355,.109],[-.368,.476,.102],[0,0,0],[.04,.38,-.095],.17)
+ transfer('P3p-green','Green leaf from a low root',8,'green',[-.233,.215,.075],[ -.34,.502,.134],[1.77,0,.78],[.13,0,.58],.171)
  transfer('P3p-red','Lift the red leaf free',4,'red',[-.332,.355,.109],[-.374,.48,.107],[1.69,0,.72],[-.22,.1,.87],.319)
- function cushion(k){k.cushion(-.572,.35,.356,.57)}
- transfer('P3p-out','Retrieve the hidden board',12,'picture',[-.332,.355,.109],[-.367,.564,.101],[0,0,0],[-.16,.18,-.08],.17,false,cushion)
+ function cushion(k){k.cushion(-.572,.372,.332,.55)}
+ transfer('P3p-out','Retrieve the hidden board',12,'picture',[-.332,.355,.109],[-.37,.513,.105],[0,0,0],[-.16,.18,-.08],.17,false,cushion)
  transfer('P4d','Put the pencil down',3,'pencil',[-.366,.424,.233],[-.31,.69,.398],[0,0,1.57],[.18,0,.45],.41,true)
- transfer('P4d-bark','Bark on the bank',5,'bark',[-.343,.202,.207],[-.32,.504,.35],[0,Math.PI,0],[0,2.76,-.14],.168,true)
+ transfer('P4d-bark','Bark on the bank',5,'bark',[-.398,.202,.239],[-.32,.504,.35],[0,Math.PI,0],[0,2.73,-.26],.168,true)
  transfer('P4d-twig','Balance the forked twig',5,'twig',[-.397,.252,.22],[-.32,.58,.35],[0,0,1.57],[.11,0,.35],.168,true,(k,p)=>at(p.bark(),[-.512,.202,.22]))
- transfer('P4p','Slip it behind the cushion',3,'picture',[-.332,.355,.109],[-.367,.564,.101],[0,0,0],[-.16,.18,-.08],.17,true,cushion)
+ transfer('P4p','Slip it behind the cushion',3,'picture',[-.332,.355,.109],[-.37,.513,.105],[0,0,0],[-.16,.18,-.08],.17,true,cushion)
  const root=[-1.031,.653,.11]
  const tip=a=>add(root,[.69*Math.cos(a),.69*Math.sin(a),0])
  function angle(t,k){return k.keys(t,[[0,-.22],[.7,-.22],[1.01,-.275],[1.28,-.25],[1.69,.29],[2.07,.135],[2.39,.202],[2.7,.18]])}

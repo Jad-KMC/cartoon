@@ -35,9 +35,9 @@ async function main(){
      let t=view?(i+.5)*dur/count:i/24
      st.draw(move,t,view)
      if(!view&&move.id==="P10p"&&i%24===12)console.log("QA door",t,Astra.hand(st.kit)[0])
-     if(!view&&move.id!=='P4p-release'&&move.id.match(/^P[34][dp]/)&&[45,46,47,59,60,61].includes(i)){
+     if(!view&&move.id!=='P4p-release'&&move.id.match(/^P[34][dp]/)&&[45,47,59,61].includes(i)){
       const k=st.kit,p=Astra.hand(k,move.who),o=k.root.children[0].position
-      console.log('QA',i,o.distanceTo(k.V(...p)).toFixed(4),o.toArray().map(x=>x.toFixed(3)).join(','))
+      console.log("QA",i,k.duck.userData.rig.wing[-1].scale.x.toFixed(3),o.distanceTo(k.V(...p)).toFixed(4),o.toArray().map(x=>x.toFixed(3)).join(','))
      }
      data.push(c.toDataURL('image/jpeg',.94).split(',')[1])
     }
