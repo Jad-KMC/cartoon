@@ -9,6 +9,24 @@
   const low=B(.43,1.37,2.07,3.12)
   return {p:{look:mix([0,.88,1.1],target,S(.1,.61)),lean:.173*low,crouch:.99*low,roll:.087*low,wR:{reach:target,k:S(.67,1.48),face:[-.34,.3,1],max:1.06},handR:{open:B(.52,1.26,1.47,1.85),close:.71*S(1.47,1.94)},lid:blink(.42,3.49),jaw:.31*B(2.57,3.17,3.61,3.96)}}
  },({S},t,k,b)=>at(b.blue,mix([-.298,.261,.093],hand(k),S(1.83,2.02))),{e:[-.96,.79,2.76],t:[-.109,.535,.08]})
+ // Small expanding rings mark the waterline against a moving prop.
+ function pool(k,x,z,w,d,h){
+  const skin=k.water(x,z,w,d,h)
+  const bank=k.mesh(new k.T.CylinderGeometry(.5,.515,h,64),0x7bb6bb,k.root,x,h/2-.003,z)
+  bank.scale.set(w,1,d);bank.material.transparent=true;bank.material.opacity=.39
+  bank.material.depthWrite=false;skin.material.opacity=.49
+  const rings=[0,1].map(()=>k.mesh(new k.T.TorusGeometry(1,.016,6,56),0xfffce1,k.root))
+  return (time,cx,cz)=>{
+   rings.forEach((o,i)=>{
+    const u=k.lin(time-i*.28,0,1.47)
+    o.visible=u>0&&u<1
+    o.position.set(cx,h+.006,cz);o.rotation.x=-Math.PI/2
+    o.scale.setScalar(.086+.183*u)
+    o.material.transparent=true;o.material.opacity=.78*Math.sin(Math.PI*u)
+    o.renderOrder=6
+   })
+  }
+ }
  const yaw=-1.07
  const along=(r,a)=>[r*Math.cos(a)*Math.cos(yaw),r*Math.sin(a),-r*Math.cos(a)*Math.sin(yaw)]
  function fishing(id,mode){
@@ -21,9 +39,9 @@
   }
   move(id,reach?'Reach across the creek':lift?'Lift together':'Level the rim',[7],4.45,(k,p)=>{
    const net=p.net(),blue=p.pebble()
-   k.water(.15,1.06,1.93,1.04,.178)
+   const ring=pool(k,.15,1.06,1.93,1.04,.178)
    for(const [x,z] of [[-.49,.68],[-.61,.9],[.72,.76]])k.stone(x,z,.142)
-   return {net,blue}
+   return {net,blue,ring}
   },(beat,t,k)=>{
    const {S,B,blink}=beat,{q,a,low}=path(beat)
    const focus=add(q,along(.72,a))
@@ -35,7 +53,8 @@
    b.net.position.set(...q);b.net.rotation.set(0,yaw,a,'YXZ')
    const pebble=lift?b.net.localToWorld(k.V(.72,-.087,0)).toArray():[.177,.209,.802]
    at(b.blue,pebble)
-  },{e:id==='P22p'?[-1.15,2.23,3.96]:[-2.52,1.87,3.62],t:[-.151,.707,.26]})
+   b.ring(t-(lift?.63:reach?1.97:1.43),.157,.813)
+  },{e:mode===1?[-3.47,1.35,2.55]:id==='P22p'?[-1.15,2.23,3.96]:[-2.52,1.87,3.62],t:[-.151,.707,.26]})
  }
  fishing('P22d',0)
  fishing('P22d-flat',1)
@@ -48,9 +67,10 @@
   return {center,a}
  }
  move('P23d','Slide the boat in and steer',[5],6.45,(k,p)=>{
-  k.water(.037,.77,1.67,.986,.187)
+  const ring=pool(k,.037,.77,1.67,.986,.187)
   const hull=p.group();hull.add(at(p.bark(),[-.115,0,0]))
-  return {hull,twig:p.twig()}
+  const twig=p.twig();twig.scale.set(1.42,1,1.42)
+  return {hull,twig,ring}
  },(beat,t,k)=>{
   const {S,B,blink}=beat,{center,a}=sail(beat)
   const left=add(center,[.132*Math.cos(a),.19,-.132*Math.sin(a)])
@@ -60,6 +80,7 @@
   const {center,a}=sail(beat)
   at(b.hull,mix(hand(k,'d'),center,beat.S(2.01,2.17)),[0,a,0])
   at(b.twig,hand(k,'d',1))
+  b.ring(t<3.6?t-1.86:t-3.73,t<3.6?-.27:-.13,.491)
  },{e:[-1.15,2.14,3.67],t:[0,.666,.243]})
  move('P25d','Trace the gap between the stones',[6],5.16,k=>{
   k.water(-.21,.81,1.66,.79,.064)

@@ -47,6 +47,15 @@
  },({S,B,blink},t)=>{
   const u=B(.51,1.08,3.88,4.47)
   const tap=[1.5,2.5,3.5].reduce((v,x)=>v+B(x-.16,x,x+.042,x+.33),0)
-  return {p:{look:mix([0,.86,1.4],[-.46,.73,.24],B(.13,.64,4.09,4.67)),wR:{reach:[-.272-.096*tap,.554-.046*tap,.19-.079*tap],k:u,max:1.08,face:[0,.18,1]},roll:.052*tap,handR:{close:.6*u},head:[-.03*tap,0,.11*S(3.72,4.2)*(1-S(4.3,4.62))],brow:.7*B(3.51,3.92,4.22,4.56),lid:blink(.42,2.03,4.35)}}
- },null,{e:[.89,.9,2.94],t:[-.153,.575,.08]})
+  return {p:{look:mix([0,.86,1.4],[-.46,.73,.24],B(.13,.64,4.09,4.67)),wR:{reach:[-.272-.0886*tap,.554-.046*tap,.19-.079*tap],k:u,max:1.08,face:[0,.18,1]},roll:.052*tap,handR:{close:.6*u},head:[-.03*tap,0,.11*S(3.72,4.2)*(1-S(4.3,4.62))],brow:.7*B(3.51,3.92,4.22,4.56),lid:blink(.42,2.03,4.35)}}
+ },(_,t,k)=>{
+  // Resolve the last millimetre against the door plane, including breathing motion.
+  if(t<1.31||t>3.87)return
+  const w=k.duck.userData.rig.wing[-1],x=w.getWorldPosition(k.V()).x
+  const tip=new k.T.Box3().setFromObject(w,true).min.x
+  if(tip<-.395){
+   w.scale.multiplyScalar((x+.395)/(x-tip))
+   w.updateMatrixWorld(true)
+  }
+ },{e:[.89,.9,2.94],t:[-.153,.575,.08]})
 })()

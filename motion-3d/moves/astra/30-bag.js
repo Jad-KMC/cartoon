@@ -88,7 +88,7 @@
  const lanes=[[-.646,.121,.11],[-.672,.049,.428],[-.71,.024,-.148]]
  function pull(t,k){
   const i=k.cl(Math.floor((t-.28)/3.32),0,2),q=t-.28-3.32*i
-  const x=k.keys(q,[[.36,[-.369,.546,.084]],[.94,[-.318,.384,.124]],[1.25,[-.318,.384,.124]],[1.94,[-.35,.613,.113]],[2.42,[-.414,.501,.004]],[3.22,[-.369,.546,.084]]])
+  const x=k.keys(q,[[.36,[-.369,.546,.084]],[.94,[-.318,.384,.124]],[1.25,[-.318,.384,.124]],[1.94,[-.35,.613,.113]],[2.42,[-.392,.501,.004]],[3.22,[-.369,.546,.084]]])
   return {i,q,x}
  }
  move('P21p-tools','Net, cup, enormous spoon',[6],11.4,(k,p)=>{
@@ -101,15 +101,19 @@
    look:mix([0,.87,1.4],mix(bagAt,[-.6,.61,.29],k.bump(q,1.28,1.92,2.45,3.29)),B(.09,.47,10.1,10.77)),crouch:.48*k.bump(q,.43,.95,1.1,1.9),lid:blink(.37,3.47,6.74,10.35),jaw:.34*k.bump(q,1.63,1.91,2.28,2.44)}}
  },(_,t,k,b)=>{
   b.tools.forEach((o,i)=>{
-   const q=t-.28-3.32*i,S=(a,z)=>k.ss(q,a,z),drop=S(2.42,3.13),open=S(1.38,2.21)
-   const h=mix(hand(k),[-.414,.501,.004],S(2.39,2.44)),to=lanes[i]
+   const q=t-.28-3.32*i,S=(a,z)=>k.ss(q,a,z),drop=k.lin(q,2.42,3.11),open=S(1.38,2.21)
+   const h=mix(hand(k),[-.392,.501,.004],S(2.42,2.49)),to=lanes[i]
    const home=[-.318,.332+.052*S(.54,.94),.124]
-   const v=mix(mix(home,h,S(.91,1.17)),to,drop)
-   v[1]=k.lerp(k.lerp(home[1],h[1],S(.91,1.17)),to[1],drop**2)+.078*Math.sin(Math.PI*drop)
+   const v=mix(mix(home,h,S(.94,1.15)),to,1-(1-drop)**1.4)
+   v[1]=k.lerp(k.lerp(home[1],h[1],S(.91,1.17)),to[1],drop**2)+.057*Math.sin(Math.PI*drop)+.012*k.bump(q,3.11,3.17,3.17,3.24)
    o.visible=q>.31
    if(i===2)o.scale.setScalar(.39+.61*open)
    if(!i)o.scale.set(.086+.914*open,.18+.82*open,.17+.83*open)
    at(o,v,[0,i===0?Math.PI:0,i===0?-1.57*(1-S(1.41,1.85)):i===2?Math.PI/2*drop:0])
   })
- },{e:[-.61,1.63,3.42],t:[-.659,.52,.08]})
+ },(t,k)=>{
+  // As the net lands, ease closer for the two smaller tools.
+  const u=k.ss(t,3.41,5.01)
+  return {e:mix([-.61,1.63,3.42],[-.925,1.49,2.973],u),t:mix([-.659,.52,.08],[-.33,.549,.122],u)}
+ })
 })()
