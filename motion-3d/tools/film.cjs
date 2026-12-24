@@ -1,5 +1,6 @@
 // node tools/film.cjs sheet <ids|all> [frames=8] [cols=8]   contact sheets, one row per move, into out/
 // node tools/film.cjs mp4 <ids|all> [fps=24] [width=1280]   films, into out/ (needs ffmpeg)
+// label=0 leaves the captions off. Every run also writes out/moves.json, the list of moves.
 // Add  view=yaw,pitch,zoom  to look from somewhere else, file=name to name a sheet, t=a,b to look at one stretch.
 const http=require('http'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');let chromium;try{({chromium}=require('playwright'))}catch{({chromium}=require('playwright-core'))}
 const root=path.join(__dirname,'..'),out=path.join(root,'out');fs.mkdirSync(out,{recursive:true});const argv=process.argv.slice(2),opt=Object.fromEntries(argv.filter(a=>a.includes('=')).map(a=>a.split('='))),[mode='sheet',ids='all',a3,a4]=argv.filter(a=>!a.includes('='))
@@ -9,13 +10,14 @@ const list=d=>fs.existsSync(path.join(root,'moves',d))?fs.readdirSync(path.join(
 const src=['/models/dozlo.js','/models/dozlo-moves.js','/models/dippa-art.js','/models/dippa.js','/props.js','/stage.js',...list('claude'),...list('astra')]
 await p.route('**/blank',r=>r.fulfill({contentType:'text/html',body:'<canvas id=c></canvas>'+src.map(x=>'<script src="'+x+'"></script>').join('')}));await p.goto(U+'/blank')
 const W=mode==='mp4'?+(a4||1280):+(opt.w||400),H=Math.round(W*9/16/2)*2
-const all=await p.evaluate(async([W,H,ratio])=>{const T=await import('/models/three.module.min.js');window.ST=await makeStage(T,document.getElementById('c'),{capture:true,ratio});ST.size(W,H);return MOVES.map(m=>({id:m.id,title:m.title,dur:m.dur}))},[W,H,mode==='mp4'?1:1])
+const all=await p.evaluate(async([W,H,ratio])=>{const T=await import('/models/three.module.min.js');window.ST=await makeStage(T,document.getElementById('c'),{capture:true,ratio});ST.size(W,H);return MOVES.map(m=>({id:m.id,title:m.title,dur:m.dur,list:m.list,who:m.who,scenes:m.scenes,note:m.note}))},[W,H,mode==='mp4'?1:1])
+fs.writeFileSync(path.join(out,'moves.json'),JSON.stringify(all))
 const want=ids==='all'?all:ids.split(',').map(i=>all.find(m=>m.id===i)||(console.log('no such move',i),null)).filter(Boolean),view=opt.view?(([yaw,pitch,zoom])=>({yaw,pitch:pitch||0,zoom:zoom||1}))(opt.view.split(',').map(Number)):null,[ta,tb]=(opt.t||',').split(',').map(x=>x===''||x==null?null:+x)
 const shot=(id,t)=>p.evaluate(([id,t,v])=>{ST.draw(MOVES.find(m=>m.id===id),t,v);return document.getElementById('c').toDataURL('image/jpeg',.92)},[id,t,view]).then(d=>Buffer.from(d.split(',')[1],'base64'))
 const t0=Date.now();let n=0
 if(mode==='mp4')for(const m of want){const fps=+(a3||24),dir=path.join(out,'f_'+m.id);fs.mkdirSync(dir,{recursive:true});const N=Math.round(m.dur*fps);for(let i=0;i<N;i++){fs.writeFileSync(path.join(dir,String(i).padStart(4,'0')+'.jpg'),await shot(m.id,i/fps));n++}
  execFileSync('ffmpeg',['-y','-loglevel','error','-framerate',''+fps,'-i',path.join(dir,'%04d.jpg'),'-c:v','libx264','-crf','19','-pix_fmt','yuv420p',path.join(out,m.id+'.mp4')]);fs.rmSync(dir,{recursive:true});console.log('out/'+m.id+'.mp4')}
 else{const F=+(a3||8);const q=await b.newPage();q.setDefaultTimeout(0);const rows=[];for(const m of want){const cells=[];for(let i=0;i<F;i++){const a=ta??0,z=tb??m.dur,t=a+(z-a)*(i+.5)/F;try{cells.push([t,(await shot(m.id,t)).toString('base64')])}catch(e){console.log('FAIL',m.id,t.toFixed(2),e.message.slice(0,400));break}n++}rows.push([m,cells])}
- const C=+(a4||F);await q.setViewportSize({width:W*C,height:100});await q.setContent('<body style="margin:0;font:14px sans-serif;background:#fff">'+rows.map(([m,c])=>'<div style="display:grid;grid-template-columns:repeat('+C+','+W+'px)">'+c.map(([t,j],i)=>'<div style="position:relative"><img style="display:block" src="data:image/jpeg;base64,'+j+'"><b style="position:absolute;left:5px;top:3px">'+(i?'':m.id+' '+m.title+' ')+t.toFixed(2)+'</b></div>').join('')+'</div>').join(''));await q.waitForTimeout(100)
+ const C=+(a4||F);await q.setViewportSize({width:W*C,height:100});await q.setContent('<body style="margin:0;font:14px sans-serif;background:#fff">'+rows.map(([m,c])=>'<div style="display:grid;grid-template-columns:repeat('+C+','+W+'px)">'+c.map(([t,j],i)=>'<div style="position:relative"><img style="display:block" src="data:image/jpeg;base64,'+j+'"><b style="position:absolute;left:5px;top:3px">'+(opt.label==='0'?'':(i?'':m.id+' '+m.title+' ')+t.toFixed(2))+'</b></div>').join('')+'</div>').join(''));await q.waitForTimeout(100)
  const f=path.join(out,(opt.file||'sheet')+'.jpg');await q.screenshot({path:f,fullPage:true,type:'jpeg',quality:85});console.log(f)}
 console.log(n+' frames, '+((Date.now()-t0)/n|0)+' ms each'+(bad?', '+bad+' ERRORS':''));await b.close();s.close();process.exit(bad?1:0)})()
