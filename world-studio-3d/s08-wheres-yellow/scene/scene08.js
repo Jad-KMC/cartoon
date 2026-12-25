@@ -64,7 +64,7 @@ tl.p.push({a:234,cut:true,place:W0,pose:f=>{const m=walkP(w1,f),h=look.pose(cloc
 const reach=mv('P1p-wattle'),let_=mv('P4p-release')
 const beeW=f=>bent(bloom,wattle(f)).add(V(-.05,.11,.05)).toArray()
 tl.p.push({a:384,fade:24,place:WAT,pose:f=>{const t=clock(f,[[440,0],[545,3.5]]),m=reach.pose(t),n=at(384,f),L=f<518?bent(bloom,wattle(f)).toArray():beeW(f);return say('p',{...m,look:toL(WAT,L),headK:TUNE.hk,roll:(m.roll??0)+TUNE.lean*ss(f,446,480),brow:max(m.brow??0,.5*bump(f,384,396,455,470),.85*bump(f,520,532,600,630)),cheek:.5*bump(f,390,410,470,500),lid:max(m.lid,k.blinkAt(n,1.0,4.45,6.6)),head:[0,0,-.09*bump(f,520,545,625,650)]},f)}})
-tl.p.push({a:636,fade:0,place:WAT,pose:f=>{const t=at(636,f),m=let_.pose(min(t,3.9)),lean=TUNE.lean*(1-ss(t,1.25,2.1)),L=t<2.2?bent(bloom,wattle(f)).toArray():[5.3,.9,5.2];return say('p',{...m,look:toL(WAT,L),headK:TUNE.hk,roll:(m.roll??0)+lean,cheek:.6*bump(t,.9,1.3,3,3.5)},f)}})
+tl.p.push({a:636,fade:14,place:WAT,pose:f=>{const t=at(636,f),m=let_.pose(min(t,3.9)),lean=TUNE.lean*(1-ss(t,1.25,2.1)),L=t<2.2?bent(bloom,wattle(f)).toArray():[5.3,.9,5.2];return say('p',{...m,look:toL(WAT,L),headK:TUNE.hk,roll:(m.roll??0)+lean,cheek:.6*bump(t,.9,1.3,3,3.5)},f)}})
 // E: the walk to the sprig (A1p), "Oh look, a leaf!"
 tl.p.push({a:766,fade:14,place:W0,pose:f=>{const m=walkP(w2,f);return say('p',{...m,look:f<868?[5.0,.85,3.6]:[HOME[0]-.12,HOME[1],HOME[2]],headK:.7,brow:.8*bump(f,870,882,925,940),lid:max(m.lid,k.blinkAt(at(766,f),.3,3.36,5.1))},f)}})
 // F: picks the leaf (P3p-green), turns it over and back (P16p)

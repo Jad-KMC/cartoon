@@ -2,7 +2,7 @@
 
 Review candidate, not production. Built December 25, 2026.
 
-- `Studio.html`: the explorable scene. Play, scrub, step frames, jump to a shot, choose a camera or drag to look around. Keep `Guide.wav` beside it for the sound.
+- `Studio.html`: the explorable scene. Play, scrub, step frames, jump to a shot, choose a camera or drag to look around. The sound is packed inside, so the file works on its own.
 - `Wheres-yellow-3D.mp4`: the 57.1 second film, rendered from the same page (1920 x 1080, 30 frames a second).
 - `source/`: the code added to the page (in the repository this is `world-studio-3d/s08-wheres-yellow/`).
 
@@ -44,8 +44,8 @@ P18d (the itchy one) is not approved and is not used.
 
 ## Rebuild
 
-    python3 source/build.py <approved Studio.html> <motion-3d folder> Studio.html
+    python3 source/build.py <approved Studio.html> <motion-3d folder> Studio.html guide.m4a   # guide.m4a: Guide.wav as AAC
     node source/render.cjs Studio.html frames 3
-    ffmpeg -framerate 30 -i frames/%05d.jpg -i Guide.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest Wheres-yellow-3D.mp4
+    ffmpeg -framerate 30 -i frames/%05d.jpg -i Guide.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest Wheres-yellow-3D.mp4
 
 `motion-3d/` is on branch `claude/project-thread-7yapwf` of the cartoon repository. `scene/engine.js` (places, joins, ground) is not tied to this scene and can carry the next ones; `scene/scene08.js` is this scene.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds Studio.html: the approved Breakfast 03 World Studio page with the 3D Dozlo and Dippa and the approved moves inside.
-python3 build.py <approved Studio.html> <motion-3d folder> <out Studio.html>. The approved page is only read."""
+python3 build.py <approved Studio.html> <motion-3d folder> <out Studio.html> [guide.m4a]. The approved page is only read.
+With a guide recording given, the sound is packed into the page, so the page works on its own."""
 import sys,json,pathlib
 H=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(H/'scene'))
 from importlib import import_module
@@ -20,4 +21,7 @@ for f in files:
 js+=[(f,(H/'scene'/f).read_text()) for f in('mouths.js','engine.js','scene08.js','player.js')]
 R('<div id="mast">',''.join('<script>/* '+f+' */\n'+t.replace('</script','<\\/script')+'\n</script>\n' for f,t in js)+'<div id="mast">')
 R('<strong>The walk to the sprig</strong>','<strong>Where’s yellow? · 3D</strong>')
+if len(sys.argv)>4:
+    import base64
+    R("new Audio('Guide.wav')","new Audio('data:audio/mp4;base64,"+base64.b64encode(pathlib.Path(sys.argv[4]).read_bytes()).decode()+"')")
 out.write_text(s);print(out,len(s)//1000,'kB')
