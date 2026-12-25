@@ -400,12 +400,31 @@ function spine(pts,front,N=40,even=0){const c=new T.CatmullRomCurve3(pts,false,'
 const tube=(S,r,capA=0)=>(u,v)=>{const f=S(v),[x,z]=r(v),a=(u-.5)*2*PI;return f.p.addScaledVector(f.b,x*sin(a)).addScaledVector(f.n,z*cos(a))}
 
 // ---------- ARMS: sleeve, cuff, hand ----------
+// the shoulder: near the sweater the sleeve takes on the sweater's own knit, shading and direction, so the two run together with no edge, wherever the arm is.
+// Each point of the upper sleeve gets the nearest place on the sweater (jm), the way that place faces (jn), and q = how much of its light is its own, the shade there, how much of its knit is its own (this changes quickly, so the two patterns don't mix), and the paint's dark there.
+const JA=128,JT=72,JP=[],JN=[],JB=.004,JW=.24
+for(let i=0;i<=JA;i++)for(let j=0;j<=JT;j++)JP.push(V(...sweatP((i/JA-.5)*2*PI,j/JT)))
+for(let i=0;i<=JA;i++)for(let j=0;j<=JT;j++){const at=(a,b)=>JP[((a+JA)%JA)*(JT+1)+max(0,min(JT,b))];JN.push(at(i,j+1).clone().sub(at(i,j-1)).cross(at(i+1,j).clone().sub(at(i-1,j))).normalize())}
+const joinWool=m=>{m.uniforms.map2={value:sweatTex};m.vertexShader='attribute vec2 jm;attribute vec4 jq;attribute vec3 jn;varying vec2 um;varying vec4 q;'+m.vertexShader.replace('n=normalMatrix*normal;','q=jq;um=jm;n=normalMatrix*mix(jn,normal,jq.x);')
+ m.fragmentShader=m.fragmentShader.replace('varying vec2 u;','uniform sampler2D map2;varying vec2 u,um;varying vec4 q;').replace('texture2D(map,u).rgb','mix(texture2D(map2,um).rgb,pow(mix(pow(texture2D(map,u).rgb,vec3(1./2.2)),vec3(.094,.275,.290),q.w*(1.-q.x)),vec3(2.2)),q.z)');return m}
+const dusk=y=>{const e=(-1.66-y)/.26;return e<.45?lerp(.36,.14,cl(e/.45)):lerp(.14,0,cl((e-.45)/.55))} // the dark painted into the top of the sweater
+const _jp=V(0,0,0),_jh=V(0,0,0),_js=V(0,0,0),_jm=V(0,0,0),_jq=new T.Quaternion()
+const joinOn=(o,nu)=>{const N=o.pos.length/3,w=nu+1,nv=N/w-1,mk=(k,n)=>{const a=new T.BufferAttribute(new Float32Array(N*n),n);o.geo.setAttribute(k,a);return a},M=mk('jm',2),Q=mk('jq',4),D=mk('jn',3)
+ return pos=>{for(let i=0;i<N;i++){const own=ss(floor(i/w)/nv,.34,.58);if(own>=1){Q.setXYZW(i,1,0,1,0);D.setXYZ(i,0,1,0);continue}
+  _jp.set(pos[i*3],pos[i*3+1],pos[i*3+2]);_jh.copy(_jp).sub(C0).applyQuaternion(chestQ).add(C0) // the same point as the hips see it
+  const k=ss(_jp.y,-3.45,-2.1);if(k<1)_jp.copy(_jh).sub(C0).applyQuaternion(_jq.copy(ID).slerp(chestQ,k).invert()).add(C0) // the bend of the waist taken out
+  const [,f,b]=sweat(_jp.y),a=(atan2(_jp.x,_jp.z-(f-b)/2)/(2*PI)+.5)*JA,a0=min(JA-1,floor(a)),A=a0*(JT+1),B=A+JT+1,fa=a-a0,y=j=>lerp(JP[A+j].y,JP[B+j].y,fa)
+  let lo=0,hi=JT;while(hi-lo>1){const m=(lo+hi)>>1;if(y(m)>_jp.y)lo=m;else hi=m}
+  const fj=cl((y(lo)-_jp.y)/max(1e-6,y(lo)-y(hi))),W=[(1-fa)*(1-fj),fa*(1-fj),(1-fa)*fj,fa*fj];_js.set(0,0,0);_jm.set(0,0,0);[A+lo,B+lo,A+hi,B+hi].forEach((q,e)=>{_js.addScaledVector(JP[q],W[e]);_jm.addScaledVector(JN[q],W[e])});_jm.normalize()
+  const d=_jp.sub(_js).dot(_jm);M.setXY(i,a/JA,1-(lo+fj)/JT*ROLL);D.setXYZ(i,_jm.x,_jm.y,_jm.z)
+  Q.setXYZW(i,max(own,ss(d,JB,JW)),ss(abs(_jh.x),.75,1.2)*.22+ss(_jh.y,-2.0,-1.6)*.35,max(own,ss(d,JB,.05)),dusk(lerp(TOP,HEM,(lo+fj)/JT)))}
+  M.needsUpdate=Q.needsUpdate=D.needsUpdate=true}}
 const sleeveTex=(()=>{const W=1536,H=1024,c=canvas(W,H),x=c.getContext('2d'),w=20,Y=v=>v*H;woolBase(x,W,H)
  poly(x,[[0,Y(.30)],[W,Y(.30)]],w,WHITE);poly(x,[[0,Y(.52)],[W,Y(.52)]],w,WHITE);const n=9;poly(x,Array.from({length:2*n+1},(_,i)=>[i*W/2/n,Y(i%2?.355:.455)]),w,WHITE)
  for(let i=0;i<=2*n;i++){x.fillStyle=WHITE;x.beginPath();x.arc(i*W/2/n,Y(i%2?.455:.355),11,0,7);x.fill()}
  knit(x,W,H,39,34);grain(x,W,H,8);return texture(c)})()
 const cuffTex=(()=>{const W=1024,H=256,c=canvas(W,H),x=c.getContext('2d');woolBase(x,W,H);ribs(x,W,0,H,16);grain(x,W,H,8);return texture(c)})()
-const handMat=paint(furTex(512,512),{...SOFT}),wool=woolPaint(sleeveTex),cuffMat=woolPaint(cuffTex),L1=1.00,L2=.82
+const handMat=paint(furTex(512,512),{...SOFT}),wool=joinWool(woolPaint(sleeveTex,{ao:'q.y*(1.-q.x)'})),cuffMat=woolPaint(cuffTex),L1=1.00,L2=.82
 const SH=s=>V(s*.76,-1.83,-.12)
 const REST={hand:s=>V(s*1.62,-3.22,-.24),pole:s=>V(s*.40,-.2,-1)}
 const slr=v=>{const k=v<.06?sqrt(v/.06)*.98+.02:1,[x,z]=SL(v);return[x*k,z*k]},SL=table([[0,.34,.46],[.3,.355,.45],[.6,.330,.395],[.85,.302,.340],[1,.268,.298]])
@@ -460,10 +479,10 @@ function handOn(H,s){const N=HAND.P.length/3,pos=new Float32Array(N*3),out=new F
   g.attributes.position.needsUpdate=true;g.computeVertexNormals();const n=g.attributes.normal.array;for(let i=0;i<N;i++){const w=.022*HAND.E[i]*pencil(pos[i*3],pos[i*3+1],pos[i*3+2]);for(let c=0;c<3;c++)out[i*3+c]=pos[i*3+c]+n[i*3+c]*w}o.attributes.position.needsUpdate=true}}
 const arms={}
 for(const s of [-1,1]){const A=arms[s]={hand:REST.hand(s),pole:REST.pole(s),turn:new T.Euler(0,s*.85,0,'YXZ'),curl:0,curls:null,spread:0,last:''}
- const zero=()=>[0,0,0];A.sleeve=soft(chestJ.inner,36,40,wool,TEALINK,.032,(u,v)=>[u,v,0]);A.cuff=soft(chestJ.inner,36,22,cuffMat,TEALINK,.028,(u,v)=>[u,v,0],v=>1-ss(v,.80,.90));A.sleeve.w=A.cuff.w=0
+ const zero=()=>[0,0,0];let join=null;A.sleeve=soft(chestJ.inner,36,40,wool,TEALINK,.032,(u,v)=>[u,v,0],()=>1,pos=>{join?.(pos)});{const g=A.sleeve.skin.geometry;join=joinOn({geo:g,pos:g.attributes.position.array},36)}A.cuff=soft(chestJ.inner,36,22,cuffMat,TEALINK,.028,(u,v)=>[u,v,0],v=>1-ss(v,.80,.90));A.sleeve.w=A.cuff.w=0
  const H=A.H=new T.Group();chestJ.inner.add(H);A.skin=handOn(H,s)}
 const _m=new T.Matrix4()
-function poseArm(s){const A=arms[s],key=[A.hand.x,A.hand.y,A.hand.z,A.pole.x,A.pole.y,A.pole.z].map(v=>v.toFixed(4)).join();let f=A.end
+function poseArm(s){const A=arms[s],key=[A.hand.x,A.hand.y,A.hand.z,A.pole.x,A.pole.y,A.pole.z,chestQ.x,chestQ.y,chestQ.z,chestQ.w].map(v=>v.toFixed(4)).join();let f=A.end
  if(key!==A.last){A.last=key;const S=SH(s),{mid,end}=ik(S,A.hand,L1,L2,A.pole),d0=V(s*.72,-.68,-.12).normalize(),d=mid.clone().sub(S).normalize(),front=V(0,0,1).applyQuaternion(new T.Quaternion().setFromUnitVectors(d0,d))
   const sp=spine([S.clone().addScaledVector(d,-.10),S.clone().addScaledVector(d,.35),mid.clone().addScaledVector(d,-.12).lerp(mid.clone().lerp(end,.12),.5),end],front)
   A.sleeve.redraw(tube(sp,slr));const e=sp(1),cuff=(u,v)=>{const g=sp(1),h=min(1,v/.84),w=max(0,v-.84)/.16,[x,z]=cfr(h).map(q=>lerp(q,.10,w)),a=(u-.5)*2*PI,k=lerp(-.185,.050,.5-.5*cos(h*PI))-.10*sqrt(w);return g.p.addScaledVector(g.t,k).addScaledVector(g.b,x*sin(a)).addScaledVector(g.n,z*cos(a))}

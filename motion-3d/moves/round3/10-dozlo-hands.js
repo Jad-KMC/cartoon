@@ -11,6 +11,7 @@ const scoop=(id,down,o)=>{const D=down?5.0:4.6,clock=t=>down?4.6-t+.2:t
  redo(id,{dur:D,note:o.note,cam:o.cam??{e:[-1.15,1.35,3.75],t:[-.13,.70,.08]},setup:k=>{const p=Astra.props(k);o.set(k);return {o:o.make(p)}},
   pose(t,k){const p=path(t,k),{blink}=beat(t,k);return {d:{...idleL(t,p.low),...bend(p.low*o.deep),hipR:[.10*p.low*o.deep+(o.lean??0)*p.low,0,.03*p.low],gripR:{m:o.m,c:p.c,d:p.d,n:p.n,k:p.a,close:p.grip,w:o.w,free:o.free??false,pole:[-.9,-.75,-.4]},look:mix([0,1,2.6],p.c,p.track),headEase:.3,headK:.7,head:[0,0,.05*p.low],lid:down?blink(.5,3.6):blink(.42,3.35),brow:.25*p.track}}},
   after(t,k,{o:x}){const p=path(t,k);if(p.held)k.carry(x,'d',-1,o.m,o.at);else{x.position.set(0,0,0);R2.lay(k,x,{...o.from,flat:o.flat},o.at)}}})}
+R3.scoop=scoop
 const bark={m:TRAY,make:p=>p.bark(),at:{c:[-.06,-.034,0],d:[1,0,0],n:[0,.92,-.38]},flat:[0,.92,.38],deep:.62,lean:.05,set:k=>k.box(-.62,0,.30,.36,.215,.34,0xb59368),from:{c:[-.345,.215,.30],d:[-1,0,0],n:[0,.92,.38]},to:{c:[-.24,.50,.36],d:[-1,.05,.18],n:[0,.90,.43]}}
 scoop('P3d-bark',false,{...bark,note:'The hand slides in under the end of the bark, palm up, and lifts it. The wrist stays straight.'})
 scoop('P4d-bark',true,{...bark,note:'Palm up under the bark all the way down, then the hand slips out from underneath.'})
