@@ -6,7 +6,7 @@ from PIL import Image
 R=pathlib.Path(__file__).resolve().parent.parent;O=R/'out/page'
 if O.exists():shutil.rmtree(O)
 O.mkdir(parents=True)
-src=['models/dozlo.js','models/dozlo-moves.js','models/dippa-art.js','models/dippa.js','props.js','stage.js']+[str(p.relative_to(R)) for d in('claude','astra','final','round2','round3','round4') for p in sorted((R/'moves'/d).glob('*.js'))]
+src=['models/dozlo.js','models/dozlo-moves.js','models/dippa-art.js','models/dippa.js','props.js','stage.js']+[str(p.relative_to(R)) for d in('claude','astra','final','round2','round3','round4','round5') for p in sorted((R/'moves'/d).glob('*.js'))]
 for s in src+['models/three.module.min.js']:(O/s).parent.mkdir(parents=True,exist_ok=True);shutil.copy(R/s,O/s)
 shutil.copy(R/'page/index.html',O/'index.html')
 rows={i:(t,u) for i,_,t,u in re.findall(r'^\| (\w+) \| (\w+[^|]*) \| ([^|]+) \| (.+) \|$',(R/'LISTS.md').read_text(),re.M) if i[0] in 'ABEHP' and i[-1] in 'dp'}

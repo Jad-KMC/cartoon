@@ -93,7 +93,7 @@ const poseDippa=(p,a,b,t,camW)=>{duck.position.set(0,0,0);const v=(p.y+p.hop/S-a
  // bag.at = a world point for the middle of the bag once it is off, bag.yaw = which way it faces; bag.k = how far it has gone from her hands to there
  if(p.bag.at){const k=p.bag.k??1;sat.held.position.lerp(r.hip.worldToLocal(vec(p.bag.at)),k);sat.held.quaternion.slerp(r.hip.getWorldQuaternion(new T.Quaternion()).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(0,p.bag.yaw??p.yaw,0))),k)}
  Object.assign(sat,{slide:0,lift:0,grip:0,open:0,off:0,reach:0,held:sat.held,ground:0,hands:true,free:false},{slide:57*p.crouch,lift:.40*p.crouch},p.bag);r.bag.rotation.set(p.lean*-.45+cl(-v*.02,-.1,.1)+(p.bag.swing??0),0,-p.roll*.8+(p.bag.tilt??0));if(p.bag.free!==true)sat.group.visible=p.bag.hide?false:true
- for(const [s,h,w] of [[1,p.handL,p.wL],[-1,p.handR,p.wR]]){const g=w.grip,m=g&&mountOf('p',g.m),c=g?(g.close??g.k??1):0;Object.assign(duck.userData.hands[s],{open:0,close:0,point:0},g?{open:m.open*c,close:m.close*c,point:(m.point??0)*c}:null,h)}
+ for(const [s,h,w] of [[1,p.handL,p.wL],[-1,p.handR,p.wR]]){const g=w.grip,m=g&&mountOf('p',g.m),c=g?(g.close??g.k??1):0;Object.assign(duck.userData.hands[s],{open:0,close:0,point:0,bend:0,reach:0},g?{open:m.open*c,close:m.close*c,point:(m.point??0)*c}:null,h)}
  // wings: ab = out to the side, fwd = forward, tw = twist (radians). reach = a world point for the wing tip, k = how much
  for(const [s,w] of [[1,p.wL],[-1,p.wR]]){const W=r.wing[s];W.quaternion.setFromEuler(E.set(-(w.fwd??0),(w.tw??0)*s,s*((w.ab??.05)+.02*br*.5+cl(-v*.06,-.05,.55)),'YXZ'));W.scale.setScalar(1)
   // sh=[out,up,forward] (world units): the shoulder slides with a raised wing, so its root stays inside the body and it needn't stretch
