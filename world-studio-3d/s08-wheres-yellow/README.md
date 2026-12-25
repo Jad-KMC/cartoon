@@ -1,6 +1,6 @@
 # Scene 8, "Where's yellow?", with the approved 3D moves
 
-Review candidate, not production. Built December 25, 2026.
+Review candidate 02, not production. Built December 25, 2026. It replaces 01 after Todd's note that Dozlo's arms, and Dozlo overall, looked stiff.
 
 - `Studio.html`: the explorable scene. Play, scrub, step frames, jump to a shot, choose a camera or drag to look around. The sound is packed inside, so the file works on its own.
 - `Wheres-yellow-3D.mp4`: the 57.1 second film, rendered from the same page (1920 x 1080, 30 frames a second).
@@ -29,6 +29,16 @@ Review candidate, not production. Built December 25, 2026.
 | 930 to 1268 | She picks the leaf (P3p-green) and turns it over and back (P16p); Dozlo waits and nods (B4d, H12d) |
 | 1268 to 1484 | They wait (B4p), then she asks us and listens (H5p) |
 | 1484 to 1713 | "Behind me? Over here?" (H14p) |
+
+## Dozlo's small movement (new in 02)
+
+Added on top of the approved poses by `alive()` in `scene/scene08.js`; it fades out while he walks, and no approved move file is changed.
+
+- Weight goes from one planted foot to the other every few seconds; hips, chest and head tip against each other.
+- Both arms hang with a soft elbow, different left and right, and follow the body a little late.
+- Breath reaches the chest, shoulders and head. Fingers and ears move now and then.
+- A small hand gesture on "Still green" and on "Give it a minute", and two smaller ones when he notices something.
+- He leans in a little to see the leaf, and sways gently in the tree hug.
 
 P18d (the itchy one) is not approved and is not used.
 

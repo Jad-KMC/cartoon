@@ -1,7 +1,7 @@
 // Scene 8, "Where's yellow?", in 3D. Timing, sound and captions are those of the approved Breakfast 03; the acting is the approved Episode 1 moves.
 window.startScene=async WS=>{
 const {T,world,terrain,draw,cam,canvas,R}=WS,E=await makeEngine(WS),{V,ss,lerp,cl,mv,place,toW,toL,tl,k,gp,st,FPS}=E,{sin,cos,PI,min,max,exp,abs,atan2}=Math,rad=PI/180
-const TUNE={hk:.24,bend:.22,max:1.15,lean:.05,bee:.085,count:[.055,.05]};const LAST=1713,bump=k.bump,lin=k.lin
+const TUNE={wrist:-.6,shift:.17,hk:.24,bend:.22,max:1.15,lean:.05,bee:.085,count:[.055,.05]};const LAST=1713,bump=k.bump,lin=k.lin
 // ---------- the set: everything here already belongs to the approved clearing ----------
 WS.pose(660);for(const a of Object.values(WS.actors))a.root.visible=false;for(const s of Object.values(WS.shadow))s.visible=false;WS.fingertip.visible=WS.rib.visible=WS.pivot.visible=false
 WS.sprig.position.copy(WS.homeSprig);WS.twigMesh.renderOrder=1;for(const o of WS.sprig.children)if(o.material){o.material=o.material.clone();o.material.side=T.DoubleSide}
@@ -93,15 +93,41 @@ const GRAB=bloom.clone().add(V(.030,-.085,-.018))
 {const hug=mv('P26d'),slow=mv('E10d'),wait=mv('B4d'),nod=mv('H12d')
 const w1=k.walk({who:'d',path:[[4.55,1.75],[5.05,1.92],DWATCH],t0:s(262),step:.42,yaw0:60*rad,yaw1:52*rad}),w2=k.walk({who:'d',path:[DWATCH,[5.1,2.02],DEND],t0:s(768),step:.42,yaw0:52*rad,yaw1:34*rad,turn:1.35})
 const stride=(w,f)=>{const t=s(f),m=R4.stride(k,w,t,.69);return m}
+// ---- the small movement of a body that is standing: breath, weight going from foot to foot, loose arms that follow late, a hand that helps a line ----
+// It is added on top of the approved poses, and it fades out while he walks (the approved walk has its own arm swing).
+// [frame, value] pairs; every change starts and ends softly
+const soft=(f,K)=>{if(f<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(f<=K[i][0])return lerp(K[i-1][1],K[i][1],ss(f,K[i-1][0],K[i][0]));return K[K.length-1][1]}
+// weight: 1 = on his left foot, -1 = on his right
+const WEIGHT=[[336,0],[372,.75],[452,.6],[486,-.7],[575,-.55],[612,.35],[676,.45],[712,-.7],[742,-.6],[768,0],[926,0],[958,.7],[1016,.6],[1050,-.45],[1136,-.6],[1172,-.5],[1206,.8],[1258,.65],[1296,-.4],[1490,-.65],[1512,-.6],[1548,.7],[1618,.55],[1656,-.55],[1713,-.4]]
+const LEANIN=[[384,0],[404,.4],[470,.3],[500,0],[935,0],[972,.8],[1015,.9],[1060,.4],[1132,.6],[1176,.5],[1204,0],[1540,0],[1575,.5],[1625,.45],[1660,0]] // bends a little toward what she shows him
+const TALK=[[388,0],[406,.42],[432,.34],[470,0],[1180,0],[1200,1],[1216,.82],[1230,1],[1246,.86],[1274,0]],TALK0=[[1124,0],[1142,1],[1156,.8],[1184,0],[1556,0],[1584,.5],[1612,.42],[1650,0]] // his right hand on "Give it a minute", his left on "Still green"; smaller ones when he notices something
+const LOOKUP=[[386,0],[400,1],[440,.5],[480,0]]
+const breathe=f=>sin(f/FPS*1.57),drift=(f,a,b,c)=>.6*sin(f/FPS*a+c)+.4*sin(f/FPS*b+c*2.3)
+const body=f=>({w:soft(f,WEIGHT),l:soft(f,LEANIN)})
+// the arms hang from the shoulders like two loose ropes: a damped swing, driven by the body, worked out once for every frame
+const swingOf=(key,push)=>{const a=new Float32Array(LAST+2),n=4,h=1/FPS/n;let x=0,v=0,p=body(0)[key];for(let f=0;f<=LAST+1;f++){for(let i=0;i<n;i++){const q=body(f+i/n)[key];v+=(-30*x-4.6*v-(q-p)/h*push)*h;x+=v*h;p=q}a[f]=x}return f=>{const i=max(0,min(LAST,Math.floor(f)));return lerp(a[i],a[i+1],cl(f-i))}},swing=swingOf('w',1.5),swingF=swingOf('l',1.3)
+// a hand from its joints: how far the upper arm is forward, how far the elbow bends, how far the arm is out (same arm as the approved walk)
+const armTo=(q,up,el,out)=>{const b=up+el;return [q*(.76+out*1.05+.10*cos(b)),-1.83-.94*cos(up)-.787*cos(b),-.12+sin(up)+.82*sin(b)]}
+const alive=(p,f,env=0)=>{const a=1-env,{w,l}=body(f),b=breathe(f),sw=swing(f),sf=swingF(f),up=soft(f,LOOKUP),add=(x,y)=>x.map((v,i)=>v+(y[i]??0)),o={...p}
+ o.hip=add(p.hip??[0,0,0],[TUNE.shift*w,-.02*abs(w)*a+.012*b*a,.05*l]);o.hipR=add(p.hipR??[0,0,0],[.02*l,.05*w,-.035*w])
+ o.chest=add(p.chest??[0,0,0],[.075*l-.016*b*a-.03*up,-.03*w+.015*drift(f,.5,.83,1)*a,.065*w])
+ o.head=add(p.head??[0,0,0],[-.02*l+.012*breathe(f-9)*a+.012*drift(f,.61,.97,2)*a,.02*drift(f,.43,.71,.4)*a,-.045*soft(f-5,WEIGHT)+.014*drift(f,.37,.89,3)*a])
+ for(const [q,n,t,c,r] of [[1,'L',TALK0,'curlL',.4],[-1,'R',TALK,'curlR',2.1]]){const g=soft(f,t),big=q<0?1:.62,late=soft(f-4,t),rest=armTo(q,-.04,.30,.50),d=drift(f,.53,.91,r),e=drift(f-7,.53,.91,r) // the forearm follows the upper arm late
+  const U=-.04+a*((q>0?.03:.09)+.045*d+.9*sf)+.16*g*big,B=.30+a*((q>0?.20:.12)+.07*e+.03*b+.7*abs(sf)+.12*up)+.98*late*big,O=.50+a*(.015*b+.02*d)+q*.20*sw+.03*g
+  const h=armTo(q,U,B,O),T0=p[n+'T']??[0,q*.85,0];o[n]=add(p[n]??st.D0[n],h.map((v,i)=>v-rest[i]));o[n+'T']=add(T0,[TUNE.wrist*late*big,q*(-.18*a+.05*e*a+.55*late*big),q*.10*sw])
+  o[c]=(p[c]??.12)+a*(.12+.07*drift(f-10,.53,.91,r))+(q<0?-.08:-.05)*late}
+ for(const [n,F] of [['earL',[408,1002,1262,1586]],['earR',[405,745,1168,1583]]])o[n]=(p[n]??0)+F.reduce((v,x)=>v+.42*bump(f,x,x+3,x+5,x+14),0)+.25*up
+ return o}
+window.S08_ALIVE={body,swing,swingF}
 // A: the long hug (P26d) with the slow contented blink (E10d). The real trunk is thicker than the practice pole, so the palms sit wider on it.
 const g=q=>({m:'open',c:[HUGX+q*.205,.70,hugD-.148],d:[q*.42,.18,.86],n:[-q*.80,0,.60],k:1,close:.55,pole:[q,-.5,-.15]})
-tl.d.push({a:0,cut:true,place:HUG,pose:f=>{const m=hug.pose(clock(f,[[0,2.35],[90,4.0]])),e=slow.pose(clock(f,[[0,.3],[90,3.9]]));return say('d',{...m,look:null,gripL:g(1),gripR:g(-1),lid:e.lid,brow:e.brow,wide:.55,chest:[m.chest[0]-.03*bump(f,0,20,40,75),0,0]},f)}})
-tl.d.push({a:90,cut:true,place:W0,pose:f=>{const w=f<700?w1:w2,m=stride(w,f),L=f<700?(f<330?[7.2,1.0,3.2]:wDippa(f)):f<850?[3.7,.75,3.3]:wDippa(f),v=wait.pose((f-90)/FPS%6);return say('d',{...m,look:L,headK:.55,headEase:.45,lid:v.lid,wide:.15},f)}})
+tl.d.push({a:0,cut:true,place:HUG,pose:f=>{const m=hug.pose(clock(f,[[0,2.35],[90,4.0]])),e=slow.pose(clock(f,[[0,.3],[90,3.9]]));const r=sin(f/FPS*1.25-.6);return say('d',{...m,look:null,gripL:g(1),gripR:g(-1),lid:e.lid,brow:e.brow,wide:.55,hip:[m.hip[0]+.07*r,m.hip[1]+.015*breathe(f),m.hip[2]],hipR:[m.hipR[0],m.hipR[1],m.hipR[2]-.03*r],chest:[m.chest[0]-.03*bump(f,0,20,40,75)-.014*breathe(f),0,.045*r],head:[m.head[0]+.012*breathe(f-8),m.head[1]+.03*sin(f/FPS*1.25-1.2),m.head[2]+.035*sin(f/FPS*1.25-1.1)]},f)}})
+tl.d.push({a:90,cut:true,place:W0,pose:f=>{const w=f<700?w1:w2,m=stride(w,f),L=f<700?(f<330?[7.2,1.0,3.2]:wDippa(f)):f<850?[3.7,.75,3.3]:wDippa(f),v=wait.pose((f-90)/FPS%6);return say('d',alive({...m,look:L,headK:.55,headEase:.45,lid:v.lid,wide:.15},f,w.at(s(f)).env),f)}})
 // he stands and watches (B4d), looking where the scene needs him to look
 const leafW=f=>f<1010?HOME:toW(PICK,[-.36,.72,.16])
 tl.d.push({a:935,fade:10,place:place(DEND[0],DEND[1],34*rad),pose:f=>{const P=place(DEND[0],DEND[1],34*rad),m=wait.pose(clock(f,[[935,0],[1115,4.4],[1190,1.95],[1300,5.6],[1498,2.0],[1700,5.8]])),n=nod.pose(clock(f,[[1160,.4],[1205,2.2]]))
  const talk=f>=1130&&f<1172||f>=1186&&f<1270,L=f<1130?leafW(f):f<1172?leafW(f):f<1306?wDippa(f):f<1344?leafW(f):f<1420?wDippa(f):wDippa(f)
- return say('d',{...m,yaw:0,look:toL(P,L),headK:.62,headEase:.45,head:[f>1160&&f<1205?n.head[0]*.6:0,0,.05*bump(f,1500,1530,1690,1712)],wide:.30*ss(f,1300,1330)+.25*ss(f,1625,1660),brow:.4*bump(f,1186,1200,1240,1266)+.35*bump(f,1500,1520,1600,1640),lid:m.lid},f)}})}
+ return say('d',alive({...m,yaw:0,look:toL(P,L),headK:.62,headEase:.45,head:[f>1160&&f<1205?n.head[0]*.6:0,0,.05*bump(f,1500,1530,1690,1712)],wide:.30*ss(f,1300,1330)+.25*ss(f,1625,1660),brow:.4*bump(f,1186,1200,1240,1266)+.35*bump(f,1500,1520,1600,1640),lid:m.lid},f),f)}})}
 // ---------- props, after both bodies are posed ----------
 const checkM=mv('P21p-check',gp);checkM.root.children[0].visible=false // the practice bench: the log takes its place
 const pick=mv('P3p-green'),flip=mv('P16p'),q1=new T.Quaternion(),q2=new T.Quaternion()
