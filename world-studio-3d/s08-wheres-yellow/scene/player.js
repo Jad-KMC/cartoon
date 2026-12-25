@@ -9,7 +9,7 @@ const css=document.createElement('style');css.textContent='body #view{position:r
 const shots=document.createElement('nav');shots.id='shots';shots.setAttribute('aria-label','Go to a shot');shots.style.order=getComputedStyle($('tools')).order;$('tools').after(shots);$('view').append($('captionLine'))
 let f=0,run=false,free=null,on=film,t0=0,f0=0,dirty=true,captions=true,saved=null
 const audio=new Audio('Guide.wav');audio.preload='auto'
-const names=['Hug','Treasures','Off we go','Something yellow','The bee','Letting go','To the sprig','A leaf','Other side','Still green','Can you see?','Behind me?']
+const names=['Hug','Treasures','In the satchel','Now yellow','Off we go','Something yellow','The bee','Letting go','To the sprig','A leaf','Other side','Still green','Can you see?','Behind me?']
 const jumps=S.SHOTS.map((q,i)=>{const b=document.createElement('button');b.textContent=names[i];b.onclick=()=>{go(q[0]);view(film,null)};shots.append(b);return b})
 // which approved move is playing
 const ACTS=[[0,'Dozlo hugs the tree (P26d, E10d)'],[90,'Dippa counts her treasures (P21p)'],[234,'Dippa notices something yellow (H11p)'],[300,'Dippa waddles (A1p), Dozlo walks (A10d)'],[384,'Dippa sees the wattle'],[440,'Dippa pulls the wattle close (P1p)'],[636,'Dippa lets it spring back (P4p)'],[766,'Dippa waddles (A1p), Dozlo walks (A10d)'],[930,'Dippa picks the leaf (P3p)'],[1047,'Dippa turns the leaf over (P16p)'],[1268,'They wait (B4p, B4d)'],[1312,'Dippa asks us and listens (H5p)'],[1484,'Dippa looks for her own tail (H14p)']]

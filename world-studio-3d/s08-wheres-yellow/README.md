@@ -21,7 +21,7 @@ Review candidate, not production. Built December 25, 2026.
 | Frames | Move |
 | --- | --- |
 | 0 to 90 | Dozlo hugs the tree: P26d, with the slow blink from E10d |
-| 90 to 234 | Dippa counts her treasures: P21p-check |
+| 90 to 234 | Dippa counts her treasures: P21p-check, with a close shot into the satchel |
 | 234 to 384 | She notices something yellow (H11p) and waddles over (A1p); Dozlo walks (A10d, `R4.stride` at .69) |
 | 384 to 636 | She pulls the wattle close (P1p-wattle) and meets the bee |
 | 636 to 766 | She lets it spring back (P4p-release) |
@@ -40,6 +40,7 @@ P18d (the itchy one) is not approved and is not used.
 - The leaf is held turned toward us, so its painted faces can be seen.
 - Listening after "Can YOU see anything yellow?" is stretched to keep the approved three second pause.
 - Feet are set on the real sloping ground.
+- Four blinks that slowed down along with a stretched move now run at normal speed.
 
 ## Rebuild
 

@@ -18,7 +18,9 @@ const s=f=>f/FPS,at=(f0,f)=>(f-f0)/FPS // seconds since frame f0
 // from [frame, move second] pairs: where the move is at frame f. Holds are simply two pairs with the same second.
 const clock=(f,K)=>{if(f<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(f<=K[i][0])return lerp(K[i-1][1],K[i][1],(f-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[K.length-1][1]}
 const mouth=(who,f)=>{for(const m of Object.values(S08_MOUTHS))if(m.who===who){const i=f-m.start,j=Math.floor(i);if(i>=0&&j<m.open.length)return [lerp(m.open[j],m.open[j+1]??0,i-j),lerp(m.round[j],m.round[j+1]??0,i-j)]}return [0,0]}
-const say=(who,p,f)=>{const [o,r]=mouth(who,f);return who==='p'?{...p,jaw:max(o*.82,0)+(p.jaw&&o<.02&&!speaking('p',f)?p.jaw*.5:0)}:{...p,open:o*.72,wide:lerp(p.wide??0,-.45,r*min(1,o*3))}}
+// where a move is slowed down to fit a line, its blink would slow down too: between these frames she or he blinks at normal speed instead
+const BLINK=[['d',978,1018,995],['p',1048,1084,1066],['p',1296,1326,1304],['p',1480,1497,null]]
+const say=(who,p,f)=>{const q=BLINK.find(b=>b[0]===who&&f>=b[1]&&f<b[2]);if(q)p={...p,lid:q[3]?k.blinkAt(f/FPS,q[3]/FPS):0};const [o,r]=mouth(who,f);return who==='p'?{...p,jaw:max(o*.82,0)+(p.jaw&&o<.02&&!speaking('p',f)?p.jaw*.5:0)}:{...p,open:o*.72,wide:lerp(p.wide??0,-.45,r*min(1,o*3))}}
 const speaking=(who,f)=>Object.values(S08_MOUTHS).some(m=>m.who===who&&f>=m.start-4&&f<=m.start+m.open.length+4)
 // ---------- where ----------
 const W0=place(0,0,0,.35)                                             // the world itself, for walks
@@ -34,10 +36,12 @@ const eyeP=()=>E.G.p.localToWorld(k.dippaHead()),wDippa=f=>{const g=f<384?w1At('
 const SHOTS=[
  [0,[4.40,1.42,5.5],[4.80,1.12,1.2],[4.45,1.42,5.25],[4.80,1.14,1.2],26],
  [90,[9.30,1.98,4.45],[8.90,1.03,1.62],[9.24,1.93,4.3],[8.90,1.05,1.62],24.5],
+ [114,[9.476,1.627,2.062],[8.875,.86,1.80],[9.476,1.627,2.062],[8.88,.858,1.798],20],
+ [170,[9.265,1.95,4.35],[8.90,1.042,1.62],[9.24,1.93,4.3],[8.90,1.05,1.62],24.5],
  [234,[6.62,1.55,8.6],[6.62,1.08,1.9],[6.55,1.5,8.1],[6.55,1.03,1.9],27],
- [384,[6.35,1.32,5.95],[6.68,1.06,1.95],[6.40,1.30,5.7],[6.68,1.06,1.95],26],
+ [384,[6.32,1.32,5.95],[6.62,1.02,1.95],[6.37,1.30,5.8],[6.62,1.02,1.95],28],
  [548,[6.72,1.16,4.95],[6.98,.98,1.95],[6.74,1.15,4.75],[6.96,.99,1.95],20],
- [660,[6.38,1.32,5.8],[6.68,1.06,1.95],[6.38,1.32,5.8],[6.68,1.06,1.95],26],
+ [660,[6.36,1.32,5.85],[6.62,1.02,1.95],[6.36,1.32,5.85],[6.62,1.02,1.95],28],
  [760,[6.05,1.45,7.4],[6.05,1.0,1.95],[5.0,1.38,6.9],[5.0,.98,1.95],26],
  [935,[4.78,1.25,6.1],[4.8,1.07,1.9],[4.79,1.25,5.85],[4.81,1.07,1.9],25],
  [1046,[5.32,1.12,5.4],[5.54,1.04,1.97],[5.35,1.11,5.25],[5.54,1.04,1.97],15.6],
